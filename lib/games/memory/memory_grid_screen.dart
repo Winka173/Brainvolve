@@ -394,16 +394,33 @@ class _MemoryGridScreenState
             builder: (context) {
               final showingBoard = _isPlaying && !_paused;
               final top = showingBoard
-                  ? (MediaQuery.sizeOf(context).height * 0.08).clamp(12.0, 72.0)
+                  ? (MediaQuery.sizeOf(context).height * 0.08).clamp(
+                      _sideways(context) ? 4.0 : 12.0,
+                      72.0,
+                    )
                   : 12.0;
               return Align(
                 alignment: showingBoard
                     ? Alignment.topCenter
                     : Alignment.center,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 525),
+                  constraints: BoxConstraints(
+                    maxWidth:
+                        _sideways(context) &&
+                            !_paused &&
+                            (_phase == _Phase.preview ||
+                                _phase == _Phase.recall ||
+                                _phase == _Phase.feedback)
+                        ? 900
+                        : 525,
+                  ),
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(24, top, 24, 24),
+                    padding: EdgeInsets.fromLTRB(
+                      24,
+                      _sideways(context) ? min(top, 4.0) : top,
+                      24,
+                      _sideways(context) ? 8 : 24,
+                    ),
                     child: _paused
                         ? _pausedBody(copy)
                         : switch (_phase) {
@@ -543,6 +560,13 @@ class _MemoryGridScreenState
     MemoryTier.advanced => copy.advanced,
   };
 
+  /// A phone on its side: the board and the words sit side by side so the
+  /// whole board and the Check button stay in view.
+  bool _sideways(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.height < 500 && size.width > size.height;
+  }
+
   Widget _round(AppLocalizations copy) {
     final theme = Theme.of(context);
     final feedback = _feedback;
@@ -557,94 +581,123 @@ class _MemoryGridScreenState
     final label = _practice
         ? copy.practice
         : copy.roundLabel(currentRound, MemoryRun.roundCount);
+    final sideways = _sideways(context);
+    final screen = MediaQuery.sizeOf(context);
+    // On its side the board takes the height left under the bar and the
+    // skin's frame (56).
+    final side = sideways
+        ? (screen.height -
+                  kToolbarHeight -
+                  MediaQuery.paddingOf(context).top -
+                  16 -
+                  56)
+              .clamp(120.0, 350.0)
+        : 350.0;
+    final words = <Widget>[
+      Text(
+        label,
+        style: theme.textTheme.labelLarge?.copyWith(
+          color: theme.colorScheme.primary,
+        ),
+      ),
+      if (!_practice) ...[
+        const SizedBox(height: 6),
+        ExcludeSemantics(
+          child: LinearProgressIndicator(
+            value: currentRound / MemoryRun.roundCount,
+            borderRadius: BorderRadius.circular(8),
+            minHeight: 5,
+          ),
+        ),
+      ],
+      const SizedBox(height: 14),
+      // The largest localized instruction reserves space across all phases.
+      // A tile keeps the same screen position when its mark disappears.
+      IndexedStack(
+        index: instruction,
+        children: [
+          for (final (title, description) in [
+            (copy.memorize, copy.previewHelp),
+            (copy.recall, copy.recallHelp),
+            (copy.perfect, copy.reviewHelp),
+            (copy.review, copy.reviewHelp),
+          ])
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  liveRegion: true,
+                  child: Text(title, style: theme.textTheme.headlineMedium),
+                ),
+                const SizedBox(height: 6),
+                Text(description, style: theme.textTheme.bodyMedium),
+              ],
+            ),
+        ],
+      ),
+    ];
+    final boardView = Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: side),
+        child: MemoryBoardView(
+          board: _board!,
+          selected: _selected,
+          phase: switch (_phase) {
+            _Phase.preview => MemoryBoardPhase.preview,
+            _Phase.recall => MemoryBoardPhase.recall,
+            _ => MemoryBoardPhase.feedback,
+          },
+          onToggle: !storageLocked ? _toggle : null,
+        ),
+      ),
+    );
+    final actions = <Widget>[
+      const SizedBox(height: 16),
+      if (_phase == _Phase.preview && !_timed)
+        FilledButton(onPressed: _hide, child: Text(copy.hide)),
+      if (_phase == _Phase.recall)
+        FilledButton(
+          onPressed: !storageLocked ? _submit : null,
+          child: Text(copy.check),
+        ),
+      if (!_practice) _storageStatus(copy),
+      if (_phase == _Phase.feedback) ...[
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            copy.roundPerformance(
+              feedback!.hits,
+              feedback.targetCount,
+              feedback.falsePositives,
+            ),
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+      ],
+      if (_practice) ...[
+        const SizedBox(height: 12),
+        Text(copy.practiceNote, style: theme.textTheme.bodySmall),
+      ],
+    ];
+    if (sideways) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [...words, const SizedBox(height: 8), ...actions],
+            ),
+          ),
+          const SizedBox(width: 16),
+          SizedBox(width: side, child: boardView),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.labelLarge?.copyWith(
-            color: theme.colorScheme.primary,
-          ),
-        ),
-        if (!_practice) ...[
-          const SizedBox(height: 6),
-          ExcludeSemantics(
-            child: LinearProgressIndicator(
-              value: currentRound / MemoryRun.roundCount,
-              borderRadius: BorderRadius.circular(8),
-              minHeight: 5,
-            ),
-          ),
-        ],
-        const SizedBox(height: 14),
-        // The largest localized instruction reserves space across all phases.
-        // A tile keeps the same screen position when its mark disappears.
-        IndexedStack(
-          index: instruction,
-          children: [
-            for (final (title, description) in [
-              (copy.memorize, copy.previewHelp),
-              (copy.recall, copy.recallHelp),
-              (copy.perfect, copy.reviewHelp),
-              (copy.review, copy.reviewHelp),
-            ])
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    liveRegion: true,
-                    child: Text(title, style: theme.textTheme.headlineMedium),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(description, style: theme.textTheme.bodyMedium),
-                ],
-              ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 350),
-            child: MemoryBoardView(
-              board: _board!,
-              selected: _selected,
-              phase: switch (_phase) {
-                _Phase.preview => MemoryBoardPhase.preview,
-                _Phase.recall => MemoryBoardPhase.recall,
-                _ => MemoryBoardPhase.feedback,
-              },
-              onToggle: !storageLocked ? _toggle : null,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        if (_phase == _Phase.preview && !_timed)
-          FilledButton(onPressed: _hide, child: Text(copy.hide)),
-        if (_phase == _Phase.recall)
-          FilledButton(
-            onPressed: !storageLocked ? _submit : null,
-            child: Text(copy.check),
-          ),
-        if (!_practice) _storageStatus(copy),
-        if (_phase == _Phase.feedback) ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              copy.roundPerformance(
-                feedback!.hits,
-                feedback.targetCount,
-                feedback.falsePositives,
-              ),
-              style: theme.textTheme.titleMedium,
-            ),
-          ),
-        ],
-        if (_practice) ...[
-          const SizedBox(height: 12),
-          Text(copy.practiceNote, style: theme.textTheme.bodySmall),
-        ],
-      ],
+      children: [...words, const SizedBox(height: 16), boardView, ...actions],
     );
   }
 

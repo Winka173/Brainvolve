@@ -711,57 +711,63 @@ class _QuickAdditionScreenState
         ),
       ),
     );
+    final inline = short && MediaQuery.viewInsetsOf(context).bottom > 0;
+    final checkButton = FilledButton(
+      key: const ValueKey('addition-check'),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(96, 40),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      onPressed: storageLocked || _pending != null ? null : _respond,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          widget.assessment ? copy.addAssessmentSubmit : copy.check,
+          maxLines: 1,
+          softWrap: false,
+        ),
+      ),
+    );
+    final skipButton = TextButton(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 40),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: storageLocked || _pending != null
+          ? null
+          : () => _respond(skip: true),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(copy.addSkip, maxLines: 1, softWrap: false),
+      ),
+    );
     final rest = <Widget>[
       if (graded == null) ...[
         if (_practice) ...[Text(copy.practiceNote), const SizedBox(height: 12)],
-        _answerField(copy, short),
-        SizedBox(height: short ? 4 : 14),
-        if (short)
-          // On its side Check and Skip share one row under the answer; the
-          // label never wraps (it shrinks first), so the question, the
-          // answer and both buttons stay in view above the keypad.
+        if (inline)
+          // The keypad leaves about a hundred points: the answer, Check and
+          // Skip share one row so none of them sits under it.
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Expanded(
-                child: FilledButton(
-                  key: const ValueKey('addition-check'),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(96, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                  ),
-                  onPressed: storageLocked || _pending != null
-                      ? null
-                      : _respond,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      widget.assessment ? copy.addAssessmentSubmit : copy.check,
-                      maxLines: 1,
-                      softWrap: false,
-                    ),
-                  ),
-                ),
-              ),
-              if (!_practice)
-                Flexible(
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(48, 40),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    onPressed: storageLocked || _pending != null
-                        ? null
-                        : () => _respond(skip: true),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(copy.addSkip, maxLines: 1, softWrap: false),
-                    ),
-                  ),
-                ),
+              Expanded(flex: 3, child: _answerField(copy, short)),
+              const SizedBox(width: 8),
+              Expanded(flex: 2, child: checkButton),
+              if (!_practice) Flexible(child: skipButton),
             ],
           )
-        else ...[
+        else
+          _answerField(copy, short),
+        if (!inline) SizedBox(height: short ? 4 : 14),
+        if (short && !inline)
+          Row(
+            children: [
+              Expanded(child: checkButton),
+              if (!_practice) Flexible(child: skipButton),
+            ],
+          )
+        else if (!short) ...[
           FilledButton(
             onPressed: storageLocked || _pending != null ? null : _respond,
             child: Text(

@@ -306,6 +306,24 @@ void main() {
     expect(tester.getRect(board), preview);
   });
 
+  testWidgets('on its side the whole board and Check answer stay in view', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 360);
+    addTearDown(tester.view.reset);
+    await openGame(tester, store);
+    await press(tester, 'Try a practice round');
+    await press(tester, 'Hide marks');
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    final board = tester.getRect(find.byType(MemoryBoardView));
+    final check = tester.getRect(find.text('Check answer'));
+    expect(board.top, greaterThanOrEqualTo(0));
+    expect(board.bottom, lessThanOrEqualTo(screen.height));
+    expect(check.bottom, lessThanOrEqualTo(screen.height));
+    expect(check.top, greaterThanOrEqualTo(0));
+  });
+
   testWidgets('self-paced session scores exactly five perfect answers', (
     tester,
   ) async {

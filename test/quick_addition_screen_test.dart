@@ -296,7 +296,11 @@ void main() {
       addTearDown(tester.view.reset);
       await open(tester, const Locale('en'));
       await press(tester, lookupAppLocalizations(const Locale('en')).start);
-      tester.view.viewInsets = const FakeViewPadding(bottom: 190);
+      // A phone's status bar and a tall keypad, as on a device: the body is
+      // left with under a hundred points.
+      tester.view.padding = const FakeViewPadding(top: 24);
+      addTearDown(tester.view.resetPadding);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
       addTearDown(tester.view.resetViewInsets);
       await tester.pumpAndSettle();
       final card = find.byWidgetPredicate(
@@ -306,13 +310,13 @@ void main() {
       final box = tester.getRect(card);
       // Above the keypad (bottom 190 px of 360) and inside the body.
       expect(box.top, greaterThanOrEqualTo(0));
-      expect(box.bottom, lessThanOrEqualTo(360 - 190));
+      expect(box.bottom, lessThanOrEqualTo(360 - 200));
       // Check and Skip stay above the keypad too, and Check is one line.
       final en = lookupAppLocalizations(const Locale('en'));
       for (final label in [en.check, en.addSkip]) {
         final r = tester.getRect(find.text(label));
         expect(r.top, greaterThanOrEqualTo(0), reason: label);
-        expect(r.bottom, lessThanOrEqualTo(360 - 190), reason: label);
+        expect(r.bottom, lessThanOrEqualTo(360 - 200), reason: label);
       }
       expect(tester.getSize(find.text(en.check)).height, lessThan(24));
       expect(tester.takeException(), isNull);
