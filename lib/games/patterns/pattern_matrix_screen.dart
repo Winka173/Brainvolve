@@ -264,6 +264,8 @@ class _PatternMatrixScreenState
       null => null,
     },
     button: FilledButton(
+      // Enter or Space carries on from the feedback sheet.
+      autofocus: true,
       onPressed: locked ? null : _advance,
       child: Text(
         _run == null

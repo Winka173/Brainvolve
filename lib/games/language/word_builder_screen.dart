@@ -410,6 +410,8 @@ class _WordBuilderScreenState
       _ => copy.miss1,
     },
     button: FilledButton(
+      // Enter or Space carries on from the feedback sheet.
+      autofocus: true,
       onPressed: storageLocked || _pending != null ? null : _next,
       child: Text(
         _practice

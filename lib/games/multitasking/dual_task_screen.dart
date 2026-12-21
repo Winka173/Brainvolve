@@ -370,6 +370,8 @@ class _DualTaskScreenState
       null => null,
     },
     button: FilledButton(
+      // Enter or Space carries on from the feedback sheet.
+      autofocus: true,
       onPressed: _advance,
       child: Text(
         _practice
