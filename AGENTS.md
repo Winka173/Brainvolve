@@ -232,3 +232,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: sequence_recall sheet done. Remaining custom: word_builder(401), dual_task(362), reaction_tap(418); then A5 timeUp, A6 dark contrast test, B, C, E, D, translate, full suite, videos.
 - R12 dual_task: _grade is DualGrade? (fields spatial/number bools); reaction_tap: _feedback?.kind == ReactionOutcome.hit. Add sheets there next.
 - R12: dual_task + reaction_tap sheets done (reaction missed = timeUp). Remaining custom: word_builder(401). Then A5 timeUp in timed choice games, A6 contrast test, B/C/E/D, translate, full suite, videos.
+- R12 word_builder: _reviewAction at line 401; WordGuess? _message (accepted = right). Add outcome/title, test, commit.
