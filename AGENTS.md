@@ -254,3 +254,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: kids-mode strings translated for all locales (hand-written for 11 locales after Codex 'no credits'). NEXT: full suite, web sweep (evidence dir), videos of feedback sheet, final report.
 - R12: full suite 1145 pass. NEXT: web shots of sheet (evidence/web, tag r12), menu APK videos, report.
 - R12: web shots OK (evidence/r12_sheet.png). NEXT: menu APK videos (odd-one-out-r12, synonym-match-r12), report.
+- R12 COMPLETE: full suite 1145 pass; videos feedback-odd-one-out.mp4, feedback-synonym-match.mp4 in brainvolve-qa-evidence/videos; r12_sheet.png. Not done: D18 read-aloud (needs TTS package); kids-mode retry/untimed only in shared ChoiceTrainingScreen (not the 13 custom screens); Codex translation credits ran out (11 locales hand-translated).
