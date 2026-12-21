@@ -571,14 +571,12 @@
     {
       "id": "audio.miss",
       "path": "assets/audio/miss.wav",
-      "sha256": "7ed3f06867e213edcb7b314c693e30a6ffe5ea5c694c19b130c4727810a5729a",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "sha256": "f71b80cfaee569a1ec2a71c0f41d3f6547495543a12b934ccc78664fc077d522",
+      "author": "Cognivia (generated in-repo)",
+      "source": "Synthesised: two soft sine notes G4 then Eb4 with exponential decay, 24 kHz mono (see docs/redesign/AUDIO_SOURCES.md)",
       "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified error_006.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
+      "provenance": "Replaced the Kenney error_006 buzz with a gentle child-friendly \"bong\" (Dec 2026)",
+      "review": "Original work, no third-party material",
       "usedBy": [
         "app"
       ]

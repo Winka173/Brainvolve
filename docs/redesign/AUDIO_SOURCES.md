@@ -32,3 +32,5 @@ The same four loops serve as optional in-game music, one per group of skills: me
 ## Drum Beat sounds (generated)
 
 `assets/audio/drum_hit.wav` and `assets/audio/drum_click.wav` were synthesised for Brainvolve with a short Python script (a pitch-swept sine with decay, and a 1.6 kHz tick). No recordings or third-party samples were used.
+
+- miss.wav (Dec 2026): replaced Kenney error_006 with an in-repo synthesised soft two-note 'bong' (G4 -> Eb4, 0.36 s, 24 kHz mono, peak ~9.5k), CC0, no third-party material.
