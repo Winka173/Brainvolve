@@ -235,3 +235,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12 word_builder: _reviewAction at line 401; WordGuess? _message (accepted = right). Add outcome/title, test, commit.
 - R12: ALL 8 custom screens now use the sheet. NEXT: A5 timeUp for timed choice games (ChoiceTrainingScreen: detect deadline miss), A6 dark contrast test for RoundReviewAction.palette, B11 semantics, C12-C16, E20-21, D17/D19, translate praise/miss/timeUp via l10n pipeline, full suite, sweep + videos.
 - R12: A6 contrast test done (test/round_review_action_test.dart). NEXT: A5 timeUp in timed choice games, B11, C12-16, E20-21, D17/19, translate, full suite, sweep+videos.
+- R12 A5 next: lib/games/framework/timed_choice.dart (TimedChoiceRun; line ~104 applies action at measuredMs enforcing deadlines) - find how a deadline miss is recorded (selected == null?) and map to RoundOutcome.timeUp in ChoiceTrainingScreen._reviewAction.
