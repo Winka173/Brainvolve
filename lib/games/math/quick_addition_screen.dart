@@ -422,6 +422,15 @@ class _QuickAdditionScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    outcome: switch (_graded) {
+      final g? when g.response != null =>
+        g.correct ? RoundOutcome.right : RoundOutcome.wrong,
+      _ => null,
+    },
+    title: switch (_graded) {
+      final g? when g.response != null => g.correct ? copy.praise1 : copy.miss1,
+      _ => null,
+    },
     button: FilledButton(
       // Enter on a hardware keyboard carries on after the answer is shown.
       autofocus: true,

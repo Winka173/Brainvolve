@@ -46,6 +46,8 @@ class _MemoryGridScreenState
     elapsedMilliseconds: widget.elapsedMilliseconds,
   );
   final _selected = <int>{};
+  final _scroll = ScrollController();
+  Object? _scrollView;
   late final AppLifecycleListener _lifecycle;
   _Phase _phase = _Phase.loading;
   MemoryTier _tier = MemoryTier.starter;
@@ -90,6 +92,7 @@ class _MemoryGridScreenState
     _timer?.cancel();
     _trainingTime.stop();
     _lifecycle.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -368,6 +371,15 @@ class _MemoryGridScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
+    // A new step (setup, round, results, paused) opens at its top, not at the
+    // offset the setup page was scrolled to (heading was cut under the bar).
+    final view = (_phase, _paused);
+    if (_scrollView != view) {
+      _scrollView = view;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) _scroll.jumpTo(0);
+      });
+    }
     return PopScope(
       canPop: !_isPlaying && !_saving,
       onPopInvokedWithResult: (didPop, _) {
@@ -418,6 +430,7 @@ class _MemoryGridScreenState
                         : 525,
                   ),
                   child: SingleChildScrollView(
+                    controller: _scroll,
                     padding: EdgeInsets.fromLTRB(
                       24,
                       _sideways(context) ? min(top, 4.0) : top,
