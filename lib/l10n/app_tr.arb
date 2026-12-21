@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Seni kimse durduramaz!",
   "miss1": "Az kaldı! Bir daha bak.",
   "miss2": "Bu sefer olmadı. Bir sonrakini bilirsin!",
-  "timeUp": "Süre doldu!"
+  "timeUp": "Süre doldu!",
+  "settingsKidsMode": "Çocuk modu",
+  "settingsKidsModeHelp": "Cevap gösterilmeden önce bir deneme hakkı daha, cevap süresi sınırı yok ve daha büyük yazı. Bu moddaki puanlar rekorlara ve beyin puanına sayılmaz.",
+  "kidsTryAgain": "Bir daha dene! Bir hakkın daha var.",
+  "kidsModeResult": "Çocuk modu"
 }

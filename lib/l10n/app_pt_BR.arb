@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Ninguém te segura!",
   "miss1": "Quase! Olhe de novo.",
   "miss2": "Não foi dessa vez. Na próxima você acerta!",
-  "timeUp": "O tempo acabou!"
+  "timeUp": "O tempo acabou!",
+  "settingsKidsMode": "Modo infantil",
+  "settingsKidsModeHelp": "Mais uma tentativa antes de mostrar a resposta, sem limite de tempo para responder e texto maior. As pontuações desse modo não contam para recordes nem para a pontuação cerebral.",
+  "kidsTryAgain": "Tente de novo! Você tem mais uma chance.",
+  "kidsModeResult": "Modo infantil"
 }

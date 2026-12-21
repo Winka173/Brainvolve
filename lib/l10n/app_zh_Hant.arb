@@ -3953,5 +3953,9 @@
   "praiseStreak5": "勢不可擋！",
   "miss1": "差一點！再看一下。",
   "miss2": "差一點，下題一定行！",
-  "timeUp": "時間到！"
+  "timeUp": "時間到！",
+  "settingsKidsMode": "兒童模式",
+  "settingsKidsModeHelp": "顯示答案前可以再試一次，作答不計時，文字更大。此模式下的分數不計入個人最佳和大腦分數。",
+  "kidsTryAgain": "再試一次！你還有一次機會。",
+  "kidsModeResult": "兒童模式"
 }

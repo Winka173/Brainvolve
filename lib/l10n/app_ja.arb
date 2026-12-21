@@ -3956,5 +3956,6 @@
   "timeUp": "時間切れ！",
   "settingsKidsMode": "キッズモード",
   "settingsKidsModeHelp": "正解が表示される前にもう一度挑戦できます。回答の制限時間がなくなり、文字も大きくなります。キッズモードの得点は自己ベストや脳スコアに反映されません。",
-  "kidsModeResult": "キッズモード"
+  "kidsModeResult": "キッズモード",
+  "kidsTryAgain": "もう一度やってみよう！あと1回チャンスがあるよ。"
 }

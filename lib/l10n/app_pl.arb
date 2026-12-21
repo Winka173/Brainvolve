@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Nic cię nie zatrzyma!",
   "miss1": "Prawie! Spójrz jeszcze raz.",
   "miss2": "Nie do końca. Następnym razem się uda!",
-  "timeUp": "Czas minął!"
+  "timeUp": "Czas minął!",
+  "settingsKidsMode": "Tryb dla dzieci",
+  "settingsKidsModeHelp": "Jeszcze jedna próba przed pokazaniem odpowiedzi, bez limitu czasu na odpowiedź i większy tekst. Wyniki z tego trybu nie liczą się do rekordów ani do wyniku mózgu.",
+  "kidsTryAgain": "Spróbuj jeszcze raz! Masz jeszcze jedną szansę.",
+  "kidsModeResult": "Tryb dla dzieci"
 }
