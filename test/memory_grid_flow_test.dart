@@ -324,6 +324,31 @@ void main() {
     expect(check.top, greaterThanOrEqualTo(0));
   });
 
+  testWidgets('rotating between portrait and landscape never throws', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.view.physicalSize = const Size(360, 800);
+    await openGame(tester, store);
+    await press(tester, 'Try a practice round');
+    for (var i = 0; i < 3; i++) {
+      tester.view.physicalSize = const Size(800, 360);
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(360, 800);
+      await tester.pumpAndSettle();
+    }
+    await press(tester, 'Hide marks');
+    for (var i = 0; i < 3; i++) {
+      tester.view.physicalSize = const Size(800, 360);
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(360, 800);
+      await tester.pumpAndSettle();
+    }
+    expect(tester.takeException(), isNull);
+    expect(find.byType(MemoryBoardView), findsOneWidget);
+  });
+
   testWidgets('self-paced session scores exactly five perfect answers', (
     tester,
   ) async {
