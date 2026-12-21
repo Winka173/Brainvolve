@@ -4049,5 +4049,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "praise1": "Tuyệt!",
+  "praise2": "Chính xác!",
+  "praise3": "Giỏi quá!",
+  "praiseStreak3": "Đang vào phong độ!",
+  "praiseStreak5": "Không thể cản nổi!",
+  "miss1": "Gần đúng rồi! Nhìn lại nhé.",
+  "miss2": "Chưa đúng. Câu sau sẽ được!",
+  "timeUp": "Hết giờ rồi!"
 }

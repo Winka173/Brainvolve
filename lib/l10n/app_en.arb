@@ -16693,5 +16693,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "praise1": "Great!",
+  "praise2": "Correct!",
+  "praise3": "Nice work!",
+  "praiseStreak3": "You're on a roll!",
+  "praiseStreak5": "Unstoppable!",
+  "miss1": "Almost! Take another look.",
+  "miss2": "Not quite. You'll get the next one!",
+  "timeUp": "Time's up!"
 }

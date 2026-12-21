@@ -519,7 +519,19 @@ class _ChoiceTrainingScreenState<
 
   Widget _reviewAction(AppLocalizations copy, bool locked) {
     final run = _run!;
+    final streak = _streak();
+    final praise = [copy.praise1, copy.praise2, copy.praise3];
+    final misses = [copy.miss1, copy.miss2];
     return RoundReviewAction(
+      // Duolingo-style sheet: same green/coral in every game.
+      outcome: run.correct ? RoundOutcome.right : RoundOutcome.wrong,
+      title: run.correct
+          ? (streak >= 5
+                ? copy.praiseStreak5
+                : streak >= 3
+                ? copy.praiseStreak3
+                : praise[run.round % praise.length])
+          : misses[run.round % misses.length],
       button: FilledButton(
         autofocus: true,
         onPressed: locked
