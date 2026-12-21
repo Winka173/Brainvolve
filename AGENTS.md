@@ -277,3 +277,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R15: full suite 1146 pass. NEXT: phone videos (coords changed: re-measure).
 - R15: gap animated + frozen while reviewing. Phone coords (after gap): LOG04 tiles x284/788 y~1328/1598; LAN03 English ~1242, options ~1291/1431/1575 - re-verify after rebuild.
 - R15: fixed negative progress label; phone videos re-recorded OK (record_phone.sh coords updated: next 2169). NEXT: re-record lights-out after fix? then report.
+- R15 done: phone videos OK (odd 39s, synonym 36s, lights 25s). Known: lavender hint chip off-palette; Odd One Out tiles cream (own colours); taskbar visible (tablet AVD in phone size).
