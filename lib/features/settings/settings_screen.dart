@@ -1,4 +1,5 @@
 import '../../core/cloud/cloud_account.dart';
+import '../../core/design/kids_mode.dart';
 import '../cloud/cloud_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -182,6 +183,23 @@ class SettingsScreen extends StatelessWidget {
                           subtitle: Text(copy.settingsReadableFontHelp),
                           value: on,
                           onChanged: (value) => readableFont.value = value,
+                        ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ValueListenableBuilder(
+                        valueListenable: kidsMode,
+                        builder: (context, on, _) => SwitchListTile(
+                          secondary: SwitchIcon(
+                            on: on,
+                            onIcon: Icons.child_care_rounded,
+                            offIcon: Icons.face_rounded,
+                          ),
+                          title: Text(copy.settingsKidsMode),
+                          subtitle: Text(copy.settingsKidsModeHelp),
+                          value: on,
+                          onChanged: (value) => kidsMode.value = value,
                         ),
                       ),
                     ),

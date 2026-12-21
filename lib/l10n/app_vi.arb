@@ -4057,5 +4057,9 @@
   "praiseStreak5": "Không thể cản nổi!",
   "miss1": "Gần đúng rồi! Nhìn lại nhé.",
   "miss2": "Chưa đúng. Câu sau sẽ được!",
-  "timeUp": "Hết giờ rồi!"
+  "timeUp": "Hết giờ rồi!",
+  "settingsKidsMode": "Chế độ trẻ em",
+  "settingsKidsModeHelp": "Được thử thêm một lần trước khi hiện đáp án, không đếm giờ trả lời, chữ to hơn. Điểm ở chế độ này không tính vào kỷ lục và Điểm não.",
+  "kidsTryAgain": "Thử lại nào! Con còn một lượt nữa.",
+  "kidsModeResult": "Chế độ trẻ em"
 }

@@ -16701,5 +16701,9 @@
   "praiseStreak5": "Unstoppable!",
   "miss1": "Almost! Take another look.",
   "miss2": "Not quite. You'll get the next one!",
-  "timeUp": "Time's up!"
+  "timeUp": "Time's up!",
+  "settingsKidsMode": "Kids mode",
+  "settingsKidsModeHelp": "One more try before the answer shows, no answer timer and larger text. Kids-mode scores stay out of personal bests and the brain score.",
+  "kidsTryAgain": "Try again! You have one more go.",
+  "kidsModeResult": "Kids mode"
 }

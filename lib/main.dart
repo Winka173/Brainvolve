@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
 import 'core/cloud/cloud_account.dart';
+import 'core/design/kids_mode.dart';
 import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
 import 'core/design/moment_memory.dart';
@@ -49,6 +50,19 @@ void main() {
     readableFont.value = value ?? false;
     readableFont.addListener(
       () => store.saveAppFlag('readable_font', readableFont.value),
+    );
+  });
+  store.loadAppFlag('kids_mode').then((value) {
+    kidsMode.value = value ?? false;
+    kidsMode.addListener(() => store.saveAppFlag('kids_mode', kidsMode.value));
+  });
+  store.loadAppText('kids_sessions').then((value) {
+    kidsSessions.value = decodeKidsSessions(value);
+    kidsSessions.addListener(
+      () => store.saveAppText(
+        'kids_sessions',
+        encodeKidsSessions(kidsSessions.value),
+      ),
     );
   });
   store.loadAppFlag('haptics').then((value) {
