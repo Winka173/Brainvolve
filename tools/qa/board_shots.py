@@ -43,7 +43,7 @@ def main():
                 )
                 try:
                     start = page.get_by_role("button", name=re.compile(r"^Start"))
-                    start.first.wait_for(timeout=20000)
+                    start.first.wait_for(timeout=int(__import__("os").environ.get("START_TIMEOUT", "20000")))
                     start.first.click()
                     page.wait_for_timeout(1500)
                     english = page.get_by_role("button", name="English", exact=True)
