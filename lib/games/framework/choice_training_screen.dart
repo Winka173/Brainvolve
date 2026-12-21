@@ -21,6 +21,7 @@ import '../../core/storage/game_history.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'board_kit.dart';
+import 'timed_choice.dart';
 import 'play_effects.dart';
 import 'puzzle_level_ui.dart';
 import 'puzzle_levels.dart';
@@ -524,8 +525,14 @@ class _ChoiceTrainingScreenState<
     final misses = [copy.miss1, copy.miss2];
     return RoundReviewAction(
       // Duolingo-style sheet: same green/coral in every game.
-      outcome: run.correct ? RoundOutcome.right : RoundOutcome.wrong,
-      title: run.correct
+      outcome: run is TimedChoiceRun && run.lastExpired
+          ? RoundOutcome.timeUp
+          : run.correct
+          ? RoundOutcome.right
+          : RoundOutcome.wrong,
+      title: run is TimedChoiceRun && run.lastExpired
+          ? copy.timeUp
+          : run.correct
           ? (streak >= 5
                 ? copy.praiseStreak5
                 : streak >= 3

@@ -133,6 +133,10 @@ class TimedChoiceRun<T extends TimedTrial> implements RoundRun {
     return true;
   }
 
+  /// The latest graded round ran out of time (no answer given).
+  bool get lastExpired =>
+      _responses.isNotEmpty && _responses.last.answer == null;
+
   void _record(int? answer) {
     final response = (
       answer: answer,
