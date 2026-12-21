@@ -55,8 +55,8 @@ class TileMergeScreen extends StatelessWidget {
 }
 
 Color _tileColour(int v) => switch (v) {
-  2 => const Color(0xffeef2ff),
-  4 => const Color(0xffe0e7ff),
+  2 => const Color(0xff93c5fd),
+  4 => const Color(0xff6ee7b7),
   8 => const Color(0xfffde68a),
   16 => const Color(0xfffdba74),
   32 => const Color(0xfffb923c),
@@ -192,7 +192,27 @@ class _Tile extends StatelessWidget {
     final face = Container(
       margin: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: value == 0 ? const Color(0xffe2e8f0) : _tileColour(value),
+        color: value == 0 ? const Color(0xffe2e8f0) : null,
+        // Each value is a glossy candy tile with a coloured shadow.
+        gradient: value == 0
+            ? null
+            : LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(_tileColour(value), Colors.white, .35)!,
+                  _tileColour(value),
+                ],
+              ),
+        boxShadow: value == 0
+            ? null
+            : [
+                BoxShadow(
+                  color: _tileColour(value).withValues(alpha: .55),
+                  blurRadius: 6,
+                  offset: const Offset(0, 3),
+                ),
+              ],
         borderRadius: BorderRadius.circular(10),
       ),
       alignment: Alignment.center,
