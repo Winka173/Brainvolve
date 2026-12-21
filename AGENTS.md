@@ -211,3 +211,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - QA evidence lives OUTSIDE the repo at C:/Users/Winka/Projects/brainvolve-qa-evidence (build/ gets cleaned by other agents). Sweep: START_TIMEOUT=60000 python -X utf8 tools/qa/board_shots.py --build <E>/web --out <E>/sweep2 --tag s --tap --games $(paste -sd, <E>/all_ids.txt)
 - R10 replay review: review1-3 done (fixed Tile Merge colours). Remaining review4-6 in brainvolve-qa-evidence.
 - R10 replay review: review4 done (memory hidden-phase orb). Next review5, review6.
+- R10 replay review COMPLETE: all 174 games shot (0 fails with START_TIMEOUT=60000), review1-6.png in brainvolve-qa-evidence; fixes: Tile Merge colours, memory hidden-phase orb. Full suite 1136 pass.
