@@ -399,6 +399,16 @@ class _WordBuilderScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    outcome: switch (_message) {
+      WordGuess.accepted => RoundOutcome.right,
+      null => null,
+      _ => RoundOutcome.wrong,
+    },
+    title: switch (_message) {
+      WordGuess.accepted => copy.praise1,
+      null => null,
+      _ => copy.miss1,
+    },
     button: FilledButton(
       onPressed: storageLocked || _pending != null ? null : _next,
       child: Text(
