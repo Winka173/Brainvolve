@@ -245,3 +245,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: C14 progress bar added under RoundDots (uncommitted tests). NEXT: run screen tests, then C12/C13/C15, E20-21, D17/19, full suite, sweep+videos.
 - R12: first 50 screen tests pass with progress bar. NEXT: remaining screen tests (tail -n +51), C12/C13/C15, E20-21, D17/19, full suite, sweep+videos.
 - R12: C12/C13 done (ChoiceMark flash/shake, universal colours), C14 progress bar done. NEXT: C15 Dot thinking pose, E20 sounds, E21 Enter/Space, D17/19 kids mode, full suite, sweep+videos.
+- R12: C15 Dot thinking mood done (MascotMood.thinking). NEXT: E20 sounds (check miss.wav vs review cue), E21 Enter/Space continue, D17/19 kids mode, full suite, sweep+videos.
