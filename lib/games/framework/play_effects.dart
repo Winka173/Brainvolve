@@ -346,12 +346,36 @@ class _OrbPainter extends CustomPainter {
       final a = Offset.lerp(from, mid, e)!;
       final b = Offset.lerp(mid, to, e)!;
       final p = Offset.lerp(a, b, e)!;
-      final r = 5.5 * (1 - e * .45);
-      glow.color = color.withValues(alpha: .55);
-      canvas.drawCircle(p, r * 1.9, glow);
-      core.color = Color.lerp(Colors.white, color, .35)!;
-      canvas.drawCircle(p, r, core);
+      // Spinning gold stars rather than plain dots.
+      final r = 8.0 * (1 - e * .4);
+      glow.color = const Color(0xffffc400).withValues(alpha: .6);
+      canvas.drawCircle(p, r * 1.6, glow);
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(local * 5 + i);
+      final star = _star(r);
+      core.color = const Color(0xffffc400);
+      canvas.drawPath(star, core);
+      canvas.drawPath(
+        star,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4
+          ..color = Colors.white.withValues(alpha: .9),
+      );
+      canvas.restore();
     }
+  }
+
+  static Path _star(double r) {
+    final path = Path();
+    for (var k = 0; k < 10; k++) {
+      final radius = k.isEven ? r : r * .45;
+      final a = -math.pi / 2 + k * math.pi / 5;
+      final pt = Offset(math.cos(a) * radius, math.sin(a) * radius);
+      k == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+    }
+    return path..close();
   }
 
   @override

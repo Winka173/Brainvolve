@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
 import 'play_effects.dart';
+import 'board_kit.dart';
 import 'round_review_action.dart';
 
 /// Shared "game feel" around a board. When an answer is graded it bounces
@@ -494,6 +495,7 @@ class _ChoiceMarkState extends State<ChoiceMark> {
         ? RoundReviewAction.rightDeep
         : RoundReviewAction.wrongDeep;
     final still = Motion.still(context);
+    final candy = BoardSkin.of(context)?.candy ?? false;
     // Passthrough keeps the option's own width (full-width rows stay full).
     Widget marked = Stack(
       clipBehavior: Clip.none,
@@ -524,6 +526,20 @@ class _ChoiceMarkState extends State<ChoiceMark> {
         ),
       ],
     );
+    if (answer && candy) {
+      marked = Stack(
+        clipBehavior: Clip.none,
+        fit: StackFit.passthrough,
+        children: [
+          marked,
+          Positioned(
+            top: -12,
+            left: -10,
+            child: IgnorePointer(child: _StarStamp(still: still)),
+          ),
+        ],
+      );
+    }
     if (answer && !still) {
       // The right option hops up above the others, then lands.
       marked = TweenAnimationBuilder<double>(
@@ -563,10 +579,21 @@ class _ChoiceMarkState extends State<ChoiceMark> {
       marked = TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
         duration: const Duration(milliseconds: 380),
-        builder: (context, t, child) => Transform.translate(
-          offset: Offset(6 * math.sin(t * math.pi * 5) * (1 - t), 0),
-          child: child,
-        ),
+        builder: (context, t, child) {
+          final w = math.sin(t * math.pi * 5) * (1 - t);
+          // Candy Pop boards wobble like jelly instead of sliding.
+          return candy
+              ? Transform(
+                  alignment: Alignment.bottomCenter,
+                  transform: Matrix4.diagonal3Values(
+                    1 + .07 * w,
+                    1 - .07 * w,
+                    1,
+                  ),
+                  child: child,
+                )
+              : Transform.translate(offset: Offset(6 * w, 0), child: child);
+        },
         child: marked,
       );
       marked = ValueListenableBuilder<Offset?>(
@@ -701,4 +728,50 @@ class _FastLabel extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A gold star sticker that slams onto the right answer on Candy Pop
+/// boards: drops in large, lands tilted, settles once.
+class _StarStamp extends StatelessWidget {
+  const _StarStamp({required this.still});
+
+  final bool still;
+
+  @override
+  Widget build(BuildContext context) {
+    final star = Container(
+      width: 34,
+      height: 34,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const RadialGradient(
+          center: Alignment(-.3, -.4),
+          colors: [Color(0xffffe680), Color(0xffffb300)],
+        ),
+        border: Border.all(color: Colors.white, width: 2.5),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x66000000),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: const Icon(Icons.star_rounded, color: Colors.white, size: 22),
+    );
+    if (still) return Transform.rotate(angle: -.26, child: star);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 380),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.rotate(
+          angle: -.26 - .6 * (1 - t),
+          child: Transform.scale(scale: 2.2 - 1.2 * t, child: child),
+        ),
+      ),
+      child: star,
+    );
+  }
 }
