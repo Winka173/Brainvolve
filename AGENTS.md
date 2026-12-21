@@ -228,3 +228,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: mental_rotation + pattern_matrix sheets added (uncommitted); one test fails 'Expected exactly one matching candidate' (likely duplicate text praise/'Correct' or title found twice) - investigate.
 - R12: mental_rotation + pattern_matrix committed. Remaining custom: word_builder, memory_grid, sequence_recall, dual_task, reaction_tap; then A5/A6,B,C,E,D, translate, full suite.
 - R12 next: sequence_recall(296), word_builder(401), memory_grid(359), dual_task(362), reaction_tap(418) _reviewAction need outcome/title; find each screen's correctness field (grep 'correct' near feedback).
+- R12: memory_grid sheet done. Remaining: sequence_recall, word_builder, dual_task, reaction_tap.
