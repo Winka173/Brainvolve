@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../core/design/kids_mode.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -129,6 +130,15 @@ class _ChoiceTrainingScreenState<
   var _tier = 0;
   var _levelMode = false;
   final _roundResults = <int, bool>{};
+
+  /// Kids mode: the one extra try for this question is used up.
+  bool _kidsRetryUsed = false;
+
+  /// Kids mode: show "Try again!" above the board.
+  bool _kidsHint = false;
+
+  /// Kids mode was on for an answer in the current session.
+  bool _kidsTouched = false;
   final _scoreKey = GlobalKey();
   final _orbArrivals = ValueNotifier<int>(0);
   var _goTick = 0;
@@ -333,9 +343,30 @@ class _ChoiceTrainingScreenState<
       _feedback();
       return;
     }
+    final advancing = action == ChoiceRun.advanceAction;
+    if (advancing) {
+      _kidsRetryUsed = false;
+      _kidsHint = false;
+    } else if (kidsMode.value) {
+      _kidsTouched = true;
+      if (!_kidsRetryUsed) {
+        // Try the answer on a copy first: a wrong one is not saved, the
+        // child just gets one more go at the same question.
+        final probe = _active!.replay();
+        if (probe.apply(action) && probe.reviewing && !probe.correct) {
+          setState(() {
+            _kidsRetryUsed = true;
+            _kidsHint = true;
+          });
+          FeedbackAudio.play(context, FeedbackCue.review);
+          Haptics.miss();
+          return;
+        }
+      }
+      _kidsHint = false;
+    }
     final previous = _active!;
     final elapsed = _clock.stop()!;
-    final advancing = action == ChoiceRun.advanceAction;
     final latency = _finishLatency();
     if (!advancing && latency != null) {
       // "Fast" means well under this player's own median so far.
@@ -358,6 +389,11 @@ class _ChoiceTrainingScreenState<
       setState(() {
         _run = saved.replay();
         if (saved.completedMs != null) {
+          if (_kidsTouched || kidsMode.value) {
+            final id = GameSkillScope.gameOf(context)?.id;
+            if (id != null) markKidsSession(id, saved.id);
+          }
+          _kidsTouched = false;
           _recordLevel();
           _active = null;
           _latest = saved;
@@ -929,6 +965,42 @@ class _ChoiceTrainingScreenState<
               },
             ),
           ),
+      if (_kidsHint)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Semantics(
+            liveRegion: true,
+            child: PopIn(
+              key: ValueKey('kids-hint-${run.round}'),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xfffff4d6),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xffffb800), width: 2),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.replay_rounded, color: Color(0xffb26b00)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        copy.kidsTryAgain,
+                        style: const TextStyle(
+                          color: Color(0xff7a4a00),
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       if (widget.ruleLine?.call(copy) case final rule?)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),

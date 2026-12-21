@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../core/design/kids_mode.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -35,6 +36,13 @@ class TimedChoicePace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
+    // Kids mode plays without an answer timer.
+    final kids = kidsMode.value;
+    if (kids && mode != TimedChoiceMode.untimed && !locked) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => onChanged(TimedChoiceMode.untimed),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -52,7 +60,7 @@ class TimedChoicePace extends StatelessWidget {
                   TimedChoiceMode.timed => copy.historyTimed,
                   TimedChoiceMode.extended => copy.historyTimedExtended,
                 }),
-                onSelected: locked ? null : (_) => onChanged(value),
+                onSelected: locked || kids ? null : (_) => onChanged(value),
               ),
           ],
         ),
