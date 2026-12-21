@@ -235,6 +235,30 @@ void main() {
     },
   );
 
+  testWidgets('a restored timed round shows its marks again on Resume', (
+    tester,
+  ) async {
+    await openGame(tester, store);
+    await press(tester, 'Start session');
+    final targets = readTargets(9);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.text('Check answer'), findsOneWidget);
+    for (final target in targets) {
+      await selectCell(tester, target);
+    }
+    await press(tester, 'Check answer');
+    await press(tester, 'Next round');
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await openGame(tester, store);
+    expect(find.text('Saved session · Round 2 of 5'), findsOneWidget);
+    await press(tester, 'Resume');
+    expect(readTargets(9), isNotEmpty);
+    expect(find.text('Round 2 of 5'), findsOneWidget);
+  });
+
   testWidgets(
     'reopening the game offers the saved round and keeps preview mode',
     (tester) async {

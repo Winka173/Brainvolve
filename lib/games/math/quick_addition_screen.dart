@@ -45,6 +45,7 @@ class _QuickAdditionScreenState
   static const _practiceQuestion = AdditionQuestion(28, 17, carries: 1);
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
+  Timer? _inactiveTimer;
   final _input = TextEditingController();
   final _inputFocus = FocusNode();
   late final _trainingTime = ActiveTrainingClock(
@@ -80,12 +81,17 @@ class _QuickAdditionScreenState
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _lifecycle = AppLifecycleListener(
+      onInactive: _pauseSoon,
+      onResume: () => _inactiveTimer?.cancel(),
+      onHide: _pause,
+    );
     _load();
   }
 
   @override
   void dispose() {
+    _inactiveTimer?.cancel();
     _input.dispose();
     _inputFocus.dispose();
     _trainingTime.stop();
@@ -312,11 +318,23 @@ class _QuickAdditionScreenState
     }
   }
 
+  /// A rotation reports a brief inactive state; pausing then would remount the
+  /// answer field and drop its input connection, so wait a moment first.
+  void _pauseSoon() {
+    _inactiveTimer?.cancel();
+    _inactiveTimer = Timer(const Duration(milliseconds: 400), () {
+      if (!_inForeground) unawaited(_pause());
+    });
+  }
+
   Future<void> _pause() async {
-    if (_stage != _Stage.question) return;
-    _inputFocus.unfocus();
+    _inactiveTimer?.cancel();
+    if (_stage != _Stage.question && _stage != _Stage.paused) return;
+    if (_stage == _Stage.question) {
+      _inputFocus.unfocus();
+      setState(() => _stage = _Stage.paused);
+    }
     final activeMs = _trainingTime.stop();
-    setState(() => _stage = _Stage.paused);
     final training = _trainingStore;
     final session = _session;
     if (training == null ||
@@ -806,8 +824,11 @@ class _QuickAdditionScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
-            Text(label, style: theme.textTheme.labelLarge),
-            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(label, style: theme.textTheme.labelLarge),
+            ),
+            const SizedBox(height: 8),
           ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -829,8 +850,11 @@ class _QuickAdditionScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(label, style: theme.textTheme.labelLarge),
-        const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(label, style: theme.textTheme.labelLarge),
+        ),
+        const SizedBox(height: 12),
         card,
         const SizedBox(height: 16),
         ...rest,

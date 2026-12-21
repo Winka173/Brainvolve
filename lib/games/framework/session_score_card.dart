@@ -71,21 +71,22 @@ class SessionScoreCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              SizedBox.square(
-                dimension: 84,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(end: fraction),
-                  duration: Motion.still(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 900),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, value, _) => CircularProgressIndicator(
-                    value: value,
-                    strokeWidth: 9,
-                    strokeCap: StrokeCap.round,
-                    color: foreground,
-                    backgroundColor: foreground.withValues(alpha: .18),
-                    semanticsLabel: copy.scoreCount(points, maximum),
+              ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: 84,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(end: fraction),
+                    duration: Motion.still(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 900),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, _) => CircularProgressIndicator(
+                      value: value,
+                      strokeWidth: 9,
+                      strokeCap: StrokeCap.round,
+                      color: foreground,
+                      backgroundColor: foreground.withValues(alpha: .18),
+                    ),
                   ),
                 ),
               ),

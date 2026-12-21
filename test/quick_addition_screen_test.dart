@@ -124,6 +124,35 @@ void main() {
     expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
   });
 
+  testWidgets('a rotation blip keeps the answer field and never pauses', (
+    tester,
+  ) async {
+    await open(tester, const Locale('en'));
+    await press(tester, 'Start session');
+    await tester.enterText(input, '1');
+    final field = tester.state(find.byType(EditableText));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump(const Duration(milliseconds: 100));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Resume'), findsNothing);
+    expect(tester.state(find.byType(EditableText)), same(field));
+    expect(find.text('Check answer'), findsOneWidget);
+  });
+
+  testWidgets('a real inactive spell pauses and Resume works at once', (
+    tester,
+  ) async {
+    await open(tester, const Locale('en'));
+    await press(tester, 'Start session');
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump(const Duration(seconds: 1));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    final resume = find.widgetWithText(FilledButton, 'Resume');
+    expect(tester.widget<FilledButton>(resume).onPressed, isNotNull);
+  });
+
   testWidgets('ordinary active time stops on pause, feedback and background', (
     tester,
   ) async {
