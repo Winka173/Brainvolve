@@ -1016,8 +1016,11 @@ class _ChoiceTrainingScreenState<
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: PuzzleProgressBar(
-              value: done,
-              label: copy.puzzleProgressPercent((done * 100).round()),
+              value: done.clamp(0.0, 1.0),
+              // More lights on than at the start reads as 0%, never below.
+              label: copy.puzzleProgressPercent(
+                (done.clamp(0.0, 1.0) * 100).round(),
+              ),
               trailing: switch (widget.par?.call(run)) {
                 final par? => copy.parOnly(par),
                 null => null,
