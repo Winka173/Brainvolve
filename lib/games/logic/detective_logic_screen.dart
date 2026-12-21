@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'detective_logic_content.dart';
@@ -282,7 +283,7 @@ Widget _personCard(
           child: Row(
             children: [
               Expanded(child: content),
-              if (selected) const Icon(Icons.check_rounded, size: 17),
+              if (selected) const Icon(CandyIcons.check, size: 17),
             ],
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'knights_tour_rules.dart';
@@ -188,7 +189,7 @@ class _Square extends StatelessWidget {
               painter: _Knight(foreground),
             )
           : blocked
-          ? Icon(Icons.close_rounded, size: 15, color: foreground)
+          ? Icon(CandyIcons.cross, size: 15, color: foreground)
           : visited > 0
           ? FittedBox(
               fit: BoxFit.scaleDown,

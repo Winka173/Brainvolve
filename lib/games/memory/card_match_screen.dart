@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../core/design/skill_palette.dart';
 import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
@@ -506,7 +507,7 @@ class _CardMatchScreenState
               if (matched)
                 const Padding(
                   padding: EdgeInsets.only(left: 4),
-                  child: Icon(Icons.check, size: 15),
+                  child: Icon(CandyIcons.check, size: 15),
                 ),
             ],
           ),

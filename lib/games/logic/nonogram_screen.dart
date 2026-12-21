@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
@@ -63,7 +64,7 @@ final _look = GridLook<NonogramPuzzle>(
       ),
     ),
     NonogramPuzzle.crossed => Icon(
-      Icons.close_rounded,
+      CandyIcons.cross,
       size: 16,
       color: Theme.of(context).colorScheme.outline,
     ),

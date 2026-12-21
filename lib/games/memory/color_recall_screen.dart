@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -153,7 +154,11 @@ Widget _sequence(
                     PositionedDirectional(
                       end: 1,
                       top: 1,
-                      child: Icon(Icons.close, size: 12, color: colors.error),
+                      child: Icon(
+                        CandyIcons.cross,
+                        size: 12,
+                        color: colors.error,
+                      ),
                     ),
                 ],
               ),

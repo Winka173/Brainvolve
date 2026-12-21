@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -112,7 +113,7 @@ class MemoryPathBoard extends StatelessWidget {
               ),
             )
           : obstacle
-          ? Icon(Icons.close, color: colors.onSurfaceVariant, size: 18)
+          ? Icon(CandyIcons.cross, color: colors.onSurfaceVariant, size: 18)
           : const SizedBox.shrink(),
     );
     return Semantics(

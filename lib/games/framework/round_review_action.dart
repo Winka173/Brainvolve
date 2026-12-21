@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'candy_mark.dart';
 import '../../core/design/motion.dart';
 
 /// How a graded round went, for the feedback sheet.
@@ -75,8 +76,8 @@ class RoundReviewAction extends StatelessWidget {
     final theme = Theme.of(context);
     final colours = palette(kind, theme.brightness);
     final icon = switch (kind) {
-      RoundOutcome.right => Icons.check_rounded,
-      RoundOutcome.wrong => Icons.close_rounded,
+      RoundOutcome.right => CandyIcons.check,
+      RoundOutcome.wrong => CandyIcons.cross,
       RoundOutcome.timeUp => Icons.timer_off_rounded,
     };
     final sheet = Container(

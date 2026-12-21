@@ -1,3 +1,4 @@
+import 'package:cognivia/games/framework/candy_mark.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/math/quick_addition_rules.dart';
 import 'package:cognivia/games/math/quick_addition_screen.dart';
@@ -108,7 +109,14 @@ void main() {
     final wrong = find.text(copy.addIncorrect(deck.questions[0].answer));
     expect(wrong, findsOneWidget);
     expect(tester.widget<Text>(wrong).style!.color, theme.colorScheme.error);
-    expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+    // The mark sits on the feedback line itself (the sheet has its own).
+    expect(
+      find.descendant(
+        of: find.ancestor(of: wrong, matching: find.byType(Row)).first,
+        matching: find.byIcon(CandyIcons.cross),
+      ),
+      findsOneWidget,
+    );
     expect(tester.testTextInput.isVisible, isFalse);
 
     await press(tester, copy.next);
@@ -121,7 +129,13 @@ void main() {
     final right = find.text(copy.addCorrect(sum));
     expect(right, findsOneWidget);
     expect(tester.widget<Text>(right).style!.color, theme.colorScheme.primary);
-    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(of: right, matching: find.byType(Row)).first,
+        matching: find.byIcon(CandyIcons.check),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a rotation blip keeps the answer field and never pauses', (

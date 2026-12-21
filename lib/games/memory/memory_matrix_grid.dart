@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -93,7 +94,7 @@ class MemoryMatrixGrid extends StatelessWidget {
                 ? MemoryMatrixToken(shape: shape, texture: texture)
                 : occupied
                 ? Icon(
-                    Icons.check_rounded,
+                    CandyIcons.check,
                     color: colors.onPrimaryContainer,
                     size: 20,
                   )

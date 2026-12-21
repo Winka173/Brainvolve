@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/symbol_recall_art.dart';
@@ -305,9 +306,9 @@ class _ScanCells extends StatelessWidget {
     final icon = mismatch
         ? match
               ? Icons.add_circle_outline
-              : Icons.close_rounded
+              : CandyIcons.cross
         : chose
-        ? Icons.check_rounded
+        ? CandyIcons.check
         : null;
     final picture = SizedBox(
       width: 72,

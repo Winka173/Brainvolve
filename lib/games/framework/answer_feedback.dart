@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'candy_mark.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -517,7 +518,7 @@ class _ChoiceMarkState extends State<ChoiceMark> {
               radius: 11,
               backgroundColor: color,
               child: Icon(
-                answer ? Icons.check_rounded : Icons.close_rounded,
+                answer ? CandyIcons.check : CandyIcons.cross,
                 size: 15,
                 color: Colors.white,
               ),

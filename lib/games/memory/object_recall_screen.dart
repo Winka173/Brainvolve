@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/hidden_study_interval.dart';
@@ -207,7 +208,7 @@ class _ObjectCard extends StatelessWidget {
                   top: 0,
                   end: 0,
                   child: Icon(
-                    wrongSelection ? Icons.close_rounded : Icons.check_rounded,
+                    wrongSelection ? CandyIcons.cross : CandyIcons.check,
                     size: 14,
                     color: wrongSelection
                         ? colors.onErrorContainer

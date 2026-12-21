@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../framework/candy_mark.dart';
 import '../../core/design/skill_palette.dart';
 import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
@@ -911,7 +912,7 @@ class _QuickAdditionScreenState
     return Row(
       children: [
         Icon(
-          graded.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
+          graded.correct ? CandyIcons.check : CandyIcons.cross,
           color: color,
         ),
         const SizedBox(width: 8),

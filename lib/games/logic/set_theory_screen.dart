@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'set_theory_rules.dart';
@@ -162,7 +163,7 @@ List<Widget> _board(
                       SizedBox(
                         width: 14,
                         child: selected.contains(element)
-                            ? const Icon(Icons.check_rounded, size: 14)
+                            ? const Icon(CandyIcons.check, size: 14)
                             : null,
                       ),
                     ],
@@ -199,8 +200,8 @@ class _Verdict extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final (status, icon) = switch ((picked, belongs)) {
-      (true, true) => (copy.setTheoryIncluded, Icons.check_rounded),
-      (true, false) => (copy.setTheoryExtra, Icons.close_rounded),
+      (true, true) => (copy.setTheoryIncluded, CandyIcons.check),
+      (true, false) => (copy.setTheoryExtra, CandyIcons.cross),
       (false, true) => (copy.setTheoryMissing, Icons.add_rounded),
       (false, false) => (copy.setTheoryExcluded, null),
     };

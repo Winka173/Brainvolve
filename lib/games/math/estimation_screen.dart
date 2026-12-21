@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -156,13 +157,13 @@ class _Choice extends StatelessWidget {
         colors.primaryContainer,
         colors.onPrimaryContainer,
         colors.primary,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       (false, true) => (
         colors.errorContainer,
         colors.onErrorContainer,
         colors.error,
-        Icons.close_rounded,
+        CandyIcons.cross,
       ),
       _ => (
         colors.surfaceContainerLowest,

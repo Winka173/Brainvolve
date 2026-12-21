@@ -1,3 +1,4 @@
+import 'package:cognivia/games/framework/candy_mark.dart';
 import 'package:cognivia/games/framework/answer_feedback.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -30,8 +31,8 @@ void main() {
         ),
       ),
     );
-    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+    expect(find.byIcon(CandyIcons.check), findsOneWidget);
+    expect(find.byIcon(CandyIcons.cross), findsOneWidget);
     final handle = tester.ensureSemantics();
     expect(
       tester.getSemantics(find.byType(ChoiceMark).first).value,

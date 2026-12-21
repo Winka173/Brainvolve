@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -159,7 +160,7 @@ List<Widget> _panel(
                     const SizedBox(width: 4),
                     Text('${index + 1}'),
                     if (placed.containsKey(index))
-                      const Icon(Icons.check, size: 14),
+                      const Icon(CandyIcons.check, size: 14),
                   ],
                 ),
               ),

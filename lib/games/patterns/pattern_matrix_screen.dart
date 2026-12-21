@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../core/design/skill_palette.dart';
 import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
@@ -570,13 +571,13 @@ class _PatternMatrixScreenState
                       ),
                       if (grade != null && index == puzzle.answerIndex)
                         Icon(
-                          Icons.check_rounded,
+                          CandyIcons.check,
                           size: 18,
                           color: colors.onSurface,
                         )
                       else if (grade != null && index == grade.selection)
                         Icon(
-                          Icons.close_rounded,
+                          CandyIcons.cross,
                           size: 18,
                           color: colors.onSurface,
                         ),

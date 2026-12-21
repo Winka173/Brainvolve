@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/timed_exposure.dart';
@@ -226,7 +227,7 @@ class _ReviewRow extends StatelessWidget {
             ),
           ),
           Icon(
-            seen == choice ? Icons.check_rounded : Icons.close_rounded,
+            seen == choice ? CandyIcons.check : CandyIcons.cross,
             color: seen == choice ? colors.primary : colors.error,
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../framework/candy_mark.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -238,7 +239,7 @@ class _Garden extends StatelessWidget {
                   top: 3,
                   end: 3,
                   child: Icon(
-                    Icons.check_rounded,
+                    CandyIcons.check,
                     size: 15,
                     color: colors.onPrimaryContainer,
                   ),

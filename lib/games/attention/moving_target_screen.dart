@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'moving_target_rules.dart';
@@ -404,7 +405,7 @@ class _SelectionBoard extends StatelessWidget {
     final onPressed = act != null && run.canApply(action)
         ? () => act!(action)
         : null;
-    final icon = selected ? Icons.check_circle_rounded : Icons.circle_outlined;
+    final icon = selected ? CandyIcons.check : Icons.circle_outlined;
     if (run.reviewing) {
       final status = expected
           ? selected
@@ -421,7 +422,7 @@ class _SelectionBoard extends StatelessWidget {
           child: Icon(
             expected
                 ? selected
-                      ? Icons.check_circle_rounded
+                      ? CandyIcons.check
                       : Icons.add_circle_outline
                 : selected
                 ? Icons.cancel_outlined

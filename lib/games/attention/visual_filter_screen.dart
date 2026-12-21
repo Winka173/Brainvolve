@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/memory_matrix_grid.dart';
@@ -275,13 +276,13 @@ class _FilterCard extends StatelessWidget {
         copy.visualFilterCardSelected(identity),
         colors.primaryContainer,
         colors.primary,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       _FilterStatus.correct => (
         copy.visualFilterCardCorrect(identity),
         colors.tertiaryContainer,
         colors.tertiary,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       _FilterStatus.missed => (
         copy.visualFilterCardMissed(identity),
@@ -293,7 +294,7 @@ class _FilterCard extends StatelessWidget {
         copy.visualFilterCardExtra(identity),
         colors.errorContainer,
         colors.error,
-        Icons.close_rounded,
+        CandyIcons.cross,
       ),
       _FilterStatus.different => (
         copy.visualFilterCardDifferent(identity),

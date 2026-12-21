@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'quick_match_rules.dart';
@@ -186,7 +187,7 @@ Widget _option(
               top: 1,
               right: 1,
               child: Icon(
-                right ? Icons.check : Icons.close,
+                right ? CandyIcons.check : CandyIcons.cross,
                 color: ink,
                 size: 15,
               ),

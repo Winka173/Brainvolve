@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -405,7 +406,7 @@ class _MarkCell extends StatelessWidget {
       ),
       (true, true, true) => (
         copy.paperFoldingFound,
-        Icons.check,
+        CandyIcons.check,
         colors.primaryContainer,
         colors.onPrimaryContainer,
       ),
@@ -417,7 +418,7 @@ class _MarkCell extends StatelessWidget {
       ),
       (true, true, false) => (
         copy.paperFoldingExtra,
-        Icons.close,
+        CandyIcons.cross,
         colors.errorContainer,
         colors.onErrorContainer,
       ),

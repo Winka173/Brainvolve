@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
@@ -188,7 +189,7 @@ class _NumberCard extends StatelessWidget {
     )) {
       (false, true, _) => (
         copy.primeHunterMarkedNumber(value),
-        Icons.check,
+        CandyIcons.check,
         colors.primaryContainer,
         colors.onPrimaryContainer,
       ),
@@ -200,7 +201,7 @@ class _NumberCard extends StatelessWidget {
       ),
       (true, true, true) => (
         copy.primeHunterFound(value),
-        Icons.check_circle_outline,
+        CandyIcons.check,
         colors.primaryContainer,
         colors.onPrimaryContainer,
       ),
@@ -212,7 +213,7 @@ class _NumberCard extends StatelessWidget {
       ),
       (true, true, false) => (
         copy.primeHunterExtra(value),
-        Icons.close,
+        CandyIcons.cross,
         colors.errorContainer,
         colors.onErrorContainer,
       ),

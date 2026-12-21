@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../patterns/pattern_matrix_board.dart';
@@ -207,7 +208,7 @@ Widget _tile(
               right: 0,
               top: 0,
               child: Icon(
-                miss ? Icons.close : Icons.check,
+                miss ? CandyIcons.cross : CandyIcons.check,
                 size: 12,
                 color: foreground,
               ),

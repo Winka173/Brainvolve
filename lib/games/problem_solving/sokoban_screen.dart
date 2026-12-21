@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
@@ -283,7 +284,7 @@ class _Square extends StatelessWidget {
                 ],
               ),
               child: Icon(
-                goal ? Icons.check_rounded : Icons.inventory_2_outlined,
+                goal ? CandyIcons.check : Icons.inventory_2_outlined,
                 size: 18,
                 color: goal ? const Color(0xff5c3a00) : const Color(0xff4a2e0c),
               ),

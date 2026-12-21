@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'candy_mark.dart';
 import 'package:flutter/material.dart';
 import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
@@ -61,12 +62,12 @@ class RoundDots extends StatelessWidget {
               ),
               child: switch (results[i]) {
                 true => const Icon(
-                  Icons.check_rounded,
+                  CandyIcons.check,
                   size: 11,
                   color: Colors.white,
                 ),
                 false => const Icon(
-                  Icons.close_rounded,
+                  CandyIcons.cross,
                   size: 11,
                   color: Colors.white,
                 ),
@@ -113,7 +114,7 @@ class ScorePill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.check_circle_rounded, size: 16, color: glow),
+            Icon(CandyIcons.check, size: 16, color: glow),
             const SizedBox(width: 4),
             Text(
               '$count',

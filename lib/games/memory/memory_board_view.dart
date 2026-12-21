@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'memory_grid_rules.dart';
 
@@ -75,12 +76,12 @@ class MemoryBoardView extends StatelessWidget {
             _Mark.pick => (
               colors.secondaryContainer,
               colors.onSecondaryContainer,
-              Icons.check_rounded,
+              CandyIcons.check,
             ),
             _Mark.correct => (
               colors.primary,
               colors.onPrimary,
-              Icons.check_rounded,
+              CandyIcons.check,
             ),
             _Mark.missed => (
               colors.primaryContainer,
@@ -90,7 +91,7 @@ class MemoryBoardView extends StatelessWidget {
             _Mark.extra => (
               colors.errorContainer,
               colors.onErrorContainer,
-              Icons.close_rounded,
+              CandyIcons.cross,
             ),
           };
           final shape = RoundedRectangleBorder(

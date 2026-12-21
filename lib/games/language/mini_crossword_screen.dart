@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../framework/candy_mark.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -181,7 +182,7 @@ List<Widget> _board(
             ),
             trailing: run.reviewing
                 ? Icon(
-                    run.entryRight(e) ? Icons.check_circle : Icons.cancel,
+                    run.entryRight(e) ? CandyIcons.check : CandyIcons.cross,
                     color: run.entryRight(e)
                         ? const Color(0xff15803d)
                         : scheme.error,

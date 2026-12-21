@@ -1,3 +1,4 @@
+import 'package:cognivia/games/framework/candy_mark.dart';
 import 'package:cognivia/app/cognivia_app.dart';
 import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files_native.dart';
@@ -304,7 +305,7 @@ void main() {
     expect(focusedCell(), firstKey);
     final selected = find.descendant(
       of: find.byKey(firstKey),
-      matching: find.byIcon(Icons.check_rounded),
+      matching: find.byIcon(CandyIcons.check),
     );
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
     await tester.pump();

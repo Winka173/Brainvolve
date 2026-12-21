@@ -60,6 +60,9 @@ flutter:
     - assets/art/brand/streak/
     - assets/rive/
   fonts:
+    - family: CandyMarks
+      fonts:
+        - asset: assets/fonts/CandyMarks.ttf
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-Variable.ttf

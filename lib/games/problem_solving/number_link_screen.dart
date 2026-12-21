@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -130,7 +131,7 @@ List<Widget> _board(
             onPressed: input != null
                 ? () => send(NumberLinkRun.checkAction)
                 : null,
-            icon: const Icon(Icons.check_rounded),
+            icon: const Icon(CandyIcons.check),
             label: Text(copy.gridCheck),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/memory_matrix_grid.dart';
@@ -161,7 +162,7 @@ List<Widget> _board(
                         ),
                         if (run.getChoice(trait) == value) ...[
                           const SizedBox(width: 4),
-                          const Icon(Icons.check_rounded, size: 15),
+                          const Icon(CandyIcons.check, size: 15),
                         ],
                       ],
                     ),

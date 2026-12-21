@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/timed_exposure.dart';
@@ -310,7 +311,7 @@ class _Tile extends StatelessWidget {
         colors.tertiaryContainer,
         colors.tertiary,
         colors.onTertiaryContainer,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       _TilePalette.missed => (
         colors.errorContainer,
@@ -322,7 +323,7 @@ class _Tile extends StatelessWidget {
         colors.errorContainer,
         colors.error,
         colors.onErrorContainer,
-        Icons.close_rounded,
+        CandyIcons.cross,
       ),
     };
     return Semantics(
@@ -402,7 +403,7 @@ class _ZoneButton extends StatelessWidget {
         child: Semantics(
           label: description,
           excludeSemantics: true,
-          child: Icon(marked ? Icons.check_rounded : Icons.add_rounded),
+          child: Icon(marked ? CandyIcons.check : Icons.add_rounded),
         ),
       ),
     );

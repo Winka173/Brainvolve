@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'fraction_match_rules.dart';
@@ -209,14 +210,14 @@ class _Option extends StatelessWidget {
         colors.primaryContainer,
         colors.primary,
         colors.onPrimaryContainer,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       _OptionStatus.hit => (
         copy.fractionMatchFound(base),
         colors.tertiaryContainer,
         colors.tertiary,
         colors.onTertiaryContainer,
-        Icons.check_rounded,
+        CandyIcons.check,
       ),
       _OptionStatus.missed => (
         copy.fractionMatchMissed(base),
@@ -230,7 +231,7 @@ class _Option extends StatelessWidget {
         colors.errorContainer,
         colors.error,
         colors.onErrorContainer,
-        Icons.close_rounded,
+        CandyIcons.cross,
       ),
       _OptionStatus.other => (
         copy.fractionMatchDifferent(base),

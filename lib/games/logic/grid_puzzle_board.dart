@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../core/design/motion.dart';
@@ -191,7 +192,7 @@ List<Widget> gridPuzzleBoard<P extends GridPuzzle>(
             onPressed: run.canApply(GridPuzzleRun.checkAction)
                 ? () => send(GridPuzzleRun.checkAction)
                 : null,
-            icon: const Icon(Icons.check_rounded),
+            icon: const Icon(CandyIcons.check),
             label: Text(copy.gridCheck),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'difference_hunt_art.dart';
@@ -244,9 +245,9 @@ class _Scene extends StatelessWidget {
     final icon = run.reviewing && picked != changed
         ? changed
               ? Icons.add_circle_outline
-              : Icons.close_rounded
+              : CandyIcons.cross
         : picked
-        ? Icons.check_rounded
+        ? CandyIcons.check
         : null;
     final content = Stack(
       fit: StackFit.expand,

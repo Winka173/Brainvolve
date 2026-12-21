@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -185,7 +186,7 @@ Widget _option(
               top: 0,
               right: 0,
               child: Icon(
-                right ? Icons.check : Icons.close,
+                right ? CandyIcons.check : CandyIcons.cross,
                 size: 14,
                 color: ink,
               ),

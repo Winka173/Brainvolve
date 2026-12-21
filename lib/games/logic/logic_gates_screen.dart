@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/candy_mark.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
@@ -248,7 +249,7 @@ class _TruthTable extends StatelessWidget {
           trailingIcon: actual == null
               ? null
               : Icon(
-                  matches ? Icons.check_rounded : Icons.close_rounded,
+                  matches ? CandyIcons.check : CandyIcons.cross,
                   size: 16,
                   color: matches ? colors.primary : colors.onErrorContainer,
                 ),
