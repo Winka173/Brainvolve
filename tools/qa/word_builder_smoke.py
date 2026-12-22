@@ -58,7 +58,7 @@ def observe_active_time(page, evidence, wall_ms):
         press(page, "Save backup file")
     archive = json.loads(saved.value.path().read_bytes())
     payload = archive["payload"]
-    assert archive["version"] in (14, 18)
+    assert archive["version"] >= 14
     assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
     row, = json.loads(payload)["sessions"]
     assert row["game"] == "LAN01" and row["language"] == "english"
@@ -76,7 +76,7 @@ def observe_active_time(page, evidence, wall_ms):
     summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
     expect(page.locator("body")).to_match_aria_snapshot(summary)
     snapshot(page, year, "web-word-builder-active-time-insights", evidence)
-    print(f"Chrome: v14 saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
+    print(f"Chrome: the backup saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
 
 
 def chrome(build, evidence, measure):

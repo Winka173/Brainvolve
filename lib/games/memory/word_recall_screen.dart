@@ -75,6 +75,9 @@ PlayRound _play(
   final brief = typing || PlayAsk.tight(context);
   Widget words(List<String> words, {Color? face}) => PlayFlow(
     texts: words,
+    size: 38,
+    height: 70,
+    gap: 10,
     rtl: Directionality.of(context) == TextDirection.rtl,
     builder: (context, i, font) => PlayPiece(
       order: i,
@@ -95,7 +98,7 @@ PlayRound _play(
         note: copy.wordRecallStudyHelp,
         brief: brief,
       ),
-      minBoard: run.words.length * 34.0 + 60,
+      minBoard: run.words.length * 42.0 + 60,
       action: FilledButton(
         onPressed: act == null ? null : () => act(WordRecallRun.hideAction),
         child: Text(copy.wordRecallHide, textAlign: TextAlign.center),
@@ -117,7 +120,7 @@ PlayRound _play(
         note: copy.wordRecallSlots(run.entered.length, run.words.length),
         brief: brief,
       ),
-      minBoard: typing ? 150 : 170 + run.words.length * 34.0,
+      minBoard: typing ? 150 : 170 + run.words.length * 42.0,
       board: _RecallEntry(
         key: ValueKey(run.round),
         run: run,

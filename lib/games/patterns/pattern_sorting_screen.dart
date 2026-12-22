@@ -139,7 +139,17 @@ PlayRound _play(
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(4, 7, 4, 2),
-                    child: FlashCardView(puzzle.cards[i]),
+                    // On green the drawing keeps a plain ground of its own.
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: look == PieceLook.right ? PlayTone.plain : null,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: FlashCardView(puzzle.cards[i]),
+                      ),
+                    ),
                   ),
                 ),
                 _GroupTag(group),

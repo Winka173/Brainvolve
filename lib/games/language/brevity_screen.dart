@@ -80,10 +80,11 @@ PlayRound _play(
         : null,
     // The shorter sentence is worth reading.
     hold: 2000,
-    minBoard: 60.0 * (item.words.length / 2.4).ceil() + 20,
+    minBoard: 70.0 * (item.words.length / 2.4).ceil() + 20,
     board: PlayFlow(
       texts: item.words,
-      size: 30,
+      size: 34,
+      height: 62,
       rtl: Directionality.of(context) == TextDirection.rtl,
       builder: (context, i, font) => PlayPiece(
         order: i,

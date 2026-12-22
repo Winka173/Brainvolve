@@ -222,6 +222,11 @@ class _Mosaic extends StatelessWidget {
               puzzle: puzzle,
               pitch: pitch,
               broken: broken,
+              halves: {
+                if (!review || run.correct)
+                  for (final entry in run.placements.entries)
+                    entry.key: (entry.value.first, entry.value.second),
+              },
               style: playText(
                 context,
                 20,
@@ -264,7 +269,7 @@ class _Mosaic extends StatelessWidget {
                       Align(
                         alignment: Alignment.topLeft,
                         child: Padding(
-                          padding: const EdgeInsets.all(3),
+                          padding: const EdgeInsets.all(7),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: PlayTone.onFace,
@@ -299,6 +304,7 @@ class _Borders extends CustomPainter {
     required this.puzzle,
     required this.pitch,
     required this.broken,
+    required this.halves,
     required this.style,
   });
 
@@ -307,6 +313,9 @@ class _Borders extends CustomPainter {
   final bool Function(int a, int b, bool equal) broken;
   final TextStyle style;
 
+  /// The cells of each placed domino, while they show its colour.
+  final Map<int, (int, int)> halves;
+
   @override
   void paint(Canvas canvas, Size size) {
     final columns = puzzle.tier.columns;
@@ -314,6 +323,18 @@ class _Borders extends CustomPainter {
     final painter = TextPainter(textDirection: TextDirection.ltr);
     Offset middle(int i) =>
         Offset((i % columns + .5) * pitch, (i ~/ columns + .5) * pitch);
+    // The two halves of a domino hang together.
+    for (final MapEntry(key: tile, value: (a, b)) in halves.entries) {
+      final across = (a - b).abs() == 1;
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: (middle(a) + middle(b)) / 2,
+          width: pitch * (across ? .16 : .6),
+          height: pitch * (across ? .6 : .16),
+        ),
+        Paint()..color = PlayTone.letter(tile),
+      );
+    }
     for (final edge in puzzle.edges) {
       final at = (middle(edge.first) + middle(edge.second)) / 2;
       final bad = broken(edge.first, edge.second, edge.equal);

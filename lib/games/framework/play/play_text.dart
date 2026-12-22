@@ -26,7 +26,8 @@ class PieceText extends StatelessWidget {
   /// For formulas and codes that read left to right in every language.
   final TextDirection? direction;
 
-  static final _space = RegExp(r'\s+');
+  /// A no-break space keeps a formula in one piece.
+  static final _space = RegExp(r'[ \n\t]+');
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(

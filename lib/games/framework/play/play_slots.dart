@@ -104,6 +104,7 @@ class PlayFlow extends StatelessWidget {
     required this.texts,
     required this.builder,
     this.size = 28,
+    this.height = 54,
     this.gap = 8,
     this.rtl = false,
   });
@@ -112,7 +113,7 @@ class PlayFlow extends StatelessWidget {
 
   /// Builds a piece whose text takes [font] at the most.
   final Widget Function(BuildContext context, int index, double font) builder;
-  final double size, gap;
+  final double size, height, gap;
   final bool rtl;
 
   @override
@@ -124,6 +125,7 @@ class PlayFlow extends StatelessWidget {
         texts,
         Size(wide, box.maxHeight),
         size: size,
+        height: height,
         gap: gap,
         rtl: rtl,
       );
