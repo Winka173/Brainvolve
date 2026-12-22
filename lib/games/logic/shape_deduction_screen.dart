@@ -78,7 +78,7 @@ PlayRound _play(
       : 24.0 +
             puzzle.clues.length *
                 (MediaQuery.sizeOf(context).width < 400 ? 45 : 26);
-  final rows = traits.length * (tight ? 80.0 : 74.0);
+  final rows = traits.length * (tight ? 80.0 : 68.0);
   final facts = PlayLines([
     for (final (i, clue) in puzzle.clues.indexed)
       copy.shapeDeductionClue(i + 1, _clue(copy, clue)),
@@ -119,7 +119,7 @@ PlayRound _play(
     ask: review && !run.correct ? wrong : ask,
     asks: [ask, if (review) wrong],
     said: review ? hits : null,
-    minBoard: sideways ? 200 : clues + rows + 110,
+    minBoard: sideways ? 200 : clues + rows + 98,
     action: FilledButton(
       onPressed: act != null && run.canApply(ShapeDeductionRun.gradeAction)
           ? () => act(ShapeDeductionRun.gradeAction)

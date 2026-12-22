@@ -116,6 +116,17 @@ class StageDriver {
     await tap(find.text(copy.start), 700);
   }
 
+  /// Another session from the result, whose buttons may start below the fold.
+  Future<void> again() async {
+    final button = find.text(copy.resultPlayAgain);
+    for (var i = 0; i < 8 && button.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await run(200);
+    }
+    await tap(button, 900);
+    await tap(find.text(copy.start), 900);
+  }
+
   Future<void> play() async {
     await start();
     await switch (id) {
@@ -782,8 +793,7 @@ class StageDriver {
     await next();
     await run(800);
     await run(1500);
-    await tap(find.text(copy.playAnotherSession), 900);
-    await tap(find.text(copy.start), 900);
+    await again();
     await fill(wrong: true);
     await shot('wrong');
   }
@@ -1119,8 +1129,7 @@ class StageDriver {
     await shot('right');
     await tap(find.text(copy.viewResults), 900);
     await run(1500);
-    await tap(find.text(copy.playAnotherSession), 900);
-    await tap(find.text(copy.start), 900);
+    await again();
     for (var i = 0; i < 5; i++) {
       await guess(
         state<CodeBreakerRun>().puzzle.secret == 'dcb' ? 'abd' : 'dcb',
@@ -1237,8 +1246,12 @@ class StageDriver {
     final words = studied;
     await tap(find.text(copy.wordRecallHide), 300);
     await shot('ready');
-    await run(2600);
-    await tap(find.text(copy.wordRecallStart), 400);
+    // The higher tiers wait longer before the words may be typed.
+    for (var i = 0; i < 60; i++) {
+      await tap(find.text(copy.wordRecallStart), 400);
+      if (find.byType(TextField).evaluate().isNotEmpty) break;
+      await run(1000);
+    }
     for (final word in [...words.take(2), 'abc']) {
       await tester.enterText(find.byType(TextField), word);
       await tester.testTextInput.receiveAction(TextInputAction.done);

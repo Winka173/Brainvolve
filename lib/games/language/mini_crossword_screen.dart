@@ -106,6 +106,13 @@ PlayRound _play(
     least: 32,
   );
   final padHeight = 60 + letters.length * (letters.length > 5 ? 42.0 : 52.0);
+  final scale = MediaQuery.textScalerOf(context).scale(1);
+  // The clues of the review take as many lines as large text needs.
+  var clues = 24.0;
+  for (var i = 0; review && i < puzzle.entries.length; i++) {
+    clues +=
+        6 + 22 * scale * (clue(i).length * 9 * scale / (width - 50)).ceil();
+  }
   return PlayRound(
     ask: review
         ? PlayAsk(verdict, brief: brief)
@@ -118,8 +125,9 @@ PlayRound _play(
     said: review ? verdict : null,
     hold: 1500,
     minBoard:
-        PlayCells.least(puzzle.rows) +
-        (review ? puzzle.entries.length * 30 + 40 : padHeight + 12),
+        // A clue key also reaches each word, so the squares may be smaller.
+        PlayCells.least(puzzle.rows) * (puzzle.rows > 7 ? .86 : 1) +
+        (review ? clues : padHeight + 12),
     action: Row(
       spacing: 10,
       children: [
