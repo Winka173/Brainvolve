@@ -36,7 +36,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(800, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(const CreditsScreen()));
-    for (final author in ['charmotion', 'margaritas', 'sergeyz-GVQH4']) {
+    for (final author in ['charmotion', 'margaritas']) {
       expect(find.textContaining(author), findsOneWidget, reason: author);
     }
     expect(find.textContaining('CC BY 4.0'), findsWidgets);

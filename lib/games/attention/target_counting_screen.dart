@@ -231,24 +231,12 @@ class _Garden extends StatelessWidget {
           face: highlight && counts ? PlayTone.lit : PlayTone.plain,
           look: highlight && !counts ? PieceLook.rest : PieceLook.idle,
           label: copy.targetCountingPatch(i + 1, _contents(copy, tile)),
-          content: (look, ink) => Theme(
-            data: Theme.of(context).copyWith(colorScheme: _daylight),
-            child: FittedBox(child: GardenSceneIcon(tile)),
-          ),
+          content: (look, ink) => GardenSceneIcon(tile),
         );
       },
     );
     return hidden ? ExcludeSemantics(child: grid) : grid;
   }
-
-  /// The garden's colours on a plain card, the same in light and dark.
-  static final _daylight = const ColorScheme.light().copyWith(
-    onSurfaceVariant: PlayTone.onFace,
-    primary: const Color(0xff23855a),
-    tertiary: const Color(0xffc2410c),
-    secondaryContainer: const Color(0xffe3d3a8),
-    surface: PlayTone.plain,
-  );
 }
 
 String _parts(CountingScene puzzle) => puzzle.scene

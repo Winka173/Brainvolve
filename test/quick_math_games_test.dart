@@ -164,8 +164,8 @@ void main() {
       tester,
       MoreOrLessScreen(initialSeed: 61, store: store),
       run,
-      (copy, i) =>
-          [copy.moreOrLessLeft, copy.moreOrLessEqual, copy.moreOrLessRight][i],
+      // The sides are the answers; "equal" is a sign.
+      (copy, i) => i == MoreOrLessDeck.equal ? '=' : run.puzzle.options[i],
     );
   });
 
