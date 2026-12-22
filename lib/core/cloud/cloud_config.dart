@@ -1,23 +1,14 @@
 /// Compile-time Supabase configuration, following the Miyori pattern:
-/// release builds pass `--dart-define` values; empty means the cloud is
-/// disabled and the app stays fully offline.
+/// release builds pass `--dart-define` values; empty means there is no cloud
+/// feature in the build.
 const brainvolveSupabaseUrl = String.fromEnvironment('BRAINVOLVE_SUPABASE_URL');
 const brainvolveSupabaseKey = String.fromEnvironment(
   'BRAINVOLVE_SUPABASE_PUBLISHABLE_KEY',
 );
 
-/// Sign-in methods offered, as a comma list of `email`, `google`, `apple`.
-/// Empty means every configured method (local and test stacks).
-const brainvolveSignInMethods = String.fromEnvironment(
-  'BRAINVOLVE_SIGN_IN_METHODS',
-);
-
-bool brainvolveCloudConfigured() =>
-    brainvolveSupabaseUrl.isNotEmpty && brainvolveSupabaseKey.isNotEmpty;
-
-bool brainvolveSignInOffered(String method) =>
-    brainvolveSignInMethods.isEmpty ||
-    brainvolveSignInMethods
-        .split(',')
-        .map((part) => part.trim())
-        .contains(method);
+/// A constant on purpose: every entry point tests it with a plain `if`, so the
+/// compiler removes the account screen and the client from builds without the
+/// two defines. App Review does not allow features that are compiled in but
+/// unreachable.
+const brainvolveCloudConfigured =
+    brainvolveSupabaseUrl != '' && brainvolveSupabaseKey != '';

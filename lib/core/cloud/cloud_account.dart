@@ -23,7 +23,7 @@ typedef CloudMarks = ({
   Future<void> Function(String key, String value) save,
 });
 
-enum CloudStatus { disabled, signedOut, signingIn, signedIn }
+enum CloudStatus { signedOut, signingIn, signedIn }
 
 class CloudAccount extends ChangeNotifier {
   CloudAccount._(this._client);
@@ -41,16 +41,23 @@ class CloudAccount extends ChangeNotifier {
     CloudMarks? marks,
   }) async {
     if (_instance != null) return _instance;
-    if (!brainvolveCloudConfigured()) return null;
+    if (!brainvolveCloudConfigured) return null;
     await Supabase.initialize(
       url: brainvolveSupabaseUrl,
       publishableKey: brainvolveSupabaseKey,
+      // Sign-in is a typed code; no link ever carries a session into the app.
+      authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
     );
     final account = _instance = CloudAccount._(Supabase.instance.client)
       .._backupStore = backup
       .._historyStore = history
       .._marks = marks;
-    account._client.auth.onAuthStateChange.listen((_) => account._refresh());
+    // The stream also reports failed token refreshes (offline); the session
+    // itself stays, so there is nothing to do.
+    account._client.auth.onAuthStateChange.listen(
+      (_) => account._refresh(),
+      onError: (_) {},
+    );
     // Best-effort backup whenever the app leaves the screen.
     account._lifecycle = AppLifecycleListener(
       onHide: () => unawaited(account.autoBackup()),
@@ -61,7 +68,22 @@ class CloudAccount extends ChangeNotifier {
 
   /// Test seam: build around any client without touching the singleton.
   @visibleForTesting
-  static CloudAccount around(SupabaseClient client) => CloudAccount._(client);
+  static CloudAccount around(
+    SupabaseClient client, {
+    ProgressBackupStore? backup,
+    GameHistoryStore? history,
+    CloudMarks? marks,
+  }) {
+    final account = CloudAccount._(client)
+      .._backupStore = backup
+      .._historyStore = history
+      .._marks = marks;
+    client.auth.onAuthStateChange.listen(
+      (_) => account._refresh(),
+      onError: (_) {},
+    );
+    return account.._refresh();
+  }
 
   /// Test seam: a signed-in account whose RPCs go to [rpc] instead of the
   /// network, with [marks] as its key/value store.
@@ -92,7 +114,42 @@ class CloudAccount extends ChangeNotifier {
   Future<Object?> _call(String fn, [Map<String, Object?>? params]) async {
     final override = _rpcOverride;
     if (override != null) return override(fn, params);
-    return await _client.rpc(fn, params: params);
+    // The client adds the session token and refreshes it when it has expired.
+    return await _client.rpc(fn, params: params).timeout(_callTimeout);
+  }
+
+  static const _callTimeout = Duration(seconds: 60);
+
+  Future<void> _queue = Future.value();
+
+  /// Runs backup and restore one after the other. A manual backup during an
+  /// automatic one would otherwise send the same expected revision twice and
+  /// be reported as a conflict with another device.
+  Future<T> exclusive<T>(Future<T> Function() action) {
+    final result = _queue.then((_) => action());
+    _queue = result.then<void>((_) {}, onError: (_) {});
+    return result;
+  }
+
+  /// Fingerprint of the backup the server is known to hold, so an automatic
+  /// backup without new progress uploads nothing.
+  String? lastPushedHash;
+
+  /// Fingerprints of uploads whose answer never arrived (the system often
+  /// suspends the app right after it is hidden).
+  Future<Set<String>> unconfirmedPushes() async {
+    final userId = _userId;
+    final text = userId == null
+        ? null
+        : await _marks?.load('cloud_unconfirmed.$userId');
+    return {...?text?.split(' ').where((part) => part.isNotEmpty)};
+  }
+
+  Future<void> saveUnconfirmedPushes(Set<String> hashes) async {
+    final userId = _userId;
+    if (userId == null) return;
+    final kept = hashes.skip(hashes.length > 10 ? hashes.length - 10 : 0);
+    await _marks?.save('cloud_unconfirmed.$userId', kept.join(' '));
   }
 
   final SupabaseClient _client;
@@ -107,6 +164,11 @@ class CloudAccount extends ChangeNotifier {
   /// the other device's progress is never overwritten.
   bool get needsRestore => _needsRestore;
 
+  void markConflict() {
+    _needsRestore = true;
+    notifyListeners();
+  }
+
   /// Push and submit scores, at most every ten minutes, never over a
   /// conflict. Called when the app is hidden; safe to call any time.
   Future<void> autoBackup({DateTime? now}) async {
@@ -120,11 +182,8 @@ class CloudAccount extends ChangeNotifier {
     _autoRunning = true;
     _lastAutoBackup = at;
     try {
-      final outcome = await sync.push();
-      if (outcome is CloudSyncConflict) {
-        _needsRestore = true;
-        notifyListeners();
-      } else if (outcome is CloudSyncPushed) {
+      final outcome = await sync.push(skipUnchanged: true);
+      if (outcome is CloudSyncPushed) {
         await sync.submitRecentScores();
       }
     } finally {
@@ -152,9 +211,7 @@ class CloudAccount extends ChangeNotifier {
           watermarkStore: _marks,
         );
 
-  var _status = brainvolveCloudConfigured() || _instance != null
-      ? CloudStatus.signedOut
-      : CloudStatus.disabled;
+  var _status = CloudStatus.signedOut;
   int _revision = 0;
   String? _email;
   Object? _lastError;
@@ -181,13 +238,23 @@ class CloudAccount extends ChangeNotifier {
       _status = CloudStatus.signedIn;
       _email = user.email;
       if (_userId != user.id) {
+        _forgetAccount();
         _userId = user.id;
-        _revision = 0;
-        unawaited(_loadRevision(user.id));
+        _revisionLoaded = _loadRevision(user.id);
       }
     }
     notifyListeners();
   }
+
+  void _forgetAccount() {
+    _userId = null;
+    _revision = 0;
+    _needsRestore = false;
+    _lastAutoBackup = null;
+    lastPushedHash = null;
+  }
+
+  Future<void> _revisionLoaded = Future.value();
 
   // The last server revision this device has seen, per account, so a push
   // after an app restart is not mistaken for a conflict.
@@ -201,10 +268,12 @@ class CloudAccount extends ChangeNotifier {
     }
   }
 
-  Future<void> _remember(int revision) async {
-    _revision = revision;
-    notifyListeners();
-    final userId = _userId;
+  Future<void> _remember(String? userId, int revision) async {
+    // The answer may arrive after the user switched accounts.
+    if (userId == _userId) {
+      _revision = revision;
+      notifyListeners();
+    }
     if (userId != null) {
       await _marks?.save('cloud_revision.$userId', '$revision');
     }
@@ -218,11 +287,17 @@ class CloudAccount extends ChangeNotifier {
       _status = CloudStatus.signingIn;
       notifyListeners();
       return true;
-    } on AuthException catch (error) {
+    } on Object catch (error) {
       _lastError = error;
       return false;
     }
   }
+
+  /// Whether [error] means "wait and try again": the server's own limits, not
+  /// a wrong address or code.
+  static bool isRateLimit(Object? error) =>
+      error is AuthException &&
+      (error.statusCode == '429' || (error.code?.startsWith('over_') ?? false));
 
   /// Verifies the code from the email. Returns true when signed in.
   Future<bool> verifyEmailCode(String email, String code) async {
@@ -234,16 +309,21 @@ class CloudAccount extends ChangeNotifier {
       );
       _refresh();
       return signedIn;
-    } on AuthException catch (error) {
+    } on Object catch (error) {
       _lastError = error;
       return false;
     }
   }
 
   Future<void> signOut() async {
-    await _client.auth.signOut();
-    _revision = 0;
-    _userId = null;
+    try {
+      await _client.auth.signOut();
+    } on Object catch (error) {
+      // The session is removed from the device first; only telling the server
+      // failed (offline).
+      _lastError = error;
+    }
+    _forgetAccount();
     _refresh();
   }
 
@@ -254,13 +334,17 @@ class CloudAccount extends ChangeNotifier {
   Future<int?> pushSnapshot(Map<String, Object?> payload) async {
     if (!signedIn) return null;
     try {
+      // Right after a start the stored revision may still be loading; pushing
+      // with 0 would look like a conflict.
+      await _revisionLoaded;
+      final userId = _userId;
       final result = await _call('brainvolve_sync_push', {
         'payload': payload,
         'expected_revision': _revision,
       });
       // The RPC returns null when the server revision differs (conflict).
       if (result is int && result > _revision) {
-        await _remember(result);
+        await _remember(userId, result);
         return result;
       }
       return 0;
@@ -274,40 +358,47 @@ class CloudAccount extends ChangeNotifier {
   /// [revision], so the next push builds on it instead of conflicting.
   Future<void> adoptRevision(int revision) {
     _needsRestore = false;
-    return _remember(revision);
+    lastPushedHash = null;
+    return _remember(_userId, revision);
   }
 
-  /// Pull the cloud snapshot, or null when none exists.
+  /// Pull the cloud snapshot, or null when none exists. Throws when the server
+  /// cannot be reached, which is not the same as "no backup".
   Future<({int revision, Map<String, Object?> payload})?> pullSnapshot() async {
     if (!signedIn) return null;
-    try {
-      final result = await _call('brainvolve_sync_pull');
-      if (result is Map) {
-        final payload = result['payload'];
-        if (payload is Map) {
-          final revision = (result['revision'] as num).toInt();
-          return (revision: revision, payload: payload.cast<String, Object?>());
-        }
-      }
-      return null;
-    } on Object catch (error) {
-      _lastError = error;
-      return null;
+    final result = await _call('brainvolve_sync_pull');
+    if (result == null) return null;
+    if (result case {
+      'revision': final num revision,
+      'payload': final Map<Object?, Object?> payload,
+    }) {
+      return (
+        revision: revision.toInt(),
+        payload: payload.cast<String, Object?>(),
+      );
     }
+    throw const FormatException('Unknown cloud answer.');
   }
 
-  /// Submit finished-session scores for percentile distributions.
-  Future<void> submitScores(List<Map<String, Object?>> entries) async {
-    if (!signedIn || entries.isEmpty) return;
+  /// Submit finished-session scores for percentile distributions. True when
+  /// the server took the batch; false when it must be sent again later.
+  Future<bool> submitScores(List<Map<String, Object?>> entries) async {
+    if (!signedIn) return false;
+    if (entries.isEmpty) return true;
     try {
-      await _call('brainvolve_submit_scores', {'entries': entries});
+      final stored = await _call('brainvolve_submit_scores', {
+        'entries': entries,
+      });
+      // -1: refused, -2: too many batches this minute.
+      return stored is int && stored >= 0;
     } on Object catch (error) {
       _lastError = error;
+      return false;
     }
   }
 
   /// Fraction of players this share beats (0..1) and the sample size, or
-  /// null when unavailable. Hide the comparison under 20 samples.
+  /// null when unavailable. Hide the comparison under 20 players.
   Future<({double beats, int samples})?> percentile(
     String game,
     String tier,
@@ -337,17 +428,14 @@ class CloudAccount extends ChangeNotifier {
   Future<bool> deleteAccount() async {
     if (!signedIn) return false;
     try {
-      final token = _client.auth.currentSession?.accessToken;
-      if (token == null) return false;
-      final response = await _client.functions.invoke(
-        'delete-brainvolve-account',
-        headers: {'authorization': 'Bearer $token'},
-      );
-      if (response.status == 200) {
-        await signOut();
-        return true;
-      }
-      return false;
+      // No explicit token: the client sends the session's and refreshes an
+      // expired one first.
+      final response = await _client.functions
+          .invoke('delete-brainvolve-account')
+          .timeout(_callTimeout);
+      if (response.status != 200) return false;
+      await signOut();
+      return true;
     } on Object catch (error) {
       _lastError = error;
       return false;

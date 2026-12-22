@@ -16623,7 +16623,6 @@
     }
   },
   "cloudTitle": "Cloud account",
-  "cloudNotConfigured": "Cloud sync is not available in this build.",
   "cloudSignInTitle": "Back up your progress",
   "cloudSignInBody": "Sign in with a one-time email code to sync progress across devices. Optional: everything works offline without an account.",
   "cloudEmailLabel": "Email",
@@ -16632,8 +16631,8 @@
   "cloudVerifyCode": "Sign in",
   "cloudSendFailed": "Could not send the code. Check the address and try again.",
   "cloudCodeFailed": "The code did not work. Try again.",
+  "cloudTooManyTries": "Too many attempts. Wait a few minutes and try again.",
   "cloudSignedInAs": "Signed in",
-  "cloudSyncNow": "Sync now",
   "cloudSyncFailed": "Sync failed. Try again later.",
   "cloudSignOut": "Sign out",
   "cloudDeleteTitle": "Delete account",

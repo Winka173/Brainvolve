@@ -4,6 +4,7 @@ import '../../core/design/kids_mode.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/cloud/cloud_account.dart';
+import '../../core/cloud/cloud_config.dart';
 import '../../core/design/motion.dart';
 import '../../core/storage/game_history.dart';
 import '../../core/storage/history_scope.dart';
@@ -47,7 +48,13 @@ class ResultInsights extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _insights(context, entries),
-            _PercentileLine(game: game, share: score / maximum),
+            if (brainvolveCloudConfigured)
+              if (CloudAccount.instance case final account?)
+                PercentileLine(
+                  account: account,
+                  game: game,
+                  share: score / maximum,
+                ),
           ],
         );
       },
@@ -230,26 +237,43 @@ class ResultInsights extends StatelessWidget {
 }
 
 /// "Better than about X% of players", shown only once the server has at
-/// least twenty sessions for this game. Falls back to nothing offline or
-/// below the sample floor - never a fabricated number.
-class _PercentileLine extends StatelessWidget {
-  const _PercentileLine({required this.game, required this.share});
+/// least twenty other players of this game. Falls back to nothing offline,
+/// below the sample floor or when the score beats nobody - never a fabricated
+/// number.
+class PercentileLine extends StatefulWidget {
+  const PercentileLine({
+    required this.account,
+    required this.game,
+    required this.share,
+    super.key,
+  });
 
+  final CloudAccount account;
   final GameDefinition game;
   final double share;
 
   @override
+  State<PercentileLine> createState() => _PercentileLineState();
+}
+
+class _PercentileLineState extends State<PercentileLine> {
+  // Asked once per result, not on every rebuild of the result card.
+  late final _result = widget.account.percentile(
+    widget.game.id,
+    'all',
+    widget.share,
+  );
+
+  @override
   Widget build(BuildContext context) {
-    final account = CloudAccount.instance;
-    if (account == null || !account.signedIn) return const SizedBox.shrink();
     return FutureBuilder<({double beats, int samples})?>(
-      future: account.percentile(game.id, 'all', share),
+      future: _result,
       builder: (context, snap) {
         final result = snap.data;
-        if (result == null || result.samples < 20) {
+        final pct = ((result?.beats ?? 0) * 100).round().clamp(0, 99);
+        if (result == null || result.samples < 20 || pct == 0) {
           return const SizedBox.shrink();
         }
-        final pct = (result.beats * 100).round().clamp(1, 99);
         return Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Align(

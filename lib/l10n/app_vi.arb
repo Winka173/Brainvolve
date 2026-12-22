@@ -3979,7 +3979,6 @@
     }
   },
   "cloudTitle": "Tài khoản cloud",
-  "cloudNotConfigured": "Bản này chưa bật đồng bộ cloud.",
   "cloudSignInTitle": "Sao lưu tiến trình của bạn",
   "cloudSignInBody": "Đăng nhập bằng mã một lần qua email để đồng bộ tiến trình giữa các thiết bị. Không bắt buộc: app chơi offline đầy đủ.",
   "cloudEmailLabel": "Email",
@@ -3988,8 +3987,8 @@
   "cloudVerifyCode": "Đăng nhập",
   "cloudSendFailed": "Không gửi được mã. Kiểm tra địa chỉ rồi thử lại.",
   "cloudCodeFailed": "Mã không đúng. Thử lại.",
+  "cloudTooManyTries": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
   "cloudSignedInAs": "Đã đăng nhập",
-  "cloudSyncNow": "Đồng bộ ngay",
   "cloudSyncFailed": "Đồng bộ thất bại. Thử lại sau.",
   "cloudSignOut": "Đăng xuất",
   "cloudDeleteTitle": "Xóa tài khoản",

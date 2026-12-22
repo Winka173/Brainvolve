@@ -1,9 +1,13 @@
+# The local stack, and the reference for the hosted dashboard. `supabase db
+# push` and `functions deploy` do not copy [auth]; the owner checklist in
+# docs/CLOUD_BACKEND.md lists every value to set by hand.
 project_id = "brainvolve-local"
 
 [api]
 enabled = true
 port = 54321
-schemas = ["public", "graphql_public"]
+# The app only calls RPCs in public; no GraphQL.
+schemas = ["public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
@@ -21,14 +25,41 @@ port = 54324
 
 [auth]
 enabled = true
-site_url = "http://127.0.0.1:54323"
-additional_redirect_urls = ["cognivia://auth/callback"]
+# Only used in email links, and the templates below have none.
+site_url = "https://winka.top"
+# None: sign-in is a typed code, no link opens the app and neither the Android
+# manifest nor Info.plist registers a scheme.
+additional_redirect_urls = []
+# The first code also creates the account.
 enable_signup = true
+enable_anonymous_sign_ins = false
+jwt_expiry = 3600
+
+[auth.rate_limit]
+# Per IP address, in 5 minutes. A shared mobile IP needs more than one attempt.
+sign_in_sign_ups = 30
+token_verifications = 30
+token_refresh = 150
 
 [auth.email]
 enable_signup = true
 enable_confirmations = true
+otp_length = 6
+otp_expiry = 600
+max_frequency = "1m"
+
+# Supabase's own templates contain a link and no code, and the app has no way
+# to open the link. A known address gets magic_link, a new one confirmation.
+[auth.email.template.magic_link]
+subject = "Your Brainvolve sign-in code"
+content_path = "./supabase/templates/email-code.html"
+
+[auth.email.template.confirmation]
+subject = "Your Brainvolve sign-in code"
+content_path = "./supabase/templates/email-code.html"
 
 [functions.delete-brainvolve-account]
 enabled = true
-verify_jwt = false
+# Only signed-in players call it, so the platform may refuse everyone else
+# first. The function still asks the sign-in service who the caller is.
+verify_jwt = true
