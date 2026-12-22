@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
@@ -26,6 +28,31 @@ Future<void> startRive() async {
   }
 }
 
+/// One loader for each animation file, kept while the app runs. Reading a file
+/// decodes its pictures and fills graphics buffers on the main thread, so it
+/// must not happen again each time a page with the same art opens.
+final class RiveFiles<T extends Object> {
+  RiveFiles(this._create, this._read);
+
+  final T Function(String asset) _create;
+  final Future<void> Function(T loader) _read;
+  final _loaders = <String, T>{};
+
+  T of(String asset) => _loaders[asset] ??= _open(asset);
+
+  T _open(String asset) {
+    final loader = _create(asset);
+    // A file that could not be read is tried again on the next page.
+    unawaited(_read(loader).catchError((_) => _loaders.remove(asset)));
+    return loader;
+  }
+}
+
+final _files = RiveFiles<FileLoader>(
+  (asset) => FileLoader.fromAsset(asset, riveFactory: Factory.rive),
+  (loader) => loader.file(),
+);
+
 /// A bundled Rive animation (CC BY 4.0, credited in Settings > Credits)
 /// with a code-drawn [fallback] used while loading, if loading fails, when
 /// the runtime is unavailable, and whenever motion is reduced or off.
@@ -53,12 +80,10 @@ class RiveArt extends StatefulWidget {
 }
 
 class _RiveArtState extends State<RiveArt> {
-  FileLoader? _loader;
+  // Held here, so that a file that failed is not asked for on every build.
+  late final _file = _files.of(widget.asset);
   RiveWidgetController? _controller;
   ViewModelInstance? _model;
-
-  FileLoader get _file =>
-      _loader ??= FileLoader.fromAsset(widget.asset, riveFactory: Factory.rive);
 
   void _apply() {
     final model = _model;
@@ -75,12 +100,6 @@ class _RiveArtState extends State<RiveArt> {
   void didUpdateWidget(RiveArt old) {
     super.didUpdateWidget(old);
     _apply();
-  }
-
-  @override
-  void dispose() {
-    _loader?.dispose();
-    super.dispose();
   }
 
   @override
