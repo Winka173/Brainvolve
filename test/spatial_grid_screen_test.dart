@@ -43,7 +43,10 @@ void main() {
     await tap(tester, find.text(copy.spatialGridClear));
     await tap(tester, cell(1, 1, copy.spatialGridEmpty));
     await tap(tester, cell(1, 2, copy.spatialGridEmpty));
-    expect(find.text(copy.spatialGridPlaced(circle)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(copy.spatialGridPlaced(circle)),
+      findsOneWidget,
+    );
     await tap(tester, find.text(copy.spatialGridCheck));
     expect(find.text(copy.spatialGridSolved), findsOneWidget);
     expect(await store.activeSpatialGrid(), isNull);

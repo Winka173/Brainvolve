@@ -76,6 +76,10 @@ class PlayTone {
   /// Streaks and the result's blocks.
   static const pop = _gold;
 
+  /// A piece that carries coloured drawings, so its own colour stays out of
+  /// the way.
+  static const plain = Color(0xfffbf6ea);
+
   /// Reserved for verdicts.
   static const right = Color(0xff167a3e), wrong = Color(0xffcf342f);
   static const onVerdict = _white;

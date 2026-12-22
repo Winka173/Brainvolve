@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'color_rush_rules.dart';
 import 'color_rush_session.dart';
@@ -60,34 +61,32 @@ class _ColorRushScreenState extends State<ColorRushScreen> {
       ),
       practice: () =>
           ColorRushRun(ColorRushDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) => timedChoiceBoard<ColorRushItem>(
+      playRound: (context, run, act) => streamRound<ColorRushItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, ColorRushItem item) =>
-              RushToken(item.category, size: 112, tilt: item.tilt),
-          describe: (BuildContext context, ColorRushItem item) =>
-              copy.colorRushItem(categoryName(copy, item.category)),
-          option: (BuildContext context, ColorRushItem item, int option) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RushToken(RushCategory.values[option], size: 34),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  '${option + 1}. ${categoryName(copy, RushCategory.values[option])}',
-                ),
-              ),
-            ],
+        StreamArt(
+          cue: (context, item) => CuePiece(
+            child: FittedBox(
+              child: RushToken(item.category, size: 112, tilt: item.tilt),
+            ),
           ),
-          optionLabel: (BuildContext context, ColorRushItem item, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                categoryName(copy, RushCategory.values[option]),
+          describe: (item) =>
+              copy.colorRushItem(categoryName(copy, item.category)),
+          face: PlayTone.plain,
+          option: (item, i) =>
+              (look, ink) => TokenOption(
+                RushCategory.values[i],
+                label: categoryName(copy, RushCategory.values[i]),
+                ink: ink,
               ),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            categoryName(copy, RushCategory.values[i]),
+          ),
         ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -147,9 +146,44 @@ class RushToken extends StatelessWidget {
       painter: _TokenPainter(
         category,
         tilt,
-        Theme.of(context).colorScheme.onSurface,
+        // Play pieces are bright in every theme, so their edges stay dark.
+        PlayTheme.maybeOf(context) == null
+            ? Theme.of(context).colorScheme.onSurface
+            : PlayTone.onFace,
         color ?? rushColors[category]!,
       ),
+    ),
+  );
+}
+
+/// A token as an answer: the drawing fills the piece, its name under it.
+class TokenOption extends StatelessWidget {
+  const TokenOption(this.category, {super.key, required this.ink, this.label});
+
+  final RushCategory category;
+  final Color ink;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(5),
+    child: Column(
+      children: [
+        Expanded(
+          flex: 5,
+          child: FittedBox(child: RushToken(category, size: 80)),
+        ),
+        if (label case final text?)
+          Expanded(
+            flex: 4,
+            child: PieceText(
+              text,
+              color: ink,
+              size: 18,
+              pad: const EdgeInsets.symmetric(horizontal: 2),
+            ),
+          ),
+      ],
     ),
   );
 }

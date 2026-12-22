@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import '../speed/color_rush_screen.dart';
 import 'split_attention_rules.dart';
@@ -61,34 +62,33 @@ class _SplitAttentionScreenState extends State<SplitAttentionScreen> {
         SplitAttentionDeck.practice(),
         TimedChoiceMode.untimed,
       ),
-      buildBoard: (context, run, act) => timedChoiceBoard<SplitItem>(
+      playRound: (context, run, act) => streamRound<SplitItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, SplitItem item) => _Zones(item),
-          describe: (BuildContext context, SplitItem item) =>
-              copy.splitAttentionItem(
-                categoryName(copy, item.left),
-                categoryName(copy, item.right),
-              ),
-          option: (BuildContext context, SplitItem item, int option) => Text(
-            '${option + 1}. ${answerName(copy, SplitAnswer.values[option])}',
-            textAlign: TextAlign.center,
-          ),
-          optionLabel: (BuildContext context, SplitItem item, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                answerName(copy, SplitAnswer.values[option]),
-              ),
+        title: (item) => copy.splitAttentionTargets(
+          categoryName(copy, item.leftTarget),
+          categoryName(copy, item.rightTarget),
         ),
-        subtitle: run.reviewing
-            ? null
-            : copy.splitAttentionTargets(
-                categoryName(copy, run.problem.leftTarget),
-                categoryName(copy, run.problem.rightTarget),
+        StreamArt(
+          spatial: true,
+          cue: (context, item) => _Zones(item),
+          describe: (item) => copy.splitAttentionItem(
+            categoryName(copy, item.left),
+            categoryName(copy, item.right),
+          ),
+          option: (item, i) =>
+              (look, ink) => PieceText(
+                answerName(copy, SplitAnswer.values[i]),
+                color: ink,
               ),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            answerName(copy, SplitAnswer.values[i]),
+          ),
+        ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -116,7 +116,8 @@ String answerName(AppLocalizations copy, SplitAnswer answer) =>
       SplitAnswer.both => copy.splitAttentionBoth,
     };
 
-/// Two framed zones side by side, each with its target shown small above.
+/// Two pieces side by side, each under its small target. Left is left in
+/// every language.
 class _Zones extends StatelessWidget {
   const _Zones(this.item);
 
@@ -125,40 +126,53 @@ class _Zones extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    Widget zone(String name, RushCategory target, RushCategory shown) =>
-        Expanded(
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              border: Border.all(color: colors.outline, width: 2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
+    Widget zone(RushCategory target, RushCategory shown) => Expanded(
+      child: Column(
+        spacing: 8,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 6,
               children: [
-                Text(name, style: Theme.of(context).textTheme.labelLarge),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 4,
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(copy.splitAttentionWatch),
-                    RushToken(target, size: 18),
-                  ],
+                Flexible(
+                  child: PieceText(
+                    copy.splitAttentionWatch,
+                    color: PlayTheme.of(context).ink,
+                    size: 17,
+                    pad: EdgeInsets.zero,
+                  ),
                 ),
-                const SizedBox(height: 10),
-                RushToken(shown, size: 64),
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: CuePiece(
+                    aspect: 1,
+                    child: FittedBox(child: RushToken(target, size: 40)),
+                  ),
+                ),
               ],
             ),
           ),
-        );
-    return Row(
-      children: [
-        zone(copy.splitAttentionLeft, item.leftTarget, item.left),
-        zone(copy.splitAttentionRight, item.rightTarget, item.right),
-      ],
+          Expanded(
+            flex: 7,
+            child: CuePiece(
+              aspect: .95,
+              child: FittedBox(child: RushToken(shown, size: 96)),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        spacing: 14,
+        children: [
+          zone(item.leftTarget, item.left),
+          zone(item.rightTarget, item.right),
+        ],
+      ),
     );
   }
 }

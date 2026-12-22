@@ -21,6 +21,11 @@ class PlayTime {
   final Object id;
   final Duration total, left;
   final bool running;
+
+  /// The clock of one item in a stream. Seconds would change too fast to
+  /// read, so it is a heavier line without a number, and the HUD keeps
+  /// showing how far the stream is.
+  bool get quick => total.inSeconds < 10;
 }
 
 /// The one line above a board: pause, a thin line and a short figure. With
@@ -131,7 +136,7 @@ class PlayHud extends StatelessWidget {
                 ],
               ),
             ],
-            if (figure case final text? when time == null) ...[
+            if (figure case final text? when time?.quick ?? true) ...[
               const SizedBox(width: 12),
               number(text, label: figureLabel),
             ],
@@ -144,15 +149,16 @@ class PlayHud extends StatelessWidget {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({required this.value, required this.color});
+  const _Line({required this.value, required this.color, this.height = 6});
 
   final double value;
   final Color color;
+  final double height;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: CustomPaint(
-      size: const Size(double.infinity, 6),
+      size: Size(double.infinity, height),
       painter: _LinePainter(
         value,
         color,
@@ -248,6 +254,25 @@ class _CountdownState extends State<_Countdown>
       animation: _clock,
       builder: (context, _) {
         final ms = _clock.value * widget.time.total.inMilliseconds;
+        if (widget.time.quick) {
+          // The last quarter; the line's length says the same as its colour.
+          final low = _clock.value <= .28;
+          return Row(
+            children: [
+              ExcludeSemantics(
+                child: Icon(Icons.timer_rounded, size: 20, color: tone.ink),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: _Line(
+                  value: _clock.value,
+                  color: low ? PlayTone.wrong : tone.ink,
+                  height: 12,
+                ),
+              ),
+            ],
+          );
+        }
         final low = ms <= PlayHud.lowMs;
         final seconds = (ms / 1000).ceil();
         final beat = low && !still && widget.time.running && ms > 0

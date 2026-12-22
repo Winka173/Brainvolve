@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'landmark_shapes.dart';
 import 'spatial_grid_rules.dart';
 import 'spatial_grid_session.dart';
@@ -36,14 +39,7 @@ class SpatialGridScreen extends StatelessWidget {
         return copy.spatialGridScope(tier.rounds, tier.objects, tier.size);
       },
       practice: () => SpatialGridRun(SpatialGridDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _GridBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeSpatialGrid,
         latest: store.latestSpatialGrid,
@@ -79,177 +75,180 @@ String clueText(
   };
 }
 
-class _GridBoard extends StatelessWidget {
-  const _GridBoard(this.run, this.submit);
-
-  final SpatialGridRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.spatialGridPrompt
-              : run.correct
-              ? copy.spatialGridSolved
-              : copy.spatialGridUnsolved,
-        ),
-        const SizedBox(height: 6),
-        for (final (index, clue) in puzzle.clues.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 3),
-            child: Text('${index + 1}. ${clueText(copy, puzzle, clue)}'),
-          ),
-        const SizedBox(height: 8),
-        if (!run.reviewing)
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
+PlayRound _play(
+  BuildContext context,
+  SpatialGridRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
+  final size = puzzle.size;
+  final large = MediaQuery.textScalerOf(context).scale(1);
+  // On a phone on its side the clues stand with the question.
+  final sideways = PlayFrame.sideways(context);
+  final clues = [
+    for (final (index, clue) in puzzle.clues.indexed)
+      '${index + 1}. ${clueText(copy, puzzle, clue)}',
+  ];
+  final asks = [
+    PlayAsk(
+      copy.spatialGridPrompt,
+      note: sideways ? clues.join('\n') : null,
+      brief: sideways,
+    ),
+    PlayAsk(copy.spatialGridSolved),
+    PlayAsk(copy.spatialGridUnsolved),
+  ];
+  VoidCallback? press(String action) =>
+      act == null || !run.canApply(action) ? null : () => act(action);
+  final wrong = run.reviewing && !run.correct;
+  return PlayRound(
+    ask:
+        asks[!run.reviewing
+            ? 0
+            : run.correct
+            ? 1
+            : 2],
+    asks: asks,
+    minBoard: sideways
+        ? 200
+        : 112 + PlayCells.least(size) + puzzle.clues.length * 25 * large,
+    hold: 1500,
+    action: FilledButton(
+      onPressed: press(SpatialGridRun.checkAction),
+      child: Text(copy.spatialGridCheck, textAlign: TextAlign.center),
+    ),
+    extras: Center(
+      child: TextButton(
+        onPressed: press(SpatialGridRun.clearAction),
+        child: Text(copy.spatialGridClear),
+      ),
+    ),
+    board: BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, submit) => LayoutBuilder(
+        builder: (context, box) {
+          final notes = PlayLines([
+            if (wrong)
+              copy.spatialGridAnswer(
+                [
+                  for (final (index, cell) in puzzle.solution.indexed)
+                    copy.spatialGridPosition(
+                      shapeName(copy, puzzle.shapes[index]),
+                      cell ~/ size + 1,
+                      cell % size + 1,
+                    ),
+                ].join('; '),
+              )
+            else
+              ...clues,
+          ]);
+          return Column(
             children: [
-              for (final (index, shape) in puzzle.shapes.indexed)
-                ChoiceChip(
-                  avatar: LandmarkIcon(shape, size: 18),
-                  label: Text(
-                    run.cells[index] < 0
-                        ? shapeName(copy, shape)
-                        : copy.spatialGridPlaced(shapeName(copy, shape)),
+              if (!sideways || wrong)
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 560,
+                    maxHeight: math.max(
+                      60,
+                      box.maxHeight - 86 - PlayCells.least(size),
+                    ),
                   ),
-                  selected: run.selected == index,
-                  onSelected: run.selected == index
-                      ? null
-                      : (_) {
-                          final action = SpatialGridRun.selectAction(index);
-                          if (run.canApply(action)) submit(action);
-                        },
+                  child: SingleChildScrollView(child: notes),
                 ),
-            ],
-          ),
-        const SizedBox(height: 8),
-        Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 76.0 * puzzle.size),
-            child: Column(
-              children: [
-                for (var row = 0; row < puzzle.size; row++)
-                  Row(
-                    children: [
-                      for (var column = 0; column < puzzle.size; column++)
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(3),
-                            child: _Cell(
-                              run: run,
-                              cell: row * puzzle.size + column,
-                              perform: perform,
-                              colors: colors,
-                            ),
-                          ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: PlayCells(
+                  rows: size,
+                  columns: size,
+                  most: 92,
+                  solved: run.correct,
+                  hinted: {
+                    if (wrong)
+                      for (final (object, cell) in puzzle.solution.indexed)
+                        if (run.occupant(cell) != object) cell,
+                  },
+                  verdict: !wrong
+                      ? null
+                      : (i) => switch (run.occupant(i)) {
+                          null => null,
+                          final object => puzzle.solution[object] == i,
+                        },
+                  label: (i) => copy.spatialGridCell(
+                    i ~/ size + 1,
+                    i % size + 1,
+                    switch (run.occupant(i)) {
+                      null => copy.spatialGridEmpty,
+                      final object => shapeName(copy, puzzle.shapes[object]),
+                    },
+                  ),
+                  onTap: run.reviewing
+                      ? null
+                      : (i) => submit(SpatialGridRun.cellAction(i)),
+                  cell: (i) => switch (run.occupant(i)) {
+                    null => const PlayCell(),
+                    final object => PlayCell(
+                      face: PlayTheme.of(context).face(run.round),
+                      value: object,
+                      content: (ink) => _Shape(puzzle.shapes[object], ink),
+                    ),
+                  },
+                ),
+              ),
+              if (run.exhausted && !run.reviewing)
+                BoardNote(copy.spatialGridLimit)
+              else
+                const SizedBox(height: 12),
+              // The shapes to place; the raised orange one goes next.
+              SizedBox(
+                height: 60,
+                child: PlayPad(
+                  most: 380,
+                  rows: [
+                    [
+                      for (final (index, shape) in puzzle.shapes.indexed)
+                        PadKey(
+                          child: (ink) => _Shape(shape, ink),
+                          label: run.cells[index] < 0
+                              ? shapeName(copy, shape)
+                              : copy.spatialGridPlaced(shapeName(copy, shape)),
+                          selected: run.selected == index,
+                          face: run.selected == index && !run.reviewing
+                              ? PlayTone.lit
+                              : run.cells[index] < 0
+                              ? PlayTone.plain
+                              : PlayCell.fixed,
+                          onTap: run.reviewing
+                              ? null
+                              : () =>
+                                    submit(SpatialGridRun.selectAction(index)),
                         ),
                     ],
-                  ),
-              ],
-            ),
-          ),
-        ),
-        if (run.reviewing && !run.correct) ...[
-          const SizedBox(height: 8),
-          Text(
-            copy.spatialGridAnswer(
-              [
-                for (final (index, cell) in puzzle.solution.indexed)
-                  copy.spatialGridPosition(
-                    shapeName(copy, puzzle.shapes[index]),
-                    cell ~/ puzzle.size + 1,
-                    cell % puzzle.size + 1,
-                  ),
-              ].join('; '),
-            ),
-          ),
-        ],
-        if (!run.reviewing) ...[
-          if (run.exhausted) ...[
-            const SizedBox(height: 6),
-            Text(copy.spatialGridLimit),
-          ],
-          const SizedBox(height: 6),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(SpatialGridRun.clearAction),
-              child: Text(copy.spatialGridClear),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(SpatialGridRun.checkAction),
-            child: Text(copy.spatialGridCheck),
-          ),
-        ],
-      ],
-    );
-  }
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    ),
+  );
 }
 
-class _Cell extends StatelessWidget {
-  const _Cell({
-    required this.run,
-    required this.cell,
-    required this.perform,
-    required this.colors,
-  });
+class _Shape extends StatelessWidget {
+  const _Shape(this.shape, this.ink);
 
-  final SpatialGridRun run;
-  final int cell;
-  final VoidCallback? Function(String) perform;
-  final ColorScheme colors;
+  final LandmarkShape shape;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final puzzle = run.puzzle;
-    final object = run.occupant(cell);
-    final expected = puzzle.solution.indexOf(cell);
-    final wrong = run.reviewing && object != null && expected != object;
-    final missing =
-        run.reviewing && !run.correct && expected >= 0 && object != expected;
-    final name = object == null
-        ? copy.spatialGridEmpty
-        : shapeName(copy, puzzle.shapes[object]);
-    return AspectRatio(
-      aspectRatio: 1,
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          minimumSize: const Size(44, 44),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          backgroundColor: wrong
-              ? colors.errorContainer
-              : missing
-              ? colors.tertiaryContainer
-              : null,
-        ),
-        onPressed: run.reviewing
-            ? null
-            : perform(SpatialGridRun.cellAction(cell)),
-        child: Semantics(
-          excludeSemantics: true,
-          label: copy.spatialGridCell(
-            cell ~/ puzzle.size + 1,
-            cell % puzzle.size + 1,
-            name,
-          ),
-          child: object == null
-              ? const SizedBox.expand()
-              : Center(child: LandmarkIcon(puzzle.shapes[object], size: 30)),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Center(
+    child: FractionallySizedBox(
+      widthFactor: .8,
+      heightFactor: .8,
+      child: FittedBox(child: LandmarkIcon(shape, size: 60, color: ink)),
+    ),
+  );
 }

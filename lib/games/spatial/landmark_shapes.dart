@@ -56,31 +56,37 @@ Color landmarkColor(ColorScheme colors, LandmarkShape shape) => [
 ][shape.index];
 
 class LandmarkIcon extends StatelessWidget {
-  const LandmarkIcon(this.shape, {super.key, this.size = 22});
+  const LandmarkIcon(this.shape, {super.key, this.size = 22, this.color});
   final LandmarkShape shape;
+
+  /// One ink on play pieces; the shape's own colour elsewhere.
+  final Color? color;
   final double size;
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
     child: CustomPaint(
-      painter: _LandmarkPainter(shape, Theme.of(context).colorScheme),
+      painter: _LandmarkPainter(shape, Theme.of(context).colorScheme, color),
     ),
   );
 }
 
 class _LandmarkPainter extends CustomPainter {
-  _LandmarkPainter(this.shape, this.colors);
+  _LandmarkPainter(this.shape, this.colors, this.color);
   final LandmarkShape shape;
   final ColorScheme colors;
+  final Color? color;
 
   @override
   void paint(Canvas canvas, Size size) => canvas.drawPath(
     landmarkPath(shape, size.center(Offset.zero), size.shortestSide * .42),
-    Paint()..color = landmarkColor(colors, shape),
+    Paint()..color = color ?? landmarkColor(colors, shape),
   );
 
   @override
   bool shouldRepaint(_LandmarkPainter oldDelegate) =>
-      oldDelegate.shape != shape || oldDelegate.colors != colors;
+      oldDelegate.shape != shape ||
+      oldDelegate.colors != colors ||
+      oldDelegate.color != color;
 }

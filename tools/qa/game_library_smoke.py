@@ -100,8 +100,8 @@ def android(serial, evidence):
         x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
         adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
 
-    adb("shell", "am", "force-stop", "com.example.cognivia")
-    adb("shell", "am", "start", "-W", "-n", "com.example.cognivia/.MainActivity")
+    adb("shell", "am", "force-stop", "com.apps.winka.brainvolve")
+    adb("shell", "am", "start", "-W", "-n", "com.apps.winka.brainvolve/.MainActivity")
     tap(nodes()["Games"])
     (evidence / "android-game-library.png").write_bytes(adb("exec-out", "screencap", "-p"))
     seen = set()

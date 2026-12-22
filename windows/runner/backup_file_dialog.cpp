@@ -75,15 +75,15 @@ void RegisterBackupFileDialog(flutter::BinaryMessenger* messenger, HWND owner) {
     if (save) {
       const auto* name = call.arguments()
           ? std::get_if<std::string>(call.arguments()) : nullptr;
-      if (!name || *name == "cognivia-progress.json") {
-        filename = L"cognivia-progress.json";
-      } else if (*name == "cognivia-history.json") {
-        filename = L"cognivia-history.json";
-      } else if (*name == "cognivia-history.csv") {
-        filename = L"cognivia-history.csv";
+      if (!name || *name == "brainvolve-progress.json") {
+        filename = L"brainvolve-progress.json";
+      } else if (*name == "brainvolve-history.json") {
+        filename = L"brainvolve-history.json";
+      } else if (*name == "brainvolve-history.csv") {
+        filename = L"brainvolve-history.csv";
         csv = true;
       } else if (std::regex_match(*name, std::regex(
-                     R"(cognivia-history-part-[1-9][0-9]{0,8}\.(csv|json))"))) {
+                     R"(brainvolve-history-part-[1-9][0-9]{0,8}\.(csv|json))"))) {
         history_filename.assign(name->begin(), name->end());
         filename = history_filename.c_str();
         csv = name->compare(name->size() - 4, 4, ".csv") == 0;

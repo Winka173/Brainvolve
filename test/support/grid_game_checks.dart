@@ -1,6 +1,7 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -124,7 +125,12 @@ Future<void> checkGridPractice(
       final cell = code - 48;
       await tap(find.bySemanticsLabel(label(copy, cell, practice.cells[cell])));
     } else {
-      await tap(find.widgetWithText(OutlinedButton, valueKey!(code - 112)));
+      await tap(
+        find.descendant(
+          of: find.byType(PlayPad),
+          matching: find.text(valueKey!(code - 112)),
+        ),
+      );
     }
     practice.apply(action);
   }

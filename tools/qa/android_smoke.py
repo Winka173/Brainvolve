@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from xml.etree import ElementTree
 
-PACKAGE = "com.example.cognivia"
+PACKAGE = "com.apps.winka.brainvolve"
 COMPONENT = f"{PACKAGE}/.MainActivity"
 DUMP_PATH = "/data/local/tmp/cognivia-audit.xml"
 

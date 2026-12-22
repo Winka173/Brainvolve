@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../core/cloud/cloud_account.dart';
+import '../../core/cloud/cloud_config.dart';
 import '../../core/storage/backup_files.dart';
 import '../../core/storage/progress_backup.dart';
 import '../../games/framework/game_definition.dart';
@@ -103,6 +105,9 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
     await _perform(() async {
       try {
         await widget.store.resetLocalProgress();
+        if (brainvolveCloudConfigured) {
+          await CloudAccount.instance?.adoptRevision(0);
+        }
       } on Object {
         _show(_Message.resetFailed);
         return;

@@ -17,10 +17,18 @@ import 'play_tone.dart';
 /// it and [line] a second one, for something that changes while playing.
 @immutable
 class PlayAsk {
-  const PlayAsk(this.title, {this.note, this.line});
+  const PlayAsk(this.title, {this.note, this.line, this.brief = false});
 
   final String title;
   final String? note, line;
+
+  /// Stays small at large text sizes, for boards on a clock that must not be
+  /// pushed off the screen by their question.
+  final bool brief;
+
+  /// Text is so large that a timed board has to use [brief].
+  static bool tight(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) > 1.3;
 }
 
 /// How a graded board is left. With [auto] a right answer moves on by itself
@@ -596,13 +604,42 @@ class _AskText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final roomy = MediaQuery.sizeOf(context).shortestSide >= 600;
-    final size =
-        (ask.title.length > 60
+    var size =
+        (ask.brief || ask.title.length > 60
             ? 21.0
             : ask.title.length > 27
             ? 25.0
             : 30.0) +
         (roomy ? 4 : 0);
+    // A long word gets smaller rather than broken.
+    final width = MediaQuery.sizeOf(context).width;
+    final room =
+        (PlayFrame.sideways(context)
+            ? width * 5 / 11
+            : math.min(width, 620.0)) -
+        36;
+    final scaled = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: ask.brief ? 1.25 : 1.5);
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: scaled,
+    );
+    var widest = 0.0;
+    for (final word in ask.title.split(' ')) {
+      if (word.length < 9) continue;
+      painter
+        ..text = TextSpan(
+          text: word,
+          style: DefaultTextStyle.of(
+            context,
+          ).style.merge(playText(context, size, display: true)),
+        )
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    if (widest > room) size *= room / widest;
     final small = playText(
       context,
       roomy ? 18 : 16,
@@ -616,7 +653,7 @@ class _AskText extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         MediaQuery.withClampedTextScaling(
-          maxScaleFactor: 1.5,
+          maxScaleFactor: ask.brief ? 1.25 : 1.5,
           child: Semantics(
             header: true,
             liveRegion: true,

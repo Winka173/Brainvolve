@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'task_switching_rules.dart';
 import 'task_switching_session.dart';
 
@@ -38,7 +39,7 @@ class TaskSwitchingScreen extends StatelessWidget {
         return copy.taskSwitchingScope(tier.rounds, tier.switches);
       },
       practice: () => SwitchingRun(const SwitchingDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeTaskSwitching,
         latest: store.latestTaskSwitching,
@@ -55,99 +56,64 @@ class TaskSwitchingScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SwitchingRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
   final puzzle = run.puzzle;
   final parity = puzzle.rule == SwitchingRule.parity;
   final title = parity ? copy.taskSwitchingParity : copy.taskSwitchingMagnitude;
   final labels = parity
       ? [copy.taskSwitchingEven, copy.taskSwitchingOdd]
       : [copy.taskSwitchingLower, copy.taskSwitchingHigher];
-  final Color panel = parity
-      ? colors.primaryContainer
-      : colors.tertiaryContainer;
-  final Color ink = parity
-      ? colors.onPrimaryContainer
-      : colors.onTertiaryContainer;
-  return [
-    Semantics(
-      liveRegion: true,
-      label: copy.taskSwitchingCue(title, puzzle.number),
-      excludeSemantics: true,
-      child: Container(
-        decoration: BoxDecoration(
-          color: panel,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 22),
-        child: Column(
-          children: [
-            Icon(parity ? Icons.drag_handle : Icons.compare_arrows, color: ink),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(color: ink),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              MaterialLocalizations.of(context).formatDecimal(puzzle.number),
-              style: theme.textTheme.displayMedium?.copyWith(
-                color: ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-    const SizedBox(height: 16),
-    LayoutBuilder(
-      builder: (context, constraints) => Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final (index, label) in labels.indexed)
-            SizedBox(
-              width: constraints.maxWidth >= 320
-                  ? (constraints.maxWidth - 8) / 2
-                  : constraints.maxWidth,
-              child: OutlinedButton(
-                onPressed: act == null ? null : () => act(index.toString()),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 48),
-                  disabledBackgroundColor:
-                      run.reviewing && index == puzzle.answerIndex
-                      ? panel
-                      : null,
-                  disabledForegroundColor:
-                      run.reviewing && index == puzzle.answerIndex ? ink : null,
-                ),
-                child: Text(label, textAlign: TextAlign.center),
-              ),
-            ),
-        ],
-      ),
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 16),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          run.correct
-              ? copy.taskSwitchingRight(labels[puzzle.answerIndex])
-              : copy.taskSwitchingWrong(
-                  labels[run.selected!],
-                  labels[puzzle.answerIndex],
-                ),
-        ),
-      ),
+  return PlayRound(
+    ask: PlayAsk(title),
+    asks: [
+      PlayAsk(copy.taskSwitchingParity),
+      PlayAsk(copy.taskSwitchingMagnitude),
     ],
-  ];
+    minBoard: 250,
+    hold: 480,
+    said: !run.reviewing
+        ? null
+        : run.correct
+        ? copy.taskSwitchingRight(labels[puzzle.answerIndex])
+        : copy.taskSwitchingWrong(
+            labels[run.selected!],
+            labels[puzzle.answerIndex],
+          ),
+    board: PlayStream(
+      item: run.round,
+      // The rule is also told by the outline: a circle for even or odd, a
+      // square for the comparison.
+      cue: CuePiece(
+        aspect: 1,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: CueRing(
+            round: parity,
+            child: PieceText(
+              MaterialLocalizations.of(context).formatDecimal(puzzle.number),
+              color: PlayTone.onFace,
+              size: 96,
+            ),
+          ),
+        ),
+      ),
+      cueLabel: copy.taskSwitchingCue(title, puzzle.number),
+      count: 2,
+      // One face for both rules: the word and the outline tell them apart.
+      face: PlayTheme.of(context).faces.first,
+      option: (i) =>
+          (look, ink) => PieceText(labels[i], color: ink),
+      optionLabel: (i) => labels[i],
+      look: (i) =>
+          gradedLook(i, answer: puzzle.answerIndex, chosen: run.selected),
+      settles: run.selected,
+      busy: act == null,
+      onAnswer: run.reviewing ? null : (i) => act?.call('$i'),
+    ),
+  );
 }

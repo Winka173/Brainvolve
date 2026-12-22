@@ -125,7 +125,7 @@ def run(build, evidence):
 
 
 def android(serial, evidence, require_active_time=False):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-activity-qa.xml"
 
     def adb(*args):

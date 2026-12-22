@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import '../storage/game_history.dart';
 import '../storage/progress_backup.dart';
 import 'cloud_config.dart';
+import 'cloud_session_storage.dart';
 import 'cloud_sync.dart';
 
 /// The optional cloud account. Brainvolve is offline-first: everything works
@@ -23,7 +26,24 @@ typedef CloudMarks = ({
   Future<void> Function(String key, String value) save,
 });
 
-enum CloudStatus { signedOut, signingIn, signedIn }
+enum CloudStatus { signedOut, signedIn }
+
+/// Why the last visit to the provider's sign-in page did not work.
+enum CloudSignInProblem {
+  /// Cancelled, refused or offline.
+  failed,
+
+  /// A deletion was to be confirmed, but another account came back.
+  wrongAccount,
+}
+
+enum CloudDeletion {
+  done,
+
+  /// The provider sign-in is too old for the server; confirm again.
+  confirmAgain,
+  failed,
+}
 
 class CloudAccount extends ChangeNotifier {
   CloudAccount._(this._client);
@@ -41,23 +61,24 @@ class CloudAccount extends ChangeNotifier {
     CloudMarks? marks,
   }) async {
     if (_instance != null) return _instance;
-    if (!brainvolveCloudConfigured) return null;
+    if (!brainvolveCloudConfigured || offeredProviders.isEmpty) return null;
+    const storage = CloudSessionStorage();
     await Supabase.initialize(
       url: brainvolveSupabaseUrl,
       publishableKey: brainvolveSupabaseKey,
-      // Sign-in is a typed code; no link ever carries a session into the app.
-      authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
+      // The browser returns with a one-time code that is worthless without
+      // the verifier kept on this device (PKCE).
+      authOptions: const FlutterAuthClientOptions(
+        localStorage: storage,
+        pkceAsyncStorage: storage,
+        detectSessionInUriPredicate: isAuthCallback,
+      ),
     );
     final account = _instance = CloudAccount._(Supabase.instance.client)
       .._backupStore = backup
       .._historyStore = history
       .._marks = marks;
-    // The stream also reports failed token refreshes (offline); the session
-    // itself stays, so there is nothing to do.
-    account._client.auth.onAuthStateChange.listen(
-      (_) => account._refresh(),
-      onError: (_) {},
-    );
+    account._listen();
     // Best-effort backup whenever the app leaves the screen.
     account._lifecycle = AppLifecycleListener(
       onHide: () => unawaited(account.autoBackup()),
@@ -73,16 +94,16 @@ class CloudAccount extends ChangeNotifier {
     ProgressBackupStore? backup,
     GameHistoryStore? history,
     CloudMarks? marks,
+    Future<bool> Function(Uri page)? launch,
   }) {
     final account = CloudAccount._(client)
       .._backupStore = backup
       .._historyStore = history
-      .._marks = marks;
-    client.auth.onAuthStateChange.listen(
-      (_) => account._refresh(),
-      onError: (_) {},
-    );
-    return account.._refresh();
+      .._marks = marks
+      .._launch = launch ?? _openBrowser;
+    return account
+      .._listen()
+      .._refresh();
   }
 
   /// Test seam: a signed-in account whose RPCs go to [rpc] instead of the
@@ -252,6 +273,7 @@ class CloudAccount extends ChangeNotifier {
     _needsRestore = false;
     _lastAutoBackup = null;
     lastPushedHash = null;
+    _identityConfirmed = false;
   }
 
   Future<void> _revisionLoaded = Future.value();
@@ -279,40 +301,163 @@ class CloudAccount extends ChangeNotifier {
     }
   }
 
-  /// Sends a one-time sign-in code to the address. Returns true when the
-  /// code is on its way.
-  Future<bool> sendEmailCode(String email) async {
-    try {
-      await _client.auth.signInWithOtp(email: email.trim());
-      _status = CloudStatus.signingIn;
-      notifyListeners();
-      return true;
-    } on Object catch (error) {
+  /// The page the browser returns to. Registered in AndroidManifest.xml and
+  /// Info.plist, and the only redirect the server allows.
+  static const redirect = 'brainvolve://auth/callback';
+
+  /// Whether [uri] is the answer of a sign-in this app started: one code, or
+  /// an error. A link that carries a session itself is never accepted.
+  static bool isAuthCallback(Uri uri) {
+    final query = uri.queryParametersAll;
+    return uri.scheme == 'brainvolve' &&
+        uri.host == 'auth' &&
+        uri.path == '/callback' &&
+        uri.userInfo.isEmpty &&
+        !uri.hasPort &&
+        !query.containsKey('access_token') &&
+        (query['error']?.length == 1 ||
+            (query['code']?.length == 1 && !uri.hasFragment));
+  }
+
+  /// Google everywhere, and on Apple devices Sign in with Apple beside it
+  /// (App Store guideline 4.8). Empty where the app has no account feature.
+  static List<OAuthProvider> get offeredProviders =>
+      switch (defaultTargetPlatform) {
+        _ when kIsWeb => const [],
+        TargetPlatform.iOS => const [OAuthProvider.apple, OAuthProvider.google],
+        TargetPlatform.android => const [OAuthProvider.google],
+        _ => const [],
+      };
+
+  /// The provider that can confirm this account. An address used with both
+  /// is one account with two providers.
+  OAuthProvider get confirmProvider {
+    final data = _client.auth.currentUser?.appMetadata ?? const {};
+    final names = {data['provider'], ...?(data['providers'] as List?)};
+    final linked = [
+      for (final provider in const [OAuthProvider.google, OAuthProvider.apple])
+        if (names.contains(provider.name)) provider,
+    ];
+    return linked.where(offeredProviders.contains).firstOrNull ??
+        linked.firstOrNull ??
+        OAuthProvider.google;
+  }
+
+  Future<bool> Function(Uri page) _launch = _openBrowser;
+
+  /// Google refuses embedded pages on Android, and App Review wants the page
+  /// to stay inside the app on iOS.
+  static Future<bool> _openBrowser(Uri page) => launcher.launchUrl(
+    page,
+    mode: defaultTargetPlatform == TargetPlatform.iOS
+        ? launcher.LaunchMode.inAppBrowserView
+        : launcher.LaunchMode.externalApplication,
+  );
+
+  var _awaitingProvider = false;
+  String? _confirming;
+  var _identityConfirmed = false;
+  CloudSignInProblem? _problem;
+
+  CloudSignInProblem? get signInProblem => _problem;
+
+  /// The owner of this account has just signed in again; deletion may go on.
+  bool get identityConfirmed => _identityConfirmed;
+
+  void _listen() => _client.auth.onAuthStateChange.listen(
+    (state) {
+      if (state.event == AuthChangeEvent.signedIn &&
+          !_providerAnswered(state.session?.user.id)) {
+        return;
+      }
+      _refresh();
+    },
+    // The stream also reports failed token refreshes (offline); the session
+    // itself stays, so there is nothing to do.
+    onError: (Object error) {
+      if (!_awaitingProvider) return;
       _lastError = error;
-      return false;
+      _endVisit();
+      _problem = CloudSignInProblem.failed;
+      notifyListeners();
+    },
+  );
+
+  void _endVisit() {
+    _awaitingProvider = false;
+    _confirming = null;
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      launcher.closeInAppWebView().ignore();
     }
   }
 
-  /// Whether [error] means "wait and try again": the server's own limits, not
-  /// a wrong address or code.
-  static bool isRateLimit(Object? error) =>
-      error is AuthException &&
-      (error.statusCode == '429' || (error.code?.startsWith('over_') ?? false));
+  /// False when the wrong account came back while confirming a deletion.
+  bool _providerAnswered(String? userId) {
+    final expected = _confirming;
+    if (_awaitingProvider) _endVisit();
+    if (expected == null) return true;
+    if (expected == userId) {
+      _identityConfirmed = true;
+      return true;
+    }
+    // Its progress is not this device's: sign out before anything is sent.
+    _problem = CloudSignInProblem.wrongAccount;
+    unawaited(signOut());
+    return false;
+  }
 
-  /// Verifies the code from the email. Returns true when signed in.
-  Future<bool> verifyEmailCode(String email, String code) async {
+  /// Opens the provider's sign-in page. True when it is open; the result
+  /// arrives later through this notifier.
+  Future<bool> signInWith(OAuthProvider provider) async {
+    _problem = null;
+    _confirming = null;
+    return _visit(provider);
+  }
+
+  /// Opens the provider's page for the signed-in account, so that nobody else
+  /// holding the unlocked phone can delete it.
+  Future<bool> confirmIdentity() async {
+    final userId = _userId;
+    if (!signedIn || userId == null) return false;
+    _problem = null;
+    _identityConfirmed = false;
     try {
-      await _client.auth.verifyOTP(
-        type: OtpType.email,
-        email: email.trim(),
-        token: code.trim(),
-      );
-      _refresh();
-      return signedIn;
+      await _client.auth.getUser().timeout(_callTimeout);
+    } on AuthException catch (error) {
+      if (error.code case 'user_not_found' || 'session_not_found') {
+        // Deleted or signed out from another device. Signing in here could
+        // start a new account, so leave it to the user.
+        await signOut();
+        return true;
+      }
+      _lastError = error;
+      return false;
     } on Object catch (error) {
       _lastError = error;
       return false;
     }
+    _confirming = userId;
+    return _visit(confirmProvider);
+  }
+
+  Future<bool> _visit(OAuthProvider provider) async {
+    try {
+      final page = await _client.auth.getOAuthSignInUrl(
+        provider: provider,
+        redirectTo: redirect,
+        // Google otherwise silently takes the browser's last account.
+        queryParams: provider == OAuthProvider.google
+            ? const {'prompt': 'select_account'}
+            : null,
+      );
+      _awaitingProvider = true;
+      if (await _launch(Uri.parse(page.url))) return true;
+    } on Object catch (error) {
+      _lastError = error;
+    }
+    _awaitingProvider = false;
+    _confirming = null;
+    return false;
   }
 
   Future<void> signOut() async {
@@ -424,21 +569,28 @@ class CloudAccount extends ChangeNotifier {
   }
 
   /// Store-required self-service deletion: removes every cloud row and the
-  /// account itself through the edge function.
-  Future<bool> deleteAccount() async {
-    if (!signedIn) return false;
+  /// account itself through the edge function, which accepts only a session
+  /// from a provider sign-in of the last ten minutes ([confirmIdentity]).
+  Future<CloudDeletion> deleteAccount() async {
+    if (!signedIn) return CloudDeletion.failed;
     try {
       // No explicit token: the client sends the session's and refreshes an
       // expired one first.
       final response = await _client.functions
           .invoke('delete-brainvolve-account')
           .timeout(_callTimeout);
-      if (response.status != 200) return false;
+      if (response.status != 200) return CloudDeletion.failed;
       await signOut();
-      return true;
+      return CloudDeletion.done;
+    } on FunctionException catch (error) {
+      _lastError = error;
+      if (error.status != 403) return CloudDeletion.failed;
+      _identityConfirmed = false;
+      notifyListeners();
+      return CloudDeletion.confirmAgain;
     } on Object catch (error) {
       _lastError = error;
-      return false;
+      return CloudDeletion.failed;
     }
   }
 }

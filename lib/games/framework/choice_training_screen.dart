@@ -58,6 +58,13 @@ class PlayRound {
     this.action,
     this.extras,
     this.time,
+    this.figure,
+    this.figureLabel,
+    this.score,
+    this.lives,
+    this.progress,
+    this.auto = true,
+    this.hold = 900,
   });
 
   /// The question, or after a wrong answer the reason.
@@ -74,6 +81,21 @@ class PlayRound {
   /// For boards that need a button besides their pieces.
   final Widget? action, extras;
   final PlayTime? time;
+
+  /// What the HUD counts when it is not the rounds: the item in a stream,
+  /// the cells of a grid. [figureLabel] is for screen readers.
+  final String? figure, figureLabel;
+  final int? score;
+  final (int, int)? lives;
+
+  /// How full the HUD's line is, 0..1, instead of the finished rounds.
+  final double? progress;
+
+  /// False where a right answer still leaves something to read.
+  final bool auto;
+
+  /// How long a right answer stays, in milliseconds.
+  final double hold;
 }
 
 class ChoiceTrainingScreen<
@@ -105,6 +127,7 @@ class ChoiceTrainingScreen<
     this.levelDifficulty,
     this.progress,
     this.par,
+    this.itemMarks,
   }) : assert(buildBoard != null || playRound != null);
 
   final int initialSeed;
@@ -148,6 +171,10 @@ class ChoiceTrainingScreen<
 
   /// The fewest moves for the current board, shown as "Par N".
   final int? Function(R run)? par;
+
+  /// Right and wrong per item for games whose round holds many of them; the
+  /// result shows these instead of the rounds.
+  final List<bool> Function(R run)? itemMarks;
 
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
@@ -935,6 +962,7 @@ class _ChoiceTrainingScreenState<
     final hint = _kidsHint
         ? copy.kidsTryAgain
         : [
+            if (_levelMode && !_practice) copy.puzzleLevel(_level),
             ?widget.ruleLine?.call(copy),
             if (widget.par?.call(run) case final par?) copy.parOnly(par),
           ].join(' · ');
@@ -946,24 +974,41 @@ class _ChoiceTrainingScreenState<
       hud: PlayHud(
         onPause: locked || run.complete ? null : _pause,
         progress:
+            play.progress ??
             widget.progress?.call(run) ??
             (run.round + (run.reviewing ? 1 : 0)) / run.roundCount,
-        figure: _practice
-            ? copy.practice
-            : widget.showRoundProgress
-            ? '${run.round + 1}/${run.roundCount}'
-            : null,
-        figureLabel: _practice
+        figure:
+            play.figure ??
+            (_practice
+                ? copy.practice
+                : widget.showRoundProgress
+                ? '${run.round + 1}/${run.roundCount}'
+                : null),
+        figureLabel: play.figure != null
+            ? play.figureLabel
+            : _practice
             ? null
             : copy.sequenceRound(run.round + 1, run.roundCount),
         time: play.time,
+        score: play.score,
+        lives: play.lives,
       ),
       ask: ask,
-      asks: play.asks,
+      asks: [
+        ...play.asks,
+        // The rule line goes once the board is judged; its room stays.
+        if (hint.isNotEmpty && play.asks.isNotEmpty)
+          PlayAsk(
+            play.asks.first.title,
+            note: play.asks.first.note,
+            line: hint,
+          ),
+      ],
       board: play.board,
       minBoard: play.minBoard,
       verdict: run.reviewing ? run.correct : null,
       said: play.said,
+      hold: play.hold,
       marks: rounds ? _marks(run) : const [],
       total: rounds ? run.roundCount : 0,
       action: play.action,
@@ -974,7 +1019,7 @@ class _ChoiceTrainingScreenState<
             : run.complete
             ? copy.viewResults
             : widget.advanceLabel?.call(copy, run) ?? copy.sequenceNextRound,
-        auto: !_practice,
+        auto: !_practice && play.auto,
         go: locked && !run.complete ? null : go,
       ),
       notice: exhausted
@@ -1006,17 +1051,17 @@ class _ChoiceTrainingScreenState<
 
   Widget _playResult(BuildContext context, AppLocalizations copy) {
     final run = _run!;
-    final marks = _marks(run);
-    final known = marks.length == run.roundCount;
+    final items = widget.itemMarks?.call(run);
+    final marks = items ?? _marks(run);
+    final count = items?.length ?? run.roundCount;
+    final known = marks.length == count;
     final right = marks.where((mark) => mark).length;
     return PlayResult(
       title: widget.resultTitle,
-      figure: known
-          ? '$right/${run.roundCount}'
-          : copy.scoreCount(run.points, 100),
+      figure: known ? '$right/$count' : copy.scoreCount(run.points, 100),
       figureLabel: known ? '' : null,
       marks: known ? marks : const [],
-      total: known ? run.roundCount : 0,
+      total: known ? count : 0,
       lines: [
         widget.resultSummary(copy, run),
         ?widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs),

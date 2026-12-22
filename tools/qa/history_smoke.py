@@ -63,7 +63,7 @@ def partitioned_history(page, fixture, evidence):
                            "sha256": hashlib.sha256(payload.encode()).hexdigest()}, separators=(",", ":")).encode()
         with page.expect_file_chooser() as opened:
             press(page, "Open backup file")
-        opened.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": data})
+        opened.value.set_files({"name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": data})
         merge = button(page, "Merge with local progress")
         expect(merge).to_be_enabled(timeout=45000)
         press(page, "Merge with local progress")
@@ -91,7 +91,7 @@ def partitioned_history(page, fixture, evidence):
         for extension in ("csv", "json"):
             with page.expect_download(timeout=20000) as saved:
                 press(page, f"Save {extension.upper()}")
-            assert saved.value.suggested_filename == f"cognivia-history-part-{number}.{extension}"
+            assert saved.value.suggested_filename == f"brainvolve-history-part-{number}.{extension}"
             files[extension] = saved.value.path().read_bytes()
             assert len(files[extension]) <= 4 * 1024 * 1024
         rows = verify_files(files["csv"], files["json"], None, multipart=True)
@@ -234,7 +234,7 @@ def chrome(build, evidence, observe_trends=False, partition_fixture=None):
                     with page.expect_download(timeout=15000) as started:
                         press(page, f"Save {extension.upper()}")
                     download = started.value
-                    assert download.suggested_filename == f"cognivia-history.{extension}"
+                    assert download.suggested_filename == f"brainvolve-history.{extension}"
                     downloads[extension] = download.path().read_bytes()
                 record, = verify_files(downloads["csv"], downloads["json"], "MEM01")
                 assert (record["game_id"], record["score"], record["maximum"], record["timing"]) == ("MEM01", 500, 500, "selfPaced")
@@ -248,7 +248,7 @@ def chrome(build, evidence, observe_trends=False, partition_fixture=None):
 
 
 def android(serial, evidence, required_games, export, expected_active_ms=None, observe_trends=False):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-history-qa.xml"
 
     def adb(*args):
@@ -293,7 +293,7 @@ def android(serial, evidence, required_games, export, expected_active_ms=None, o
             else:
                 raise AssertionError("History export never confirmed the selected system file.")
             created = set(adb("shell", "ls", directory).decode().splitlines()) - previous
-            filename, = [name for name in created if re.fullmatch(rf"cognivia-history(?: \(\d+\))?\.{extension}", name)]
+            filename, = [name for name in created if re.fullmatch(rf"brainvolve-history(?: \(\d+\))?\.{extension}", name)]
             files[extension] = adb("shell", "cat", f"'{directory}/{filename}'")
         sessions = verify_files(files["csv"], files["json"], None)
         assert any(row["game_id"] == "MEM01" and row["maximum"] == 500 for row in sessions), sessions

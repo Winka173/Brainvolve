@@ -20,7 +20,8 @@ Luyện trí nhớ, logic, khả năng tập trung và nhiều kỹ năng khác 
 **Miễn phí thật sự**
 - 25 trò thuộc cả mười kỹ năng, không giới hạn số lượt mỗi ngày
 - Không quảng cáo, không cần tài khoản, không cần mạng
-- Tiến độ lưu trên điện thoại của bạn, có sao lưu do bạn quản lý
+- Tiến độ lưu trên điện thoại của bạn
+- Chỉ đăng nhập khi bạn muốn sao lưu lên cloud, chơi tiếp trên máy khác và so điểm với người chơi khác
 
 **Vài phút mỗi ngày**
 - Luyện tập hằng ngày chọn sẵn ba trò cho bạn mỗi ngày
@@ -43,4 +44,4 @@ Trí nhớ, Logic, Tập trung, Toán, Không gian, Tốc độ, Ngôn ngữ, Gi
 3. "Miễn phí thật: không quảng cáo, offline": thẻ Hôm nay và chuỗi ngày
 4. "Mười kỹ năng, một hồ sơ": biểu đồ kỹ năng và thành tựu
 5. "Luyện tập hằng ngày cho riêng bạn": danh sách Luyện tập hằng ngày
-6. "Tiến độ của bạn, trên máy bạn": kết quả với kỷ lục cá nhân
+6. "Tiến độ của bạn, kỷ lục của bạn": kết quả với kỷ lục cá nhân

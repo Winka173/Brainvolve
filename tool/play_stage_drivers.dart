@@ -1,0 +1,418 @@
+import 'package:cognivia/games/framework/buffered_round_input.dart';
+import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/logic/grid_puzzle.dart';
+import 'package:cognivia/games/logic/knights_tour_rules.dart';
+import 'package:cognivia/games/math/math_matrix_rules.dart';
+import 'package:cognivia/games/math/prime_hunter_rules.dart';
+import 'package:cognivia/games/patterns/mosaic_match_rules.dart';
+import 'package:cognivia/games/problem_solving/lights_out_rules.dart';
+import 'package:cognivia/games/problem_solving/limited_moves_rules.dart';
+import 'package:cognivia/games/spatial/spatial_grid_rules.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../test/support/grid_game_checks.dart' show solveActions;
+
+/// Plays one game far enough to see every state of its board.
+class StageDriver {
+  StageDriver(
+    this.tester,
+    this.copy, {
+    required this.id,
+    required this.shot,
+    required this.languageCode,
+    this.tier = 0,
+    this.timed = true,
+  });
+
+  final WidgetTester tester;
+  final AppLocalizations copy;
+  final String id, languageCode;
+  final int tier;
+  final bool timed;
+  final Future<void> Function(String name) shot;
+
+  Future<void> run(int ms) async {
+    for (var t = 0; t < ms; t += 40) {
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+  }
+
+  Future<bool> tap(Finder all, [int after = 300, int at = 0]) async {
+    bool gone() => all.evaluate().length <= at;
+    if (gone()) return false;
+    final target = all.at(at);
+    await tester.ensureVisible(target);
+    await tester.pump();
+    if (gone()) return false;
+    await tester.tap(target, warnIfMissed: false);
+    await run(after);
+    return true;
+  }
+
+  PlayFrame? get frame => find
+      .byType(PlayFrame)
+      .evaluate()
+      .map((e) => e.widget as PlayFrame)
+      .lastOrNull;
+
+  Future<void> next() async {
+    for (final text in {
+      copy.next,
+      copy.sequenceNextRound,
+      copy.timedChoiceNext,
+      copy.mathSprintNextBlock,
+      copy.viewResults,
+    }) {
+      if (await tap(find.text(text), 700)) return;
+    }
+    await run(1900);
+  }
+
+  Future<void> start() async {
+    await run(1000);
+    await shot('intro');
+    if (tier > 0) {
+      await tap(
+        find.widgetWithText(
+          ChoiceChip,
+          [copy.starter, copy.standard, copy.advanced][tier],
+        ),
+      );
+    }
+    if (timed) {
+      await tap(find.widgetWithText(ChoiceChip, copy.historyTimed));
+    }
+    await tap(find.text(copy.start), 700);
+  }
+
+  Future<void> play() async {
+    await start();
+    await switch (id) {
+      'LOG21' ||
+      'LOG22' ||
+      'LOG23' ||
+      'LOG24' ||
+      'LOG25' ||
+      'LOG26' ||
+      'LOG27' ||
+      'LOG28' => _grid(),
+      'LOG17' => _knight(),
+      'SPA13' => _spatial(),
+      'MAT16' => _primes(),
+      'MAT17' => _matrix(),
+      'MAT21' => _merge(),
+      'PRB15' || 'PRB16' => _lights(),
+      'PAT07' => _mosaic(),
+      _ => _stream(),
+    };
+  }
+
+  /// Taps answers until a right and a wrong one were seen, then to the end.
+  Future<void> _stream() async {
+    await shot('ready');
+    await tap(find.text(copy.timedChoiceStart), 120);
+    await tap(find.text(copy.attentionSwitchShow), 120);
+    await shot('play');
+    if (frame?.hud.time case final time?) {
+      await run((time.total.inMilliseconds * .76 - 240).round());
+      await shot('low');
+    }
+    final seen = <bool>{};
+    for (var i = 0; i < 80; i++) {
+      final options = find.descendant(
+        of: find.byType(PlayStream),
+        matching: find.byType(PlayPiece),
+      );
+      if (options.evaluate().isEmpty) break;
+      final before = frame?.verdict;
+      await tap(options, 200, i % 2);
+      final track = find.byType(StreamTrack).evaluate().firstOrNull?.widget;
+      final right = track is StreamTrack
+          ? track.marks.lastOrNull
+          : frame?.verdict;
+      if (right != null && seen.add(right)) {
+        if (track == null) await run(300);
+        await shot(right ? 'right' : 'wrong');
+      }
+      if (before == null && frame?.verdict != null && track == null) {
+        if (find.byType(StreamReview).evaluate().isNotEmpty) break;
+        await next();
+        await tap(find.text(copy.attentionSwitchShow), 120);
+      }
+    }
+    await run(400);
+    await shot('review');
+    for (
+      var i = 0;
+      i < 200 && find.byType(PlayResult).evaluate().isEmpty;
+      i++
+    ) {
+      if (await tap(find.text(copy.timedChoiceStart), 80)) continue;
+      final options = find.descendant(
+        of: find.byType(PlayStream),
+        matching: find.byType(PlayPiece),
+      );
+      if (frame?.verdict != null || options.evaluate().isEmpty) {
+        await next();
+      } else {
+        await tap(options, 40, i % 2);
+      }
+    }
+    await run(2500);
+    await shot('result');
+  }
+
+  /// The run behind a board that buffers its input.
+  T state<T>() =>
+      tester
+              .widget<BufferedRoundInput>(find.byType(BufferedRoundInput).first)
+              .run
+          as T;
+
+  Finder get cells => find.descendant(
+    of: find.byType(PlayCells),
+    matching: find.byType(GestureDetector),
+  );
+
+  Future<void> _grid() async {
+    await shot('play');
+    Future<void> apply(List<String> actions) async {
+      for (final action in actions) {
+        final code = action.codeUnitAt(0);
+        if (code < 112) {
+          await tap(cells, 60, code - 48);
+        } else {
+          await tap(
+            find.descendant(
+              of: find.byType(PlayPad),
+              matching: find.byType(PlayPiece),
+            ),
+            60,
+            code - 112 == 0 ? 0 : code - 113,
+          );
+        }
+      }
+    }
+
+    var actions = solveActions(state<GridPuzzleRun>());
+    final half = actions.length ~/ 2;
+    await apply(actions.take(half).toList());
+    await run(700);
+    await shot('mid');
+    await tap(find.text(copy.gridHint), 300);
+    await shot('hint');
+    await apply(actions.skip(half).toList());
+    await tap(find.text(copy.gridCheck), id == 'LOG21' ? 1500 : 900);
+    await shot('right');
+    await run(1400);
+    await next();
+    await run(500);
+    actions = solveActions(state<GridPuzzleRun>());
+    await apply(actions.take(actions.length * 2 ~/ 3).toList());
+    await tap(find.text(copy.gridCheck), 1000);
+    await shot('wrong');
+    await next();
+    await run(1500);
+    await shot('result');
+  }
+
+  Finder get pad => find.descendant(
+    of: find.byType(PlayPad),
+    matching: find.byType(PlayPiece),
+  );
+
+  Future<void> _end() async {
+    await run(2500);
+    await shot('result');
+  }
+
+  Future<void> _knight() async {
+    await shot('play');
+    final path = state<KnightsTourRun>().puzzle.witness;
+    for (final (i, cell) in path.skip(1).indexed) {
+      await tap(cells, 60, _cellAt(cell, state<KnightsTourRun>().puzzle));
+      if (i == 5) {
+        await run(400);
+        await shot('mid');
+      }
+    }
+    await run(700);
+    await shot('right');
+  }
+
+  /// Bare cells have no detector.
+  int _cellAt(int cell, KnightsTourPuzzle puzzle) => [
+    for (var i = 0; i < cell; i++)
+      if (puzzle.open.contains(i)) i,
+  ].length;
+
+  Future<void> _spatial() async {
+    await shot('play');
+    Future<void> solve(List<int> places) async {
+      for (final (object, cell) in places.indexed) {
+        await tap(pad, 80, object);
+        await tap(cells, 80, cell);
+      }
+    }
+
+    await solve(state<SpatialGridRun>().puzzle.solution);
+    await shot('mid');
+    await tap(find.text(copy.spatialGridCheck), 900);
+    await shot('right');
+    await run(1600);
+    final solution = state<SpatialGridRun>().puzzle.solution;
+    await solve([...solution.skip(1), solution.first]);
+    await tap(find.text(copy.spatialGridCheck), 900);
+    await shot('wrong');
+  }
+
+  Future<void> _primes() async {
+    await shot('play');
+    Finder card(int i) => find
+        .descendant(of: find.byType(PlayGrid), matching: find.byType(PlayPiece))
+        .at(i);
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final panel = state<PrimeHunterRun>().panel;
+      for (final i in panel.primes.skip(round)) {
+        await tap(card(i), 80);
+      }
+      if (round == 1) {
+        await tap(
+          card(
+            [
+              for (var i = 0; i < panel.values.length; i++)
+                if (!panel.primes.contains(i)) i,
+            ].first,
+          ),
+          80,
+        );
+      }
+      final factor = [
+        for (var i = 0; i < panel.factors.length; i++)
+          if (panel.proves(panel.factors[i]) == (round == 0)) i,
+      ].first;
+      await tap(pad, 300, factor);
+      if (round == 0) await shot('mid');
+      await tap(find.text(copy.primeHunterCheck), 1000);
+      await shot(name);
+      await next();
+      await run(500);
+    }
+  }
+
+  Future<void> _matrix() async {
+    await shot('play');
+    for (final name in ['right', 'wrong']) {
+      final panel = state<MathMatrixRun>().panel;
+      for (final (i, cell) in panel.holes.indexed) {
+        await tap(cells, 80, cell);
+        final value =
+            panel.solution[cell] + (name == 'wrong' && i == 0 ? 1 : 0);
+        for (final digit in '$value'.split('')) {
+          if (digit == '-') {
+            await tap(find.text('±'), 80);
+          } else {
+            await tap(
+              find.descendant(
+                of: find.byType(PlayPad),
+                matching: find.text(digit),
+              ),
+              80,
+            );
+          }
+        }
+        if (i == 1 && name == 'right') await shot('mid');
+      }
+      await tap(find.text(copy.mathMatrixCheck), 1000);
+      await shot(name);
+      await run(1500);
+      await next();
+    }
+  }
+
+  Future<void> _merge() async {
+    await shot('play');
+    for (var i = 0; i < 400 && frame?.verdict == null; i++) {
+      final before = tester.widgetList(pad).length;
+      if (before == 0) break;
+      await tap(pad, 40, i % 7 == 6 ? before - 1 : i % 2 % before);
+      if (i == 60) {
+        await run(200);
+        await shot('mid');
+      }
+    }
+    await run(900);
+    await shot(frame?.verdict == true ? 'right' : 'wrong');
+    await next();
+    await _end();
+  }
+
+  Future<void> _lights() async {
+    await shot('play');
+    List<int> answer() {
+      final run = id == 'PRB15' ? null : state<LightsOutRun>().board;
+      final board = id == 'PRB15' ? state<LimitedMovesRun>().board : null;
+      final n = run?.size ?? board!.size;
+      final start = run?.lights ?? board!.lit;
+      for (var bits = 0; bits < 1 << (n * n); bits++) {
+        final lit = [...start];
+        for (var i = 0; i < n * n; i++) {
+          if (bits >> i & 1 == 0) continue;
+          for (final (dr, dc) in [(0, 0), (0, 1), (1, 0), (0, -1), (-1, 0)]) {
+            final r = i ~/ n + dr, c = i % n + dc;
+            if (r < 0 || c < 0 || r >= n || c >= n) continue;
+            lit[r * n + c] = !lit[r * n + c];
+          }
+        }
+        if (!lit.contains(true)) {
+          return [
+            for (var i = 0; i < n * n; i++)
+              if (bits >> i & 1 == 1) i,
+          ];
+        }
+      }
+      return const [];
+    }
+
+    final presses = answer();
+    for (final (i, cell) in presses.indexed) {
+      await tap(cells, 80, cell);
+      if (i == 0) {
+        await run(300);
+        await shot('mid');
+      }
+    }
+    await run(500);
+    await shot('right');
+    await run(1500);
+    if (id == 'PRB15') {
+      await tap(find.text(copy.sokobanGiveUp), 900);
+    } else {
+      for (var i = 0; i < 60 && frame?.verdict == null; i++) {
+        await tap(cells, 40, 0);
+      }
+      await run(700);
+    }
+    await shot('wrong');
+  }
+
+  Future<void> _mosaic() async {
+    await shot('play');
+    for (final name in ['right', 'wrong']) {
+      final puzzle = state<MosaicMatchRun>().puzzle;
+      final n = puzzle.size * puzzle.size;
+      for (var i = 0; i < n; i++) {
+        while (state<MosaicMatchRun>().tiles[i] != puzzle.goal[i]) {
+          await tap(cells, 60, n + i);
+        }
+        if (i == n ~/ 2) await shot('mid');
+      }
+      if (name == 'wrong') await tap(cells, 60, n + 4);
+      await tap(find.text(copy.mosaicMatchCheck), 1000);
+      await shot(name);
+      await run(1500);
+    }
+  }
+}

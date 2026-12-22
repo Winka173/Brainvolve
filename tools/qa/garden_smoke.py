@@ -76,7 +76,7 @@ def backup_round_trip(page, browser, url, evidence):
     with restored.expect_file_chooser() as chooser:
         press(restored, "Open backup file")
     chooser.value.set_files({
-        "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw,
+        "name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": raw,
     })
     merge = button(restored, "Merge with local progress")
     expect(merge).to_be_enabled()
@@ -152,7 +152,7 @@ def chrome(build, evidence, check_backup):
 
 
 def android(serial, evidence, leave_placed):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-garden-qa.xml"
 
     def adb(*args):

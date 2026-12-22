@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import '../framework/timed_exposure.dart';
 import 'color_rush_screen.dart';
@@ -60,51 +63,41 @@ class _FlashCompareScreenState extends State<FlashCompareScreen> {
       ),
       practice: () =>
           FlashCompareRun(FlashCompareDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) => timedChoiceBoard<FlashPair>(
+      playRound: (context, run, act) => streamRound<FlashPair>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, FlashPair pair) {
-            final cards = Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                FlashCardView(pair.left),
-                const SizedBox(width: 14),
-                FlashCardView(pair.right),
-              ],
-            );
+        StreamArt(
+          empty: const _Pair(null),
+          cue: (context, pair) {
+            final cards = _Pair(pair);
             final exposure = pair.exposureMs;
             if (!run.timed || exposure == null) return cards;
             final left = exposure - (run.activeMs - run.shownAt);
             return TimedExposure(
+              key: ValueKey((run.round, run.index)),
               duration: Duration(milliseconds: left.clamp(0, exposure)),
               visible: cards,
-              concealed: SizedBox(
-                height: 120,
-                child: Center(child: Text(copy.flashCompareHidden)),
-              ),
+              concealed: const _Pair(null),
               hide: null,
             );
           },
-          describe: (BuildContext context, FlashPair pair) =>
-              copy.flashCompareItem(
-                cardName(copy, pair.left),
-                cardName(copy, pair.right),
-              ),
-          option: (BuildContext context, FlashPair pair, int option) => Text(
-            '${option + 1}. ${option == 0 ? copy.flashCompareSame : copy.flashCompareDifferent}',
-            textAlign: TextAlign.center,
+          describe: (pair) => copy.flashCompareItem(
+            cardName(copy, pair.left),
+            cardName(copy, pair.right),
           ),
-          optionLabel: (BuildContext context, FlashPair pair, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                option == 0
-                    ? copy.flashCompareSame
-                    : copy.flashCompareDifferent,
+          option: (pair, i) =>
+              (look, ink) => PieceText(
+                i == 0 ? copy.flashCompareSame : copy.flashCompareDifferent,
+                color: ink,
               ),
+          optionLabel: (pair, i) => copy.colorRushOption(
+            i + 1,
+            i == 0 ? copy.flashCompareSame : copy.flashCompareDifferent,
+          ),
         ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -145,38 +138,46 @@ String cardName(AppLocalizations copy, FlashCard card) => copy.flashCompareCard(
   shapeWord(copy, card.shape),
 );
 
+/// The two cards; empty places once they are gone.
+class _Pair extends StatelessWidget {
+  const _Pair(this.pair);
+
+  final FlashPair? pair;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: 14,
+    children: [
+      for (final card in [pair?.left, pair?.right])
+        Expanded(
+          child: card == null
+              ? const CuePiece.empty(aspect: .82)
+              : CuePiece(aspect: .82, child: FlashCardView(card)),
+        ),
+    ],
+  );
+}
+
 class FlashCardView extends StatelessWidget {
   const FlashCardView(this.card, {super.key});
 
   final FlashCard card;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest,
-        border: Border.all(color: colors.outline),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: SizedBox(
-        width: 112,
-        height: 120,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var copy = 0; copy < card.count; copy++)
-              Padding(
-                padding: const EdgeInsets.all(2),
-                child: RushToken(
-                  card.shape,
-                  size: 32,
-                  color: rushColors[card.colour],
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var copy = 0; copy < card.count; copy++)
+          RushToken(
+            card.shape,
+            size: math.min(
+              box.maxHeight / math.max(card.count, 2),
+              box.maxWidth * .8,
+            ),
+            color: rushColors[card.colour],
+          ),
+      ],
+    ),
+  );
 }

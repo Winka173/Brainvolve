@@ -224,6 +224,28 @@ void main() {
       expect(server.revision, 2);
     });
 
+    test('resetting this device never empties the cloud copy', () async {
+      final server = _FakeServer();
+      Future<CloudAccount> phone() => CloudAccount.signedInForTest(
+        rpc: server.call,
+        marks: (load: store.loadAppText, save: store.saveAppText),
+        backup: store,
+      );
+      await _play(store);
+      // The first answer got lost, so the upload is also known as our own.
+      server.loseAnswers = 1;
+      expect(await (await phone()).sync!.push(), isA<CloudSyncFailed>());
+      await store.resetLocalProgress();
+      final after = await phone();
+      expect(
+        await after.sync!.push(skipUnchanged: true),
+        isA<CloudSyncConflict>(),
+      );
+      expect(server.revision, 1);
+      final restored = await after.sync!.restore();
+      expect((restored as CloudSyncRestored).report.added, 1);
+    });
+
     test('revisions are kept per account', () async {
       final server = _FakeServer();
       final saved = <String, String>{};

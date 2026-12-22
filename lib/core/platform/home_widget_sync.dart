@@ -8,7 +8,7 @@ Future<void> syncHomeWidget(String key, String text) async {
   try {
     await HomeWidget.saveWidgetData<String>(key, text);
     await HomeWidget.updateWidget(
-      qualifiedAndroidName: 'com.example.cognivia.CogniviaWidgetProvider',
+      qualifiedAndroidName: 'com.apps.winka.brainvolve.CogniviaWidgetProvider',
     );
   } on Object {
     // No widget placed, or the platform refused the update.

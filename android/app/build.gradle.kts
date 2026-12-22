@@ -23,16 +23,17 @@ fun storeInput(name: String): String = providers.environmentVariable(name).orNul
     ?.takeIf { it.isNotBlank() }
     ?: error("The Android store build requires $name.")
 
-val storeApplicationId = if (storeRelease) storeInput("COGNIVIA_ANDROID_APPLICATION_ID") else null
-if (storeApplicationId != null) {
-    require(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+").matches(storeApplicationId) &&
-        !storeApplicationId.startsWith("com.example.", ignoreCase = true)) {
-        "Provide the approved Android store application ID."
+// Fixed by the store listing; it can never change after the first upload.
+val brainvolveId = "com.apps.winka.brainvolve"
+if (storeRelease) {
+    val expected = providers.environmentVariable("COGNIVIA_ANDROID_APPLICATION_ID").orNull
+    require(expected.isNullOrBlank() || expected == brainvolveId) {
+        "The approved Android store application ID is $brainvolveId."
     }
 }
 
 android {
-    namespace = "com.example.cognivia"
+    namespace = brainvolveId
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -42,7 +43,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = storeApplicationId ?: "com.example.cognivia"
+        applicationId = brainvolveId
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
