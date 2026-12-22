@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/generated/app_localizations.dart';
 import 'play_tone.dart';
 
 /// Words on a piece: as large as fit, wrapping between words and never inside
@@ -85,4 +86,12 @@ class PieceText extends StatelessWidget {
       );
     },
   );
+}
+
+/// What a screen reader hears after an answer: right or wrong first, then
+/// [detail], such as the answer itself.
+String saidVerdict(BuildContext context, bool right, String detail) {
+  final copy = AppLocalizations.of(context);
+  return '${right ? copy.languageChoiceCorrect : copy.languageChoiceIncorrect}. '
+      '$detail';
 }

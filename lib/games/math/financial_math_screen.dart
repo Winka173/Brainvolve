@@ -118,7 +118,13 @@ PlayRound _play(
   final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
   return PlayRound(
     ask: PlayAsk(prompt, note: copy.financialMathRounding, brief: large),
-    said: review ? copy.financialMathAnswer(money(question.cents)) : null,
+    said: review
+        ? saidVerdict(
+            context,
+            run.correct,
+            copy.financialMathAnswer(money(question.cents)),
+          )
+        : null,
     minBoard: NumberStage.least() + (lines.length > 3 ? 24 : 0),
     action: FilledButton(
       onPressed: act != null && run.canApply(FinancialMathRun.checkAction)

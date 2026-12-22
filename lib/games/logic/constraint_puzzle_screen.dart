@@ -86,7 +86,7 @@ PlayRound _play(
   return PlayRound(
     ask: review && !run.correct ? wrong : ask,
     asks: [ask, if (review) wrong],
-    said: review ? wrong.title : null,
+    said: review ? saidVerdict(context, run.correct, wrong.title) : null,
     minBoard: clues + 210,
     action: FilledButton(
       onPressed: act != null && run.canApply(ConstraintPuzzleRun.gradeAction)

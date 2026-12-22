@@ -97,7 +97,7 @@ PlayRound _play(
         PlayAsk(copy.equationBuilderPrompt, note: note),
       wrong,
     ],
-    said: review ? verdict : null,
+    said: review ? saidVerdict(context, run.correct, verdict) : null,
     minBoard: 330,
     action: FilledButton(
       onPressed: act != null && run.canApply(EquationBuilderRun.checkAction)

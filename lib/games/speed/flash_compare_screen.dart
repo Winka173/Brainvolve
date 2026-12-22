@@ -172,7 +172,10 @@ class FlashCardView extends StatelessWidget {
           RushToken(
             card.shape,
             size: math.min(
-              box.maxHeight / math.max(card.count, 2),
+              // Inside a FittedBox there is no limit to share.
+              box.hasBoundedHeight
+                  ? box.maxHeight / math.max(card.count, 2)
+                  : 32,
               box.maxWidth * .8,
             ),
             color: rushColors[card.colour],

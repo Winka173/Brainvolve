@@ -120,7 +120,11 @@ PlayRound _play(
       brief: large,
     ),
     said: review
-        ? [for (var i = 0; i < run.responseCount; i++) exact(i)].join('. ')
+        ? saidVerdict(
+            context,
+            run.correct,
+            [for (var i = 0; i < run.responseCount; i++) exact(i)].join('. '),
+          )
         : null,
     minBoard: NumberStage.least(names: true) + 10,
     action: FilledButton(

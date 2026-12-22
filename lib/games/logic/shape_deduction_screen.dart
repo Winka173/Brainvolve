@@ -118,7 +118,7 @@ PlayRound _play(
   return PlayRound(
     ask: review && !run.correct ? wrong : ask,
     asks: [ask, if (review) wrong],
-    said: review ? hits : null,
+    said: review ? saidVerdict(context, run.correct, hits) : null,
     minBoard: sideways ? 200 : clues + rows + 98,
     action: FilledButton(
       onPressed: act != null && run.canApply(ShapeDeductionRun.gradeAction)

@@ -69,7 +69,10 @@ PlayRound _play(
   return PlayRound(
     ask: ask,
     asks: [ask],
-    said: review ? option(q.answerIndex) : null,
+    said: review
+        ? '${run.correct ? copy.quickChoiceRight : copy.quickChoiceWrong} '
+              '${option(q.answerIndex)}'
+        : null,
     minBoard: 110 + PlayGrid.least(q.options.length, columns: 1),
     hold: 1300,
     board: SampleBoard(

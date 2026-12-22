@@ -68,7 +68,9 @@ PlayRound _play(
   final result = _number(question.result);
   return PlayRound(
     ask: PlayAsk(copy.missingNumberPrompt),
-    said: review ? copy.missingNumberSolved(answer) : null,
+    said: review
+        ? saidVerdict(context, run.correct, copy.missingNumberSolved(answer))
+        : null,
     minBoard: NumberStage.least(),
     action: FilledButton(
       onPressed: act != null && run.canApply(MissingNumberRun.checkAction)

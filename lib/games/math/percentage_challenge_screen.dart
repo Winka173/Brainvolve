@@ -107,7 +107,13 @@ PlayRound _play(
   final exact = question.value.denominator == BigInt.one;
   return PlayRound(
     ask: PlayAsk(wording, note: copy.percentageChallengeRounding),
-    said: review ? copy.percentageChallengeAnswer('$formatted$suffix') : null,
+    said: review
+        ? saidVerdict(
+            context,
+            run.correct,
+            copy.percentageChallengeAnswer('$formatted$suffix'),
+          )
+        : null,
     minBoard: NumberStage.least(cue: false),
     action: FilledButton(
       onPressed: act != null && run.canApply(PercentageChallengeRun.checkAction)

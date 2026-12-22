@@ -108,7 +108,9 @@ PlayRound _play(
   final answer = _number(chain.answer);
   return PlayRound(
     ask: asks.single,
-    said: review ? copy.mentalArithmeticAnswer(answer) : null,
+    said: review
+        ? saidVerdict(context, run.correct, copy.mentalArithmeticAnswer(answer))
+        : null,
     minBoard: NumberStage.least(cue: false),
     action: FilledButton(
       onPressed: act != null && run.canApply(MentalArithmeticRun.checkAction)

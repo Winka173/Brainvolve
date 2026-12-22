@@ -112,7 +112,7 @@ PlayRound _play(
             ask(copy.dominoLogicPickTile),
             ask(copy.dominoLogicPickSecond('A1', 5)),
           ],
-    said: review ? grade : null,
+    said: review ? saidVerdict(context, run.correct, grade) : null,
     minBoard: puzzle.tier.rows * 56.0 + 14 + padHeight + 14,
     action: FilledButton(
       onPressed: act != null && run.canApply(DominoLogicRun.gradeAction)
