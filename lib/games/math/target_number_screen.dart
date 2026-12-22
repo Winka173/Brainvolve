@@ -69,7 +69,7 @@ PlayRound _play(
   final review = run.reviewing;
   final brief = PlayAsk.tight(context);
   String sum(TargetExpression e) =>
-      '${e.label} = ${targetNumberLabel(e.value)}';
+      '${e.label} = ${targetNumberLabel(e.value)}'.replaceAll(' ', '\u00a0');
   if (review) {
     final answer = run.answer!;
     final verdict = run.correct
@@ -96,7 +96,7 @@ PlayRound _play(
                   child: PlayPiece(
                     quick: true,
                     look: right ? PieceLook.right : PieceLook.wrong,
-                    label: sum(e),
+                    label: sum(e).replaceAll('\u00a0', ' '),
                     content: (look, ink) => PieceText(
                       sum(e),
                       color: ink,
@@ -213,9 +213,20 @@ PlayRound _play(
                     PositionedDirectional(
                       top: 5,
                       start: 8,
-                      child: Text(
-                        copy.targetNumberRank(first == i ? 1 : 2),
-                        style: playText(context, 15, color: ink),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: ink,
+                          shape: BoxShape.circle,
+                        ),
+                        child: SizedBox.square(
+                          dimension: 24,
+                          child: PieceText(
+                            first == i ? '1' : '2',
+                            color: PlayTone.lit,
+                            size: 16,
+                            pad: EdgeInsets.zero,
+                          ),
+                        ),
                       ),
                     ),
                 ],

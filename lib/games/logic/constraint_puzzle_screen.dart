@@ -147,8 +147,8 @@ PlayRound _play(
   );
 }
 
-/// A tap sends a piece to the first free place; a tap on a placed piece picks
-/// it up for another place. Dragging does both at once.
+/// A tap picks a piece up, placed or not; a tap on a place puts it there.
+/// Dragging does both at once.
 class _Arrangement extends StatefulWidget {
   const _Arrangement({super.key, required this.run, required this.queue});
 
@@ -184,7 +184,7 @@ class _ArrangementState extends State<_Arrangement> {
       size: 44,
       share: .42,
       boardLabel: copy.constraintPuzzleProgress(placed.length, count),
-      active: live && held != null ? placed[held] : null,
+      held: live ? held : null,
       look: live
           ? null
           : (slot) => run.puzzle.positions[at[slot]!] == slot
@@ -192,13 +192,7 @@ class _ArrangementState extends State<_Arrangement> {
                 : PieceLook.wrong,
       slotHint: (slot) => '${slot + 1}',
       slotLabel: (slot) => copy.constraintPuzzleEmpty(slot + 1),
-      onPiece: live
-          ? (item) {
-              setState(() => _held = null);
-              final free = at.indexOf(null);
-              if (free >= 0) _place(item, free);
-            }
-          : null,
+      onPiece: live ? (item) => setState(() => _held = item) : null,
       onSlot: live
           ? (slot) {
               final here = at[slot];

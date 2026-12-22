@@ -216,15 +216,16 @@ class _ClueLog extends StatelessWidget {
         _ClueRow(guess, copy.codeBreakerGuess(i + 1)),
     ];
     return Column(
-      spacing: 8,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 12,
       children: [
-        Expanded(
+        Flexible(
           child: SingleChildScrollView(
             reverse: true,
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
-                child: Column(spacing: 6, children: rows),
+                child: Column(spacing: 8, children: rows),
               ),
             ),
           ),
@@ -265,7 +266,7 @@ class _ClueRow extends StatelessWidget {
       child: PlayWell(
         radius: 14,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+          padding: const EdgeInsets.fromLTRB(12, 8, 10, 8),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.3,
             child: Row(
@@ -297,7 +298,7 @@ class _ClueRow extends StatelessWidget {
                                   : Border.all(color: tone.outline!),
                             ),
                             child: SizedBox.square(
-                              dimension: 32,
+                              dimension: 38,
                               child: Center(
                                 child: Text(
                                   letter.toUpperCase(),

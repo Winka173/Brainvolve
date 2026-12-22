@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../speed/flash_compare_screen.dart';
 import 'pattern_sorting_rules.dart';
 import 'pattern_sorting_session.dart';
@@ -36,14 +37,7 @@ class PatternSortingScreen extends StatelessWidget {
         return copy.patternSortingScope(tier.rounds, tier.cards, tier.groups);
       },
       practice: () => PatternSortingRun(PatternSortingDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _SortingBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activePatternSorting,
         latest: store.latestPatternSorting,
@@ -63,101 +57,125 @@ class PatternSortingScreen extends StatelessWidget {
 String groupName(AppLocalizations copy, int label) =>
     label == 0 ? copy.patternSortingUnsorted : copy.patternSortingGroup(label);
 
-class _SortingBoard extends StatelessWidget {
-  const _SortingBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  PatternSortingRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
 
-  final PatternSortingRun run;
-  final ValueChanged<String> submit;
+  final puzzle = run.puzzle;
+  final review = run.reviewing;
+  final brief = PlayAsk.tight(context);
+  final n = puzzle.cards.length;
+  final wide =
+      PlayFrame.sideways(context) || MediaQuery.sizeOf(context).width >= 600;
+  final columns = wide ? (n == 9 ? 5 : n ~/ (n == 12 ? 3 : 2)) : 3;
+  final reason = copy.patternSortingReview(switch (puzzle.attribute) {
+    FlashAttribute.shape => copy.patternSortingBySymbol,
+    FlashAttribute.colour => copy.patternSortingByColour,
+    FlashAttribute.count => copy.patternSortingByCount,
+  });
+  final ask = PlayAsk(
+    copy.patternSortingPrompt(puzzle.groups),
+    note: run.exhausted
+        ? copy.spatialGridLimit
+        : copy.patternSortingHelp(puzzle.groups),
+    brief: brief,
+  );
+  final wrong = PlayAsk(
+    copy.patternSortingIncorrect,
+    note: reason,
+    brief: brief,
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, wrong],
+    said: !review
+        ? null
+        : run.correct
+        ? copy.patternSortingCorrect
+        : '${wrong.title}. $reason',
+    minBoard: (n / columns).ceil() * 86.0 + 24,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(PatternSortingRun.checkAction)
+          ? () => act(PatternSortingRun.checkAction)
+          : null,
+      child: Text(copy.patternSortingCheck, textAlign: TextAlign.center),
+    ),
+    extras: Center(
+      child: TextButton(
+        onPressed: act != null && run.canApply(PatternSortingRun.clearAction)
+            ? () => act(PatternSortingRun.clearAction)
+            : null,
+        child: Text(copy.patternSortingClear, textAlign: TextAlign.center),
+      ),
+    ),
+    board: BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, queue) => PlayGrid(
+        count: n,
+        columns: columns,
+        builder: (context, i) {
+          final group = run.labels[i];
+          return PlayPiece(
+            order: i,
+            face: PlayTone.plain,
+            look: !review
+                ? PieceLook.idle
+                : run.correct
+                ? PieceLook.right
+                : PieceLook.rest,
+            label: copy.patternSortingCard(
+              i + 1,
+              cardName(copy, puzzle.cards[i]),
+              groupName(copy, group),
+            ),
+            onTap: review ? null : () => queue(PatternSortingRun.moveAction(i)),
+            content: (look, ink) => Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 7, 4, 2),
+                    child: FlashCardView(puzzle.cards[i]),
+                  ),
+                ),
+                _GroupTag(group),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
+/// Which group a card is in: a number on a colour of its own.
+class _GroupTag extends StatelessWidget {
+  const _GroupTag(this.group);
+
+  final int group;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.patternSortingPrompt(puzzle.groups)
-              : run.correct
-              ? copy.patternSortingCorrect
-              : copy.patternSortingIncorrect,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: group == 0 ? PlayCell.fixed : PlayTone.letter(group - 1),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: SizedBox(
+        height: 25,
+        width: double.infinity,
+        child: PieceText(
+          group == 0 ? '–' : '$group',
+          color: PlayTone.onFace,
+          size: 20,
+          pad: EdgeInsets.zero,
         ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final (index, card) in puzzle.cards.indexed)
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(4),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  side: BorderSide(
-                    color: run.labels[index] == 0
-                        ? colors.outlineVariant
-                        : colors.primary,
-                    width: run.labels[index] == 0 ? 1 : 2,
-                  ),
-                ),
-                onPressed: run.reviewing
-                    ? null
-                    : perform(PatternSortingRun.moveAction(index)),
-                child: Semantics(
-                  excludeSemantics: true,
-                  label: copy.patternSortingCard(
-                    index + 1,
-                    cardName(copy, card),
-                    groupName(copy, run.labels[index]),
-                  ),
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        width: 56,
-                        height: 60,
-                        child: FittedBox(child: FlashCardView(card)),
-                      ),
-                      Text(
-                        run.labels[index] == 0 ? '–' : '${run.labels[index]}',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (run.reviewing && !run.correct)
-          Text(
-            copy.patternSortingReview(switch (puzzle.attribute) {
-              FlashAttribute.shape => copy.patternSortingBySymbol,
-              FlashAttribute.colour => copy.patternSortingByColour,
-              FlashAttribute.count => copy.patternSortingByCount,
-            }),
-          )
-        else if (!run.reviewing) ...[
-          Text(copy.patternSortingHelp(puzzle.groups)),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(PatternSortingRun.clearAction),
-              child: Text(copy.patternSortingClear),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(PatternSortingRun.checkAction),
-            child: Text(copy.patternSortingCheck),
-          ),
-        ],
-      ],
-    );
-  }
+      ),
+    ),
+  );
 }

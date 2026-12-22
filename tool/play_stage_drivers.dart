@@ -14,6 +14,7 @@ import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_guess_rules.dart';
 import 'package:cognivia/games/logic/code_breaker_rules.dart';
 import 'package:cognivia/games/logic/constraint_puzzle_rules.dart';
+import 'package:cognivia/games/logic/domino_logic_rules.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/games/logic/knights_tour_rules.dart';
 import 'package:cognivia/games/logic/order_puzzle_rules.dart';
@@ -30,7 +31,9 @@ import 'package:cognivia/games/math/percentage_challenge_rules.dart';
 import 'package:cognivia/games/math/ratio_puzzle_rules.dart';
 import 'package:cognivia/games/math/target_number_rules.dart';
 import 'package:cognivia/games/math/prime_hunter_rules.dart';
+import 'package:cognivia/games/logic/shape_deduction_rules.dart';
 import 'package:cognivia/games/patterns/mosaic_match_rules.dart';
+import 'package:cognivia/games/patterns/pattern_sorting_rules.dart';
 import 'package:cognivia/games/problem_solving/lights_out_rules.dart';
 import 'package:cognivia/games/problem_solving/limited_moves_rules.dart';
 import 'package:cognivia/games/spatial/spatial_grid_rules.dart';
@@ -159,6 +162,10 @@ class StageDriver {
       'MAT24' => _make(),
       'LOG07' => _constraint(),
       'LOG08' => _code(),
+      'LOG15' => _design(),
+      'LOG18' => _domino(),
+      'PAT13' => _sorting(),
+      'MEM15' => _recall(),
       _ => _stream(),
     };
   }
@@ -774,7 +781,9 @@ class StageDriver {
     await shot('right');
     await next();
     await run(800);
+    await run(1500);
     await tap(find.text(copy.playAnotherSession), 900);
+    await tap(find.text(copy.start), 900);
     await fill(wrong: true);
     await shot('wrong');
   }
@@ -1109,7 +1118,9 @@ class StageDriver {
     await run(900);
     await shot('right');
     await tap(find.text(copy.viewResults), 900);
+    await run(1500);
     await tap(find.text(copy.playAnotherSession), 900);
+    await tap(find.text(copy.start), 900);
     for (var i = 0; i < 5; i++) {
       await guess(
         state<CodeBreakerRun>().puzzle.secret == 'dcb' ? 'abd' : 'dcb',
@@ -1118,4 +1129,127 @@ class StageDriver {
     await run(900);
     await shot('wrong');
   }
+
+  Future<void> _design() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<ShapeDeductionRun>().puzzle;
+      for (var t = 0; t < puzzle.tier.traits; t++) {
+        final value =
+            (puzzle.target[t] + (t < 2 ? round : 0)) % puzzle.tier.options;
+        await tap(pad, 100, t * puzzle.tier.options + value);
+        if (t == 1 && round == 0) await shot('mid');
+      }
+      await tap(find.text(copy.shapeDeductionCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _domino() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<DominoLogicRun>().puzzle;
+      final cells = puzzle.tier.rows * puzzle.tier.columns;
+      // Any cover of the board, tried against the rules.
+      Map<int, (int, int)>? found;
+      final values = List<int?>.filled(cells, null);
+      bool place(int tile, Map<int, (int, int)> done) {
+        final free = values.indexOf(null);
+        if (free < 0) {
+          final ok =
+              puzzle.anchors.entries.every((e) => values[e.key] == e.value) &&
+              puzzle.edges.every(
+                (e) => (values[e.first] == values[e.second]) == e.equal,
+              );
+          if (ok == (round == 0)) found = {...done};
+          return found != null;
+        }
+        for (final (t, pips) in puzzle.tiles.indexed) {
+          if (done.containsKey(t)) continue;
+          for (final to in [
+            if (free % puzzle.tier.columns < puzzle.tier.columns - 1) free + 1,
+            if (free + puzzle.tier.columns < cells) free + puzzle.tier.columns,
+          ]) {
+            if (values[to] != null) continue;
+            for (final flip in [false, true]) {
+              values[free] = flip ? pips.$2 : pips.$1;
+              values[to] = flip ? pips.$1 : pips.$2;
+              done[t] = flip ? (to, free) : (free, to);
+              if (place(tile + 1, done)) return true;
+              done.remove(t);
+              values[free] = values[to] = null;
+            }
+          }
+        }
+        return false;
+      }
+
+      place(0, {});
+      final steps = found!.entries.toList();
+      for (final (k, e) in steps.indexed) {
+        await tap(pad, 80, e.key);
+        await tap(cell(e.value.$1), 80);
+        if (k == 1 && round == 0) await shot('mid');
+        await tap(cell(e.value.$2), 200);
+      }
+      await tap(find.text(copy.dominoLogicCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Finder cell(int i) => find
+      .descendant(
+        of: find.byType(PlayCells),
+        matching: find.byType(GestureDetector),
+      )
+      .at(i);
+
+  Future<void> _sorting() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<PatternSortingRun>().puzzle;
+      Object key(FlashCard card) => switch (puzzle.attribute) {
+        FlashAttribute.shape => card.shape.index,
+        FlashAttribute.colour => card.colour,
+        FlashAttribute.count => card.count,
+      };
+      final keys = {for (final card in puzzle.cards) key(card)}.toList();
+      for (final (i, card) in puzzle.cards.indexed) {
+        final group = keys.indexOf(key(card));
+        for (var k = 0; k <= (group + (i < 2 ? round : 0)); k++) {
+          await tap(pieces, 60, i);
+        }
+        if (i == 2 && round == 0) await shot('mid');
+      }
+      await tap(find.text(copy.patternSortingCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _recall() async {
+    await shot('play');
+    final words = studied;
+    await tap(find.text(copy.wordRecallHide), 300);
+    await shot('ready');
+    await run(2600);
+    await tap(find.text(copy.wordRecallStart), 400);
+    for (final word in [...words.take(2), 'abc']) {
+      await tester.enterText(find.byType(TextField), word);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await run(300);
+    }
+    await shot('mid');
+    await tap(find.text(copy.wordRecallGrade), 900);
+    await shot('wrong');
+  }
+
+  /// The words on the study board.
+  List<String> get studied =>
+      tester.widget<PlayFlow>(find.byType(PlayFlow)).texts;
 }

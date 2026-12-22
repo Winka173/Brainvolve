@@ -17,6 +17,10 @@ const _slots = [
   'MAT24',
   'LOG07',
   'LOG08',
+  'LOG15',
+  'LOG18',
+  'PAT13',
+  'MEM15',
 ];
 
 void main() {
@@ -80,10 +84,13 @@ void main() {
     PlaySlots slots() => tester.widget<PlaySlots>(find.byType(PlaySlots));
     slots().onPiece!(0);
     await tester.pumpAndSettle();
+    expect(slots().held, 0, reason: 'picked up');
+    slots().onSlot!(0);
+    await tester.pumpAndSettle();
     expect(placed(tester).first, 0);
     slots().onSlot!(0);
     await tester.pumpAndSettle();
-    expect(slots().active, 0, reason: 'picked up');
+    expect(slots().held, 0);
     slots().onSlot!(2);
     await tester.pumpAndSettle();
     expect(placed(tester)[0], isNull);

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/memory_matrix_grid.dart';
 import '../memory/memory_matrix_rules.dart';
@@ -39,7 +40,7 @@ class ShapeDeductionScreen extends StatelessWidget {
         return copy.shapeDeductionScope(tier.rounds, tier.traits, tier.options);
       },
       practice: () => ShapeDeductionRun(const ShapeDeductionDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeShapeDeduction,
         latest: store.latestShapeDeduction,
@@ -56,133 +57,169 @@ class ShapeDeductionScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ShapeDeductionRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
+
   final puzzle = run.puzzle;
+  final review = run.reviewing;
+  final tight = PlayAsk.tight(context);
+  final sideways = PlayFrame.sideways(context);
   final traits = ShapeTrait.values.take(puzzle.tier.traits).toList();
-  final visible = run.reviewing
-      ? puzzle.target
-      : traits.map(run.getChoice).toList();
-  return [
-    ChoiceHeading(copy.shapeDeductionClues),
-    const SizedBox(height: 8),
-    for (final (index, clue) in puzzle.clues.indexed)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(copy.shapeDeductionClue(index + 1, _clue(copy, clue))),
-      ),
-    const SizedBox(height: 10),
-    ChoiceHeading(
-      run.reviewing ? copy.shapeDeductionSolution : copy.shapeDeductionBuild,
-    ),
-    const SizedBox(height: 7),
-    if (run.reviewing)
-      Text(copy.shapeDeductionHits(run.designHits, puzzle.tier.traits)),
-    if (visible[0] != null)
-      Padding(
-        padding: const EdgeInsets.only(top: 7, bottom: 12),
-        child: ExcludeSemantics(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Wrap(
-                spacing: 4,
-                alignment: WrapAlignment.center,
-                children: [
-                  for (var index = 0; index < (visible[2] ?? 0) + 1; index++)
-                    SizedBox.square(
-                      dimension:
-                          26.0 + 8 * (visible.length < 4 ? 0 : visible[3] ?? 0),
-                      child: MemoryMatrixToken(
-                        shape: MatrixShape.values[visible[0]!],
-                        texture: MatrixTexture.values[visible[1] ?? 0],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    for (final trait in traits) ...[
-      const SizedBox(height: 8),
-      if (run.reviewing)
-        Text(
-          copy.shapeDeductionReview(
-            _trait(copy, trait),
-            _option(copy, trait, puzzle.target[trait.index]),
-            _option(copy, trait, run.getChoice(trait)!),
-          ),
-          style: theme.textTheme.bodyLarge,
-        )
-      else ...[
-        Text(_trait(copy, trait), style: theme.textTheme.titleSmall),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 7,
-          runSpacing: 4,
-          children: [
-            for (var value = 0; value < puzzle.tier.options; value++)
-              MergeSemantics(
-                child: Semantics(
-                  checked: run.getChoice(trait) == value,
-                  inMutuallyExclusiveGroup: true,
-                  child: OutlinedButton(
-                    onPressed: act == null
-                        ? null
-                        : () => act(ShapeDeductionRun.select(trait, value)),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(52, 48),
-                      backgroundColor: run.getChoice(trait) == value
-                          ? colors.primaryContainer
-                          : null,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            _option(copy, trait, value),
-                            semanticsLabel: copy.shapeDeductionControl(
-                              _trait(copy, trait),
-                              _option(copy, trait, value),
-                            ),
+  final visible = review ? puzzle.target : traits.map(run.getChoice).toList();
+  final hits = copy.shapeDeductionHits(run.designHits, puzzle.tier.traits);
+  final ask = PlayAsk(copy.shapeDeductionBuild, brief: tight);
+  final wrong = PlayAsk(copy.shapeDeductionSolution, note: hits, brief: tight);
+  final clues = tight
+      ? 220.0
+      : 24.0 +
+            puzzle.clues.length *
+                (MediaQuery.sizeOf(context).width < 400 ? 45 : 26);
+  final rows = traits.length * (tight ? 80.0 : 74.0);
+  final facts = PlayLines([
+    for (final (i, clue) in puzzle.clues.indexed)
+      copy.shapeDeductionClue(i + 1, _clue(copy, clue)),
+  ]);
+  final design = CuePiece(
+    aspect: 2.4,
+    most: 130,
+    child: visible[0] == null
+        ? const SizedBox.expand()
+        : ExcludeSemantics(
+            child: PieceInk(
+              PlayTone.onFace,
+              child: FittedBox(
+                child: SizedBox(
+                  height: 60,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 4,
+                    children: [
+                      for (var i = 0; i < (visible[2] ?? 0) + 1; i++)
+                        SizedBox.square(
+                          dimension:
+                              30.0 +
+                              9 * (visible.length < 4 ? 1 : visible[3] ?? 0),
+                          child: MemoryMatrixToken(
+                            shape: MatrixShape.values[visible[0]!],
+                            texture: MatrixTexture.values[visible[1] ?? 0],
                           ),
                         ),
-                        if (run.getChoice(trait) == value) ...[
-                          const SizedBox(width: 4),
-                          const Icon(CandyIcons.check, size: 15),
-                        ],
-                      ],
-                    ),
+                    ],
                   ),
                 ),
               ),
+            ),
+          ),
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, if (review) wrong],
+    said: review ? hits : null,
+    minBoard: sideways ? 200 : clues + rows + 110,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(ShapeDeductionRun.gradeAction)
+          ? () => act(ShapeDeductionRun.gradeAction)
+          : null,
+      child: Text(copy.shapeDeductionCheck, textAlign: TextAlign.center),
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) {
+        final choices = Column(
+          children: [
+            for (final (t, trait) in traits.indexed)
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      _trait(copy, trait),
+                      semanticsLabel: review
+                          ? copy.shapeDeductionReview(
+                              _trait(copy, trait),
+                              _option(copy, trait, puzzle.target[trait.index]),
+                              _option(copy, trait, run.getChoice(trait)!),
+                            )
+                          : null,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textScaler: const TextScaler.linear(1.1),
+                      style: playText(context, 14),
+                    ),
+                    Expanded(
+                      child: PlayPad(
+                        size: 20,
+                        gap: 6,
+                        face: PlayTheme.of(context).face(t),
+                        direction: Directionality.of(context),
+                        rows: [
+                          [
+                            for (
+                              var value = 0;
+                              value < puzzle.tier.options;
+                              value++
+                            )
+                              PadKey(
+                                text: _option(copy, trait, value),
+                                label: copy.shapeDeductionControl(
+                                  _trait(copy, trait),
+                                  _option(copy, trait, value),
+                                ),
+                                selected: review
+                                    ? null
+                                    : run.getChoice(trait) == value,
+                                look: review
+                                    ? gradedLook(
+                                        value,
+                                        answer: puzzle.target[trait.index],
+                                        chosen: run.getChoice(trait),
+                                      )
+                                    : run.getChoice(trait) == value
+                                    ? PieceLook.lit
+                                    : PieceLook.idle,
+                                onTap: review
+                                    ? null
+                                    : () => queue(
+                                        ShapeDeductionRun.select(trait, value),
+                                      ),
+                              ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+                ),
+              ),
           ],
-        ),
-      ],
-    ],
-    if (!run.reviewing) ...[
-      const SizedBox(height: 14),
-      FilledButton(
-        onPressed: act == null || !run.canApply(ShapeDeductionRun.gradeAction)
-            ? null
-            : () => act(ShapeDeductionRun.gradeAction),
-        child: Text(copy.shapeDeductionCheck),
-      ),
-    ],
-  ];
+        );
+        if (sideways) {
+          return Row(
+            spacing: 12,
+            children: [
+              Expanded(child: SingleChildScrollView(child: facts)),
+              Expanded(child: choices),
+            ],
+          );
+        }
+        return Column(
+          spacing: 12,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: clues),
+              child: SingleChildScrollView(child: facts),
+            ),
+            Expanded(child: design),
+            SizedBox(height: rows, child: choices),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 String _trait(AppLocalizations copy, ShapeTrait trait) => switch (trait) {

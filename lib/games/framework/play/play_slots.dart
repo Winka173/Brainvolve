@@ -163,6 +163,7 @@ class PlaySlots extends StatelessWidget {
     this.slotLabel,
     this.slotHint,
     this.active,
+    this.held,
     this.look,
     this.joins = const {},
     this.face,
@@ -192,6 +193,7 @@ class PlaySlots extends StatelessWidget {
        slotLabel = null,
        slotHint = null,
        active = null,
+       held = null,
        joins = const {},
        columns = null,
        slotSize = Size.zero;
@@ -220,6 +222,9 @@ class PlaySlots extends StatelessWidget {
 
   /// The place that takes the next piece, where the player chooses it.
   final int? active;
+
+  /// The piece that goes to the place tapped next.
+  final int? held;
 
   /// The verdict on a place.
   final PieceLook Function(int place)? look;
@@ -382,6 +387,8 @@ class PlaySlots extends StatelessWidget {
           ? this.look!(place)
           : this.look != null
           ? PieceLook.rest
+          : i == held
+          ? PieceLook.lit
           : PieceLook.idle;
       final tap = placed && onSlot != null
           ? () => onSlot!(place)

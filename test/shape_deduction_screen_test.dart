@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese 200% exposes selectable attributes and partial credit',
@@ -35,11 +37,11 @@ void main() {
         copy.memoryMatrixStripes,
         '2',
       ]) {
-        await _tap(tester, find.widgetWithText(OutlinedButton, value));
+        await _tap(tester, find.text(value));
       }
       await _tap(tester, grade);
-      expect(find.text('Đúng 2/3 đặc điểm'), findsOneWidget);
-      expect(find.text('Số lượng · Đúng là 1 · Bạn chọn 2.'), findsOneWidget);
+      expect(shown('Đúng 2/3 đặc điểm'), findsWidgets);
+      expect(shown('Số lượng · Đúng là 1 · Bạn chọn 2.'), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeShapeDeduction(), isNull);
       expect(tester.takeException(), isNull);

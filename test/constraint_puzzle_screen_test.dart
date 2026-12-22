@@ -41,6 +41,10 @@ void main() {
           tester,
           find.bySemanticsLabel(copy.constraintPuzzleTile(item)),
         );
+        await _tap(
+          tester,
+          find.bySemanticsLabel(copy.constraintPuzzleEmpty(slot)),
+        );
         expect(
           find.bySemanticsLabel(copy.constraintPuzzleOccupied(slot, item)),
           findsOneWidget,
