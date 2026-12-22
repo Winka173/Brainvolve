@@ -69,6 +69,14 @@ Widget stageScreen(
 
 /// Opens games of the shared stages through their real screens.
 class StageGame {
+  /// Waits for things to come to rest; some games never do.
+  Future<void> settle() async {
+    for (var t = 0; t < 40; t++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      if (!tester.binding.hasScheduledFrame) return;
+    }
+  }
+
   StageGame(this.tester) : store = MemorySqlStore(NativeDatabase.memory()) {
     addTearDown(store.close);
   }
@@ -123,14 +131,14 @@ class StageGame {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await settle();
   }
 
   Future<void> press(Finder finder) async {
     await tester.ensureVisible(finder);
-    await tester.pumpAndSettle();
+    await settle();
     await tester.tap(finder);
-    await tester.pumpAndSettle();
+    await settle();
   }
 
   /// Presses the first of [labels] that is on the screen, if any.

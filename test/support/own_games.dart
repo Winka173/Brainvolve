@@ -30,6 +30,8 @@ import 'package:cognivia/games/problem_solving/sokoban_rules.dart';
 import 'package:cognivia/games/problem_solving/tower_hanoi_rules.dart';
 import 'package:cognivia/games/problem_solving/traffic_control_rules.dart';
 import 'package:cognivia/games/problem_solving/unblock_rules.dart';
+import 'package:cognivia/games/spatial/maze_navigation_rules.dart';
+import 'package:cognivia/games/spatial/tower_stack_rules.dart';
 import 'package:cognivia/games/speed/reaction_tap_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -155,6 +157,8 @@ class OwnDriver {
         await _rounds();
       case _ when machineGames.contains(id):
         await _machine();
+      case 'SPA16':
+        await _stack();
       case _ when sceneGames.contains(id):
         await _scene();
       case 'MUL01':
@@ -497,6 +501,32 @@ class OwnDriver {
     await shot('result');
   }
 
+  /// One tower, dropped on the block below until it stands.
+  Future<void> _stack() async {
+    await shot('play');
+    for (var n = 0; n < 40 && frame.verdict == null; n++) {
+      final TowerStackRun run = await _run() as TowerStackRun;
+      final dynamic tower = tester.state(
+        find.byWidgetPredicate((widget) => '${widget.runtimeType}' == '_Tower'),
+      );
+      if (n == 4) await shot('answer');
+      final aim = run.top.left + (n == 5 ? 3 : 0);
+      for (var t = 0; t < 1500 && (tower.left as int) != aim; t++) {
+        await tester.pump(const Duration(milliseconds: 8));
+      }
+      await tester.tapAt(tester.getCenter(find.byType(PlayScene)));
+      await tester.pump(const Duration(milliseconds: 30));
+      if (n == 5) {
+        await tester.pump(const Duration(milliseconds: 150));
+        await shot('cut');
+      }
+      await wait(500);
+    }
+    await shot(frame.verdict! ? 'right' : 'wrong');
+    await next();
+    await shot('result');
+  }
+
   /// Solves every board but the second.
   Future<void> _scene() async {
     for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
@@ -542,6 +572,9 @@ class OwnDriver {
       await wait(900);
       await shot('moving');
       return wait(5000);
+    }
+    if (action == MazeNavigationRun.forfeitAction && id == 'SPA11') {
+      return press(find.text(copy.mazeNavigationForfeit), 300);
     }
     if (on.evaluate().isEmpty && '+.!?~>'.contains(action)) {
       return main(300);

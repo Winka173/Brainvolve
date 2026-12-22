@@ -119,17 +119,29 @@ PlayRound machineRound(
 /// The four arrows, for boards that are also swiped or moved with the
 /// keyboard. An arrow that does nothing lies flat.
 class ArrowPad extends StatelessWidget {
-  const ArrowPad({super.key, required this.press, required this.label});
+  const ArrowPad({
+    super.key,
+    required this.press,
+    required this.label,
+    this.action,
+  });
 
   /// By direction: up, right, down, left.
   final VoidCallback? Function(int direction) press;
   final String Function(String direction) label;
 
+  /// What a key sends, for tests.
+  final String Function(int direction)? action;
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    PadKey key(int direction, IconData icon, String name) =>
-        PadKey(icon: icon, label: label(name), onTap: press(direction));
+    PadKey key(int direction, IconData icon, String name) => PadKey(
+      icon: icon,
+      label: label(name),
+      tapKey: action == null ? null : actionKey(action!(direction)),
+      onTap: press(direction),
+    );
     return PlayPad(
       most: 420,
       rows: [

@@ -6,9 +6,14 @@ import 'package:cognivia/games/language/theme_search_rules.dart';
 import 'package:cognivia/games/language/word_grid_rules.dart';
 import 'package:cognivia/games/math/arithmetic_path_rules.dart';
 import 'package:cognivia/games/math/number_tower_rules.dart';
+import 'package:cognivia/games/spatial/block_construction_rules.dart';
+import 'package:cognivia/games/spatial/block_editor.dart';
+import 'package:cognivia/games/spatial/isometric_builder_rules.dart';
+import 'package:cognivia/games/spatial/maze_navigation_rules.dart';
 import 'package:cognivia/games/spatial/paper_folding_rules.dart';
 import 'package:cognivia/games/spatial/shape_assembly_rules.dart';
 import 'package:cognivia/games/spatial/tangram_rules.dart';
+import 'package:cognivia/games/spatial/three_d_rotation_rules.dart';
 
 /// Drawn scenes, moving ones and beats.
 const sceneGames = [
@@ -22,6 +27,11 @@ const sceneGames = [
   'SPA04',
   'SPA05',
   'SPA06',
+  'SPA08',
+  'SPA10',
+  'SPA15',
+  'SPA11',
+  'SPA16',
 ];
 
 /// Actions that solve the board of [run] from where it starts, with the
@@ -82,6 +92,18 @@ List<String> solveScene(Object run) => switch (run) {
     ],
     ShapeAssemblyRun.checkAction,
   ],
+  ThreeDRotationRun() => [..._turns(run), ThreeDRotationRun.checkAction],
+  BlockConstructionRun() => _blocks(run.puzzle.target.heights),
+  IsometricBuilderRun() => _blocks(run.puzzle.target),
+  MazeNavigationRun() => [
+    for (var i = 1; i < run.maze.route.length; i++)
+      MazeDirection.values
+          .firstWhere(
+            (way) =>
+                run.maze.step(run.maze.route[i - 1], way) == run.maze.route[i],
+          )
+          .action,
+  ],
   _ => throw ArgumentError('$run'),
 };
 
@@ -131,8 +153,43 @@ List<String> spoilScene(Object run) => switch (run) {
     PaperFoldingRun.checkAction,
   ],
   TangramRun() || ShapeAssemblyRun() => _half(run),
+  ThreeDRotationRun() => [ThreeDRotationRun.checkAction],
+  BlockConstructionRun() ||
+  IsometricBuilderRun() => [...solveScene(run).take(3), '+'],
+  MazeNavigationRun() => [
+    ...solveScene(run).take(5),
+    MazeNavigationRun.forfeitAction,
+  ],
   _ => throw ArgumentError('$run'),
 };
+
+List<String> _blocks(List<int> heights) => [
+  for (var layer = 1; heights.any((height) => height >= layer); layer++) ...[
+    if (layer > 1) BlockEditor.layerAction(layer),
+    for (final (i, height) in heights.indexed)
+      if (height >= layer) BlockEditor.cellAction(i),
+  ],
+  '+',
+];
+
+List<String> _turns(ThreeDRotationRun run) {
+  var frontier = [(run.orientation, <String>[])];
+  while (true) {
+    final reached = <(SpatialRotation, List<String>)>[];
+    for (final (at, path) in frontier) {
+      if (run.puzzle.matches(at)) return path;
+      for (final axis in RotationAxis.values.take(run.puzzle.tier.axes)) {
+        for (final positive in const [false, true]) {
+          reached.add((
+            at.turn(axis, positive ? 90 : -90),
+            [...path, ThreeDRotationRun.turnAction(axis, positive: positive)],
+          ));
+        }
+      }
+    }
+    frontier = reached;
+  }
+}
 
 /// Up to the choice; '' waits for what runs by itself.
 List<String> _watched(MovingTargetRun run) => [

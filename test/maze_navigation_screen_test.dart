@@ -53,12 +53,12 @@ void main() {
       findsOneWidget,
     );
     for (final label in [
-      copy.mazeNavigationRight,
-      copy.mazeNavigationDown,
-      copy.mazeNavigationDown,
-      copy.mazeNavigationRight,
+      copy.directionRushRight,
+      copy.directionRushDown,
+      copy.directionRushDown,
+      copy.directionRushRight,
     ]) {
-      await tap(tester, find.text(label));
+      await tap(tester, find.bySemanticsLabel(label));
     }
     expect(find.text(copy.mazeNavigationSolved), findsOneWidget);
     expect(find.text(copy.mazeNavigationReview(4, 4)), findsOneWidget);
