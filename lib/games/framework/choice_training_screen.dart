@@ -23,6 +23,7 @@ import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'board_kit.dart';
 import 'timed_choice.dart';
+import 'play/play.dart';
 import 'play_effects.dart';
 import 'puzzle_level_ui.dart';
 import 'puzzle_levels.dart';
@@ -45,6 +46,36 @@ typedef ChoiceSessionActions<S> = ({
 
 enum _Stage { setup, puzzle, paused, result }
 
+/// One board of a choice game on the shared play frame.
+@immutable
+class PlayRound {
+  const PlayRound({
+    required this.ask,
+    required this.board,
+    this.asks = const [],
+    this.minBoard = 200,
+    this.said,
+    this.action,
+    this.extras,
+    this.time,
+  });
+
+  /// The question, or after a wrong answer the reason.
+  final PlayAsk ask;
+
+  /// Other texts [ask] can turn into on this board; their room is kept.
+  final List<PlayAsk> asks;
+  final Widget board;
+  final double minBoard;
+
+  /// The verdict in words for screen readers, once there is one.
+  final String? said;
+
+  /// For boards that need a button besides their pieces.
+  final Widget? action, extras;
+  final PlayTime? time;
+}
+
 class ChoiceTrainingScreen<
   R extends RoundRun,
   S extends RoundCheckpoint<R>,
@@ -61,7 +92,8 @@ class ChoiceTrainingScreen<
     required this.resultSummary,
     this.resultDetail,
     required this.practice,
-    required this.buildBoard,
+    this.buildBoard,
+    this.playRound,
     required this.actions,
     this.setupExtra,
     this.responseAction,
@@ -73,7 +105,7 @@ class ChoiceTrainingScreen<
     this.levelDifficulty,
     this.progress,
     this.par,
-  });
+  }) : assert(buildBoard != null || playRound != null);
 
   final int initialSeed;
   final String title;
@@ -85,8 +117,14 @@ class ChoiceTrainingScreen<
   /// An extra result line from the run and its measured active time.
   final String? Function(AppLocalizations, R, int? activeMs)? resultDetail;
   final R Function() practice;
-  final List<Widget> Function(BuildContext, R, ValueChanged<String>?)
+
+  /// The board as a column of widgets on the older skin.
+  final List<Widget> Function(BuildContext, R, ValueChanged<String>?)?
   buildBoard;
+
+  /// The board on the shared play frame (docs/GAME_PLAY_UI.md). Setup, pause
+  /// and result follow by themselves.
+  final PlayRound Function(BuildContext, R, ValueChanged<String>?)? playRound;
   final ChoiceSessionActions<S> actions;
   final Widget Function(BuildContext context, bool storageLocked)? setupExtra;
   final String Function(String action, int? milliseconds)? responseAction;
@@ -510,23 +548,32 @@ class _ChoiceTrainingScreenState<
       return;
     }
     final active = _active!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
-    );
+    final cancel = MaterialLocalizations.of(context).cancelButtonLabel;
+    final confirmed = widget.playRound != null
+        ? await confirmPlay(
+            context,
+            title: copy.discardTitle,
+            body: copy.quitBody,
+            stay: cancel,
+            go: copy.discardSession,
+          )
+        : await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(copy.discardTitle),
+              content: Text(copy.quitBody),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: Text(cancel),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: Text(copy.discardSession),
+                ),
+              ],
+            ),
+          );
     if (confirmed != true || !mounted) return;
     await _write(() async {
       await widget.actions.discard(active);
@@ -655,167 +702,389 @@ class _ChoiceTrainingScreenState<
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(widget.title),
-          backgroundColor: _skill?.tint,
-          foregroundColor: _skill?.ink,
-          bottom: _stage == _Stage.puzzle && _run != null
-              ? PreferredSize(
-                  preferredSize: const Size.fromHeight(4),
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(
-                      end:
-                          (_run!.round + (_run!.complete ? 1 : 0)) /
-                          _run!.roundCount,
-                    ),
-                    duration: const Duration(milliseconds: 300),
-                    builder: (context, value, _) => LinearProgressIndicator(
-                      value: value,
-                      minHeight: 4,
-                      color: _skill?.glow,
-                      backgroundColor: Colors.transparent,
-                    ),
-                  ),
-                )
-              : null,
-          actions: [
-            if (_stage == _Stage.puzzle && Motion.celebrate(context))
-              Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: Mascot(
-                  key: ValueKey('dot-${_run?.round}-${_run?.reviewing}'),
-                  mood: _run?.reviewing == true
-                      ? (_run!.correct ? MascotMood.happy : MascotMood.sad)
-                      : MascotMood.hello,
-                  size: 30,
-                ),
+      child: widget.playRound != null
+          ? PlayTheme(
+              child: Builder(
+                builder: (context) => switch (_stage) {
+                  _Stage.setup => _playSetup(copy, locked),
+                  _Stage.puzzle => _playPuzzle(context, copy, locked),
+                  _Stage.paused => _playPaused(copy, locked),
+                  _Stage.result => _playResult(context, copy),
+                },
               ),
-            if (_stage == _Stage.puzzle)
-              IconButton(
-                tooltip: copy.gameRules,
-                icon: const Icon(Icons.help_outline_rounded),
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  isScrollControlled: true,
-                  builder: (context) => SafeArea(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ChoiceHeading(copy.gameRules),
-                          const SizedBox(height: 8),
-                          Text(widget.introduction),
-                          const SizedBox(height: 8),
-                          Text(widget.tierDescription(_tier)),
-                          const SizedBox(height: 12),
-                          Text(
-                            copy.gameRulesKeys,
-                            style: Theme.of(context).textTheme.bodySmall,
+            )
+          : Scaffold(
+              appBar: AppBar(
+                title: Text(widget.title),
+                backgroundColor: _skill?.tint,
+                foregroundColor: _skill?.ink,
+                bottom: _stage == _Stage.puzzle && _run != null
+                    ? PreferredSize(
+                        preferredSize: const Size.fromHeight(4),
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(
+                            end:
+                                (_run!.round + (_run!.complete ? 1 : 0)) /
+                                _run!.roundCount,
                           ),
-                        ],
+                          duration: const Duration(milliseconds: 300),
+                          builder: (context, value, _) =>
+                              LinearProgressIndicator(
+                                value: value,
+                                minHeight: 4,
+                                color: _skill?.glow,
+                                backgroundColor: Colors.transparent,
+                              ),
+                        ),
+                      )
+                    : null,
+                actions: [
+                  if (_stage == _Stage.puzzle && Motion.celebrate(context))
+                    Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: Mascot(
+                        key: ValueKey('dot-${_run?.round}-${_run?.reviewing}'),
+                        mood: _run?.reviewing == true
+                            ? (_run!.correct
+                                  ? MascotMood.happy
+                                  : MascotMood.sad)
+                            : MascotMood.hello,
+                        size: 30,
                       ),
                     ),
-                  ),
-                ),
-              ),
-            if (_stage == _Stage.puzzle && !_run!.complete)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: locked ? null : _pause,
-                icon: const Icon(Icons.pause_circle_outline),
-              ),
-          ],
-        ),
-        bottomNavigationBar:
-            _stage == _Stage.puzzle &&
-                _run?.reviewing == true &&
-                _active?.canEdit != false
-            ? _reviewAction(copy, locked)
-            : null,
-        body: _playBackdrop(
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 580),
-                child: LayoutBuilder(
-                  builder: (context, viewport) => SingleChildScrollView(
-                    controller: _scroll,
-                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: _trackViewport(viewport.maxHeight),
+                  if (_stage == _Stage.puzzle)
+                    IconButton(
+                      tooltip: copy.gameRules,
+                      icon: const Icon(Icons.help_outline_rounded),
+                      onPressed: () => showModalBottomSheet<void>(
+                        context: context,
+                        showDragHandle: true,
+                        isScrollControlled: true,
+                        builder: (context) => SafeArea(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                ChoiceHeading(copy.gameRules),
+                                const SizedBox(height: 8),
+                                Text(widget.introduction),
+                                const SizedBox(height: 8),
+                                Text(widget.tierDescription(_tier)),
+                                const SizedBox(height: 12),
+                                Text(
+                                  copy.gameRulesKeys,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                      child: Column(
-                        key: _contentKey,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (storageBusy)
-                            const ExcludeSemantics(
-                              child: LinearProgressIndicator(minHeight: 2),
-                            )
-                          else
-                            const SizedBox(height: 2),
-                          if (saveStatus case final status?)
-                            SessionStorageNotice(
-                              status: status,
-                              reload: _load,
-                              retry: retryStoredSession,
+                    ),
+                  if (_stage == _Stage.puzzle && !_run!.complete)
+                    IconButton(
+                      tooltip: copy.pause,
+                      onPressed: locked ? null : _pause,
+                      icon: const Icon(Icons.pause_circle_outline),
+                    ),
+                ],
+              ),
+              bottomNavigationBar:
+                  _stage == _Stage.puzzle &&
+                      _run?.reviewing == true &&
+                      _active?.canEdit != false
+                  ? _reviewAction(copy, locked)
+                  : null,
+              body: _playBackdrop(
+                SafeArea(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 580),
+                      child: LayoutBuilder(
+                        builder: (context, viewport) => SingleChildScrollView(
+                          controller: _scroll,
+                          padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: _trackViewport(viewport.maxHeight),
                             ),
-                          const SizedBox(height: 12),
-                          // Stages morph into each other: the finished board
-                          // shrinks away as the score card grows in.
-                          AnimatedSwitcher(
-                            duration: Motion.of(context, MotionToken.spatial),
-                            switchInCurve: Motion.curve(
-                              context,
-                              MotionToken.spatial,
-                            ),
-                            switchOutCurve: Curves.easeIn,
-                            layoutBuilder: (current, previous) => Stack(
-                              alignment: Alignment.topCenter,
-                              children: [...previous, ?current],
-                            ),
-                            transitionBuilder: (child, animation) =>
-                                FadeTransition(
-                                  opacity: animation,
-                                  child: ScaleTransition(
-                                    scale: Tween(
-                                      begin: .92,
-                                      end: 1.0,
-                                    ).animate(animation),
-                                    child: child,
+                            child: Column(
+                              key: _contentKey,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (storageBusy)
+                                  const ExcludeSemantics(
+                                    child: LinearProgressIndicator(
+                                      minHeight: 2,
+                                    ),
+                                  )
+                                else
+                                  const SizedBox(height: 2),
+                                if (saveStatus case final status?)
+                                  SessionStorageNotice(
+                                    status: status,
+                                    reload: _load,
+                                    retry: retryStoredSession,
+                                  ),
+                                const SizedBox(height: 12),
+                                // Stages morph into each other: the finished board
+                                // shrinks away as the score card grows in.
+                                AnimatedSwitcher(
+                                  duration: Motion.of(
+                                    context,
+                                    MotionToken.spatial,
+                                  ),
+                                  switchInCurve: Motion.curve(
+                                    context,
+                                    MotionToken.spatial,
+                                  ),
+                                  switchOutCurve: Curves.easeIn,
+                                  layoutBuilder: (current, previous) => Stack(
+                                    alignment: Alignment.topCenter,
+                                    children: [...previous, ?current],
+                                  ),
+                                  transitionBuilder: (child, animation) =>
+                                      FadeTransition(
+                                        opacity: animation,
+                                        child: ScaleTransition(
+                                          scale: Tween(
+                                            begin: .92,
+                                            end: 1.0,
+                                          ).animate(animation),
+                                          child: child,
+                                        ),
+                                      ),
+                                  child: Column(
+                                    key: ValueKey(_stage),
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: switch (_stage) {
+                                      _Stage.setup => _options(copy, locked),
+                                      _Stage.puzzle => _puzzle(copy, locked),
+                                      _Stage.paused => _paused(copy, locked),
+                                      _Stage.result => _result(copy),
+                                    },
                                   ),
                                 ),
-                            child: Column(
-                              key: ValueKey(_stage),
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: switch (_stage) {
-                                _Stage.setup => _options(copy, locked),
-                                _Stage.puzzle => _puzzle(copy, locked),
-                                _Stage.paused => _paused(copy, locked),
-                                _Stage.result => _result(copy),
-                              },
+                              ],
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 
+  // On the shared play frame ------------------------------------------------
+
+  Widget? _playNotice() => switch (saveStatus) {
+    final status? => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SessionStorageNotice(
+        status: status,
+        reload: _load,
+        retry: retryStoredSession,
+      ),
+    ),
+    null => null,
+  };
+
+  Widget _playSetup(AppLocalizations copy, bool locked) => PlayPage(
+    title: widget.title,
+    aside: const PlayArt(),
+    buttons: _startButtons(copy, locked),
+    children: [
+      ?_playNotice(),
+      PlayRule(widget.introduction),
+      ..._choices(copy, locked),
+    ],
+  );
+
+  List<bool> _marks(R run) => run is ChoiceRun
+      ? run.marks
+      : [for (var i = 0; i <= run.round; i++) ?_roundResults[i]];
+
+  Widget _playPuzzle(BuildContext context, AppLocalizations copy, bool locked) {
+    final run = _run!;
+    if (run.reviewing) _roundResults[run.round] = run.correct;
+    final exhausted = _active?.canEdit == false;
+    final play = widget.playRound!(
+      context,
+      run,
+      locked || exhausted || run.reviewing ? null : _act,
+    );
+    final done = _practice && run.complete;
+    void go() {
+      if (done) {
+        _setup();
+      } else if (run.complete) {
+        setState(() => _stage = _Stage.result);
+        FeedbackAudio.play(context, FeedbackCue.complete);
+      } else {
+        _act(ChoiceRun.advanceAction);
+      }
+    }
+
+    final rounds = !_practice && widget.showRoundProgress;
+    final hint = _kidsHint
+        ? copy.kidsTryAgain
+        : [
+            ?widget.ruleLine?.call(copy),
+            if (widget.par?.call(run) case final par?) copy.parOnly(par),
+          ].join(' · ');
+    final ask = hint.isEmpty || run.reviewing
+        ? play.ask
+        : PlayAsk(play.ask.title, note: play.ask.note, line: hint);
+    return PlayFrame(
+      round: (_active?.seed ?? _latest?.seed, _practice, run.round),
+      hud: PlayHud(
+        onPause: locked || run.complete ? null : _pause,
+        progress:
+            widget.progress?.call(run) ??
+            (run.round + (run.reviewing ? 1 : 0)) / run.roundCount,
+        figure: _practice
+            ? copy.practice
+            : widget.showRoundProgress
+            ? '${run.round + 1}/${run.roundCount}'
+            : null,
+        figureLabel: _practice
+            ? null
+            : copy.sequenceRound(run.round + 1, run.roundCount),
+        time: play.time,
+      ),
+      ask: ask,
+      asks: play.asks,
+      board: play.board,
+      minBoard: play.minBoard,
+      verdict: run.reviewing ? run.correct : null,
+      said: play.said,
+      marks: rounds ? _marks(run) : const [],
+      total: rounds ? run.roundCount : 0,
+      action: play.action,
+      extras: play.extras,
+      next: PlayNext(
+        label: done
+            ? copy.practiceDone
+            : run.complete
+            ? copy.viewResults
+            : widget.advanceLabel?.call(copy, run) ?? copy.sequenceNextRound,
+        auto: !_practice,
+        go: locked && !run.complete ? null : go,
+      ),
+      notice: exhausted
+          ? Column(
+              children: [
+                Text(copy.savedBoardMoveLimit),
+                TextButton(
+                  onPressed: locked ? null : () => _discard(copy),
+                  child: Text(copy.discardSession),
+                ),
+              ],
+            )
+          : _playNotice(),
+    );
+  }
+
+  Widget _playPaused(AppLocalizations copy, bool locked) => PlayPause(
+    title: widget.title,
+    message: widget.showRoundProgress
+        ? copy.sequenceRound(_run!.round + 1, _run!.roundCount)
+        : copy.pauseHelp,
+    notice: _playNotice(),
+    onResume: locked ? null : _resume,
+    onLeave: locked ? null : () => Navigator.maybePop(context),
+    onDiscard: locked ? null : () => _discard(copy),
+    discardLabel: _practice ? copy.practiceDone : null,
+    rules: [widget.introduction, widget.tierDescription(_tier)],
+  );
+
+  Widget _playResult(BuildContext context, AppLocalizations copy) {
+    final run = _run!;
+    final marks = _marks(run);
+    final known = marks.length == run.roundCount;
+    final right = marks.where((mark) => mark).length;
+    return PlayResult(
+      title: widget.resultTitle,
+      figure: known
+          ? '$right/${run.roundCount}'
+          : copy.scoreCount(run.points, 100),
+      figureLabel: known ? '' : null,
+      marks: known ? marks : const [],
+      total: known ? run.roundCount : 0,
+      lines: [
+        widget.resultSummary(copy, run),
+        ?widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs),
+        copy.colorInAppScore(run.points),
+      ],
+      trailing: IconButton(
+        tooltip: copy.resultShare,
+        icon: const Icon(Icons.ios_share_rounded),
+        onPressed: () => SharePlus.instance.share(
+          ShareParams(text: copy.resultShareText(widget.title, run.points)),
+        ),
+      ),
+      buttons: [
+        FilledButton(
+          onPressed: storageLocked ? null : _again,
+          child: Text(
+            _levelMode ? copy.puzzleNextLevel : copy.resultPlayAgain,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        OutlinedButton(
+          onPressed: _another,
+          child: Text(copy.sequenceNew, textAlign: TextAlign.center),
+        ),
+        TextButton(
+          onPressed: () =>
+              Navigator.of(context).popUntil((route) => route.isFirst),
+          child: Text(copy.resultHome, textAlign: TextAlign.center),
+        ),
+      ],
+      more: [
+        if (GameSkillScope.historyOf(context) case final load?)
+          FutureBuilder(
+            future: load(),
+            builder: (context, snapshot) => _Comparison(
+              points: run.points,
+              history: snapshot.data ?? const [],
+              color: PlayTheme.of(context).ink,
+              quiet: true,
+            ),
+          ),
+        if (GameSkillScope.gameOf(context) case final game?)
+          ResultInsights(game: game, score: run.points, maximum: 100),
+        if (_levelMode && _levelRecorded && _level < puzzleLevelCount) ...[
+          const SizedBox(height: 12),
+          Center(child: ResultStars(points: run.points)),
+          PlayText(copy.levelUnlocked(_level + 1)),
+        ],
+      ],
+    );
+  }
+
+  void _again() {
+    if (_levelMode && _level < puzzleLevelCount) {
+      _level++;
+      _levelRecorded = false;
+    } else {
+      _seed = _seed % SeededRandom.maxSeed + 1;
+    }
+    _start();
+  }
+
+  void _another() {
+    _seed = _seed % SeededRandom.maxSeed + 1;
+    _setup();
+  }
+
   List<Widget> _options(AppLocalizations copy, bool locked) {
-    final tiers = [copy.starter, copy.standard, copy.advanced];
     final game = GameSkillScope.gameOf(context);
     return [
       if (game != null) ...[
@@ -826,6 +1095,20 @@ class _ChoiceTrainingScreenState<
       ],
       Text(widget.introduction, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 20),
+      ..._choices(copy, locked),
+      const SizedBox(height: 16),
+      for (final (i, button) in _startButtons(copy, locked).indexed) ...[
+        if (i == 1) const SizedBox(height: 8),
+        button,
+      ],
+    ];
+  }
+
+  /// What can be chosen before a session: content, level or tier.
+  List<Widget> _choices(AppLocalizations copy, bool locked) {
+    final tiers = [copy.starter, copy.standard, copy.advanced];
+    final calm = widget.playRound != null;
+    return [
       if (widget.setupExtra case final buildExtra?) ...[
         buildExtra(context, locked),
         const SizedBox(height: 18),
@@ -851,10 +1134,19 @@ class _ChoiceTrainingScreenState<
         const SizedBox(height: 14),
       ],
       if (!_levelMode) ...[
-        ChoiceHeading(copy.difficulty),
+        if (calm)
+          Text(
+            copy.difficulty,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium,
+          )
+        else
+          ChoiceHeading(copy.difficulty),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
+          runSpacing: calm ? 8 : 0,
+          alignment: calm ? WrapAlignment.center : WrapAlignment.start,
           children: [
             for (final (index, label) in tiers.indexed)
               ChoiceChip(
@@ -870,10 +1162,14 @@ class _ChoiceTrainingScreenState<
       ],
       Text(
         widget.tierDescription(_levelMode ? puzzleTierIndex(_level, 3) : _tier),
+        textAlign: calm ? TextAlign.center : null,
       ),
-      const SizedBox(height: 16),
+    ];
+  }
+
+  List<Widget> _startButtons(AppLocalizations copy, bool locked) {
+    return [
       FilledButton(onPressed: locked ? null : _start, child: Text(copy.start)),
-      const SizedBox(height: 8),
       OutlinedButton(
         onPressed: !locked || saveStatus == SessionSaveStatus.unavailable
             ? _startPractice
@@ -1114,7 +1410,7 @@ class _ChoiceTrainingScreenState<
                     children: [
                       for (final (i, part)
                           in widget
-                              .buildBoard(
+                              .buildBoard!(
                                 context,
                                 run,
                                 locked || exhausted || run.reviewing
@@ -1179,17 +1475,7 @@ class _ChoiceTrainingScreenState<
       // After a moment the main button glows once to invite another go.
       InviteGlow(
         child: FilledButton.icon(
-          onPressed: storageLocked
-              ? null
-              : () {
-                  if (_levelMode && _level < puzzleLevelCount) {
-                    _level++;
-                    _levelRecorded = false;
-                  } else {
-                    _seed = _seed % SeededRandom.maxSeed + 1;
-                  }
-                  _start();
-                },
+          onPressed: storageLocked ? null : _again,
           icon: const NudgeIcon(
             kind: NudgeKind.turn,
             child: Icon(Icons.replay_rounded),
@@ -1198,13 +1484,7 @@ class _ChoiceTrainingScreenState<
         ),
       ),
       const SizedBox(height: 8),
-      OutlinedButton(
-        onPressed: () {
-          _seed = _seed % SeededRandom.maxSeed + 1;
-          _setup();
-        },
-        child: Text(copy.sequenceNew),
-      ),
+      OutlinedButton(onPressed: _another, child: Text(copy.sequenceNew)),
       const SizedBox(height: 8),
       TextButton.icon(
         onPressed: () => SharePlus.instance.share(
@@ -1434,11 +1714,15 @@ class _Comparison extends StatelessWidget {
     required this.points,
     required this.history,
     required this.color,
+    this.quiet = false,
   });
 
   final int points;
   final List<HistoryEntry> history;
   final Color color;
+
+  /// Only the sentence; the page shows the badge and the bars itself.
+  final bool quiet;
 
   @override
   Widget build(BuildContext context) {
@@ -1455,6 +1739,16 @@ class _Comparison extends StatelessWidget {
     if (best) {
       ReviewPrompt.happyMoment(finishedSessions: shares.length);
       _celebrated(history.first.id);
+    }
+    if (quiet) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: PlayText(
+          diff == 0
+              ? copy.resultSameAsLast
+              : copy.resultVsLast(diff > 0 ? '+$diff' : '$diff'),
+        ),
+      );
     }
     final line = shares.take(10).toList().reversed.toList();
     return Padding(

@@ -1,18 +1,16 @@
 import 'dart:async';
-import '../framework/board_kit.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import '../../core/design/skill_palette.dart';
-import '../../core/design/game_thumbnail.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_pause_panel.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
+import '../framework/session_storage_notice.dart';
 import '../framework/tier_picker.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
@@ -46,8 +44,6 @@ class _MemoryGridScreenState
     elapsedMilliseconds: widget.elapsedMilliseconds,
   );
   final _selected = <int>{};
-  final _scroll = ScrollController();
-  Object? _scrollView;
   late final AppLifecycleListener _lifecycle;
   _Phase _phase = _Phase.loading;
   MemoryTier _tier = MemoryTier.starter;
@@ -92,7 +88,6 @@ class _MemoryGridScreenState
     _timer?.cancel();
     _trainingTime.stop();
     _lifecycle.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
@@ -264,27 +259,16 @@ class _MemoryGridScreenState
     await _pause();
     if (!mounted) return;
     final copy = AppLocalizations.of(context);
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(discard ? copy.discardTitle : copy.quitTitle),
-        content: Text(removesSession ? copy.quitBody : copy.leaveSavedBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(discard ? copy.discardSession : copy.quit),
-          ),
-        ],
-      ),
+    final leave = await confirmPlay(
+      context,
+      title: discard ? copy.discardTitle : copy.quitTitle,
+      body: removesSession ? copy.quitBody : copy.leaveSavedBody,
+      stay: copy.keepPlaying,
+      go: discard ? copy.discardSession : copy.quit,
     );
     if (!mounted) return;
     _confirmingExit = false;
-    if (leave == true) {
+    if (leave) {
       if (discard) {
         await _write(() async {
           await widget.sessionStore.discard(_session!);
@@ -356,196 +340,89 @@ class _MemoryGridScreenState
     _schedulePreview();
   }
 
-  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
-    outcome: switch (_feedback) {
-      final f? => f.points == 100 ? RoundOutcome.right : RoundOutcome.wrong,
-      null => null,
-    },
-    title: switch (_feedback) {
-      final f? => f.points == 100 ? copy.praise1 : copy.miss1,
-      null => null,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: _advance,
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : (_run!.isComplete ? copy.viewResults : copy.next),
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    // A new step (setup, round, results, paused) opens at its top, not at the
-    // offset the setup page was scrolled to (heading was cut under the bar).
-    final view = (_phase, _paused);
-    if (_scrollView != view) {
-      _scrollView = view;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.jumpTo(0);
-      });
-    }
     return PopScope(
       canPop: !_isPlaying && !_saving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_leave());
       },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: colors.surface,
-          title: Text(copy.memory),
-          leading: BackButton(onPressed: _leave),
-          actions: [
-            if (_isPlaying && !_paused)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        bottomNavigationBar: !_paused && _phase == _Phase.feedback
-            ? _reviewAction(copy)
-            : null,
-        body: SafeArea(
-          top: false,
-          child: Builder(
-            builder: (context) {
-              final showingBoard = _isPlaying && !_paused;
-              final top = showingBoard
-                  ? (MediaQuery.sizeOf(context).height * 0.08).clamp(
-                      _sideways(context) ? 4.0 : 12.0,
-                      72.0,
-                    )
-                  : 12.0;
-              return Align(
-                alignment: showingBoard
-                    ? Alignment.topCenter
-                    : Alignment.center,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth:
-                        _sideways(context) &&
-                            !_paused &&
-                            (_phase == _Phase.preview ||
-                                _phase == _Phase.recall ||
-                                _phase == _Phase.feedback)
-                        ? 900
-                        : 525,
-                  ),
-                  child: SingleChildScrollView(
-                    controller: _scroll,
-                    padding: EdgeInsets.fromLTRB(
-                      24,
-                      _sideways(context) ? min(top, 4.0) : top,
-                      24,
-                      _sideways(context) ? 8 : 24,
+      child: PlayTheme(
+        skill: SkillAxis.memory,
+        child: _paused
+            ? _pausedBody(copy)
+            : switch (_phase) {
+                _Phase.loading => PlayPage(
+                  title: copy.memory,
+                  onBack: _leave,
+                  centred: true,
+                  children: [
+                    Center(
+                      child: CircularProgressIndicator(
+                        semanticsLabel: copy.loadingSession,
+                      ),
                     ),
-                    child: _paused
-                        ? _pausedBody(copy)
-                        : switch (_phase) {
-                            _Phase.loading => Center(
-                              child: CircularProgressIndicator(
-                                semanticsLabel: copy.loadingSession,
-                              ),
-                            ),
-                            _Phase.setup => _setup(copy),
-                            _Phase.preview ||
-                            _Phase.recall ||
-                            _Phase.feedback => BoardSkin(
-                              feel: true,
-                              skill: GameSkillScope.maybeOf(context),
-                              child: _round(copy),
-                            ),
-                            _Phase.results => _results(copy),
-                          },
-                  ),
+                  ],
                 ),
-              );
-            },
-          ),
-        ),
+                _Phase.setup => _setup(copy),
+                _Phase.preview ||
+                _Phase.recall ||
+                _Phase.feedback => _round(copy),
+                _Phase.results => _results(copy),
+              },
       ),
     );
   }
 
-  Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (GameSkillScope.gameOf(context) case final game?) ...[
-          GameSetupBanner(game: game),
-          const SizedBox(height: 16),
-        ],
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Text(
-            copy.memoryRule,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: colors.onSecondaryContainer,
-            ),
-          ),
+  Widget _setup(AppLocalizations copy) => PlayPage(
+    title: copy.memory,
+    onBack: _leave,
+    aside: const PlayArt(),
+    buttons: [
+      FilledButton(
+        onPressed: !storageLocked && saveStatus != SessionSaveStatus.unavailable
+            ? _startSession
+            : null,
+        child: Text(copy.start),
+      ),
+      OutlinedButton(
+        onPressed: _saving ? null : _startPractice,
+        child: Text(copy.tutorial),
+      ),
+      if (_lastResult != null)
+        TextButton(
+          onPressed: _saving
+              ? null
+              : () => setState(() {
+                  _run = _lastResult!.toRun();
+                  _phase = _Phase.results;
+                }),
+          child: Text(copy.lastResult),
         ),
-        const SizedBox(height: 24),
-        TierPicker(
-          values: MemoryTier.values,
-          selected: _tier,
-          locked: false,
-          onSelected: (tier) => setState(() => _tier = tier),
-        ),
-        if (_recommendation case final suggestion?) ...[
-          if (_tier != suggestion.tier || !_selfPaced)
-            _difficultySuggestion(copy, suggestion),
-        ],
-        const SizedBox(height: 16),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(copy.selfPaced),
-          subtitle: Text(copy.selfPacedDescription),
-          value: _selfPaced,
-          onChanged: (value) => setState(() => _selfPaced = value),
-        ),
-        const SizedBox(height: 20),
-        _storageStatus(copy),
-        FilledButton(
-          onPressed:
-              !storageLocked && saveStatus != SessionSaveStatus.unavailable
-              ? _startSession
-              : null,
-          child: Text(copy.start),
-        ),
-        const SizedBox(height: 10),
-        OutlinedButton(
-          onPressed: _saving ? null : _startPractice,
-          child: Text(copy.tutorial),
-        ),
-        if (_lastResult != null) ...[
-          const SizedBox(height: 10),
-          TextButton(
-            onPressed: _saving
-                ? null
-                : () => setState(() {
-                    _run = _lastResult!.toRun();
-                    _phase = _Phase.results;
-                  }),
-            child: Text(copy.lastResult),
-          ),
-        ],
-      ],
-    );
-  }
+    ],
+    children: [
+      ?_storageNotice(copy),
+      PlayRule(copy.memoryRule),
+      TierPicker(
+        values: MemoryTier.values,
+        selected: _tier,
+        locked: false,
+        onSelected: (tier) => setState(() => _tier = tier),
+      ),
+      if (_recommendation case final suggestion?)
+        if (_tier != suggestion.tier || !_selfPaced)
+          _difficultySuggestion(copy, suggestion),
+      const SizedBox(height: 16),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(copy.selfPaced),
+        subtitle: Text(copy.selfPacedDescription),
+        value: _selfPaced,
+        onChanged: (value) => setState(() => _selfPaced = value),
+      ),
+    ],
+  );
 
   Widget _difficultySuggestion(
     AppLocalizations copy,
@@ -586,288 +463,138 @@ class _MemoryGridScreenState
     MemoryTier.advanced => copy.advanced,
   };
 
-  /// A phone on its side: the board and the words sit side by side so the
-  /// whole board and the Check button stay in view.
-  bool _sideways(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    return size.height < 500 && size.width > size.height;
-  }
-
   Widget _round(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final feedback = _feedback;
-    final currentRound = _practice
+    final feedback = _phase == _Phase.feedback ? _feedback : null;
+    final round = _practice
         ? 1
         : _run!.completedRounds + (_phase == _Phase.feedback ? 0 : 1);
-    final instruction = switch (_phase) {
-      _Phase.preview => 0,
-      _Phase.recall => 1,
-      _ => feedback?.points == 100 ? 2 : 3,
-    };
-    final label = _practice
-        ? copy.practice
-        : copy.roundLabel(currentRound, MemoryRun.roundCount);
-    final sideways = _sideways(context);
-    final screen = MediaQuery.sizeOf(context);
-    // On its side the board takes the height left under the bar and the
-    // skin's frame (56).
-    final side = sideways
-        ? (screen.height -
-                  kToolbarHeight -
-                  MediaQuery.paddingOf(context).top -
-                  16 -
-                  56)
-              .clamp(120.0, 350.0)
-        : 350.0;
-    final words = <Widget>[
-      Text(
-        label,
-        style: theme.textTheme.labelLarge?.copyWith(
-          color: theme.colorScheme.primary,
-        ),
-      ),
-      if (!_practice) ...[
-        const SizedBox(height: 6),
-        ExcludeSemantics(
-          child: LinearProgressIndicator(
-            value: currentRound / MemoryRun.roundCount,
-            borderRadius: BorderRadius.circular(8),
-            minHeight: 5,
-          ),
-        ),
-      ],
-      const SizedBox(height: 14),
-      // The largest localized instruction reserves space across all phases.
-      // A tile keeps the same screen position when its mark disappears.
-      IndexedStack(
-        index: instruction,
-        children: [
-          for (final (title, description) in [
-            (copy.memorize, copy.previewHelp),
-            (copy.recall, copy.recallHelp),
-            (copy.perfect, copy.reviewHelp),
-            (copy.review, copy.reviewHelp),
-          ])
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  header: true,
-                  liveRegion: true,
-                  child: Text(title, style: theme.textTheme.headlineMedium),
-                ),
-                const SizedBox(height: 6),
-                Text(description, style: theme.textTheme.bodyMedium),
-              ],
-            ),
-        ],
-      ),
+    final marks = _practice ? const <bool>[] : _run!.perfectRounds;
+    final asks = [
+      PlayAsk(copy.memorize, note: copy.previewHelp),
+      PlayAsk(copy.recall, note: copy.recallHelp),
     ];
-    final boardView = Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: side),
-        child: MemoryBoardView(
-          board: _board!,
-          selected: _selected,
-          phase: switch (_phase) {
-            _Phase.preview => MemoryBoardPhase.preview,
-            _Phase.recall => MemoryBoardPhase.recall,
-            _ => MemoryBoardPhase.feedback,
-          },
-          onToggle: !storageLocked ? _toggle : null,
-        ),
+    final found = feedback == null
+        ? null
+        : copy.roundPerformance(
+            feedback.hits,
+            feedback.targetCount,
+            feedback.falsePositives,
+          );
+    final note = _practice ? copy.practiceNote : null;
+    PlayAsk withNote(PlayAsk ask) =>
+        note == null ? ask : PlayAsk(ask.title, note: ask.note, line: note);
+    final done = !_practice && _run!.isComplete;
+    return PlayFrame(
+      round: (_session?.id, _practice, round),
+      hud: PlayHud(
+        onPause: _pause,
+        progress: _practice ? 0 : marks.length / MemoryRun.roundCount,
+        figure: _practice ? copy.practice : '$round/${MemoryRun.roundCount}',
+        figureLabel: _practice
+            ? null
+            : copy.roundLabel(round, MemoryRun.roundCount),
       ),
-    );
-    final actions = <Widget>[
-      const SizedBox(height: 16),
-      if (_phase == _Phase.preview && !_timed)
-        FilledButton(onPressed: _hide, child: Text(copy.hide)),
-      if (_phase == _Phase.recall)
-        FilledButton(
-          onPressed: !storageLocked ? _submit : null,
-          child: Text(copy.check),
+      ask: withNote(switch (_phase) {
+        _Phase.preview => asks[0],
+        _Phase.recall => asks[1],
+        _ => PlayAsk(
+          feedback!.points == 100 ? copy.perfect : copy.review,
+          note: found,
         ),
-      if (!_practice) _storageStatus(copy),
-      if (_phase == _Phase.feedback) ...[
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            copy.roundPerformance(
-              feedback!.hits,
-              feedback.targetCount,
-              feedback.falsePositives,
-            ),
-            style: theme.textTheme.titleMedium,
-          ),
-        ),
+      }),
+      asks: [
+        for (final ask in asks) withNote(ask),
+        withNote(PlayAsk(copy.review, note: copy.roundPerformance(9, 9, 9))),
       ],
-      if (_practice) ...[
-        const SizedBox(height: 12),
-        Text(copy.practiceNote, style: theme.textTheme.bodySmall),
-      ],
-    ];
-    if (sideways) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [...words, const SizedBox(height: 8), ...actions],
+      minBoard: PlayGrid.least(_board!.size, columns: _board!.tier.side),
+      board: MemoryBoardView(
+        board: _board!,
+        selected: _selected,
+        round: round - 1,
+        phase: switch (_phase) {
+          _Phase.preview => MemoryBoardPhase.preview,
+          _Phase.recall => MemoryBoardPhase.recall,
+          _ => MemoryBoardPhase.feedback,
+        },
+        onToggle: !storageLocked ? _toggle : null,
+      ),
+      verdict: feedback == null ? null : feedback.points == 100,
+      marks: marks,
+      total: _practice ? 0 : MemoryRun.roundCount,
+      action: _phase == _Phase.preview && !_timed
+          ? FilledButton(onPressed: _hide, child: Text(copy.hide))
+          : _phase == _Phase.preview
+          ? null
+          : FilledButton(
+              onPressed: _phase == _Phase.recall && !storageLocked
+                  ? _submit
+                  : null,
+              child: Text(copy.check),
             ),
-          ),
-          const SizedBox(width: 16),
-          SizedBox(width: side, child: boardView),
-        ],
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [...words, const SizedBox(height: 16), boardView, ...actions],
+      next: PlayNext(
+        label: _practice
+            ? copy.practiceDone
+            : done
+            ? copy.viewResults
+            : copy.next,
+        auto: !_practice,
+        go: _advance,
+      ),
+      hold: 1250,
+      notice: _storageNotice(copy),
     );
   }
 
-  Widget _pausedBody(AppLocalizations copy) => Padding(
-    padding: const EdgeInsets.only(top: 30),
-    child: SessionPausePanel(
-      message: _restored
-          ? copy.restoredRound(_run!.completedRounds + 1, MemoryRun.roundCount)
-          : copy.pauseHelp,
-      locked: storageLocked,
-      announce: true,
-      status: _storageStatus(copy),
-      onResume: _resume,
-      onQuit: _leave,
-      quitLocked: _saving,
-      onDiscard: !_practice && !_run!.isComplete
-          ? () => _leave(discard: true)
-          : null,
-    ),
+  Widget _pausedBody(AppLocalizations copy) => PlayPause(
+    title: copy.memory,
+    message: _restored
+        ? copy.restoredRound(_run!.completedRounds + 1, MemoryRun.roundCount)
+        : copy.pauseHelp,
+    notice: _storageNotice(copy),
+    onBack: _leave,
+    onResume: storageLocked ? null : _resume,
+    onLeave: _saving ? null : _leave,
+    onDiscard: !_practice && !_run!.isComplete && !storageLocked
+        ? () => _leave(discard: true)
+        : null,
+    rules: [copy.memoryRule],
   );
 
-  Widget _storageStatus(AppLocalizations copy) {
-    if (_saving) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: LinearProgressIndicator(semanticsLabel: copy.savingSession),
-      );
-    }
-    final notice = saveStatus;
-    if (notice == null) return const SizedBox.shrink();
-    final message = switch (notice) {
-      SessionSaveStatus.unavailable => copy.storageUnavailable,
-      SessionSaveStatus.failed => copy.storageWriteFailed,
-      SessionSaveStatus.changed => copy.storageChanged,
-    };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              message,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-          if (notice == SessionSaveStatus.failed)
-            TextButton(
-              onPressed: retryStoredSession,
-              child: Text(copy.retrySavingProgress),
-            )
-          else
-            TextButton(onPressed: _load, child: Text(copy.reloadSession)),
-        ],
+  Widget? _storageNotice(AppLocalizations copy) => switch (saveStatus) {
+    final status? => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SessionStorageNotice(
+        status: status,
+        reload: _load,
+        retry: retryStoredSession,
       ),
-    );
-  }
+    ),
+    null => null,
+  };
 
   Widget _results(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final run = _run!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.summary, style: theme.textTheme.headlineMedium),
+    return PlayResult(
+      title: copy.summary,
+      onBack: _leave,
+      figure: copy.scoreCount(run.score, MemoryRun.roundCount * 100),
+      marks: run.perfectRounds,
+      total: MemoryRun.roundCount,
+      lines: [copy.sessionScore],
+      rows: [
+        (copy.summaryFound, copy.outOf(run.hits, run.targetCount)),
+        (
+          copy.summaryExtras,
+          MaterialLocalizations.of(context).formatDecimal(run.falsePositives),
         ),
-        const SizedBox(height: 20),
-        ShineSweep(
-          radius: 24,
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colors.primaryContainer,
-                  Color.lerp(colors.primaryContainer, colors.primary, .18)!,
-                ],
-              ),
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.primary.withValues(alpha: .25),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  copy.sessionScore,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  copy.scoreCount(run.score, MemoryRun.roundCount * 100),
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                ResultStars(points: run.score ~/ MemoryRun.roundCount),
-                const SizedBox(height: 18),
-                _metric(
-                  copy.summaryFound,
-                  copy.outOf(run.hits, run.targetCount),
-                ),
-                const SizedBox(height: 8),
-                _metric(
-                  copy.summaryExtras,
-                  MaterialLocalizations.of(
-                    context,
-                  ).formatDecimal(run.falsePositives),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
+      ],
+      buttons: [
         FilledButton(
           onPressed: () => setState(() => _phase = _Phase.setup),
           child: Text(copy.repeat),
         ),
-        const SizedBox(height: 10),
         OutlinedButton(onPressed: _leave, child: Text(copy.done)),
       ],
     );
   }
-
-  Widget _metric(String label, String value) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(child: Text(label)),
-      const SizedBox(width: 12),
-      Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
-    ],
-  );
 }

@@ -35,6 +35,7 @@ class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   int _round = 0;
   int? _selected;
   int _correct = 0;
+  final _marks = <bool>[];
 
   @override
   int get round => _round;
@@ -47,6 +48,9 @@ class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   @override
   bool get correct => _selected == puzzle.answerIndex;
   int get totalCorrect => _correct;
+
+  /// Whether each answered round was right, oldest first.
+  List<bool> get marks => List.unmodifiable(_marks);
   @override
   bool get complete => reviewing && _round == _questions.length - 1;
   @override
@@ -59,6 +63,7 @@ class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
     if (!_canAnswer(choice)) return false;
     _selected = choice;
     if (correct) _correct++;
+    _marks.add(correct);
     return true;
   }
 

@@ -1,0 +1,55 @@
+# In-game screens: design contract
+
+Owner's choice, 22 Dec 2026: the 2A board (thick, bright pieces) inside a quiet frame, 2C in dark mode and 2D in light mode. Pictures: `F:\HandyDev\brainvolve-options\v3\overview.jpg`. Prototypes: `lib/prototypes/game_ui/v2/`. Production code: `lib/games/framework/play/`. First games: LOG04, MEM01, LAN01.
+
+Owner's reason, which settles taste questions: the play itself is fine, but in 2A everything round the board was too colourful and looked cheap. So colour belongs to the pieces the player touches. Ground, HUD, timer, intro, pause and result use one quiet colour family each game, no gradients, glow, gloss, shadows or confetti.
+
+## Who, where, jobs
+
+A person with two free minutes and one thumb, on a phone; sometimes a tablet or a desktop with a mouse and keyboard. The screens hold a question, a board, the rounds so far and, for some games, time, score or lives.
+
+| Screen | Its one question | Biggest thing | Primary action |
+| --- | --- | --- | --- |
+| Intro | What do I do in this game? | The rule, in one sentence | Start |
+| Play | Which piece? | The board | Tapping a piece; Check where a game needs it |
+| Right / wrong | Was I right, and what was right? | The answered piece | None after a right answer, Next after a wrong one |
+| Pause | Carry on? | Paused | Resume |
+| Result | How did I do? | The score, with one block per round in the icon's head | Play again |
+
+**Face:** the app icon's thick blocks on a calm ground tinted by the skill. **Signature element:** each finished round leaves a block on a shelf that Dot walks along; the result puts the same blocks into the head from the app icon.
+
+## Rules
+
+1. **Colour budget.** Bright colours only on pieces, the streak tile and the result's blocks. Everything else is ground, well (one step from the ground) or ink. Green and red mean right and wrong and nothing else, except the clock in its last seconds, which is red with a timer icon.
+2. **A piece colour never points at the answer.** All pieces of a board share one face; it changes with the round. Letters may differ, because their colour says nothing.
+3. **Right and wrong never rely on colour.** Right: tick, the piece hops and turns over. Wrong: cross, the piece rattles and tips. The answer that was missed: a ring and a tick. On the shelf a right round is a tall block with a tick, a wrong one a low block with a cross.
+4. **The board stays still.** The question reserves the height of its longest text and the action row is always there, so nothing moves between looking, answering and review.
+5. **One HUD:** pause, a thin line, a short figure. With a clock the line and figure are the time; without one they are the rounds. Score and lives are optional. No game title, mascot or help button there: the rules are on the pause screen.
+6. **No Continue after a right answer.** The next board comes by itself after the verdict; a tap or Enter skips the wait. After a wrong answer, or where there is something to read, Next waits for the player. With a screen reader on, nothing advances by itself.
+7. **Clocks.** Leaving a board is animated before the game is told to move on and timed marks show from the first frame, so exposure and active time stay as they were.
+8. **Motion** is feedback or continuity only, finite, transform-only. With reduced motion or effects off, every state is drawn in its final form at once; the verdict still stays long enough to read.
+
+## Layout
+
+- Phone: HUD, question, board, action row, shelf. The board takes all the space left. Question, HUD and controls at most 620 wide.
+- Large text or a small window: the question and board scroll together; the action row stays pinned; the shelf goes first (the HUD figure says the same).
+- Phone on its side (under 500 high): question and controls on the left, board on the right.
+- Tablet and desktop: the same column, centred; pieces stop growing at 230.
+- Targets at least 48, 56 where the board allows it. A letter already placed in a slot may be smaller, because Clear does the same.
+- Right to left: HUD, shelf and boards mirror. Letter slots follow the direction of the language of the word, not of the app.
+
+## States
+
+Loading (quiet, no spinner over a board), storage failed / changed (a line with its button above the question), saved round, paused, practice (no score, no shelf), restored rounds, last board, move limit reached, high contrast (outlined pieces on black or white), reading-friendly font.
+
+## Platforms
+
+Android back and Esc or P open the pause screen, where Leave is; iOS has the same button because the edge swipe is off during a round. Pieces take Tab focus with a ring, Enter and Space; the mouse gets a pointer and a small lift. System bars take the ground's brightness.
+
+## Rejected
+
+Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a button after each answer, stars and sparks over the answered piece, dots plus bar plus counter for the same rounds, Dot in three places, result card with ring, stars, aurora, confetti and artwork together.
+
+## Adopting a game
+
+Choice games pass `playRound:` to `ChoiceTrainingScreen` and return a `PlayRound` (question, board, explanation). Screens with their own stages use `PlayFrame`, `PlayIntro`, `PlayPause` and `PlayResult` directly. Rules, sessions and stores are not touched. Rollout by board type: `F:\HandyDev\brainvolve-options\PLAN.md`.

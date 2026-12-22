@@ -1,4 +1,4 @@
-import 'package:cognivia/games/framework/candy_mark.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/app/cognivia_app.dart';
 import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files_native.dart';
@@ -75,6 +75,13 @@ Future<void> selectCell(WidgetTester tester, int index) async {
   await tester.pump();
 }
 
+/// With a screen reader on, every board waits for the Next button.
+void moveOnByHand(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(accessibleNavigation: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
 void main() {
   testWidgets(
     'primary tabs open the existing screens at 200 percent Vietnamese text',
@@ -118,6 +125,7 @@ void main() {
   testWidgets(
     'active time excludes pause, background and between-round feedback',
     (tester) async {
+      moveOnByHand(tester);
       var tick = 0;
       Future<void> mount() async {
         tester.binding.handleAppLifecycleStateChanged(
@@ -239,6 +247,7 @@ void main() {
   testWidgets('a restored timed round shows its marks again on Resume', (
     tester,
   ) async {
+    moveOnByHand(tester);
     await openGame(tester, store);
     await press(tester, 'Start session');
     final targets = readTargets(9);
@@ -257,12 +266,13 @@ void main() {
     expect(find.text('Saved session · Round 2 of 5'), findsOneWidget);
     await press(tester, 'Resume');
     expect(readTargets(9), isNotEmpty);
-    expect(find.text('Round 2 of 5'), findsOneWidget);
+    expect(find.bySemanticsLabel('Round 2 of 5'), findsOneWidget);
   });
 
   testWidgets(
     'reopening the game offers the saved round and keeps preview mode',
     (tester) async {
+      moveOnByHand(tester);
       await openGame(tester, store);
       await press(tester, 'Self-paced preview');
       await press(tester, 'Start session');
@@ -278,7 +288,7 @@ void main() {
       expect(find.text('Saved session · Round 2 of 5'), findsOneWidget);
       expect(readTargets(9), isEmpty);
       await press(tester, 'Resume');
-      expect(find.text('Round 2 of 5'), findsOneWidget);
+      expect(find.bySemanticsLabel('Round 2 of 5'), findsOneWidget);
       expect(find.text('Hide marks'), findsOneWidget);
     },
   );
@@ -305,13 +315,13 @@ void main() {
     expect(focusedCell(), firstKey);
     final selected = find.descendant(
       of: find.byKey(firstKey),
-      matching: find.byIcon(CandyIcons.check),
+      matching: find.byType(DiamondMark),
     );
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(selected, findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(selected, findsNothing);
   });
 
@@ -377,11 +387,12 @@ void main() {
   testWidgets('self-paced session scores exactly five perfect answers', (
     tester,
   ) async {
+    moveOnByHand(tester);
     await openGame(tester, store);
     await press(tester, 'Self-paced preview');
     await press(tester, 'Start session');
     for (var round = 1; round <= 5; round++) {
-      expect(find.text('Round $round of 5'), findsOneWidget);
+      expect(find.bySemanticsLabel('Round $round of 5'), findsOneWidget);
       final targets = readTargets(9);
       expect(targets, hasLength(3));
       await press(tester, 'Hide marks');
@@ -403,6 +414,62 @@ void main() {
     await press(tester, 'Play Memory Grid');
     await press(tester, 'View last result');
     expect(find.text('500 / 500'), findsOneWidget);
+  });
+
+  testWidgets('a right answer moves on by itself, a wrong one waits', (
+    tester,
+  ) async {
+    await openGame(tester, store);
+    await press(tester, 'Self-paced preview');
+    await press(tester, 'Start session');
+    final targets = readTargets(9);
+    await press(tester, 'Hide marks');
+    for (final target in targets) {
+      await selectCell(tester, target);
+    }
+    await tester.tap(find.text('Check answer'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('All marks found'), findsOneWidget);
+    expect(find.text('Next round'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Round 2 of 5'), findsOneWidget);
+    expect(find.text('Hide marks'), findsOneWidget);
+    await press(tester, 'Hide marks');
+    await press(tester, 'Check answer');
+    expect(find.text('Review your answer'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 20));
+    expect(find.text('Review your answer'), findsOneWidget);
+    await press(tester, 'Next round');
+    expect(find.bySemanticsLabel('Round 3 of 5'), findsOneWidget);
+    expect((await store.active())!.toRun().perfectRounds, [true, false]);
+  });
+
+  testWidgets('timed marks show in full from the first frame of a round', (
+    tester,
+  ) async {
+    await openGame(tester, store);
+    await press(tester, 'Start session');
+    final targets = readTargets(9);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    for (final target in targets) {
+      await selectCell(tester, target);
+    }
+    await tester.tap(find.text('Check answer'));
+    // Up to the first frame of the next board.
+    var frames = 0;
+    while (find.bySemanticsLabel('Round 2 of 5').evaluate().isEmpty) {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(++frames, lessThan(200));
+    }
+    expect(readTargets(9), hasLength(3));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 2700));
+    expect(readTargets(9), hasLength(3));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    expect(readTargets(9), isEmpty);
   });
 
   testWidgets(
@@ -496,7 +563,7 @@ void main() {
   ) async {
     await openGame(tester, store);
     await press(tester, 'Try a practice round');
-    await tester.tap(find.byType(BackButton));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(
       find.text('Your current session will be discarded.'),
@@ -504,7 +571,7 @@ void main() {
     );
     await press(tester, 'Keep playing');
     expect(find.text('Remember these tiles'), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     final confirm = find.descendant(
       of: find.byType(AlertDialog),
