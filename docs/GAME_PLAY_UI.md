@@ -71,6 +71,7 @@ Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a but
 | `play_marks.dart` | `markLook`, `MarkFace`, `SampleBoard`, `PieceInk`: find every piece that fits |
 | `play_slots.dart` | `PlaySlots`: pieces into fixed places or one after the other into a line, by tap or drag |
 | `play_order.dart` | `PlayOrder`: pieces under each other to put in order |
+| `play_recall.dart` | Look, hide, answer: `RecallGrid` (one grid through all steps, its pieces turn over), `PlayWait`, `PlayExposure` (a timed look, not used by a game yet), `ArtOnPiece`, `RecallReview` (several answers judged together) |
 | `play_text.dart` | `PieceText`: words as large as fit, never broken |
 | `play_pages.dart` | `PlayPage`, `PlayRule`, `PlayPause`, `PlayResult`, `confirmPlay` |
 
@@ -80,4 +81,4 @@ A clock of under ten seconds is a heavier line with a timer icon and no number (
 
 Choice games pass `playRound:` to `ChoiceTrainingScreen` and return a `PlayRound` (question, board, explanation). Screens with their own stages use `PlayFrame`, `PlayIntro`, `PlayPause` and `PlayResult` directly. Rules, sessions and stores are not touched. Rollout by board type: `F:\HandyDev\brainvolve-options\PLAN.md`.
 
-Pick the stage by what the player does: answer items on a clock (`streamRound`), fill a grid (`PlayCells`), type (`NumberStage`, or `PlayPad.wrap` for letters), mark (`SampleBoard` with `PlayGrid`), place (`PlaySlots`), order (`PlayOrder`). Send taps through `BufferedRoundInput`, so none is lost while the one before is saved. `test/support/stage_game.dart` has the checks every converted game passes (`stageChecks`, `stageTargets`); stills come from `tool/play_stages_test.dart`.
+Pick the stage by what the player does: answer items on a clock (`streamRound`), fill a grid (`PlayCells`), type (`NumberStage`, or `PlayPad.wrap` for letters), mark (`SampleBoard` with `PlayGrid`), place (`PlaySlots`), order (`PlayOrder`), remember (`RecallGrid`, with `hiddenRound` from `recall_round.dart` for the step in between; give every step the same `asks`, `minBoard` and `extras`, so the board stays still). Send taps through `BufferedRoundInput`, so none is lost while the one before is saved. `test/support/stage_game.dart` has the checks every converted game passes (`stageChecks`, `stageTargets`); stills come from `tool/play_stages_test.dart`. Memory games: `test/play_recall_games_test.dart` with its drivers in `test/support/recall_games.dart`; stills from `tool/play_stills_test.dart`.
