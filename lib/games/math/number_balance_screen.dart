@@ -101,10 +101,10 @@ PlayRound _play(
       run: run,
       send: act,
       builder: (context, queue) {
-        ValueChanged<String>? send(String action) =>
-            act != null && run.canApply(action) ? queue : null;
+        // Taps wait in the queue while the one before is saved, so the keys
+        // never go flat in between.
         VoidCallback? click(String action) =>
-            send(action) == null ? null : () => queue(action);
+            run.canApply(action) ? () => queue(action) : null;
         return LayoutBuilder(
           builder: (context, box) {
             final wide = PlayFrame.sideways(context);

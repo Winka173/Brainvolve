@@ -92,7 +92,7 @@ PlayRound _play(
                       clause: clause,
                       choice: run.answers[index],
                       solution: run.reviewing ? puzzle.solution : null,
-                      send: act == null ? null : queue,
+                      send: queue,
                     ),
                   ),
               ],

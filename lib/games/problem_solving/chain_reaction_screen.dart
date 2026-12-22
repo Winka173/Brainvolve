@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import 'machine_round.dart';
 import 'chain_reaction_rules.dart';
 import 'chain_reaction_session.dart';
 
@@ -39,14 +40,7 @@ class ChainReactionScreen extends StatelessWidget {
         );
       },
       practice: () => ChainReactionRun(ChainReactionDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _ChainBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeChainReaction,
         latest: store.latestChainReaction,
@@ -73,154 +67,145 @@ List<String> directionNames(AppLocalizations copy) => [
 ];
 
 const _arrowIcons = [
-  Icons.arrow_upward,
-  Icons.arrow_forward,
-  Icons.arrow_downward,
-  Icons.arrow_back,
+  Icons.arrow_upward_rounded,
+  Icons.arrow_forward_rounded,
+  Icons.arrow_downward_rounded,
+  Icons.arrow_back_rounded,
 ];
 
-class _ChainBoard extends StatelessWidget {
-  const _ChainBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  ChainReactionRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final board = run.board;
+  final n = board.size;
+  final chain = run.chain;
+  final names = directionNames(copy);
+  final elements = {
+    for (final (i, (r, c)) in board.cells.indexed) r * n + c: i,
+  };
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.chainReactionPrompt,
+    solved: copy.chainReactionCorrect,
+    failed: copy.chainReactionIncorrect(chain.length, board.cells.length),
+    note: copy.chainReactionPreview(
+      chain.map(elementName).join(' - '),
+      chain.length,
+      board.cells.length,
+    ),
+    help: copy.chainReactionHelp,
+    exhausted: run.exhausted,
+    check: (copy.chainReactionFire, ChainReactionRun.fireAction),
+    quiet: [(copy.chainReactionReset, ChainReactionRun.resetAction)],
+    minBoard: PlayCells.least(n) + 44,
+    board: (send, press) => PlayCells(
+      rows: n,
+      columns: n,
+      most: 84,
+      boardLabel: copy.gridBoard(n, n),
+      verdict: run.reviewing
+          ? (i) => elements[i] == null ? null : chain.contains(elements[i])
+          : null,
+      label: (i) {
+        final element = elements[i];
+        if (element == null) {
+          return copy.gridCellLabel(i ~/ n + 1, i % n + 1, copy.gridEmpty);
+        }
+        return copy.chainReactionElement(
+          elementName(element),
+          i ~/ n + 1,
+          i % n + 1,
+          names[run.arrows[element]],
+          element == 0
+              ? copy.chainReactionSpark
+              : board.turnable[element]
+              ? copy.chainReactionTurnable
+              : copy.chainReactionFixed,
+        );
+      },
+      enabled: (i) => elements[i] != null && board.turnable[elements[i]!],
+      onTap: run.reviewing
+          ? null
+          : (i) => send(ChainReactionRun.turnAction(elements[i]!)),
+      cell: (i) {
+        final element = elements[i];
+        if (element == null) return const PlayCell.bare();
+        final on = chain.contains(element);
+        Widget art(Color ink) => _Element(
+          name: elementName(element),
+          arrow: run.arrows[element],
+          spark: element == 0,
+          ink: ink,
+        );
+        // Raised arrows can be turned, sunk ones cannot; those the spark
+        // reaches are lit.
+        return board.turnable[element]
+            ? PlayCell(
+                face: on ? PlayTone.lit : PlayTone.plain,
+                value: run.arrows[element],
+                content: art,
+              )
+            : PlayCell.given(
+                face: on ? PlayTone.lit : PlayCell.fixed,
+                content: art,
+              );
+      },
+    ),
+  );
+}
 
-  final ChainReactionRun run;
-  final ValueChanged<String> submit;
+/// A letter over the arrow that says what goes off next; the spark burns.
+class _Element extends StatelessWidget {
+  const _Element({
+    required this.name,
+    required this.arrow,
+    required this.spark,
+    required this.ink,
+  });
+
+  final String name;
+  final int arrow;
+  final bool spark;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final board = run.board;
-    final n = board.size;
-    final chain = run.chain;
-    final names = directionNames(copy);
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.chainReactionPrompt
-              : run.correct
-              ? copy.chainReactionCorrect
-              : copy.chainReactionIncorrect(chain.length, board.cells.length),
-        ),
-        const SizedBox(height: 4),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            copy.chainReactionPreview(
-              chain.map(elementName).join(' - '),
-              chain.length,
-              board.cells.length,
-            ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final side = box.biggest.shortestSide;
+      return Stack(
+        children: [
+          Positioned(
+            left: side * .06,
+            top: side * .02,
+            child: spark
+                ? Icon(
+                    Icons.local_fire_department_rounded,
+                    color: ink,
+                    size: side * .46,
+                  )
+                : Text(
+                    name,
+                    textScaler: TextScaler.noScaling,
+                    style: playText(
+                      context,
+                      side * .3,
+                      display: true,
+                      color: ink,
+                      height: 1.1,
+                    ),
+                  ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: Column(
-            children: [
-              for (var r = 0; r < n; r++)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var c = 0; c < n; c++)
-                      () {
-                        final i = board.cells.indexOf((r, c));
-                        return Padding(
-                          padding: const EdgeInsets.all(1),
-                          child: SizedBox.square(
-                            dimension: 46,
-                            child: i < 0
-                                ? DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: colors.outlineVariant,
-                                      ),
-                                    ),
-                                  )
-                                : OutlinedButton(
-                                    style: OutlinedButton.styleFrom(
-                                      padding: EdgeInsets.zero,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(6),
-                                      ),
-                                      backgroundColor: chain.contains(i)
-                                          ? colors.primaryContainer
-                                          : null,
-                                      side: BorderSide(
-                                        color: board.turnable[i]
-                                            ? colors.tertiary
-                                            : colors.outline,
-                                        width: board.turnable[i] ? 3 : 1,
-                                      ),
-                                    ),
-                                    onPressed: run.reviewing
-                                        ? null
-                                        : perform(
-                                            ChainReactionRun.turnAction(i),
-                                          ),
-                                    child: Semantics(
-                                      excludeSemantics: true,
-                                      label: copy.chainReactionElement(
-                                        elementName(i),
-                                        r + 1,
-                                        c + 1,
-                                        names[run.arrows[i]],
-                                        i == 0
-                                            ? copy.chainReactionSpark
-                                            : board.turnable[i]
-                                            ? copy.chainReactionTurnable
-                                            : copy.chainReactionFixed,
-                                      ),
-                                      child: FittedBox(
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              elementName(i),
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                            Icon(
-                                              _arrowIcons[run.arrows[i]],
-                                              size: 18,
-                                              color: i == 0
-                                                  ? colors.error
-                                                  : colors.onSurface,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                          ),
-                        );
-                      }(),
-                  ],
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          Text(copy.chainReactionHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
           Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(ChainReactionRun.resetAction),
-              child: Text(copy.chainReactionReset),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(ChainReactionRun.fireAction),
-            child: Text(copy.chainReactionFire),
+            alignment: const Alignment(.35, .55),
+            child: Icon(_arrowIcons[arrow], color: ink, size: side * .66),
           ),
         ],
-      ],
-    );
-  }
+      );
+    },
+  );
 }

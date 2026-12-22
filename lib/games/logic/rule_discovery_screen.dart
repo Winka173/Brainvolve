@@ -91,8 +91,7 @@ PlayRound _play(
       key: ValueKey(run.round),
       run: run,
       send: act,
-      builder: (context, queue) =>
-          _Table(run: run, send: act == null ? null : queue),
+      builder: (context, queue) => _Table(run: run, send: queue),
     ),
     action: Row(
       spacing: 8,
@@ -152,7 +151,11 @@ class _Table extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (context, box) {
-        final wide = PlayFrame.sideways(context) || box.maxWidth >= 700;
+        final wide =
+            PlayFrame.sideways(context) ||
+            box.maxWidth >= 700 && box.maxWidth > box.maxHeight * 1.2;
+        // A tablet has room for larger cards.
+        final grow = box.maxWidth >= 600 ? 1.4 : 1.0;
         final across = count <= 2 && !wide ? 1 : 2;
         final rows = (count / across).ceil();
         final probes = Column(
@@ -187,7 +190,7 @@ class _Table extends StatelessWidget {
         }
         final room = math.min(
           box.maxHeight,
-          rows * (across == 1 ? 150.0 : 132.0) + 230,
+          (rows * (across == 1 ? 150.0 : 132.0) + 230) * grow,
         );
         return Center(
           child: SizedBox(
@@ -198,7 +201,7 @@ class _Table extends StatelessWidget {
                 Expanded(child: examples),
                 SizedBox(
                   height: math.min(
-                    rows * (across == 1 ? 150.0 : 124.0),
+                    rows * (across == 1 ? 150.0 : 124.0) * grow,
                     room * .66,
                   ),
                   child: probes,
@@ -378,7 +381,7 @@ Widget _emblem(BuildContext context, RuleDiscoveryPuzzle puzzle, int profile) {
     most: !asked(DiscoveryTrait.size)
         ? 72
         : roomy
-        ? 40
+        ? 46
         : 30,
     ink: PlayTone.onFace,
   );

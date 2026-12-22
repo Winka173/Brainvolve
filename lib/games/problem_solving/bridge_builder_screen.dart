@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import 'machine_round.dart';
 import 'bridge_builder_rules.dart';
 import 'bridge_builder_session.dart';
 
@@ -35,14 +38,7 @@ class BridgeBuilderScreen extends StatelessWidget {
         return copy.bridgeBuilderScope(tier.rounds, tier.islands, tier.size);
       },
       practice: () => BridgeBuilderRun(BridgeBuilderDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _BridgeBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeBridgeBuilder,
         latest: store.latestBridgeBuilder,
@@ -61,154 +57,212 @@ class BridgeBuilderScreen extends StatelessWidget {
 
 String islandName(int island) => String.fromCharCode(65 + island);
 
-class _BridgeBoard extends StatelessWidget {
-  const _BridgeBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  BridgeBuilderRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final map = run.map;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.bridgeBuilderPrompt,
+    solved: copy.bridgeBuilderCorrect,
+    failed: copy.bridgeBuilderIncorrect,
+    help: copy.bridgeBuilderHelp,
+    exhausted: run.exhausted,
+    check: (copy.bridgeBuilderCheck, BridgeBuilderRun.checkAction),
+    quiet: [(copy.bridgeBuilderClear, BridgeBuilderRun.clearAction)],
+    minBoard: map.size * 46 + 60,
+    board: (send, press) => PlayScene(
+      most: 520,
+      label: [
+        for (final (i, (r, c)) in map.islands.indexed)
+          copy.bridgeBuilderIsland(
+            islandName(i),
+            r + 1,
+            c + 1,
+            map.needs[i],
+            run.degree(i),
+          ),
+      ].join('; '),
+      painter: (size, tone) => _WaterPainter(run, tone),
+      layers: (size) => [
+        for (var i = 0; i < map.islands.length; i++)
+          () {
+            final unit = size.width / map.size;
+            return Positioned.fromRect(
+              rect: Rect.fromCenter(
+                center: _WaterPainter.at(size, map, i),
+                width: unit * .8,
+                height: unit * .8,
+              ),
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: _Island(run: run, index: i),
+                ),
+              ),
+            );
+          }(),
+      ],
+      spots: (size) => [
+        // The whole strait between two islands can be tapped.
+        for (final (k, link) in map.links.indexed)
+          SceneSpot(
+            at: _strait(size, map, link),
+            radius: 8,
+            label: copy.bridgeBuilderLink(
+              islandName(link.a),
+              islandName(link.b),
+              run.counts[k],
+            ),
+            onTap: press(BridgeBuilderRun.linkAction(k)),
+          ),
+      ],
+    ),
+  );
+}
+
+Rect _strait(Size size, BridgeMap map, Link link) {
+  final unit = size.width / map.size;
+  final a = _WaterPainter.at(size, map, link.a);
+  final b = _WaterPainter.at(size, map, link.b);
+  final wide = math.min(52.0, unit * .96) / 2;
+  final short = math.max(0, 24 - ((a - b).distance / 2 - unit * .4));
+  final end = unit * .4 - short;
+  return (a.dy - b.dy).abs() < 1
+      ? Rect.fromLTRB(
+          math.min(a.dx, b.dx) + end,
+          a.dy - wide,
+          math.max(a.dx, b.dx) - end,
+          a.dy + wide,
+        )
+      : Rect.fromLTRB(
+          a.dx - wide,
+          math.min(a.dy, b.dy) + end,
+          a.dx + wide,
+          math.max(a.dy, b.dy) - end,
+        );
+}
+
+/// An island with the bridges it needs. One that has them all is lit with a
+/// tick, one with too many carries a cross.
+class _Island extends StatelessWidget {
+  const _Island({required this.run, required this.index});
 
   final BridgeBuilderRun run;
-  final ValueChanged<String> submit;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final map = run.map;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    final islands = [
-      for (final (i, (r, c)) in map.islands.indexed)
-        copy.bridgeBuilderIsland(
-          islandName(i),
-          r + 1,
-          c + 1,
-          map.needs[i],
-          run.degree(i),
-        ),
-    ].join('; ');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.bridgeBuilderPrompt
-              : run.correct
-              ? copy.bridgeBuilderCorrect
-              : copy.bridgeBuilderIncorrect,
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: Semantics(
-            container: true,
-            label: islands,
-            excludeSemantics: true,
-            child: SizedBox.square(
-              dimension: 266,
-              child: CustomPaint(painter: _BridgePainter(run, colors)),
-            ),
+    final need = run.map.needs[index], has = run.degree(index);
+    final done = has == need;
+    // Once checked, an island without its bridges is as wrong as one with too
+    // many.
+    final over = has > need || run.reviewing && !done;
+    final face = over
+        ? PlayTone.wrong
+        : !done
+        ? PlayTone.plain
+        : run.reviewing && run.correct
+        ? PlayTone.right
+        : PlayTone.pop;
+    final ink = over || face == PlayTone.right
+        ? PlayTone.onVerdict
+        : PlayTone.onFace;
+    return LayoutBuilder(
+      builder: (context, box) => Stack(
+        clipBehavior: Clip.none,
+        fit: StackFit.expand,
+        children: [
+          SceneSlab(
+            round: true,
+            face: face,
+            child: CellText('$need', ink, size: .62),
           ),
-        ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final (k, link) in map.links.indexed)
-                OutlinedButton(
-                  onPressed: perform(BridgeBuilderRun.linkAction(k)),
-                  child: Text(
-                    copy.bridgeBuilderLink(
-                      islandName(link.a),
-                      islandName(link.b),
-                      run.counts[k],
-                    ),
+          if (done || over)
+            Positioned(
+              right: -3,
+              top: -3,
+              width: box.maxWidth * .42,
+              height: box.maxWidth * .42,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PlayTone.onFace,
+                  border: Border.all(color: PlayTone.onVerdict, width: 1.5),
+                ),
+                child: Center(
+                  child: VerdictMark(
+                    done,
+                    1,
+                    PlayTone.onVerdict,
+                    box.maxWidth * .19,
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(copy.bridgeBuilderHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(BridgeBuilderRun.clearAction),
-              child: Text(copy.bridgeBuilderClear),
+              ),
             ),
-          ),
-          FilledButton(
-            onPressed: perform(BridgeBuilderRun.checkAction),
-            child: Text(copy.bridgeBuilderCheck),
-          ),
         ],
-      ],
+      ),
     );
   }
 }
 
-class _BridgePainter extends CustomPainter {
-  _BridgePainter(this.run, this.colors);
+/// The water, the places a bridge can go and the bridges.
+class _WaterPainter extends CustomPainter {
+  const _WaterPainter(this.run, this.tone);
 
   final BridgeBuilderRun run;
-  final ColorScheme colors;
+  final PlayTone tone;
+
+  static Offset at(Size size, BridgeMap map, int island) {
+    final (r, c) = map.islands[island];
+    final unit = size.width / map.size;
+    return Offset((c + .5) * unit, (r + .5) * unit);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final map = run.map;
     final unit = size.width / map.size;
-    Offset at(int island) {
-      final (r, c) = map.islands[island];
-      return Offset((c + .5) * unit, (r + .5) * unit);
-    }
-
-    final line = Paint()
-      ..color = colors.primary
-      ..strokeWidth = 3;
+    void line(Offset a, Offset b, double width, Color color) => canvas.drawLine(
+      a,
+      b,
+      Paint()
+        ..color = color
+        ..strokeWidth = width,
+    );
     for (final (k, link) in map.links.indexed) {
-      final n = run.counts[k];
-      if (n == 0) continue;
-      final a = at(link.a), b = at(link.b);
-      final across = (a.dy - b.dy).abs() < 1;
-      final offsets = n == 1 ? [0.0] : [-4.0, 4.0];
-      for (final o in offsets) {
-        final shift = across ? Offset(0, o) : Offset(o, 0);
-        canvas.drawLine(a + shift, b + shift, line);
+      if (run.counts[k] > 0) continue;
+      final a = at(size, map, link.a), b = at(size, map, link.b);
+      // Dots where a bridge could go.
+      final steps = ((b - a).distance / 11).floor();
+      for (var i = 1; i < steps; i++) {
+        canvas.drawCircle(
+          Offset.lerp(a, b, i / steps)!,
+          2.2,
+          Paint()..color = tone.ink.withValues(alpha: .4),
+        );
       }
     }
-    for (var i = 0; i < map.islands.length; i++) {
-      final centre = at(i);
-      final done = run.degree(i) == map.needs[i];
-      final over = run.degree(i) > map.needs[i];
-      canvas.drawCircle(
-        centre,
-        unit * .36,
-        Paint()
-          ..color = done
-              ? colors.primaryContainer
-              : colors.surfaceContainerHighest,
-      );
-      canvas.drawCircle(
-        centre,
-        unit * .36,
-        Paint()
-          ..color = over ? colors.error : colors.outline
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = over ? 3 : 1.5,
-      );
-      final text = TextPainter(
-        text: TextSpan(
-          text: '${islandName(i)}${map.needs[i]}',
-          style: TextStyle(
-            color: colors.onSurface,
-            fontWeight: FontWeight.bold,
-            fontSize: 13,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      text.paint(canvas, centre - Offset(text.width / 2, text.height / 2));
+    for (final (k, link) in map.links.indexed) {
+      final count = run.counts[k];
+      if (count == 0) continue;
+      final a = at(size, map, link.a), b = at(size, map, link.b);
+      final across = (a.dy - b.dy).abs() < 1;
+      final wide = unit * .15;
+      for (final side in count == 1 ? const [0.0] : const [-.62, .62]) {
+        final shift = across
+            ? Offset(0, side * wide * 1.35)
+            : Offset(side * wide * 1.35, 0);
+        line(a + shift, b + shift, wide + 4, PlayTone.onFace);
+        line(a + shift, b + shift, wide, PlayTone.lit);
+      }
     }
   }
 
   @override
-  bool shouldRepaint(_BridgePainter oldDelegate) => true;
+  bool shouldRepaint(_WaterPainter old) => true;
 }

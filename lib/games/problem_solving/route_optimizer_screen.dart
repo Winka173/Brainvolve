@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import 'machine_round.dart';
 import 'route_optimizer_rules.dart';
 import 'route_optimizer_session.dart';
 
@@ -37,14 +38,7 @@ class RouteOptimizerScreen extends StatelessWidget {
             : copy.routeOptimizerScope(tier.rounds, tier.nodes);
       },
       practice: () => RouteOptimizerRun(RouteOptimizerDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _RouteBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeRouteOptimizer,
         latest: store.latestRouteOptimizer,
@@ -82,103 +76,131 @@ String placeText(AppLocalizations copy, RouteOptimizerRun run, int place) {
   );
 }
 
-class _RouteBoard extends StatelessWidget {
-  const _RouteBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  RouteOptimizerRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final map = run.map;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: map.via == null
+        ? copy.routeOptimizerPrompt
+        : copy.routeOptimizerPromptVia(placeName(map.via!)),
+    solved: copy.routeOptimizerCorrect(map.optimum),
+    failed: copy.routeOptimizerIncorrect(run.spent, map.optimum),
+    note: copy.routeOptimizerStatus(
+      run.route.map(placeName).join(' - '),
+      run.spent,
+    ),
+    help: copy.routeOptimizerHelp,
+    exhausted: run.exhausted,
+    check: (copy.routeOptimizerCheck, RouteOptimizerRun.checkAction),
+    quiet: [(copy.routeOptimizerClear, RouteOptimizerRun.clearAction)],
+    minBoard: 320,
+    board: (send, press) => PlayScene(
+      most: 520,
+      painter: (size, tone) =>
+          _RoadPainter(run, tone, playText(context, 21, display: true)),
+      spots: (size) {
+        final side = _RoadPainter.place(size);
+        return [
+          for (var place = 0; place < map.places.length; place++)
+            SceneSpot(
+              at: Rect.fromCenter(
+                center: _RoadPainter.at(size, map.places[place]),
+                width: side,
+                height: side,
+              ),
+              radius: side / 2,
+              label: placeText(copy, run, place),
+              selected: run.route.contains(place),
+              onTap: press(RouteOptimizerRun.placeAction(place)),
+              child: _Place(run: run, place: place),
+            ),
+        ];
+      },
+    ),
+  );
+}
+
+/// A place on the map: start and goal carry their sign, the checkpoint a
+/// star, and places on the route are lit.
+class _Place extends StatelessWidget {
+  const _Place({required this.run, required this.place});
 
   final RouteOptimizerRun run;
-  final ValueChanged<String> submit;
+  final int place;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     final map = run.map;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? (map.via == null
-                    ? copy.routeOptimizerPrompt
-                    : copy.routeOptimizerPromptVia(placeName(map.via!)))
-              : run.correct
-              ? copy.routeOptimizerCorrect(map.optimum)
-              : copy.routeOptimizerIncorrect(run.spent, map.optimum),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          copy.routeOptimizerStatus(
-            run.route.map(placeName).join(' - '),
-            run.spent,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Center(
-          child: ExcludeSemantics(
-            child: SizedBox.square(
-              dimension: 260,
-              child: CustomPaint(painter: _MapPainter(run, colors)),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          for (var place = 0; place < map.places.length; place++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  alignment: AlignmentDirectional.centerStart,
-                  minimumSize: const Size(0, 40),
-                ),
-                onPressed: perform(RouteOptimizerRun.placeAction(place)),
-                child: Semantics(
-                  excludeSemantics: true,
-                  label: placeText(copy, run, place),
-                  child: Text(placeText(copy, run, place)),
-                ),
+    final on = run.route.contains(place);
+    final sign = place == map.start
+        ? Icons.home_rounded
+        : place == map.goal
+        ? Icons.flag_rounded
+        : place == map.via
+        ? Icons.star_rounded
+        : null;
+    final ink = run.reviewing && on ? PlayTone.onVerdict : PlayTone.onFace;
+    return LayoutBuilder(
+      builder: (context, box) => SceneSlab(
+        round: true,
+        face: !on
+            ? PlayTone.plain
+            : !run.reviewing
+            ? PlayTone.lit
+            : run.correct
+            ? PlayTone.right
+            : PlayTone.wrong,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (sign != null) Icon(sign, color: ink, size: box.maxWidth * .4),
+            Text(
+              placeName(place),
+              textScaler: TextScaler.noScaling,
+              style: playText(
+                context,
+                box.maxWidth * (sign == null ? .42 : .3),
+                display: true,
+                color: ink,
+                height: 1.05,
               ),
             ),
-          Text(copy.routeOptimizerHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(RouteOptimizerRun.clearAction),
-              child: Text(copy.routeOptimizerClear),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(RouteOptimizerRun.checkAction),
-            child: Text(copy.routeOptimizerCheck),
-          ),
-        ],
-      ],
+          ],
+        ),
+      ),
     );
   }
 }
 
-class _MapPainter extends CustomPainter {
-  _MapPainter(this.run, this.colors);
+/// The roads with what they cost; the route is a thick lit road.
+class _RoadPainter extends CustomPainter {
+  const _RoadPainter(this.run, this.tone, this.style);
 
   final RouteOptimizerRun run;
-  final ColorScheme colors;
+  final PlayTone tone;
+  final TextStyle style;
+
+  static double place(Size size) => (size.width * .19).clamp(50, 84);
+
+  static Offset at(Size size, (int, int) cell) {
+    final edge = place(size) / 2 + 4;
+    return Offset(
+      edge + cell.$2 * (size.width - edge * 2) / 2,
+      edge + cell.$1 * (size.height - edge * 2) / 2,
+    );
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final map = run.map;
-    Offset at(int place) {
-      final (r, c) = map.places[place];
-      return Offset(
-        40 + c * (size.width - 80) / 2,
-        40 + r * (size.height - 80) / 2,
-      );
-    }
-
-    final route = run.route;
-    bool onRoute(int a, int b) {
+    final map = run.map, route = run.route;
+    bool used(int a, int b) {
       for (var i = 1; i < route.length; i++) {
         if ({route[i - 1], route[i]}.containsAll([a, b])) return true;
       }
@@ -186,67 +208,37 @@ class _MapPainter extends CustomPainter {
     }
 
     for (final road in map.roads) {
-      final used = onRoute(road.a, road.b);
+      final on = used(road.a, road.b);
+      final a = at(size, map.places[road.a]), b = at(size, map.places[road.b]);
+      if (on) {
+        canvas.drawLine(
+          a,
+          b,
+          Paint()
+            ..color = tone.ink
+            ..strokeWidth = 15,
+        );
+      }
       canvas.drawLine(
-        at(road.a),
-        at(road.b),
+        a,
+        b,
         Paint()
-          ..color = used ? colors.primary : colors.outlineVariant
-          ..strokeWidth = used ? 6 : 3,
+          ..color = on ? PlayTone.lit : tone.ink.withValues(alpha: .38)
+          ..strokeWidth = on ? 9 : 5,
       );
-      final label = TextPainter(
-        text: TextSpan(
-          text: '${road.cost}',
-          style: TextStyle(
-            color: colors.onSurface,
-            fontWeight: FontWeight.bold,
-            fontSize: 14,
-            backgroundColor: colors.surface,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      final mid = (at(road.a) + at(road.b)) / 2;
-      label.paint(canvas, mid - Offset(label.width / 2, label.height / 2));
     }
-    for (var place = 0; place < map.places.length; place++) {
-      final centre = at(place);
-      final special = place == map.start || place == map.goal;
-      canvas.drawCircle(
-        centre,
-        17,
-        Paint()
-          ..color = route.contains(place)
-              ? colors.primaryContainer
-              : colors.surfaceContainerHighest,
+    for (final road in map.roads) {
+      final a = at(size, map.places[road.a]), b = at(size, map.places[road.b]);
+      paintLabel(
+        canvas,
+        (a + b) / 2,
+        '${road.cost}',
+        style.copyWith(color: tone.ink, height: 1.05),
+        plate: tone.ground,
       );
-      canvas.drawCircle(
-        centre,
-        17,
-        Paint()
-          ..color = place == map.via
-              ? colors.tertiary
-              : special
-              ? colors.primary
-              : colors.outline
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = special || place == map.via ? 4 : 1.5,
-      );
-      final name = TextPainter(
-        text: TextSpan(
-          text: placeName(place),
-          style: TextStyle(
-            color: colors.onSurface,
-            fontWeight: FontWeight.bold,
-            fontSize: 15,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      name.paint(canvas, centre - Offset(name.width / 2, name.height / 2));
     }
   }
 
   @override
-  bool shouldRepaint(_MapPainter oldDelegate) => true;
+  bool shouldRepaint(_RoadPainter old) => true;
 }

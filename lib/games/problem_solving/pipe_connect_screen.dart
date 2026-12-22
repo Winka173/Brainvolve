@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import 'machine_round.dart';
 import 'pipe_connect_rules.dart';
 import 'pipe_connect_session.dart';
 
@@ -35,14 +36,7 @@ class PipeConnectScreen extends StatelessWidget {
         return copy.pipeConnectScope(tier.rounds, tier.size);
       },
       practice: () => PipeConnectRun(PipeConnectDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _PipeBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activePipeConnect,
         latest: store.latestPipeConnect,
@@ -67,162 +61,132 @@ String openings(AppLocalizations copy, Pipe pipe) => [
   if (pipe & west != 0) copy.pipeConnectWest,
 ].join(', ');
 
-class _PipeBoard extends StatelessWidget {
-  const _PipeBoard(this.run, this.submit);
-
-  final PipeConnectRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final n = run.puzzle.size;
-    final flowing = run.flowing;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.pipeConnectPrompt
-              : run.correct
-              ? copy.pipeConnectCorrect
-              : copy.pipeConnectIncorrect,
-        ),
-        const SizedBox(height: 4),
-        Text(copy.pipeConnectFlow(flowing.length, n * n)),
-        const SizedBox(height: 8),
-        Center(
-          child: Column(
-            children: [
-              for (var r = 0; r < n; r++)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var c = 0; c < n; c++)
-                      _PipeButton(
-                        pipe: run.pipes[r * n + c],
-                        source: r == 0 && c == 0,
-                        flowing: flowing.contains(r * n + c),
-                        label: copy.pipeConnectCell(
-                          r + 1,
-                          c + 1,
-                          openings(copy, run.pipes[r * n + c]),
-                          flowing.contains(r * n + c)
-                              ? copy.pipeConnectJoined
-                              : copy.pipeConnectApart,
-                        ),
-                        onPressed: run.reviewing
-                            ? null
-                            : perform(PipeConnectRun.turnAction(r * n + c)),
-                        colors: colors,
-                      ),
-                  ],
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          Text(copy.pipeConnectHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(PipeConnectRun.resetAction),
-              child: Text(copy.pipeConnectReset),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(PipeConnectRun.checkAction),
-            child: Text(copy.pipeConnectCheck),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _PipeButton extends StatelessWidget {
-  const _PipeButton({
-    required this.pipe,
-    required this.source,
-    required this.flowing,
-    required this.label,
-    required this.onPressed,
-    required this.colors,
-  });
-
-  final Pipe pipe;
-  final bool source;
-  final bool flowing;
-  final String label;
-  final VoidCallback? onPressed;
-  final ColorScheme colors;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(1),
-    child: SizedBox.square(
-      dimension: 50,
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
-        onPressed: onPressed,
-        child: Semantics(
-          excludeSemantics: true,
-          label: label,
-          child: CustomPaint(
-            size: const Size.square(48),
-            painter: _PipePainter(pipe, source, flowing, colors),
-          ),
-        ),
+PlayRound _play(
+  BuildContext context,
+  PipeConnectRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final n = run.puzzle.size;
+  final flowing = run.flowing;
+  // Where the water runs out; the pipes that are only dry stay as they are.
+  final leaks = !run.reviewing || run.correct
+      ? const <int>{}
+      : {
+          for (final i in flowing)
+            if (_leaks(run.pipes, i, n)) i,
+        };
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.pipeConnectPrompt,
+    solved: copy.pipeConnectCorrect,
+    failed: copy.pipeConnectIncorrect,
+    note: copy.pipeConnectFlow(flowing.length, n * n),
+    help: copy.pipeConnectHelp,
+    exhausted: run.exhausted,
+    check: (copy.pipeConnectCheck, PipeConnectRun.checkAction),
+    quiet: [(copy.pipeConnectReset, PipeConnectRun.resetAction)],
+    minBoard: PlayCells.least(n) + 44,
+    board: (send, press) => PlayCells(
+      rows: n,
+      columns: n,
+      most: 96,
+      solved: run.correct,
+      verdict: run.reviewing && !run.correct
+          ? (i) => (leaks.isEmpty ? !flowing.contains(i) : leaks.contains(i))
+                ? false
+                : null
+          : null,
+      boardLabel: copy.gridBoard(n, n),
+      label: (i) => copy.pipeConnectCell(
+        i ~/ n + 1,
+        i % n + 1,
+        openings(copy, run.pipes[i]),
+        flowing.contains(i) ? copy.pipeConnectJoined : copy.pipeConnectApart,
       ),
+      onTap: run.reviewing ? null : (i) => send(PipeConnectRun.turnAction(i)),
+      cell: (i) {
+        final wet = flowing.contains(i);
+        return PlayCell(
+          face: wet ? PlayTheme.of(context).face(0) : PlayTone.plain,
+          value: run.pipes[i],
+          content: (ink) => CustomPaint(
+            size: Size.infinite,
+            painter: _PipePainter(run.pipes[i], i == 0, wet, ink),
+          ),
+        );
+      },
     ),
   );
 }
 
+/// Whether an opening of [cell] meets the edge or a closed side.
+bool _leaks(List<Pipe> pipes, int cell, int n) => [
+  for (final (side, dr, dc) in const [
+    (north, -1, 0),
+    (east, 0, 1),
+    (south, 1, 0),
+    (west, 0, -1),
+  ])
+    if (pipes[cell] & side != 0)
+      () {
+        final r = cell ~/ n + dr, c = cell % n + dc;
+        return r < 0 ||
+            c < 0 ||
+            r >= n ||
+            c >= n ||
+            pipes[r * n + c] & opposite(side) == 0;
+      }(),
+].contains(true);
+
+/// A full pipe carries water; a dry one is hollow.
 class _PipePainter extends CustomPainter {
-  _PipePainter(this.pipe, this.source, this.flowing, this.colors);
+  const _PipePainter(this.pipe, this.source, this.flowing, this.ink);
 
   final Pipe pipe;
-  final bool source;
-  final bool flowing;
-  final ColorScheme colors;
+  final bool source, flowing;
+  final Color ink;
 
   @override
   void paint(Canvas canvas, Size size) {
     final centre = size.center(Offset.zero);
-    final paint = Paint()
-      ..color = flowing ? colors.primary : colors.outline
-      ..strokeWidth = flowing ? 9 : 7
-      ..strokeCap = StrokeCap.square;
-    for (final (side, end) in [
-      (north, Offset(centre.dx, 0)),
-      (east, Offset(size.width, centre.dy)),
-      (south, Offset(centre.dx, size.height)),
-      (west, Offset(0, centre.dy)),
-    ]) {
-      if (pipe & side != 0) canvas.drawLine(centre, end, paint);
+    final wide = size.shortestSide * .3;
+    void pipes(Color color, double width) {
+      final pen = Paint()
+        ..color = color
+        ..strokeWidth = width;
+      for (final (side, end) in [
+        (north, Offset(centre.dx, 0)),
+        (east, Offset(size.width, centre.dy)),
+        (south, Offset(centre.dx, size.height)),
+        (west, Offset(0, centre.dy)),
+      ]) {
+        if (pipe & side != 0) canvas.drawLine(centre, end, pen);
+      }
+      canvas.drawCircle(centre, width / 2, Paint()..color = color);
     }
-    canvas.drawCircle(
-      centre,
-      source ? 9 : 5,
-      paint..style = PaintingStyle.fill,
-    );
+
+    pipes(ink, wide);
+    if (!flowing) {
+      pipes(
+        ink == PlayTone.onFace ? PlayTone.plain : PlayTone.wrong,
+        wide * .52,
+      );
+    }
     if (source) {
-      canvas.drawCircle(centre, 4, Paint()..color = colors.surface);
+      canvas
+        ..drawCircle(centre, size.shortestSide * .3, Paint()..color = ink)
+        ..drawCircle(
+          centre,
+          size.shortestSide * .17,
+          Paint()..color = PlayTone.pop,
+        );
     }
   }
 
   @override
-  bool shouldRepaint(_PipePainter oldDelegate) =>
-      oldDelegate.pipe != pipe ||
-      oldDelegate.flowing != flowing ||
-      oldDelegate.colors != colors;
+  bool shouldRepaint(_PipePainter old) =>
+      old.pipe != pipe || old.flowing != flowing || old.ink != ink;
 }

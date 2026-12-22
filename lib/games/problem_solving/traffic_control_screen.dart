@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import 'machine_round.dart';
 import 'traffic_control_rules.dart';
 import 'traffic_control_session.dart';
 
@@ -35,14 +38,7 @@ class TrafficControlScreen extends StatelessWidget {
         return copy.trafficControlScope(tier.rounds, tier.ticks, tier.capacity);
       },
       practice: () => TrafficControlRun(TrafficControlDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _TrafficBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeTrafficControl,
         latest: store.latestTrafficControl,
@@ -66,21 +62,136 @@ List<String> laneNames(AppLocalizations copy) => [
   copy.trafficControlWest,
 ];
 
-class _TrafficBoard extends StatelessWidget {
-  const _TrafficBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  TrafficControlRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final scenario = run.scenario;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.trafficControlPrompt,
+    solved: copy.trafficControlCorrect,
+    failed: copy.trafficControlIncorrect,
+    note: run.queues == null
+        ? copy.trafficControlJammed
+        : run.exhausted
+        ? copy.spatialGridLimit
+        : copy.trafficControlHelp,
+    exhausted: run.exhausted,
+    undo: (copy.sokobanUndo, TrafficControlRun.undoAction),
+    quiet: [
+      (copy.sokobanRestart, TrafficControlRun.restartAction),
+      (copy.sokobanGiveUp, TrafficControlRun.giveUpAction),
+    ],
+    minBoard: 336,
+    board: (send, press) => LayoutBuilder(
+      builder: (context, box) {
+        final keys = PlayPad(
+          size: 18,
+          direction: Directionality.of(context),
+          face: PlayTheme.of(context).face(run.round),
+          rows: [
+            [
+              for (final (phase, icon, text) in [
+                (
+                  Phase.northSouth,
+                  Icons.swap_vert_rounded,
+                  copy.trafficControlGreenNorthSouth,
+                ),
+                (
+                  Phase.eastWest,
+                  Icons.swap_horiz_rounded,
+                  copy.trafficControlGreenEastWest,
+                ),
+              ])
+                PadKey(
+                  label: text,
+                  onTap: press(TrafficControlRun.phaseAction(phase)),
+                  child: (ink) => Row(
+                    children: [
+                      const SizedBox(width: 6),
+                      Icon(icon, color: ink, size: 30),
+                      Expanded(
+                        child: PieceText(
+                          text,
+                          color: ink,
+                          size: 17,
+                          pad: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        );
+        final crossing = _Crossing(run: run);
+        final plan = _Arrivals(run: run);
+        if (PlayFrame.sideways(context)) {
+          return Row(
+            spacing: 12,
+            children: [
+              Expanded(flex: 4, child: crossing),
+              Expanded(
+                flex: 6,
+                child: Column(
+                  spacing: 8,
+                  children: [
+                    Expanded(child: plan),
+                    SizedBox(height: 60, child: keys),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
+        return Column(
+          spacing: 10,
+          children: [
+            SizedBox(
+              height: (box.maxHeight * .3).clamp(112, 170),
+              child: Center(
+                child: SizedBox(
+                  width: math.min(box.maxWidth, scenario.ticks * 54 + 40),
+                  child: plan,
+                ),
+              ),
+            ),
+            Expanded(child: crossing),
+            SizedBox(height: 64, child: keys),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+const _laneIcons = [
+  Icons.arrow_downward_rounded,
+  Icons.arrow_back_rounded,
+  Icons.arrow_upward_rounded,
+  Icons.arrow_forward_rounded,
+];
+
+/// When cars come, lane by lane; the step that is next is lit.
+class _Arrivals extends StatelessWidget {
+  const _Arrivals({required this.run});
 
   final TrafficControlRun run;
-  final ValueChanged<String> submit;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final tone = PlayTheme.of(context);
     final scenario = run.scenario;
     final names = laneNames(copy);
-    final queues = run.queues;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
     final schedule = [
       for (var lane = 0; lane < laneCount; lane++)
         copy.trafficControlLaneSchedule(
@@ -91,129 +202,233 @@ class _TrafficBoard extends StatelessWidget {
           ].join(', ').ifEmpty(copy.trafficControlNoCars),
         ),
     ].join('; ');
-    final waiting = queues == null
-        ? copy.trafficControlJammed
-        : [
-            for (var lane = 0; lane < laneCount; lane++)
-              copy.trafficControlQueue(names[lane], queues[lane]),
-          ].join(', ');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.trafficControlPrompt
-              : run.correct
-              ? copy.trafficControlCorrect
-              : copy.trafficControlIncorrect,
-        ),
-        const SizedBox(height: 6),
-        Semantics(
-          container: true,
-          label: copy.trafficControlArrivals(schedule),
-          excludeSemantics: true,
-          child: Table(
-            border: TableBorder.all(color: colors.outlineVariant),
-            defaultColumnWidth: const IntrinsicColumnWidth(),
+    Widget column(int t) {
+      final next = t == run.tick && !run.reviewing;
+      final ink = next ? PlayTone.onFace : tone.ink;
+      return Opacity(
+        opacity: t < run.tick ? .45 : 1,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: next ? PlayTone.lit : null,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Column(
             children: [
-              TableRow(
-                children: [
-                  const SizedBox(),
-                  for (var t = 0; t < scenario.ticks; t++)
-                    Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Text(
-                        '${t + 1}',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontWeight: t == run.tick ? FontWeight.bold : null,
-                          color: t == run.tick ? colors.primary : null,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+              Expanded(child: CellText('${t + 1}', ink, size: .74)),
               for (var lane = 0; lane < laneCount; lane++)
-                TableRow(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Text(names[lane]),
-                    ),
-                    for (var t = 0; t < scenario.ticks; t++)
-                      Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: scenario.arrivals[t][lane] > 0
-                            ? Icon(
-                                Icons.directions_car,
-                                size: 16,
-                                color: colors.primary,
-                              )
-                            : const SizedBox(width: 16, height: 16),
-                      ),
-                  ],
+                Expanded(
+                  child: scenario.arrivals[t][lane] > 0
+                      ? CellIcon(Icons.directions_car_rounded, ink, size: .86)
+                      : Center(
+                          child: SizedBox.square(
+                            dimension: 4,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: ink.withValues(alpha: .4),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ),
                 ),
             ],
           ),
         ),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            copy.trafficControlStatus(
-              run.tick,
-              scenario.ticks,
-              waiting,
-              scenario.capacity,
+      );
+    }
+
+    return Semantics(
+      container: true,
+      label: copy.trafficControlArrivals(schedule),
+      excludeSemantics: true,
+      child: PlayWell(
+        radius: 16,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(6, 5, 8, 5),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 30,
+                  child: Column(
+                    children: [
+                      const Expanded(child: SizedBox()),
+                      for (final icon in _laneIcons)
+                        Expanded(child: CellIcon(icon, tone.ink, size: .8)),
+                    ],
+                  ),
+                ),
+                for (var t = 0; t < scenario.ticks; t++)
+                  Expanded(child: column(t)),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.icon(
-                onPressed: perform(
-                  TrafficControlRun.phaseAction(Phase.northSouth),
-                ),
-                icon: const Icon(Icons.swap_vert),
-                label: Text(copy.trafficControlGreenNorthSouth),
-              ),
-              FilledButton.icon(
-                onPressed: perform(
-                  TrafficControlRun.phaseAction(Phase.eastWest),
-                ),
-                icon: const Icon(Icons.swap_horiz),
-                label: Text(copy.trafficControlGreenEastWest),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(copy.trafficControlHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Wrap(
-            spacing: 8,
-            children: [
-              TextButton(
-                onPressed: perform(TrafficControlRun.undoAction),
-                child: Text(copy.sokobanUndo),
-              ),
-              TextButton(
-                onPressed: perform(TrafficControlRun.restartAction),
-                child: Text(copy.sokobanRestart),
-              ),
-            ],
-          ),
-          OutlinedButton(
-            onPressed: perform(TrafficControlRun.giveUpAction),
-            child: Text(copy.sokobanGiveUp),
-          ),
-        ],
-      ],
+      ),
     );
   }
+}
+
+/// The crossing from above with the cars that wait in each lane and the
+/// places each lane has.
+class _Crossing extends StatelessWidget {
+  const _Crossing({required this.run});
+
+  final TrafficControlRun run;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final names = laneNames(copy);
+    final queues = run.queues;
+    final capacity = run.scenario.capacity;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: copy.trafficControlStatus(
+        run.tick,
+        run.scenario.ticks,
+        queues == null
+            ? copy.trafficControlJammed
+            : [
+                for (var lane = 0; lane < laneCount; lane++)
+                  copy.trafficControlQueue(names[lane], queues[lane]),
+              ].join(', '),
+        capacity,
+      ),
+      excludeSemantics: true,
+      child: PlayScene(
+        most: 420,
+        pad: 0,
+        painter: (size, tone) => _RoadsPainter(tone),
+        layers: (size) {
+          final road = size.width * _RoadsPainter.road;
+          final room = (size.width - road) / 2;
+          final car = math.min(road * .74, (room - 9) / capacity - 3);
+          Offset place(int lane, int i) {
+            final far = road / 2 + 6 + car / 2 + i * (car + 3);
+            final middle = size.center(Offset.zero);
+            return switch (lane) {
+              0 => middle - Offset(0, far),
+              1 => middle + Offset(far, 0),
+              2 => middle + Offset(0, far),
+              _ => middle - Offset(far, 0),
+            };
+          }
+
+          return [
+            for (var lane = 0; lane < laneCount; lane++)
+              for (var i = 0; i < capacity; i++)
+                Positioned.fromRect(
+                  rect: Rect.fromCenter(
+                    center: place(lane, i),
+                    width: car,
+                    height: car,
+                  ),
+                  child: _Place(
+                    waiting: queues != null && i < queues[lane],
+                    jammed: queues == null,
+                    turns: lane,
+                    graded: run.reviewing,
+                  ),
+                ),
+          ];
+        },
+      ),
+    );
+  }
+}
+
+class _Place extends StatelessWidget {
+  const _Place({
+    required this.waiting,
+    required this.jammed,
+    required this.turns,
+    required this.graded,
+  });
+
+  final bool waiting, jammed, graded;
+  final int turns;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = PlayTheme.of(context);
+    if (!waiting && !jammed) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border.all(color: tone.ink.withValues(alpha: .35), width: 2),
+          borderRadius: BorderRadius.circular(9),
+        ),
+      );
+    }
+    final bad = jammed || graded;
+    final ink = bad ? PlayTone.onVerdict : PlayTone.onFace;
+    return SceneSlab(
+      face: bad ? PlayTone.wrong : PlayTone.pop,
+      child: jammed
+          ? const VerdictMark(false, 1, PlayTone.onVerdict, 16)
+          : RotatedBox(
+              // The front of the car looks at the crossing.
+              quarterTurns: (turns + 2) % 4,
+              child: CellIcon(Icons.navigation_rounded, ink, size: .72),
+            ),
+    );
+  }
+}
+
+class _RoadsPainter extends CustomPainter {
+  const _RoadsPainter(this.tone);
+
+  final PlayTone tone;
+
+  /// Width of a road, as a part of the board.
+  static const road = .22;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final road = size.width * _RoadsPainter.road;
+    final middle = size.center(Offset.zero);
+    final face = Paint()..color = tone.ground;
+    canvas
+      ..drawRect(
+        Rect.fromCenter(center: middle, width: size.width, height: road),
+        face,
+      )
+      ..drawRect(
+        Rect.fromCenter(center: middle, width: road, height: size.height),
+        face,
+      );
+    // Stop lines round the crossing.
+    final line = Paint()
+      ..color = tone.ink
+      ..strokeWidth = 4;
+    final half = road / 2 + 2, edge = road / 2 - 3;
+    canvas
+      ..drawLine(
+        middle + Offset(-edge, -half),
+        middle + Offset(edge, -half),
+        line,
+      )
+      ..drawLine(
+        middle + Offset(-edge, half),
+        middle + Offset(edge, half),
+        line,
+      )
+      ..drawLine(
+        middle + Offset(-half, -edge),
+        middle + Offset(-half, edge),
+        line,
+      )
+      ..drawLine(
+        middle + Offset(half, -edge),
+        middle + Offset(half, edge),
+        line,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_RoadsPainter old) => old.tone != tone;
 }
 
 extension on String {

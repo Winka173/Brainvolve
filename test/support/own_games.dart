@@ -13,12 +13,35 @@ import 'package:cognivia/games/logic/truth_lies_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
 import 'package:cognivia/games/logic/mini_sudoku_rules.dart';
 import 'package:cognivia/games/memory/sequence_recall_rules.dart';
+import 'package:cognivia/games/problem_solving/bridge_builder_rules.dart';
+import 'package:cognivia/games/problem_solving/chain_reaction_rules.dart';
+import 'package:cognivia/games/problem_solving/circuit_puzzle_rules.dart';
+import 'package:cognivia/games/problem_solving/flight_path_rules.dart';
+import 'package:cognivia/games/problem_solving/flow_network_rules.dart';
+import 'package:cognivia/games/problem_solving/gear_puzzle_rules.dart';
+import 'package:cognivia/games/problem_solving/link_board.dart';
+import 'package:cognivia/games/problem_solving/number_link_rules.dart';
+import 'package:cognivia/games/problem_solving/pipe_connect_rules.dart';
+import 'package:cognivia/games/problem_solving/resource_planner_rules.dart';
+import 'package:cognivia/games/problem_solving/route_optimizer_rules.dart';
+import 'package:cognivia/games/problem_solving/sliding_puzzle_rules.dart';
+import 'package:cognivia/games/problem_solving/sokoban_rules.dart';
+import 'package:cognivia/games/problem_solving/tower_hanoi_rules.dart';
+import 'package:cognivia/games/problem_solving/traffic_control_rules.dart';
+import 'package:cognivia/games/problem_solving/unblock_rules.dart';
 import 'package:cognivia/games/speed/reaction_tap_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'machines.dart';
 import 'play_games.dart' show choiceScreen;
+
+/// Machines and yards: drawn boards that are set or moved in.
+const machineGames = [
+  'PRB01', 'PRB03', 'PRB04', 'PRB05', 'PRB06', 'PRB07', 'PRB08', 'PRB09', //
+  'PRB10', 'PRB11', 'PRB12', 'PRB13', 'PRB14', 'PRB17', 'PRB18', //
+];
 
 /// Games that run their own stages inside the play frame.
 const ownGames = [
@@ -26,6 +49,7 @@ const ownGames = [
   'MUL01', 'LOG01', 'LOG06', 'PRB02', //
   'LOG05', 'LOG11', 'LOG14', //
   'LOG09', 'LOG13', 'LOG19', 'LOG20', 'MAT05', 'MAT11', 'ATT07', //
+  ...machineGames,
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -126,6 +150,8 @@ class OwnDriver {
         await _rounds();
       case 'LOG13' || 'LOG19' || 'LOG20':
         await _rounds();
+      case _ when machineGames.contains(id):
+        await _machine();
       case 'MUL01':
         await _dual();
       case 'LOG09' || 'ATT07' || 'MAT11':
@@ -419,6 +445,203 @@ class OwnDriver {
     await shot('right');
     await next();
     await shot('result');
+  }
+
+  /// Solves the first and every later board, and leaves the second unsolved.
+  /// The last boards of a tier are given up as well, once every state was
+  /// seen.
+  Future<void> _machine() async {
+    for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
+      final dynamic run = await _run();
+      final before = run.round as int;
+      if (round == 0) {
+        await shot('play');
+        final actions = solveMachine(run as Object);
+        for (final (i, action) in actions.indexed) {
+          await _act(run, action);
+          if (i == actions.length ~/ 2) {
+            await wait(200);
+            await shot('answer');
+          }
+        }
+        await wait(200);
+      } else {
+        await shot('play2');
+        for (final action in spoilMachine(run as Object)) {
+          await _act(run, action);
+        }
+      }
+      if (find.byType(PlayFrame).evaluate().isNotEmpty &&
+          frame.verdict == null) {
+        await _act(run, switch (id) {
+          'PRB17' => FlightPathRun.waitAction,
+          'PRB18' => NumberLinkRun.checkAction,
+          _ => '+',
+        });
+        for (var n = 0; n < 40 && frame.verdict == null; n++) {
+          await _act(run, FlightPathRun.waitAction);
+        }
+      }
+      await wait(300);
+      if (round == 0 || id != 'PRB08') {
+        expect(frame.verdict, round == 0, reason: '$id round $before');
+      }
+      await shot(frame.verdict! ? 'right' : 'wrong');
+      await next();
+    }
+    await shot('result');
+  }
+
+  /// Taps what stands for [action] on the board of a machine.
+  Future<void> _act(dynamic run, String action) async {
+    Finder spot(int i) => find.byKey(ValueKey('spot-$i'));
+    Finder cell(int i) => find
+        .descendant(
+          of: find.byType(PlayCells),
+          matching: find.byWidgetPredicate(
+            (widget) => widget is GestureDetector && widget.onTapDown != null,
+          ),
+        )
+        .at(i);
+    Future<void> linkCell(int i) async {
+      final board = find.byType(LinkBoard);
+      final n = tester.widget<LinkBoard>(board).size;
+      final box = tester.getRect(
+        find.descendant(of: board, matching: find.byType(PlayWell)),
+      );
+      final pitch = (box.width - 14) / n;
+      await tester.tapAt(
+        box.topLeft +
+            const Offset(7, 7) +
+            Offset(i % n + .5, i ~/ n + .5) * pitch,
+      );
+      await wait(60);
+    }
+
+    final code = action.codeUnitAt(0);
+    Finder key(IconData icon) =>
+        find.descendant(of: find.byType(PlayPad), matching: find.byIcon(icon));
+    if (action == '+' || action == NumberLinkRun.checkAction) {
+      final label = {
+        'PRB05': copy.sokobanGiveUp,
+        'PRB06': copy.sokobanGiveUp,
+        'PRB11': copy.sokobanGiveUp,
+        'PRB12': copy.sokobanGiveUp,
+      }[id];
+      return label == null ? main(300) : press(find.text(label), 300);
+    }
+    switch (run) {
+      case HanoiRun():
+        final move = int.parse(action);
+        await press(spot(move ~/ 3), 80);
+        await press(spot(move % 3), 260);
+      case PipeConnectRun():
+        await press(
+          cell(code - PipeConnectRun.turnAction(0).codeUnitAt(0)),
+          60,
+        );
+      case FlowNetworkRun():
+        await linkCell(code - FlowNetworkRun.cellAction(0).codeUnitAt(0));
+      case NumberLinkRun():
+        await linkCell(code - NumberLinkRun.cellAction(0).codeUnitAt(0));
+      case SokobanRun():
+        await press(
+          key(switch (Move.values.firstWhere((m) => m.code == action)) {
+            Move.up => Icons.arrow_upward_rounded,
+            Move.right => Icons.arrow_forward_rounded,
+            Move.down => Icons.arrow_downward_rounded,
+            Move.left => Icons.arrow_back_rounded,
+          }),
+          60,
+        );
+      case UnblockRun():
+        final forward = action == UnblockRun.forwardAction;
+        if (!forward && action != UnblockRun.backAction) {
+          final i = code - UnblockRun.selectAction(0).codeUnitAt(0);
+          return press(find.byKey(ValueKey('block-$i')), 60);
+        }
+        final UnblockRun now = await _run() as UnblockRun;
+        final across = now.blocks[now.selected].across;
+        await press(
+          key(
+            across
+                ? (forward
+                      ? Icons.arrow_forward_rounded
+                      : Icons.arrow_back_rounded)
+                : forward
+                ? Icons.arrow_downward_rounded
+                : Icons.arrow_upward_rounded,
+          ),
+          60,
+        );
+      case SlidingPuzzleRun():
+        final SlidingPuzzleRun now = await _run() as SlidingPuzzleRun;
+        final at = code - SlidingPuzzleRun.slideAction(0).codeUnitAt(0);
+        await press(find.byKey(ValueKey('tile-${now.board[at]}')), 160);
+      case ResourcePlannerRun():
+        await press(
+          find.descendant(
+            of: find.byType(PlayGrid),
+            matching: find.byKey(
+              ValueKey(code - ResourcePlannerRun.doorAction(0).codeUnitAt(0)),
+            ),
+          ),
+          60,
+        );
+      case RouteOptimizerRun():
+        await press(
+          spot(code - RouteOptimizerRun.placeAction(0).codeUnitAt(0)),
+          60,
+        );
+      case BridgeBuilderRun():
+        await press(
+          spot(code - BridgeBuilderRun.linkAction(0).codeUnitAt(0)),
+          60,
+        );
+      case CircuitPuzzleRun():
+        final circuit = run.circuit;
+        await press(
+          spot(
+            circuit.lamps.length +
+                circuit.gates.length +
+                code -
+                CircuitPuzzleRun.switchAction(0).codeUnitAt(0),
+          ),
+          60,
+        );
+      case TrafficControlRun():
+        await press(
+          key(
+            action == Phase.northSouth.code
+                ? Icons.swap_vert_rounded
+                : Icons.swap_horiz_rounded,
+          ),
+          60,
+        );
+      case GearPuzzleRun():
+        if (action == GearPuzzleRun.idlerAction) {
+          return press(find.text(copy.gearPuzzleIdler), 60);
+        }
+        // The driver is the first spot and cannot be changed.
+        await press(
+          spot(1 + code - GearPuzzleRun.slotAction(0).codeUnitAt(0)),
+          60,
+        );
+      case ChainReactionRun():
+        final board = run.board;
+        final (r, c) =
+            board.cells[code - ChainReactionRun.turnAction(0).codeUnitAt(0)];
+        final at = r * board.size + c;
+        final can = [
+          for (final (i, (r, c)) in board.cells.indexed)
+            if (board.turnable[i]) r * board.size + c,
+        ]..sort();
+        await press(cell(can.indexOf(at)), 60);
+      case FlightPathRun():
+        if (action == FlightPathRun.waitAction) return main(60);
+        final k = code - 97;
+        await press(find.byType(PlayPad).at(k), 60);
+    }
   }
 
   Future<dynamic> _run() async {

@@ -108,8 +108,7 @@ PlayRound _play(
       key: ValueKey(run.round),
       run: run,
       send: act,
-      builder: (context, queue) =>
-          _Bench(run: run, send: act == null ? null : queue),
+      builder: (context, queue) => _Bench(run: run, send: queue),
     ),
     action: FilledButton(
       onPressed: act != null && run.canApply(LogicGatesRun.gradeAction)
@@ -125,14 +124,14 @@ class _Bench extends StatelessWidget {
   const _Bench({required this.run, required this.send});
 
   final LogicGatesRun run;
-  final ValueChanged<String>? send;
+  final ValueChanged<String> send;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final tier = run.puzzle.tier;
     VoidCallback? click(String action) =>
-        send == null || !run.canApply(action) ? null : () => send!(action);
+        run.canApply(action) ? () => send(action) : null;
     final picking = run.selectingSignal;
     // Every row is as wide as the board, whatever it holds.
     final keys = Column(

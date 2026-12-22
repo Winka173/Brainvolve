@@ -28,9 +28,18 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    await tap(tester, find.text(copy.bridgeBuilderLink('A', 'B', 0)));
-    await tap(tester, find.text(copy.bridgeBuilderLink('A', 'B', 1)));
-    await tap(tester, find.text(copy.bridgeBuilderLink('B', 'C', 0)));
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.bridgeBuilderLink('A', 'B', 0)),
+    );
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.bridgeBuilderLink('A', 'B', 1)),
+    );
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.bridgeBuilderLink('B', 'C', 0)),
+    );
     await tap(tester, find.text(copy.bridgeBuilderCheck));
     expect(find.text(copy.bridgeBuilderCorrect), findsOneWidget);
     expect(await store.activeBridgeBuilder(), isNull);

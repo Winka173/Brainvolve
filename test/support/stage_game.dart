@@ -7,6 +7,7 @@ import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/attention/color_conflict_screen.dart';
 import 'package:cognivia/games/attention/focus_target_screen.dart';
 import 'package:cognivia/games/patterns/pattern_matrix_screen.dart';
+import 'package:cognivia/games/problem_solving/tower_hanoi_screen.dart';
 import 'package:cognivia/games/problem_solving/water_sort_screen.dart';
 import 'package:cognivia/games/spatial/mental_rotation_screen.dart';
 import 'package:cognivia/games/attention/visual_search_screen.dart';
@@ -61,6 +62,7 @@ Widget stageScreen(
   ),
   'LOG01' => LogicGridScreen(initialSeed: seed, store: store),
   'LOG06' => MiniSudokuScreen(initialSeed: seed, store: store),
+  'PRB01' => TowerOfHanoiScreen(initialSeed: seed, store: store),
   'PRB02' => WaterSortScreen(initialSeed: seed, store: store),
   _ => premiumGameScreen(game, seed: seed, store: store),
 };

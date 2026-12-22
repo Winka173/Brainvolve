@@ -36,7 +36,10 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tap(tester, find.text(copy.sokobanMove(copy.directionRushRight)));
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.sokobanMove(copy.directionRushRight)),
+    );
     expect(find.text(copy.sokobanCorrect(1)), findsOneWidget);
     expect(await store.activeSokoban(), isNull);
     expect(tester.takeException(), isNull);
