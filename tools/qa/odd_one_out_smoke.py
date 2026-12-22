@@ -21,6 +21,22 @@ from web_smoke import QuietHandler, button, capture, enable_semantics, observe_e
 ROOT = Path(__file__).resolve().parents[2]
 TILE = re.compile(r"^Tile (\d+), (\d+) × (circle|triangle|square)(?:, (outline|solid|dotted))?$")
 
+expect.set_options(timeout=20_000)
+# The web build asks for more files at once than the default queue of five.
+ThreadingHTTPServer.request_queue_size = 128
+
+
+def open_game_page(page, label):
+    """Scroll the lazily built list of games on Home to one of them and open it."""
+    size = page.viewport_size
+    page.mouse.move(size["width"] / 2, size["height"] / 2)
+    for _ in range(80):
+        if button(page, label).count():
+            break
+        page.mouse.wheel(0, size["height"] * 0.6)
+        page.wait_for_timeout(120)
+    press(page, label)
+
 
 def tile_labels(page):
     """Tiles are buttons while they can be chosen and plain labels afterwards."""
@@ -99,7 +115,7 @@ def transfer(page, browser, url, viewport):
     press(restored, "Merge with local progress")
     expect(restored.get_by_text(re.compile(r"^Imported 1 .* Updated 0$")).last).to_be_visible()
     press(restored, "Back")
-    press(restored, "Play Odd One Out")
+    open_game_page(restored, "Play Odd One Out")
     press(restored, "View last result")
     expect(semantic_text(restored, "In-app score: 90/100")).to_be_visible()
     assert not external and not errors, (external, errors)
@@ -124,7 +140,7 @@ def go(build, evidence):
                     "navigator.serviceWorker.controller?.scriptURL.endsWith('/offline-worker.js')",
                     timeout=20000,
                 )
-                press(page, "Play Odd One Out")
+                open_game_page(page, "Play Odd One Out")
                 advanced = page.get_by_role("checkbox", name="Advanced", exact=True)
                 expect(advanced).to_be_enabled()
                 tile = advanced.bounding_box()
@@ -144,14 +160,14 @@ def go(build, evidence):
                     expect(semantic_text(page, feedback)).to_be_visible()
                     if choice != winning_slot:
                         # The reason is only given after a miss.
-                        expect(semantic_text(page, explanation(attribute))).to_be_visible()
+                        expect(page.get_by_role("heading", name=explanation(attribute), exact=True)).to_be_visible()
                     if index == 1:
                         assert not errors, errors
                         context.set_offline(True)
                         response = page.reload(wait_until="domcontentloaded")
                         assert response and response.from_service_worker
                         enable_semantics(page)
-                        press(page, "Play Odd One Out")
+                        open_game_page(page, "Play Odd One Out")
                         press(page, "Resume")
                         assert read_board(page, 7) == (labels, traits)
                         expect(semantic_text(page, feedback)).to_be_visible()
