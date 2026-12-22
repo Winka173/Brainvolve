@@ -196,8 +196,10 @@ const rpcs = [
 ];
 for (const rpc of rpcs) check(`anon cannot call ${rpc}`, await denied('anon', `select ${rpc}`, null));
 const publicFunctions = (await admin(`select proname, prosecdef, proconfig from pg_proc where pronamespace = 'public'::regnamespace and proname like 'brainvolve%'`));
-check('no other public function exists', publicFunctions.length === rpcs.length, publicFunctions.map((f) => f.proname));
-check('every definer function has an empty search_path', publicFunctions.every((f) => f.prosecdef && String(f.proconfig) === 'search_path=""'), publicFunctions);
+check('no other public function exists', publicFunctions.length === rpcs.length + 1, publicFunctions.map((f) => f.proname));
+check('every function has an empty search_path', publicFunctions.every((f) => String(f.proconfig) === 'search_path=""'), publicFunctions);
+check('only the keep-alive is no definer function', publicFunctions.filter((f) => !f.prosecdef).map((f) => f.proname).join() === 'brainvolve_ping', publicFunctions);
+check('the keep-alive answers without an account', (await as(null, 'anon', 'select public.brainvolve_ping() as t'))[0]?.t != null);
 for (const table of ['progress_snapshots', 'score_entries', 'submit_windows']) {
   for (const role of ['anon', 'authenticated']) {
     check(`${role} cannot read ${table}`, await denied(role, `select * from brainvolve_cloud.${table}`));

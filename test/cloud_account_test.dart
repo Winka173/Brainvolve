@@ -5,14 +5,18 @@ import 'dart:io';
 import 'package:cognivia/core/cloud/cloud_account.dart';
 import 'package:cognivia/core/cloud/cloud_sync.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/features/cloud/cloud_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/result_insights.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider;
+
+import 'support/cloud_browser.dart';
 
 /// Just enough of the sign-in service for the client; the SQL side is in
 /// supabase/tests.
@@ -23,18 +27,22 @@ class _Auth {
       final path = request.uri.path;
       Object? answer = <String, Object?>{};
       request.response.headers.contentType = ContentType.json;
-      if (path == '/auth/v1/otp') {
-        codes++;
-        if (limited) {
-          request.response.statusCode = 429;
-          answer = {
-            'code': 429,
-            'error_code': 'over_email_send_rate_limit',
-            'msg': 'wait',
-          };
-        }
-      } else if (path == '/auth/v1/verify') {
-        final email = (jsonDecode(body) as Map)['email'] as String;
+      if (path == '/auth/v1/authorize') {
+        final query = request.uri.queryParameters;
+        final login = query['login'];
+        request.response.statusCode = 302;
+        request.response.headers.set(
+          'location',
+          '${query['redirect_to']}?'
+              '${login == null ? 'error=access_denied' : 'code=$login'}',
+        );
+      } else if (path == '/auth/v1/user' && gone) {
+        request.response.statusCode = 403;
+        answer = {'code': 403, 'error_code': 'user_not_found', 'msg': 'gone'};
+      } else if (path == '/auth/v1/user') {
+        answer = _user('a@x.org');
+      } else if (path == '/auth/v1/token') {
+        final email = (jsonDecode(body) as Map)['auth_code'] as String;
         String part(Object value) => base64Url
             .encode(utf8.encode(jsonEncode(value)))
             .replaceAll('=', '');
@@ -46,17 +54,12 @@ class _Auth {
           'token_type': 'bearer',
           'expires_in': 3600,
           'refresh_token': 'r',
-          'user': {
-            'id': email,
-            'aud': 'authenticated',
-            'email': email,
-            'app_metadata': <String, Object?>{},
-            'user_metadata': <String, Object?>{},
-            'created_at': '2026-12-01T00:00:00Z',
-          },
+          'user': _user(email),
         };
       } else if (path.startsWith('/functions/')) {
-        answer = {'deleted': true};
+        request.response.statusCode = confirmFirst ? 403 : 200;
+        answer = confirmFirst ? {'error': 'confirm'} : {'deleted': true};
+        deletions++;
       } else if (path.startsWith('/rest/')) {
         revisions.add((jsonDecode(body) as Map)['expected_revision']);
         answer = 9;
@@ -66,22 +69,36 @@ class _Auth {
     });
   }
 
+  static Map<String, Object?> _user(String email) => {
+    'id': email,
+    'aud': 'authenticated',
+    'email': email,
+    'app_metadata': {
+      'provider': 'google',
+      'providers': ['google'],
+    },
+    'user_metadata': <String, Object?>{},
+    'created_at': '2026-12-01T00:00:00Z',
+  };
+
   static Future<_Auth> start() async =>
       _Auth(await HttpServer.bind(InternetAddress.loopbackIPv4, 0));
 
   final HttpServer server;
-  var limited = false;
-  var codes = 0;
+  var gone = false;
+  var confirmFirst = false;
+  var deletions = 0;
   final revisions = <Object?>[];
 
-  SupabaseClient client() => SupabaseClient(
-    'http://127.0.0.1:${server.port}',
-    'sb_publishable_test',
-    authOptions: const AuthClientOptions(
-      authFlowType: AuthFlowType.implicit,
-      autoRefreshToken: false,
-    ),
-  );
+  late final browser = CloudBrowser('http://127.0.0.1:${server.port}');
+
+  CloudAccount account({ProgressBackupStore? backup, CloudMarks? marks}) =>
+      CloudAccount.around(
+        browser.client,
+        backup: backup,
+        marks: marks,
+        launch: browser.open,
+      );
 }
 
 Widget _app(Widget home) => MaterialApp(
@@ -95,8 +112,9 @@ void main() {
 
   test('signing out offline still signs out', () async {
     final auth = await _Auth.start();
-    final account = CloudAccount.around(auth.client());
-    expect(await account.verifyEmailCode('a@x.org', '123456'), isTrue);
+    final account = auth.account();
+    await auth.browser.signIn(account, 'a@x.org');
+    expect(account.signedIn, isTrue);
     await auth.server.close(force: true);
     await account.signOut();
     expect(account.signedIn, isFalse);
@@ -105,9 +123,10 @@ void main() {
 
   test('deletion counts even when the sign-out call fails', () async {
     final auth = await _Auth.start();
-    final account = CloudAccount.around(auth.client());
-    expect(await account.verifyEmailCode('a@x.org', '123456'), isTrue);
-    expect(await account.deleteAccount(), isTrue);
+    final account = auth.account();
+    await auth.browser.signIn(account, 'a@x.org');
+    expect(account.signedIn, isTrue);
+    expect(await account.deleteAccount(), CloudDeletion.done);
     expect(account.signedIn, isFalse);
     await auth.server.close(force: true);
   });
@@ -117,8 +136,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     final loaded = Completer<String?>();
-    final account = CloudAccount.around(
-      auth.client(),
+    final account = auth.account(
       backup: store,
       marks: (
         load: (key) async =>
@@ -126,7 +144,8 @@ void main() {
         save: (_, _) async {},
       ),
     );
-    expect(await account.verifyEmailCode('a@x.org', '123456'), isTrue);
+    await auth.browser.signIn(account, 'a@x.org');
+    expect(account.signedIn, isTrue);
     final push = account.sync!.push();
     await Future<void>.delayed(const Duration(milliseconds: 100));
     loaded.complete('8');
@@ -139,18 +158,93 @@ void main() {
     'a paused conflict does not follow the user to another account',
     () async {
       final auth = await _Auth.start();
-      final account = CloudAccount.around(auth.client());
-      await account.verifyEmailCode('a@x.org', '123456');
+      final account = auth.account();
+      await auth.browser.signIn(account, 'a@x.org');
       account.markConflict();
       await account.signOut();
-      await account.verifyEmailCode('b@x.org', '123456');
+      await auth.browser.signIn(account, 'b@x.org');
       expect(account.needsRestore, isFalse);
       expect(account.revision, 0);
       await auth.server.close(force: true);
     },
   );
 
-  testWidgets('sign-in: too many tries, a second code, then signed in', (
+  test('sign-in asks Google with a PKCE challenge and returns only to the '
+      'registered link', () async {
+    final auth = await _Auth.start();
+    final account = auth.account();
+    await auth.browser.signIn(account, 'a@x.org');
+    final query = auth.browser.pages.single.queryParameters;
+    expect(query['provider'], 'google');
+    expect(query['redirect_to'], CloudAccount.redirect);
+    expect(query['code_challenge_method'], 's256');
+    expect(query['code_challenge'], isNotEmpty);
+    expect(query['prompt'], 'select_account');
+    expect(account.confirmProvider, OAuthProvider.google);
+    await auth.server.close(force: true);
+  });
+
+  test('only the answer of a sign-in counts as one', () {
+    bool ok(String link) => CloudAccount.isAuthCallback(Uri.parse(link));
+    expect(ok('brainvolve://auth/callback?code=x'), isTrue);
+    expect(ok('brainvolve://auth/callback?error=e#error=e'), isTrue);
+    for (final link in [
+      'brainvolve://auth/callback',
+      'brainvolve://auth/callback?code=x&code=y',
+      'brainvolve://auth/callback#access_token=t',
+      'brainvolve://auth/callback?access_token=t&error=e',
+      'brainvolve://auth/callback?code=x#access_token=t',
+      'brainvolve://auth/other?code=x',
+      'brainvolve://evil/callback?code=x',
+      'brainvolve://me@auth/callback?code=x',
+      'https://auth/callback?code=x',
+      'cognivia://auth/callback?code=x',
+    ]) {
+      expect(ok(link), isFalse, reason: link);
+    }
+  });
+
+  test('Apple is offered on iOS and nothing on platforms without the '
+      'feature', () {
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    List<String> on(TargetPlatform platform) {
+      debugDefaultTargetPlatformOverride = platform;
+      return [for (final p in CloudAccount.offeredProviders) p.name];
+    }
+
+    expect(on(TargetPlatform.android), ['google']);
+    expect(on(TargetPlatform.iOS), ['apple', 'google']);
+    expect(on(TargetPlatform.windows), isEmpty);
+  });
+
+  test(
+    'confirming with another account deletes nothing and signs out',
+    () async {
+      final auth = await _Auth.start();
+      final account = auth.account();
+      await auth.browser.signIn(account, 'a@x.org');
+      auth.browser.login = 'b@x.org';
+      await account.confirmIdentity();
+      expect(account.signInProblem, CloudSignInProblem.wrongAccount);
+      expect(account.signedIn, isFalse);
+      expect(account.identityConfirmed, isFalse);
+      expect(auth.deletions, 0);
+      await auth.server.close(force: true);
+    },
+  );
+
+  test('an account deleted elsewhere is not created again', () async {
+    final auth = await _Auth.start();
+    final account = auth.account();
+    await auth.browser.signIn(account, 'a@x.org');
+    auth.gone = true;
+    await account.confirmIdentity();
+    expect(account.signedIn, isFalse);
+    expect(auth.browser.pages, hasLength(1));
+    await auth.server.close(force: true);
+  });
+
+  testWidgets('sign in, then delete: confirm, final question, gone', (
     tester,
   ) async {
     late _Auth auth;
@@ -158,36 +252,57 @@ void main() {
     await tester.runAsync(() async {
       HttpOverrides.global = null;
       auth = await _Auth.start();
-      auth.limited = true;
-      account = CloudAccount.around(auth.client());
+      account = auth.account();
     });
     await tester.pumpWidget(_app(CloudScreen(account: account)));
     Future<void> tap(String label) async {
+      await tester.ensureVisible(find.text(label).last);
+      await tester.pumpAndSettle();
       await tester.runAsync(() async {
-        await tester.tap(find.text(label));
-        await Future<void>.delayed(const Duration(milliseconds: 300));
+        await tester.tap(find.text(label).last);
+        do {
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        } while (auth.browser.busy > 0);
       });
       await tester.pumpAndSettle();
     }
 
-    await tester.enterText(find.byType(TextField), 'a@x.org');
-    await tap('Send code');
-    expect(find.textContaining('Too many attempts'), findsOneWidget);
-    expect(find.text('Code from email'), findsNothing);
-
-    auth.limited = false;
-    await tap('Send code');
-    expect(find.text('Code from email'), findsOneWidget);
-    // The mail did not come, or the address had a typo.
-    await tap('Send code');
-    expect(auth.codes, 3);
-    await tester.enterText(find.byType(TextField).last, '123456');
-    await tap('Sign in');
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Continue with Apple'), findsNothing);
+    auth.browser.works = false;
+    await tap('Continue with Google');
+    expect(find.textContaining('did not finish'), findsOneWidget);
+    auth.browser.works = true;
+    await tap('Continue with Google');
+    expect(find.textContaining('did not finish'), findsOneWidget);
+    auth.browser.login = 'a@x.org';
+    await tap('Continue with Google');
     expect(find.text('a@x.org'), findsOneWidget);
+    expect(find.textContaining('did not finish'), findsNothing);
 
-    // Signing out starts over instead of asking for the old code.
-    await tap('Sign out');
-    expect(find.text('Code from email'), findsNothing);
+    await tap('Delete account');
+    expect(find.textContaining('sign in once more'), findsOneWidget);
+    expect(auth.deletions, 0);
+    await tap('Cancel');
+    expect(find.textContaining('sign in once more'), findsNothing);
+    await tap('Delete account');
+    await tap('Continue with Google');
+    await tap('Delete account');
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(auth.deletions, 0);
+
+    // The server finds the confirmation too old: back to the first step.
+    auth.confirmFirst = true;
+    await tap('Delete account');
+    expect(find.textContaining('sign in once more'), findsOneWidget);
+    expect(account.signedIn, isTrue);
+    auth.confirmFirst = false;
+    await tap('Continue with Google');
+    await tap('Delete account');
+    await tap('Delete account');
+    expect(auth.deletions, 2);
+    expect(account.signedIn, isFalse);
+    expect(find.text('Continue with Google'), findsOneWidget);
     await tester.runAsync(() => auth.server.close(force: true));
   });
 
@@ -230,30 +345,64 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
-  test('settings: a code in both mails, no unused redirect, function guarded, '
-      'internet declared, no "not available" text', () {
-    final config = File('supabase/config.toml').readAsStringSync();
-    for (final template in ['magic_link', 'confirmation']) {
-      expect(config, contains('[auth.email.template.$template]'));
-    }
-    expect(config, contains('additional_redirect_urls = []'));
+  test('settings: one redirect, registered on both systems; no email '
+      'sign-in; secrets from the environment', () {
+    String read(String path) => File(path).readAsStringSync();
+    final config = read('supabase/config.toml');
+    expect(
+      config,
+      contains('additional_redirect_urls = ["${CloudAccount.redirect}"]'),
+    );
+    expect(config, contains('[auth.email]\nenable_signup = false'));
+    expect(config, isNot(contains('template')));
+    final external = config.substring(config.indexOf('[auth.external.google]'));
+    expect(
+      RegExp(
+        r'^(client_id|secret) = "env\(\w+\)"$',
+        multiLine: true,
+      ).allMatches(external),
+      hasLength(4),
+    );
     expect(config, contains('verify_jwt = true'));
     expect(config, contains('schemas = ["public"]'));
-    final mail = File('supabase/templates/email-code.html').readAsStringSync();
-    expect(mail, contains('{{ .Token }}'));
-    expect(mail, isNot(contains('ConfirmationURL')));
+
+    final manifest = read('android/app/src/main/AndroidManifest.xml');
+    expect(manifest, contains('android.permission.INTERNET'));
     expect(
-      File('android/app/src/main/AndroidManifest.xml').readAsStringSync(),
-      contains('android.permission.INTERNET'),
+      manifest,
+      matches(
+        RegExp(
+          r'android:scheme="brainvolve"\s+android:host="auth"\s+'
+          r'android:path="/callback"',
+        ),
+      ),
     );
-    for (final file in Directory('lib/l10n').listSync()) {
-      if (file is File && file.path.endsWith('.arb')) {
-        expect(
-          file.readAsStringSync(),
-          isNot(contains('cloudNotConfigured')),
-          reason: file.path,
-        );
-      }
+    final plist = read('ios/Runner/Info.plist');
+    expect(plist, contains('<string>brainvolve</string>'));
+    expect(
+      plist,
+      matches(RegExp(r'FlutterDeepLinkingEnabled</key>\s*<false/>')),
+    );
+  });
+
+  test('store id is the same everywhere', () {
+    const id = 'com.apps.winka.brainvolve';
+    String read(String path) => File(path).readAsStringSync();
+    expect(read('android/app/build.gradle.kts'), contains('= "$id"'));
+    final ids = RegExp(r'PRODUCT_BUNDLE_IDENTIFIER = (.*);')
+        .allMatches(read('ios/Runner.xcodeproj/project.pbxproj'))
+        .map((match) => match[1]);
+    expect(ids.toSet(), {id, '$id.RunnerTests'});
+    expect(
+      read('lib/core/platform/home_widget_sync.dart'),
+      contains("'$id.CogniviaWidgetProvider'"),
+    );
+    final sources = Directory(
+      'android/app/src/main/kotlin',
+    ).listSync(recursive: true).whereType<File>();
+    expect(sources, isNotEmpty);
+    for (final file in sources) {
+      expect(file.readAsStringSync(), contains('package $id'));
     }
   });
 }

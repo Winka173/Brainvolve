@@ -152,7 +152,7 @@ private final class TrainingReminder {
 
   private func schedule(_ minutes: Int, message: String, result: @escaping FlutterResult) {
     let content = UNMutableNotificationContent()
-    content.title = "Cognivia"
+    content.title = "Brainvolve"
     content.body = message
     content.sound = .default
     let time = DateComponents(hour: minutes / 60, minute: minutes % 60)
@@ -214,7 +214,7 @@ private final class FeedbackSounds {
 private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
   private static let maxBytes = 4 * 1024 * 1024
   private static let exportNames: Set<String> = [
-    "cognivia-progress.json", "cognivia-history.json", "cognivia-history.csv"
+    "brainvolve-progress.json", "brainvolve-history.json", "brainvolve-history.csv"
   ]
   private var reply: FlutterResult?
   private var exportDirectory: URL?
@@ -243,7 +243,7 @@ private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
       }
       guard let filename = args?["filename"] as? String,
         Self.exportNames.contains(filename) || filename.range(
-          of: #"\Acognivia-history-part-[1-9][0-9]{0,8}\.(csv|json)\z"#,
+          of: #"\Abrainvolve-history-part-[1-9][0-9]{0,8}\.(csv|json)\z"#,
           options: .regularExpression) != nil else {
         result(FlutterError(code: "file_unavailable", message: nil, details: nil))
         return

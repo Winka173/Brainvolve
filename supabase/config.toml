@@ -19,18 +19,14 @@ major_version = 17
 [db.seed]
 enabled = false
 
-[local_smtp]
-enabled = true
-port = 54324
-
 [auth]
 enabled = true
-# Only used in email links, and the templates below have none.
+# Where the browser lands if a redirect is refused.
 site_url = "https://winka.top"
-# None: sign-in is a typed code, no link opens the app and neither the Android
-# manifest nor Info.plist registers a scheme.
-additional_redirect_urls = []
-# The first code also creates the account.
+# Exactly the link the app registers in AndroidManifest.xml and Info.plist
+# (CloudAccount.redirect). Never a wildcard.
+additional_redirect_urls = ["brainvolve://auth/callback"]
+# The first sign-in also creates the account.
 enable_signup = true
 enable_anonymous_sign_ins = false
 jwt_expiry = 3600
@@ -41,22 +37,24 @@ sign_in_sign_ups = 30
 token_verifications = 30
 token_refresh = 150
 
+# No email sign-in: codes would need a mail server of our own.
 [auth.email]
-enable_signup = true
-enable_confirmations = true
-otp_length = 6
-otp_expiry = 600
-max_frequency = "1m"
+enable_signup = false
 
-# Supabase's own templates contain a link and no code, and the app has no way
-# to open the link. A known address gets magic_link, a new one confirmation.
-[auth.email.template.magic_link]
-subject = "Your Brainvolve sign-in code"
-content_path = "./supabase/templates/email-code.html"
+# Client ids and secrets come from the environment and are never committed.
+# In Google Cloud and at Apple the return address is
+# https://<project-ref>.supabase.co/auth/v1/callback
+[auth.external.google]
+enabled = true
+client_id = "env(BRAINVOLVE_GOOGLE_CLIENT_ID)"
+secret = "env(BRAINVOLVE_GOOGLE_CLIENT_SECRET)"
 
-[auth.email.template.confirmation]
-subject = "Your Brainvolve sign-in code"
-content_path = "./supabase/templates/email-code.html"
+[auth.external.apple]
+enabled = true
+# The Services ID, com.apps.winka.brainvolve.signin
+client_id = "env(BRAINVOLVE_APPLE_SERVICES_ID)"
+# A JWT made from the .p8 key; Apple accepts it for at most 6 months.
+secret = "env(BRAINVOLVE_APPLE_CLIENT_SECRET)"
 
 [functions.delete-brainvolve-account]
 enabled = true

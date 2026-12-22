@@ -1,0 +1,4 @@
+{
+  "BRAINVOLVE_SUPABASE_URL": "https://<project-ref>.supabase.co",
+  "BRAINVOLVE_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_..."
+}

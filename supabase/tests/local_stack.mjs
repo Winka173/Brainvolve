@@ -5,27 +5,36 @@
 //   build/sqltest/node_modules/.bin/deno run -A supabase/tests/local_stack.mjs
 // (Deno because it runs the function's TypeScript as is; setup: see db.mjs)
 //
-// Not covered: the hosted gateway itself (body limits, key checks) and email.
+// Not covered: the hosted gateway itself (body limits, key checks) and the
+// real sign-in pages of Google and Apple.
 import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { handle } from '../functions/delete-brainvolve-account/handler.ts';
 import { as, openDb } from './db.mjs';
 
 const { db, stop } = await openDb();
 
-const code = '123456';
+// The one address in supabase/config.toml that may receive a code.
+const allowed = JSON.parse(
+  readFileSync('supabase/config.toml', 'utf8').match(
+    /^additional_redirect_urls = (.*)$/m,
+  )[1],
+);
+const codes = new Map(); // one-time code -> { email, challenge }
 const users = new Map(); // email -> id
-const refreshTokens = new Map(); // refresh token -> email
+const refreshTokens = new Map(); // refresh token -> { email, signedInAt }
 const shortened = new Set(); // addresses that already got a short session
 const b64 = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
-const jwt = (id, seconds) =>
+const jwt = (id, seconds, signedInAt) =>
   [
     { alg: 'HS256', typ: 'JWT' },
     {
       sub: id,
       role: 'authenticated',
       jti: randomUUID(),
+      amr: [{ method: 'oauth', timestamp: signedInAt }],
       exp: Math.floor(Date.now() / 1000) + seconds,
     },
     'local',
@@ -46,19 +55,19 @@ const userJson = (email) => ({
   aud: 'authenticated',
   role: 'authenticated',
   email,
-  app_metadata: {},
+  app_metadata: { provider: 'google', providers: ['google'] },
   user_metadata: {},
   created_at: new Date().toISOString(),
 });
-const session = (email) => {
+const session = (email, signedInAt) => {
   const refresh = randomUUID();
-  refreshTokens.set(refresh, email);
+  refreshTokens.set(refresh, { email, signedInAt });
   // The first session of an address starting with "short" expires at once.
   const short = email.startsWith('short') && !shortened.has(email);
   shortened.add(email);
   const seconds = short ? 1 : 3600;
   return {
-    access_token: jwt(users.get(email), seconds),
+    access_token: jwt(users.get(email), seconds, signedInAt),
     token_type: 'bearer',
     expires_in: seconds,
     refresh_token: refresh,
@@ -140,34 +149,46 @@ const server = createServer(async (request, response) => {
     return send(answer.status, await answer.json());
   }
   const body = text ? JSON.parse(text) : {};
-  if (pathname === '/auth/v1/otp') {
-    if (body.email.startsWith('limited')) {
-      return send(429, {
-        code: 429,
-        error_code: 'over_email_send_rate_limit',
-        msg: 'wait',
-      });
+  if (pathname === '/auth/v1/authorize') {
+    // The provider's page; the test names the account it "taps".
+    const to = searchParams.get('redirect_to');
+    if (!allowed.includes(to)) return send(400, { msg: 'redirect refused' });
+    const email = searchParams.get('login');
+    const back = new URLSearchParams();
+    if (!email) back.set('error', 'access_denied');
+    else {
+      const once = randomUUID();
+      codes.set(once, { email, challenge: searchParams.get('code_challenge') });
+      back.set('code', once);
+      if (!users.has(email)) {
+        users.set(email, randomUUID());
+        await db.query('insert into auth.users values ($1, $2)', [
+          users.get(email),
+          email,
+        ]);
+      }
     }
-    if (!users.has(body.email)) {
-      users.set(body.email, randomUUID());
-      await db.query('insert into auth.users values ($1, $2)', [
-        users.get(body.email),
-        body.email,
-      ]);
-    }
-    return send(200, {});
-  }
-  if (pathname === '/auth/v1/verify') {
-    const ok =
-      body.type === 'email' && body.token === code && users.has(body.email);
-    return ok
-      ? send(200, session(body.email))
-      : send(403, { code: 403, error_code: 'otp_expired', msg: 'expired' });
+    response.writeHead(302, { location: `${to}?${back}` });
+    return response.end();
   }
   if (pathname === '/auth/v1/token') {
-    const email = refreshTokens.get(body.refresh_token);
-    return searchParams.get('grant_type') === 'refresh_token' && email
-      ? send(200, session(email))
+    const now = Math.floor(Date.now() / 1000);
+    if (searchParams.get('grant_type') === 'pkce') {
+      const found = codes.get(body.auth_code);
+      codes.delete(body.auth_code);
+      const challenge = createHash('sha256')
+        .update(body.code_verifier ?? '')
+        .digest('base64url');
+      if (found?.challenge !== challenge) {
+        return send(400, { code: 400, error_code: 'bad_code_verifier' });
+      }
+      // An address starting with "old" signed in an hour ago, once.
+      const old = found.email.startsWith('old') && !shortened.has(found.email);
+      return send(200, session(found.email, old ? now - 3600 : now));
+    }
+    const kept = refreshTokens.get(body.refresh_token);
+    return kept
+      ? send(200, session(kept.email, kept.signedInAt))
       : send(400, { code: 400, error_code: 'refresh_token_not_found' });
   }
   if (pathname === '/auth/v1/user') {
