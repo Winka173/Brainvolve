@@ -108,7 +108,7 @@ PlayPick _pick(
     answer: puzzle.answerIndex,
     selected: run.selected,
     label: (index) => '${puzzle.choices[index]}',
-    content: (index, ink) => PieceText('${puzzle.choices[index]}', ink),
+    content: (index, ink) => FigureText('${puzzle.choices[index]}', ink),
     maxAspect: 1.1,
     share: .46,
     stimulus: PlayStimulus(

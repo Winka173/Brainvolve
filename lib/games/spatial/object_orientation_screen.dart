@@ -157,7 +157,7 @@ PlayRound _play(
         child: Center(
           child: AspectRatio(
             aspectRatio: 1,
-            child: PlayCell(
+            child: CellPiece(
               child: Builder(
                 builder: (context) => CustomPaint(
                   painter: OrientationMapPainter(
@@ -211,7 +211,7 @@ class _Direction extends StatelessWidget {
         ),
         Expanded(
           flex: 3,
-          child: PieceText(
+          child: FigureText(
             directionName(AppLocalizations.of(context), direction),
             ink,
             size: 14,

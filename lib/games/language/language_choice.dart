@@ -25,7 +25,8 @@ WordLanguage languageForLocale(
 /// A choice deck whose questions depend on the content language picked as
 /// the first action, so sessions replay exactly without storing a language
 /// column.
-class LanguageChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
+class LanguageChoiceRun<Q extends ChoiceQuestion>
+    implements RoundRun, MarkedRun {
   LanguageChoiceRun(this._build, this._rounds);
 
   static const advanceAction = ChoiceRun.advanceAction;
@@ -40,6 +41,8 @@ class LanguageChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   ChoiceRun<Q> get choices => _run!;
   Q get puzzle => choices.puzzle;
   int? get selected => _run?.selected;
+  @override
+  List<bool> get marks => _run?.marks ?? const [];
   int get totalCorrect => _run?.totalCorrect ?? 0;
 
   @override
@@ -112,12 +115,16 @@ class ContentLanguagePicker extends StatelessWidget {
     super.key,
     required this.onPick,
     this.languages = const [WordLanguage.english, WordLanguage.vietnamese],
+    this.prompt = true,
   });
 
   final ValueChanged<ContentLanguage> onPick;
 
   /// Languages that have content for this game.
   final List<WordLanguage> languages;
+
+  /// Whether the question stands above the buttons.
+  final bool prompt;
 
   @override
   Widget build(BuildContext context) {
@@ -130,11 +137,13 @@ class ContentLanguagePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          copy.languageContentPrompt,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 8),
+        if (prompt) ...[
+          Text(
+            copy.languageContentPrompt,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+        ],
         for (final language in order)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),

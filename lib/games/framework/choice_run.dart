@@ -26,8 +26,14 @@ abstract interface class RoundCheckpoint<R extends RoundRun>
   R replay();
 }
 
+/// A run that knows how every finished round went, also after a restart.
+abstract interface class MarkedRun {
+  /// Whether each answered round was right, oldest first.
+  List<bool> get marks;
+}
+
 /// Keeps one observable grade per question across practice and scored decks.
-class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
+class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun, MarkedRun {
   ChoiceRun(this._questions);
 
   static const advanceAction = '-';
@@ -49,7 +55,7 @@ class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   bool get correct => _selected == puzzle.answerIndex;
   int get totalCorrect => _correct;
 
-  /// Whether each answered round was right, oldest first.
+  @override
   List<bool> get marks => List.unmodifiable(_marks);
   @override
   bool get complete => reviewing && _round == _questions.length - 1;

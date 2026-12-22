@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_run.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'number_sequence_rules.dart';
 import 'number_sequence_session.dart';
@@ -36,7 +37,7 @@ class NumberSequenceScreen extends StatelessWidget {
         return copy.numberSequenceScope(tier.rounds, tier.rules.length);
       },
       practice: () => NumberSequenceRun(const NumberSequenceDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNumberSequence,
         latest: store.latestNumberSequence,
@@ -53,87 +54,62 @@ class NumberSequenceScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ChoiceRun<NumberPuzzle> run,
-  ValueChanged<String>? answer,
+  ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
-  return [
-    ChoiceHeading(copy.numberSequencePrompt),
-    const SizedBox(height: 8),
-    Text(copy.numberSequenceRule(puzzle.rule.name)),
-    const SizedBox(height: 16),
-    Semantics(
-      label: copy.numberSequenceShown(puzzle.terms.join(', ')),
-      excludeSemantics: true,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final term in [
-            ...puzzle.terms.map((value) => value.toString()),
-            '?',
-          ])
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.primaryContainer,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                child: Text(
-                  term,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+
+  final terms = puzzle.terms;
+  final rule = copy.numberSequenceExplanation(_calculation(puzzle));
+  final feedback = copy.numberSequenceFeedback(
+    puzzle.choices[run.selected ?? 0],
+    puzzle.answer,
+  );
+  return pickRound(
+    context,
+    ask: PlayAsk(
+      copy.numberSequencePrompt,
+      note: copy.numberSequenceRule(puzzle.rule.name),
     ),
-    const SizedBox(height: 20),
-    Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final (index, value) in puzzle.choices.indexed)
-          ChoiceMark(
-            reviewing: run.reviewing,
-            answer: index == puzzle.answerIndex,
-            chosen: index == run.selected,
-            child: FilledButton.tonal(
-              style: FilledButton.styleFrom(minimumSize: const Size(76, 52)),
-              onPressed: answer == null ? null : () => answer(index.toString()),
-              child: Text(value.toString()),
+    right: PlayAsk(copy.numberSequenceRight(puzzle.answer), note: rule),
+    wrong: PlayAsk(feedback, note: rule),
+    said:
+        '${run.correct ? copy.numberSequenceRight(puzzle.answer) : feedback} '
+        '$rule',
+    board: PlayPick(
+      run: run,
+      buffered: false,
+      send: act,
+      count: puzzle.choices.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      label: (index) => '${puzzle.choices[index]}',
+      content: (index, ink) => FigureText('${puzzle.choices[index]}', ink),
+      stimulus: PlayStimulus(
+        aspect: 2.2,
+        least: 120,
+        label: copy.numberSequenceShown(terms.join(', ')),
+        // Numbers run left to right in every language.
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: CellRow(
+            count: terms.length + 1,
+            gap: terms.length,
+            known: run.reviewing,
+            pad: .12,
+            builder: (index) => FigureText(
+              '${index < terms.length ? terms[index] : puzzle.answer}',
+              PlayTone.onFace,
+              size: 34,
             ),
           ),
-      ],
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 16),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          run.correct
-              ? copy.numberSequenceRight(puzzle.answer)
-              : copy.numberSequenceFeedback(
-                  puzzle.choices[run.selected!],
-                  puzzle.answer,
-                ),
         ),
       ),
-      const SizedBox(height: 8),
-      Text(copy.numberSequenceExplanation(_calculation(puzzle))),
-    ],
-  ];
+    ),
+  );
 }
 
 String _calculation(NumberPuzzle puzzle) => [

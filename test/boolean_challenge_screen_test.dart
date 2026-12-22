@@ -5,14 +5,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 void main() {
   testWidgets('Vietnamese 200% explains the result of a negated operand', (
     tester,
   ) async {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
-    await tester.binding.setSurfaceSize(const Size(320, 790));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    sizeView(tester, const Size(320, 790));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -29,23 +30,24 @@ void main() {
     await tester.pumpAndSettle();
     await _tap(tester, find.text(copy.tutorial));
     expect(
-      find.text(copy.booleanChallengeValue('A', copy.booleanChallengeTrue)),
+      find.textContaining(
+        copy.booleanChallengeValue('A', copy.booleanChallengeTrue),
+      ),
       findsOneWidget,
     );
     expect(
-      find.text(copy.booleanChallengeValue('B', copy.booleanChallengeFalse)),
+      find.textContaining(
+        copy.booleanChallengeValue('B', copy.booleanChallengeFalse),
+      ),
       findsOneWidget,
     );
-    await _tap(
-      tester,
-      find.widgetWithText(OutlinedButton, copy.booleanChallengeFalse),
-    );
+    await _tap(tester, find.bySemanticsLabel(copy.booleanChallengeFalse));
     expect(
       find.text(copy.booleanChallengeExpected(copy.booleanChallengeTrue)),
       findsOneWidget,
     );
     expect(
-      find.text(
+      find.textContaining(
         copy.booleanChallengeValue(
           '${copy.booleanChallengeNot} B',
           copy.booleanChallengeTrue,

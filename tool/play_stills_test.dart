@@ -69,14 +69,9 @@ Future<void> playStills(
   Future<void> Function(String name) still,
 ) async {
   await still('play');
-  dynamic run = await savedRun(tester);
-  await tapPiece(tester, run.puzzle.answerIndex as int, 400);
+  await solve(tester, right: true, ms: 400);
   await still('right');
   await settle(tester, 1500);
-  run = await savedRun(tester);
-  await tapPiece(
-    tester,
-    ((run.puzzle.answerIndex as int) + 1) % (run.puzzle.optionCount as int),
-  );
+  await solve(tester, right: false);
   await still('wrong');
 }

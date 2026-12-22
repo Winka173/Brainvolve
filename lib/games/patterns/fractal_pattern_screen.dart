@@ -155,7 +155,7 @@ class _Growth extends StatelessWidget {
                       const SizedBox(height: 4),
                       SizedBox(
                         height: 20,
-                        child: PieceText(
+                        child: FigureText(
                           copy.fractalPatternStepTitle(index + 1),
                           ink,
                           size: 16,

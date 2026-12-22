@@ -6,6 +6,9 @@ import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/framework/choice_training_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/language/language_choice.dart';
+import 'package:cognivia/games/language/word_ladder_rules.dart';
+import 'package:cognivia/games/math/fraction_match_rules.dart';
 import 'package:cognivia/games/logic/number_sequence_screen.dart';
 import 'package:cognivia/games/memory/object_recall_screen.dart';
 import 'package:cognivia/games/patterns/shape_sequence_screen.dart';
@@ -20,6 +23,9 @@ const pickGames = [
   'PAT02', 'PAT03', 'PAT05', 'PAT06', 'PAT08', 'PAT09', 'PAT10', //
   'PAT11', 'PAT12', 'PAT14', 'PAT15', 'LOG03', //
   'SPA02', 'SPA03', 'SPA07', 'SPA09', 'SPA12', 'SPA14', //
+  'LAN03', 'LAN04', 'LAN05', 'LAN07', 'LAN08', 'LAN09', //
+  'LAN12', 'LAN13', 'LAN14', 'LAN15', 'LOG02', 'LOG12', //
+  'MAT22', 'MAT23', 'ATT16', 'LAN20', 'MAT09', //
 ];
 
 GameDefinition gameOf(String id) =>
@@ -58,6 +64,14 @@ class PlayView {
   AppLocalizations get copy => lookupAppLocalizations(locale);
 }
 
+/// Gives the window [size], for layout and MediaQuery alike.
+void sizeView(WidgetTester tester, Size size) {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 Future<void> openGame(
   WidgetTester tester,
   GameDefinition game,
@@ -68,10 +82,7 @@ Future<void> openGame(
   Key? root,
 }) async {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-  tester.view
-    ..physicalSize = view.size
-    ..devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
+  sizeView(tester, view.size);
   final screen = gameScreen(game, store, seed: seed);
   Future<void> show(Widget home) => tester.pumpWidget(
     RepaintBoundary(
@@ -104,6 +115,22 @@ Future<void> openGame(
   await show(gameScreen(game, store, seed: seed));
   await settle(tester);
   await tapText(tester, view.copy.resume);
+  await chooseLanguage(tester);
+}
+
+/// Taps start or practice, and the first content language where one is asked.
+Future<void> begin(WidgetTester tester, String button) async {
+  await tapText(tester, button);
+  await chooseLanguage(tester);
+}
+
+Future<void> chooseLanguage(WidgetTester tester) async {
+  final picker = find.byType(ContentLanguagePicker);
+  if (picker.evaluate().isEmpty) return;
+  await tester.tap(
+    find.descendant(of: picker, matching: find.byType(FilledButton)),
+  );
+  await settle(tester);
 }
 
 /// The game's shared screen, whatever its types are.
@@ -140,6 +167,49 @@ Finder pieces() => find.byType(PlayPiece);
 
 /// The piece for option [index] of a "pick one" board.
 Finder option(int index) => find.byKey(ValueKey('pick-$index'));
+
+/// Answers the board that is up, rightly or wrongly, through the pieces.
+Future<void> solve(
+  WidgetTester tester, {
+  required bool right,
+  int ms = 600,
+}) async {
+  final dynamic run = await savedRun(tester);
+  switch (run) {
+    case WordLadderRun():
+      final steps = run.ladder.steps.length - run.step;
+      for (var i = 0; i < steps; i++) {
+        final step = ((await savedRun(tester))! as WordLadderRun).current!;
+        await tapPiece(
+          tester,
+          right ? step.answer : (step.answer + 1) % step.options.length,
+          ms,
+        );
+      }
+    case FractionMatchRun():
+      for (final index in run.panel.answers.skip(right ? 0 : 1)) {
+        await tapPiece(tester, index);
+      }
+      if (!right) {
+        final cards = run.panel.cards.length;
+        await tapPiece(
+          tester,
+          [
+            for (var i = 0; i < cards; i++) i,
+          ].firstWhere((i) => !run.panel.answers.contains(i)),
+        );
+      }
+      await tester.tap(find.byType(FilledButton).last);
+      await settle(tester, ms);
+    default:
+      final int answer = run.puzzle.answerIndex;
+      await tapPiece(
+        tester,
+        right ? answer : (answer + 1) % (run.puzzle.optionCount as int),
+        ms,
+      );
+  }
+}
 
 /// Taps the piece for option [index].
 Future<void> tapPiece(WidgetTester tester, int index, [int ms = 600]) async {

@@ -96,7 +96,7 @@ PlayRound _play(
           RaisedGlyphs(puzzle.options[index], ink, usesFill: puzzle.showFill),
       stimulus: PlayStimulus(
         aspect: 1.9,
-        child: PlayCells(
+        child: CellRow(
           count: shown.length + 1,
           label: (index) => index < shown.length
               ? copy.shapeSequenceShown(index + 1, describe(shown[index]))

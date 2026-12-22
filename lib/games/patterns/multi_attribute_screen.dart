@@ -90,7 +90,7 @@ PlayRound _play(
               i == puzzle.gap ? copy.colorPatternBlank : cardName(copy, card),
             ),
         ].join('; '),
-        child: PlayCells(
+        child: CellRow(
           count: puzzle.row.length,
           gap: puzzle.gap,
           known: run.reviewing,

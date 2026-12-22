@@ -92,7 +92,7 @@ PlayRound _play(
       stimulus: PlayStimulus(
         aspect: 1.9,
         label: copy.colorPatternRow(names.join(', ')),
-        child: PlayCells(
+        child: CellRow(
           count: puzzle.row.length,
           gap: puzzle.blank,
           known: run.reviewing,

@@ -151,7 +151,7 @@ class _Evidence extends StatelessWidget {
         ),
         const SizedBox(height: 5),
         Expanded(
-          child: PlayCells(
+          child: CellRow(
             count: cards.length,
             square: false,
             maxCell: 96,

@@ -22,9 +22,74 @@ class PlayStimulus extends StatelessWidget {
     this.padding = const EdgeInsets.all(12),
     this.bare = false,
     this.corner,
-  });
+  }) : text = null,
+       reserve = const [],
+       direction = null,
+       reading = false;
+
+  /// Words on the panel, as tall as they need to be. [reserve] holds other
+  /// texts that may take their place, so the board does not move. [reading]
+  /// is for a passage: smaller and aligned to its start.
+  const PlayStimulus.text(
+    String this.text, {
+    super.key,
+    this.reserve = const [],
+    this.direction,
+    this.reading = false,
+    this.label,
+  }) : child = const SizedBox(),
+       live = false,
+       aspect = 1,
+       least = 96,
+       padding = const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+       bare = false,
+       corner = null;
 
   final Widget child;
+  final String? text;
+  final List<String> reserve;
+  final TextDirection? direction;
+  final bool reading;
+
+  TextStyle _words(BuildContext context) {
+    final more = MediaQuery.sizeOf(context).shortestSide >= 600 ? 1.3 : 1.0;
+    final longest = [
+      text!,
+      ...reserve,
+    ].fold(0, (most, words) => math.max(most, words.length));
+    return reading
+        ? playText(context, 18 * more, weight: FontWeight.w700, height: 1.45)
+        : playText(
+            context,
+            more *
+                (longest <= 14
+                    ? 38
+                    : longest <= 40
+                    ? 27
+                    : 21),
+            display: longest <= 40,
+            height: 1.25,
+          );
+  }
+
+  /// The height [text] needs at [width]; null for pictures.
+  /// The room for [reserve] counts only with [reserved].
+  double? natural(BuildContext context, double width, {bool reserved = false}) {
+    if (text == null) return null;
+    final painter = TextPainter(
+      textDirection: direction ?? Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    var most = 0.0;
+    for (final words in [text!, if (reserved) ...reserve]) {
+      painter
+        ..text = TextSpan(text: words, style: _words(context))
+        ..layout(maxWidth: math.max(1, width - padding.horizontal - 2));
+      most = math.max(most, painter.height);
+    }
+    painter.dispose();
+    return math.max(least, most + padding.vertical + 4);
+  }
 
   /// Read by screen readers instead of the content.
   final String? label;
@@ -48,7 +113,18 @@ class PlayStimulus extends StatelessWidget {
     final leaving = PlayScope.maybeOf(context)?.leaving;
     Widget inside = Padding(
       padding: bare ? EdgeInsets.zero : padding,
-      child: child,
+      child: text == null
+          ? child
+          : Center(
+              child: SingleChildScrollView(
+                child: Text(
+                  text!,
+                  textAlign: reading ? TextAlign.start : TextAlign.center,
+                  textDirection: direction,
+                  style: _words(context),
+                ),
+              ),
+            ),
     );
     if (leaving != null) {
       inside = FadeTransition(
@@ -59,7 +135,7 @@ class PlayStimulus extends StatelessWidget {
     if (label != null || live) {
       inside = Semantics(
         container: true,
-        image: true,
+        image: text == null,
         liveRegion: live,
         label: label,
         excludeSemantics: label != null,
@@ -84,8 +160,8 @@ Color playCellFace(PlayTone tone) =>
     tone.dark ? const Color(0xffe4dccb) : const Color(0xffffffff);
 
 /// One flat cell of a [PlayStimulus].
-class PlayCell extends StatelessWidget {
-  const PlayCell({super.key, required this.child, this.radius = 12});
+class CellPiece extends StatelessWidget {
+  const CellPiece({super.key, required this.child, this.radius = 12});
 
   final Widget child;
   final double radius;
@@ -139,7 +215,7 @@ class PlayGap extends StatelessWidget {
           child: shown == null
               ? Padding(
                   padding: EdgeInsets.all(ring + side * .12),
-                  child: PieceText('?', tone.ink, size: side * .6),
+                  child: FigureText('?', tone.ink, size: side * .6),
                 )
               : TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
@@ -173,8 +249,8 @@ class PlayGap extends StatelessWidget {
 }
 
 /// Equal flat cells, as large as fit. The one at [gap] is asked about.
-class PlayCells extends StatelessWidget {
-  const PlayCells({
+class CellRow extends StatelessWidget {
+  const CellRow({
     super.key,
     required this.count,
     required this.builder,
@@ -234,7 +310,7 @@ class PlayCells extends StatelessWidget {
                       );
                 final cell = i == gap
                     ? PlayGap(radius: radius, child: content)
-                    : PlayCell(radius: radius, child: content!);
+                    : CellPiece(radius: radius, child: content!);
                 return label == null
                     ? cell
                     : Semantics(
@@ -276,7 +352,7 @@ class PlayPairs extends StatelessWidget {
         side = math.max(side, fit);
       }
       side = side.clamp(0, 150);
-      Widget cell(Widget child) => PlayCell(
+      Widget cell(Widget child) => CellPiece(
         radius: side * .16,
         child: Padding(padding: EdgeInsets.all(side * .08), child: child),
       );
@@ -331,7 +407,7 @@ class PlayTools extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      for (final (i, tool) in tools.indexed) ...[
+      for (final tool in tools)
         Flexible(
           child: ConstrainedBox(
             constraints: BoxConstraints(
@@ -340,7 +416,6 @@ class PlayTools extends StatelessWidget {
             child: tool,
           ),
         ),
-      ],
     ],
   );
 }
@@ -495,12 +570,14 @@ class PlayInk extends StatelessWidget {
 }
 
 /// A short figure or word drawn as large as its place allows.
-class PieceText extends StatelessWidget {
-  const PieceText(this.text, this.ink, {super.key, this.size = 48});
+class FigureText extends StatelessWidget {
+  const FigureText(this.text, this.ink, {super.key, this.size = 48});
 
   final String text;
   final Color ink;
   final double size;
+
+  static final _letters = RegExp(r'\p{L}', unicode: true);
 
   @override
   Widget build(BuildContext context) => Center(
@@ -510,6 +587,8 @@ class PieceText extends StatelessWidget {
         text,
         textAlign: TextAlign.center,
         textScaler: TextScaler.noScaling,
+        // Figures and sums run left to right in every language.
+        textDirection: _letters.hasMatch(text) ? null : TextDirection.ltr,
         style: playText(context, size, display: true, color: ink, height: 1.1),
       ),
     ),

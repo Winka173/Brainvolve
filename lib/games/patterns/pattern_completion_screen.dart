@@ -135,7 +135,7 @@ class _Wallpaper extends StatelessWidget {
                     height: unit,
                     child: Padding(
                       padding: const EdgeInsets.all(1.5),
-                      child: PlayCell(
+                      child: CellPiece(
                         radius: unit * .16,
                         child: TokenPicture(puzzle.grid[i]),
                       ),

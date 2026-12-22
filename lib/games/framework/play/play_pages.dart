@@ -506,7 +506,7 @@ class PlayResult extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              score,
+              Flexible(child: score),
               const SizedBox(width: 18),
               Flexible(child: words),
             ],

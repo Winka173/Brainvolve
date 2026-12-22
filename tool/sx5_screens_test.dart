@@ -24,14 +24,14 @@ const double _screenRatio = 3.0; // 360x740 @3x = 1080x2220
 const double _pieceRatio = 4.0;
 
 Directory _screensDir() => Directory(
-      Platform.environment['SX5_SCREENS_DIR'] ??
-          r'C:\Users\Winka\Projects\Handy-Suite\store-shots\_src\brainvolve\sx5',
-    )..createSync(recursive: true);
+  Platform.environment['SX5_SCREENS_DIR'] ??
+      r'C:\Users\Winka\Projects\Handy-Suite\store-shots\_src\brainvolve\sx5',
+)..createSync(recursive: true);
 
 Directory _piecesDir() => Directory(
-      Platform.environment['SX5_PIECES_DIR'] ??
-          r'C:\Users\Winka\Projects\Handy-Suite\store-shots-sx\pieces\brainvolve',
-    )..createSync(recursive: true);
+  Platform.environment['SX5_PIECES_DIR'] ??
+      r'C:\Users\Winka\Projects\Handy-Suite\store-shots-sx\pieces\brainvolve',
+)..createSync(recursive: true);
 
 Future<void> _loadFonts() async {
   Future<void> load(String family, List<String> paths) async {
@@ -73,8 +73,9 @@ Future<void> _shot(
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final im = await render.toImage(pixelRatio: ratio);
     final bytes = await im.toByteData(format: ui.ImageByteFormat.png);
-    File('${(dir ?? _screensDir()).path}/$name.png')
-        .writeAsBytesSync(bytes!.buffer.asUint8List());
+    File(
+      '${(dir ?? _screensDir()).path}/$name.png',
+    ).writeAsBytesSync(bytes!.buffer.asUint8List());
     im.dispose();
   });
 }
@@ -106,7 +107,10 @@ Future<void> _saveRect(
     final dst = ui.Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble());
     if (radius > 0) {
       canvas.clipRRect(
-        ui.RRect.fromRectAndRadius(dst, ui.Radius.circular(radius * _pieceRatio)),
+        ui.RRect.fromRectAndRadius(
+          dst,
+          ui.Radius.circular(radius * _pieceRatio),
+        ),
       );
     }
     final src = ui.Rect.fromLTWH(
@@ -123,8 +127,9 @@ Future<void> _saveRect(
     );
     final out = await rec.endRecording().toImage(w, h);
     final bytes = await out.toByteData(format: ui.ImageByteFormat.png);
-    File('${_piecesDir().path}/$name.png')
-        .writeAsBytesSync(bytes!.buffer.asUint8List());
+    File(
+      '${_piecesDir().path}/$name.png',
+    ).writeAsBytesSync(bytes!.buffer.asUint8List());
     full.dispose();
     out.dispose();
   });
@@ -177,8 +182,10 @@ void main() {
       // Precache all thumbnail images before capture
       await tester.runAsync(() async {
         for (final el in find.byType(Image).evaluate()) {
-          await precacheImage((el.widget as Image).image, el)
-              .timeout(const Duration(seconds: 10), onTimeout: () {});
+          await precacheImage(
+            (el.widget as Image).image,
+            el,
+          ).timeout(const Duration(seconds: 10), onTimeout: () {});
         }
       });
       await tester.pumpAndSettle();
@@ -212,10 +219,7 @@ void main() {
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             theme: cogniviaTheme(Brightness.light),
-            home: PatternMatrixScreen(
-              initialSeed: 15,
-              store: store,
-            ),
+            home: PatternMatrixScreen(initialSeed: 15, store: store),
           ),
         ),
       );
@@ -225,7 +229,9 @@ void main() {
       await tester.pumpAndSettle();
       final run = PatternRun(seed: 15, tier: PatternTier.starter);
       final correctIdx = run.puzzle.answerIndex;
-      await tester.ensureVisible(find.byKey(ValueKey('pattern-option-$correctIdx')));
+      await tester.ensureVisible(
+        find.byKey(ValueKey('pattern-option-$correctIdx')),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(ValueKey('pattern-option-$correctIdx')));
       await tester.pumpAndSettle();

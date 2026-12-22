@@ -43,6 +43,7 @@ class PlayPick extends StatelessWidget {
     this.columns,
     this.places,
     this.empty,
+    this.arrange,
     this.tools,
     this.toolsHeight = 56,
     this.stimulus,
@@ -79,6 +80,9 @@ class PlayPick extends StatelessWidget {
   final int? columns;
   final List<int?>? places;
   final Widget? empty;
+
+  /// Places the pieces by hand, by index. They do not mirror.
+  final List<Rect> Function(Size space)? arrange;
 
   /// Buttons that look at the stimulus in another way, between it and the
   /// answers. They get the same buffered sender as the pieces.
@@ -118,7 +122,11 @@ class PlayPick extends StatelessWidget {
             for (var i = 0; i < count; i++) text!(i),
           ], textDirection).height;
     return answers +
-        (stimulus == null ? 0 : stimulus!.least + _gap) +
+        (stimulus == null
+            ? 0
+            : (stimulus!.natural(context, math.min(width, 560)) ??
+                      stimulus!.least) +
+                  _gap) +
         (tools == null ? 0 : toolsHeight + 4);
   }
 
@@ -179,11 +187,35 @@ class PlayPick extends StatelessWidget {
           );
         }
         final width = math.min(size.width, 560.0);
-        final height = math.max(
+        final words = stimulus.natural(context, width, reserved: true);
+        final beside = tools == null ? _gap : _gap + toolsHeight + 4;
+        final needs = text == null
+            ? 0.0
+            : _TextPieces.plan(context, size.width, [
+                for (var i = 0; i < count; i++) text!(i),
+              ], textDirection).height;
+        var height = math.max(
           stimulus.least,
           math.min(width / stimulus.aspect, size.height * share),
         );
-        return Column(
+        if (words != null) {
+          // Words take what they need and a part of what is left over; texts
+          // still to come get their room as long as the answers stay in view.
+          final own = stimulus.natural(context, width)!;
+          final free = size.height - beside - needs;
+          height = math.max(
+            own,
+            math.min(words + math.max(0, free - words) * .3, free),
+          );
+        }
+        // Short answers stay close to what they answer.
+        final room = text == null
+            ? size.height
+            : math.min(
+                size.height,
+                height + beside + math.max(needs * 1.6, needs + 40),
+              );
+        final column = Column(
           children: [
             SizedBox(width: width, height: height, child: stimulus),
             if (tools != null)
@@ -195,6 +227,11 @@ class PlayPick extends StatelessWidget {
             Expanded(child: answers),
           ],
         );
+        return room == size.height
+            ? column
+            : Center(
+                child: SizedBox(height: room, child: column),
+              );
       },
     );
   }
@@ -231,6 +268,17 @@ class PlayPick extends StatelessWidget {
       builder: (context, box) =>
           piece(index, small: box.biggest.shortestSide < 72),
     );
+    if (arrange case final arrange?) {
+      return LayoutBuilder(
+        builder: (context, box) => Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (final (i, rect) in arrange(box.biggest).indexed)
+              Positioned.fromRect(rect: rect, child: fitted(i)),
+          ],
+        ),
+      );
+    }
     if (places != null) {
       // Places mean left and right, so they do not mirror; words on them do.
       final direction = Directionality.of(context);
@@ -265,6 +313,71 @@ class PlayPick extends StatelessWidget {
   }
 }
 
+/// Adds what [PlayPiece] leaves out on a piece under 72: the tick or the
+/// cross in the corner. On a larger piece it only adds the mark of a piece
+/// the player has chosen but not handed in yet.
+class PieceSeal extends StatelessWidget {
+  const PieceSeal({
+    super.key,
+    required this.look,
+    required this.child,
+    this.shrink = true,
+  });
+
+  final PieceLook look;
+  final Widget child;
+
+  /// Makes room for the seal.
+  final bool shrink;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final verdict = switch (look) {
+        PieceLook.right || PieceLook.answer => true,
+        PieceLook.wrong => false,
+        _ => null,
+      };
+      // The face is the piece less its side.
+      final sealed = box.maxHeight + 8 >= 72 && box.maxWidth >= 72;
+      if (look != PieceLook.lit && (verdict == null || sealed)) return child;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          verdict != null && shrink
+              ? Transform.scale(
+                  scale: .82,
+                  alignment: AlignmentDirectional.bottomStart.resolve(
+                    Directionality.of(context),
+                  ),
+                  child: child,
+                )
+              : child,
+          PositionedDirectional(
+            top: 5,
+            end: 5,
+            child: Container(
+              width: 22,
+              height: 22,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: switch (verdict) {
+                  true => PlayTone.right,
+                  false => PlayTone.wrong,
+                  null => PlayTone.onFace,
+                },
+                border: Border.all(color: PlayTone.onVerdict, width: 1.5),
+                borderRadius: BorderRadius.circular(verdict == false ? 6 : 11),
+              ),
+              child: VerdictMark(verdict != false, 1, PlayTone.onVerdict, 10),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 class _Picture extends StatelessWidget {
   const _Picture({
     required this.look,
@@ -288,7 +401,6 @@ class _Picture extends StatelessWidget {
     builder: (context, box) {
       final side = box.biggest.shortestSide;
       final graded = look == PieceLook.right || look == PieceLook.wrong;
-      final verdict = graded || look == PieceLook.answer;
       final color = painted ? PlayTone.onFace : ink;
       Widget child = Padding(
         padding: EdgeInsets.symmetric(
@@ -311,46 +423,9 @@ class _Picture extends StatelessWidget {
       } else if (painted && look == PieceLook.rest) {
         child = Opacity(opacity: .6, child: child);
       }
-      if (!verdict || !small) return child;
-      // PlayPiece leaves its seal out on a piece this small.
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          stacked
-              ? child
-              : Transform.scale(
-                  scale: .82,
-                  alignment: AlignmentDirectional.bottomStart.resolve(
-                    Directionality.of(context),
-                  ),
-                  child: child,
-                ),
-          PositionedDirectional(
-            top: 5,
-            end: 5,
-            child: Container(
-              width: 22,
-              height: 22,
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: look == PieceLook.wrong
-                    ? PlayTone.wrong
-                    : PlayTone.right,
-                border: Border.all(color: PlayTone.onVerdict, width: 1.5),
-                borderRadius: BorderRadius.circular(
-                  look == PieceLook.wrong ? 6 : 11,
-                ),
-              ),
-              child: VerdictMark(
-                look != PieceLook.wrong,
-                1,
-                PlayTone.onVerdict,
-                10,
-              ),
-            ),
-          ),
-        ],
-      );
+      return small
+          ? PieceSeal(look: look, shrink: !stacked, child: child)
+          : child;
     },
   );
 }
@@ -365,7 +440,7 @@ class _Words extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
     child: Center(
       child: Text(
         text,
@@ -394,10 +469,14 @@ class _TextPieces extends StatelessWidget {
   final TextDirection? direction;
   final Widget Function(int index) builder;
 
-  static const double _gap = 12, _wide = 520;
+  static const double _gap = 10;
+
+  static bool _roomy(BuildContext context) =>
+      MediaQuery.sizeOf(context).shortestSide >= 600;
+  static double _wide(BuildContext context) => _roomy(context) ? 660 : 520;
 
   static TextStyle style(BuildContext context, [Color? ink]) =>
-      playText(context, 21, color: ink, height: 1.2);
+      playText(context, _roomy(context) ? 27 : 21, color: ink, height: 1.2);
 
   static ({int columns, double row, double height}) stack(int count) =>
       (columns: 1, row: 54, height: count * 54 + (count - 1) * _gap + 4);
@@ -420,7 +499,7 @@ class _TextPieces extends StatelessWidget {
       for (final text in texts) {
         painter
           ..text = TextSpan(text: text, style: ink)
-          ..layout(maxWidth: math.max(1, width - 48));
+          ..layout(maxWidth: math.max(1, width - 38));
         most = math.max(most, painter.height);
       }
       return most;
@@ -430,15 +509,11 @@ class _TextPieces extends StatelessWidget {
       ..text = TextSpan(text: 'M', style: ink)
       ..layout();
     final line = painter.height;
-    final whole = math.min(width, _wide);
+    final whole = math.min(width, _wide(context));
     final half = (whole - _gap) / 2;
-    final two =
-        texts.length > 2 && texts.length.isEven && tallest(half) < line * 1.5;
+    final two = texts.length.isEven && tallest(half) < line * 1.5;
     final columns = two ? 2 : 1;
-    final row = math.max(
-      76.0,
-      tallest(two ? half : whole) + (two ? 34 : 30) + 10,
-    );
+    final row = math.max(73.0, tallest(two ? half : whole) + (two ? 40 : 30));
     painter.dispose();
     final rows = (texts.length / columns).ceil();
     return (
@@ -455,7 +530,7 @@ class _TextPieces extends StatelessWidget {
           ? stack(count)
           : _TextPieces.plan(context, box.maxWidth, texts!, direction);
       final rows = (count / plan.columns).ceil();
-      final width = math.min(box.maxWidth, _wide);
+      final width = math.min(box.maxWidth, _wide(context));
       final piece = (width - _gap * (plan.columns - 1)) / plan.columns;
       // Taller where there is room, but still a word and not a wall.
       final height = math.max(
@@ -464,7 +539,10 @@ class _TextPieces extends StatelessWidget {
           // Picture strips stay under the size at which PlayPiece adds a seal.
           texts == null
               ? 71.0
-              : math.max(plan.row * 1.3, plan.columns == 2 ? 116.0 : 0.0),
+              : math.max(
+                  plan.row * (_roomy(context) ? 1.6 : 1.3),
+                  plan.columns == 2 ? 116.0 : 0.0,
+                ),
           (box.maxHeight - 4 - _gap * (rows - 1)) / rows,
         ),
       );

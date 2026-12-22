@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/design/motion.dart';
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
+import 'language_pick.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'word_ladder_rules.dart';
@@ -40,7 +42,7 @@ class WordLadderScreen extends StatelessWidget {
         return copy.wordLadderScope(tier.rounds, tier.steps);
       },
       practice: () => WordLadderRun(WordLadderDeck.practice(language)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeWordLadder,
         latest: store.latestWordLadder,
@@ -58,168 +60,137 @@ class WordLadderScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   WordLadderRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final scheme = Theme.of(context).colorScheme;
   final ladder = run.ladder;
-  final step = run.current;
-  final input = run.reviewing ? null : act;
-  Widget rung(String word, {required bool target, required int index}) {
-    final box = Container(
-      width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: 3),
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      decoration: BoxDecoration(
-        color: target ? scheme.tertiaryContainer : scheme.primaryContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      // Departure-board letters: each flips down in turn.
-      child: Semantics(
-        label: word.toUpperCase(),
-        excludeSemantics: true,
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 4,
+  final direction = wordDirection(run.deck.language);
+  // Once the top is reached the last step stays, graded.
+  final step = run.current ?? ladder.steps.last;
+  final missed = run.lastRight == false ? copy.wordLadderMissed : null;
+  PlayAsk goal(int left, String from, String? line) => PlayAsk(
+    copy.wordLadderGoal(ladder.target.toUpperCase(), left),
+    note: copy.wordLadderNext(from.toUpperCase()),
+    line: line,
+  );
+  final reached = PlayAsk(
+    run.correct ? copy.wordLadderClimbed : copy.wordLadderReached,
+    note: missed,
+  );
+  return pickRound(
+    context,
+    ask: goal(ladder.steps.length - run.step, step.from, missed),
+    asks: [goal(ladder.steps.length, ladder.start, copy.wordLadderMissed)],
+    right: reached,
+    wrong: reached,
+    said: run.correct ? copy.wordLadderClimbed : copy.wordLadderReached,
+    board: PlayPick(
+      run: run,
+      buffered: false,
+      send: act,
+      count: step.options.length,
+      answer: step.answer,
+      selected: run.reviewing ? run.lastPick : null,
+      label: (index) => step.options[index].toUpperCase(),
+      text: (index) => step.options[index].toUpperCase(),
+      textDirection: direction,
+      share: .5,
+      stimulus: PlayStimulus(
+        aspect: 6.4 / (ladder.path.length + .6),
+        least: ladder.path.length * 26 + 20,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        child: Column(
           children: [
-            for (final (i, letter) in word.toUpperCase().characters.indexed)
-              _Flap(
-                letter: letter,
-                index: i,
-                still: Motion.still(context) || target,
-                face: target ? scheme.tertiary : const Color(0xff1f2937),
+            for (final (i, word) in ladder.path.indexed.toList().reversed)
+              Expanded(
+                child: _Rung(
+                  word.toUpperCase(),
+                  // The target is known from the start.
+                  known: i <= run.step || i == ladder.path.length - 1,
+                  here: i == run.step,
+                  direction: direction,
+                ),
               ),
           ],
         ),
       ),
-    );
-    if (Motion.still(context) || target) return box;
-    // Each new rung drops in from above.
-    return TweenAnimationBuilder<double>(
-      key: ValueKey('rung-${run.round}-$index'),
-      tween: Tween(begin: 0, end: 1),
-      duration: Motion.of(context, MotionToken.fastSpatial),
-      curve: MotionToken.fastSpatial.curve,
-      builder: (context, t, child) => Transform.translate(
-        offset: Offset(0, -16 * (1 - t)),
-        child: Opacity(opacity: t.clamp(0, 1), child: child),
-      ),
-      child: box,
-    );
-  }
-
-  return [
-    Semantics(
-      liveRegion: true,
-      child: ChoiceHeading(
-        run.reviewing
-            ? (run.correct ? copy.wordLadderClimbed : copy.wordLadderReached)
-            : copy.wordLadderGoal(
-                ladder.target.toUpperCase(),
-                ladder.steps.length - run.step,
-              ),
-      ),
     ),
-    if (run.lastRight == false && !run.reviewing)
-      Text(copy.wordLadderMissed, style: TextStyle(color: scheme.error)),
-    const SizedBox(height: 8),
-    if (!run.reviewing) rung(ladder.target, target: true, index: -1),
-    if (!run.reviewing) Icon(Icons.more_vert_rounded, color: scheme.outline),
-    for (final (i, word) in run.climbed.reversed.indexed)
-      rung(
-        word,
-        target: run.reviewing && i == 0,
-        index: run.climbed.length - i,
-      ),
-    if (step != null) ...[
-      const SizedBox(height: 12),
-      ChoiceHeading(copy.wordLadderNext(step.from.toUpperCase())),
-      const SizedBox(height: 8),
-      for (final (i, option) in step.options.indexed)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: OutlinedButton(
-            onPressed: input != null && run.canApply('$i')
-                ? () => input('$i')
-                : null,
-            child: Text(option.toUpperCase()),
-          ),
-        ),
-    ],
-  ];
+  );
 }
 
-/// One split-flap letter: a dark card with a hinge line that flips down
-/// into place once, a little after the letter before it.
-class _Flap extends StatelessWidget {
-  const _Flap({
-    required this.letter,
-    required this.index,
-    required this.still,
-    required this.face,
+/// One word of the ladder: letters where it is known, empty places where it
+/// is still to be climbed.
+class _Rung extends StatelessWidget {
+  const _Rung(
+    this.word, {
+    required this.known,
+    required this.here,
+    required this.direction,
   });
 
-  final String letter;
-  final int index;
-  final bool still;
-  final Color face;
+  final String word;
+  final bool known, here;
+  final TextDirection direction;
 
   @override
   Widget build(BuildContext context) {
-    final card = Container(
-      width: 30,
-      height: 38,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color.lerp(face, Colors.white, .12)!, face],
-          stops: const [.5, .5],
+    final tone = PlayTheme.of(context);
+    return Semantics(
+      container: true,
+      label: known ? word : null,
+      selected: here ? true : null,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          textDirection: direction,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (final letter in word.characters)
+              Flexible(
+                child: AspectRatio(
+                  aspectRatio: 1.15,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: known
+                        ? CellPiece(
+                            radius: 7,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(7),
+                                border: here
+                                    ? Border.all(
+                                        color: PlayTone.onFace,
+                                        width: 2.5,
+                                      )
+                                    : null,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(3),
+                                child: FigureText(
+                                  letter,
+                                  PlayTone.onFace,
+                                  size: 26,
+                                ),
+                              ),
+                            ),
+                          )
+                        : DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: tone.ground,
+                              borderRadius: BorderRadius.circular(7),
+                            ),
+                            child: const SizedBox.expand(),
+                          ),
+                  ),
+                ),
+              ),
+          ],
         ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40000000),
-            blurRadius: 3,
-            offset: Offset(0, 2),
-          ),
-        ],
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Text(
-            letter,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w900,
-              fontSize: 20,
-            ),
-          ),
-          Container(height: 1, color: Colors.black.withValues(alpha: .45)),
-        ],
-      ),
-    );
-    if (still) return card;
-    final delay = 60 * index;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 280 + delay),
-      builder: (context, t, child) {
-        final local = ((t * (280 + delay) - delay) / 280).clamp(0.0, 1.0);
-        return Transform(
-          alignment: Alignment.topCenter,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, .004)
-            ..rotateX((1 - Curves.easeOutBack.transform(local)) * -1.4),
-          child: child,
-        );
-      },
-      child: card,
     );
   }
 }

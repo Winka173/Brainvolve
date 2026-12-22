@@ -133,7 +133,7 @@ PlayRound _play(
                         children: [
                           SizedBox(
                             width: 24,
-                            child: PieceText('${t + 1}', tone.ink, size: 18),
+                            child: FigureText('${t + 1}', tone.ink, size: 18),
                           ),
                           Expanded(
                             child: PlayInk(

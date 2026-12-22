@@ -105,7 +105,7 @@ PlayRound _play(
           need(2),
           need(3),
         ),
-        child: PlayCells(
+        child: CellRow(
           count: n * n,
           columns: n,
           spacing: 2,

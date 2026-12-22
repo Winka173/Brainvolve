@@ -906,8 +906,8 @@ class _ChoiceTrainingScreenState<
     ],
   );
 
-  List<bool> _marks(R run) => run is ChoiceRun
-      ? run.marks
+  List<bool> _marks(R run) => run is MarkedRun
+      ? (run as MarkedRun).marks
       : [for (var i = 0; i <= run.round; i++) ?_roundResults[i]];
 
   Widget _playPuzzle(BuildContext context, AppLocalizations copy, bool locked) {

@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 void main() {
   testWidgets('Vietnamese practice at 200% picks the content language first', (
     tester,
@@ -12,8 +14,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
-    await tester.binding.setSurfaceSize(const Size(320, 1000));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    sizeView(tester, const Size(320, 1000));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -33,7 +34,7 @@ void main() {
     expect(find.text(copy.languageContentReview), findsOneWidget);
     await tap(tester, find.text(copy.vietnamese));
     expect(find.bySemanticsLabel(copy.languageWord('nhanh')), findsOneWidget);
-    await tap(tester, find.text('1. mau'));
+    await tap(tester, spoken('1. mau'));
     expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
     expect(await store.activeSynonymMatch(), isNull);
     expect(tester.takeException(), isNull);

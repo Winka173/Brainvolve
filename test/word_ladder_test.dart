@@ -10,6 +10,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 import 'language_seeds.dart';
 
 /// Independent oracle: breadth-first distance between two lexicon words.
@@ -182,8 +184,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
-    await tester.binding.setSurfaceSize(const Size(320, 2000));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    sizeView(tester, const Size(320, 2000));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -210,12 +211,7 @@ void main() {
       WordLanguage.vietnamese,
     ).ladders.single;
     for (final step in ladder.steps) {
-      await tap(
-        find.widgetWithText(
-          OutlinedButton,
-          step.options[step.answer].toUpperCase(),
-        ),
-      );
+      await tap(spoken(step.options[step.answer].toUpperCase()));
     }
     expect(find.text(copy.wordLadderClimbed), findsOneWidget);
     expect(tester.takeException(), isNull);

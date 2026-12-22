@@ -100,7 +100,7 @@ PlayRound _play(
       content: (index, ink) => _SymbolCard(puzzle.options[index]),
       stimulus: PlayStimulus(
         aspect: 2,
-        child: PlayCells(
+        child: CellRow(
           count: shown.length + 1,
           label: (index) => index < shown.length
               ? copy.symbolSequenceShown(

@@ -53,7 +53,7 @@ class CubeHeights extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final side = object.side;
-    return PlayCells(
+    return CellRow(
       count: side * side,
       columns: side,
       pad: .14,
@@ -62,7 +62,7 @@ class CubeHeights extends StatelessWidget {
         i % side + 1,
         object.heights[i],
       ),
-      builder: (i) => PieceText(
+      builder: (i) => FigureText(
         '${object.heights[i]}',
         PlayTone.onFace.withValues(alpha: object.heights[i] == 0 ? .62 : 1),
       ),

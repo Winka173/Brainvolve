@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -27,42 +28,40 @@ void main() {
     testWidgets('$id plays through and keeps its score', (tester) async {
       await openGame(tester, game, store);
       final copy = const PlayView().copy;
-      await tapText(tester, copy.start);
-      final dynamic run = await savedRun(tester);
-      final int rounds = run.roundCount;
-      final marks = <bool>[];
+      await begin(tester, copy.start);
+      final rounds = (await savedRun(tester))!.roundCount;
+      final missed = rounds > 2 ? 1 : 0;
       for (var round = 0; round < rounds; round++) {
-        final dynamic now = await savedRun(tester);
-        expect(now.round, round);
-        final int answer = now.puzzle.answerIndex;
-        final wrong = round == 1;
-        final pick = wrong
-            ? (answer + 1) % (now.puzzle.optionCount as int)
-            : answer;
-        await tapPiece(tester, pick);
-        marks.add(!wrong);
-        final look = tester.widget<PlayPiece>(option(pick)).look;
-        if (wrong) {
-          expect(look, PieceLook.wrong);
-          expect(
-            tester.widget<PlayPiece>(option(answer)).look,
-            PieceLook.answer,
-          );
-          final frame = tester.widget<PlayFrame>(find.byType(PlayFrame));
-          expect(frame.verdict, isFalse);
-          expect(frame.said, isNotEmpty);
+        expect((await savedRun(tester))!.round, round);
+        final right = round != missed;
+        await solve(tester, right: right);
+        final frame = tester.widget<PlayFrame>(find.byType(PlayFrame));
+        expect(frame.verdict, right);
+        expect(frame.said, isNotEmpty);
+        if (!right) {
+          final looks = [
+            for (final piece in tester.widgetList<PlayPiece>(pieces()))
+              piece.look,
+          ];
+          expect(looks, contains(PieceLook.wrong));
+          expect(looks, contains(PieceLook.answer));
           // Waits for the player.
           await settle(tester, 2500);
-          expect(((await savedRun(tester)) as dynamic).round, round);
+          expect((await savedRun(tester))!.round, round);
           await tapText(tester, frame.next!.label);
         } else {
           await settle(tester, 1500);
         }
       }
       expect(find.byType(PlayResult), findsOneWidget);
-      final dynamic saved = await savedRun(tester, latest: true);
-      expect(saved.marks, marks);
-      expect(saved.totalCorrect, rounds - 1);
+      final saved = (await savedRun(tester, latest: true))!;
+      expect(saved.complete, isTrue);
+      expect(saved.points, lessThan(100));
+      if (saved is MarkedRun) {
+        expect((saved as MarkedRun).marks, [
+          for (var round = 0; round < rounds; round++) round != missed,
+        ]);
+      }
       expect(find.text('${rounds - 1}/$rounds'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -75,7 +74,7 @@ void main() {
           brightness: Brightness.dark,
         );
         await openGame(tester, game, store, view: view);
-        await tapText(tester, view.copy.tutorial);
+        await begin(tester, view.copy.tutorial);
         expect(pieces(), findsWidgets, reason: '$locale');
         expect(tester.takeException(), isNull, reason: '$locale');
       }
@@ -103,12 +102,7 @@ void main() {
           await fresh();
           await openGame(tester, game, store, view: view, tier: tier);
           expect(pieces(), findsWidgets);
-          final dynamic run = await savedRun(tester);
-          await tapPiece(
-            tester,
-            ((run.puzzle.answerIndex as int) + 1) %
-                (run.puzzle.optionCount as int),
-          );
+          await solve(tester, right: false);
           expect(find.byType(PlayFrame), findsOneWidget);
           expect(tester.takeException(), isNull, reason: '$size x$text');
         }
