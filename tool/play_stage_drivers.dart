@@ -5,11 +5,26 @@ import 'package:cognivia/games/attention/visual_filter_rules.dart';
 import 'package:cognivia/games/framework/buffered_round_input.dart';
 import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/language/anagram_rules.dart';
+import 'package:cognivia/games/language/four_groups_rules.dart';
+import 'package:cognivia/games/language/mini_crossword_rules.dart';
+import 'package:cognivia/games/language/sentence_order_rules.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_guess_rules.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/games/logic/knights_tour_rules.dart';
+import 'package:cognivia/games/logic/order_puzzle_rules.dart';
+import 'package:cognivia/games/math/division_master_rules.dart';
+import 'package:cognivia/games/math/equation_builder_rules.dart';
+import 'package:cognivia/games/math/financial_math_rules.dart';
 import 'package:cognivia/games/math/math_matrix_rules.dart';
+import 'package:cognivia/games/math/math_sprint_rules.dart';
+import 'package:cognivia/games/math/mental_arithmetic_rules.dart';
+import 'package:cognivia/games/math/missing_number_rules.dart';
+import 'package:cognivia/games/math/multiplication_rush_rules.dart';
+import 'package:cognivia/games/math/number_sorting_rules.dart';
+import 'package:cognivia/games/math/percentage_challenge_rules.dart';
+import 'package:cognivia/games/math/ratio_puzzle_rules.dart';
 import 'package:cognivia/games/math/prime_hunter_rules.dart';
 import 'package:cognivia/games/patterns/mosaic_match_rules.dart';
 import 'package:cognivia/games/problem_solving/lights_out_rules.dart';
@@ -118,6 +133,22 @@ class StageDriver {
       'ATT08' => _counting(),
       'ATT14' => _marks(copy.visualFilterCheck),
       'LAN17' => _guess(),
+      'MAT02' => _subtract(),
+      'MAT03' ||
+      'MAT04' ||
+      'MAT07' ||
+      'MAT08' ||
+      'MAT10' ||
+      'MAT13' ||
+      'MAT18' ||
+      'MAT20' => _numbers(),
+      'LAN10' || 'LAN11' => _words(),
+      'LAN22' => _crossword(),
+      'LAN02' => _anagram(),
+      'LAN06' => _sentence(),
+      'MAT06' => _equation(),
+      'MAT14' || 'LOG10' => _order(),
+      'LAN18' => _groups(),
       _ => _stream(),
     };
   }
@@ -583,6 +614,343 @@ class StageDriver {
       await tap(find.text(copy.wordGuessEnter), 300);
     }
     await run(900);
+    await shot('wrong');
+  }
+
+  Future<void> _subtract() async {
+    await shot('play');
+    await tap(pieces, 700, 0);
+    await shot(frame?.verdict == true ? 'right' : 'wrong');
+    await next();
+    for (var i = 1; i < 6; i++) {
+      await tap(pieces, 700, i % 4);
+      await shot(frame?.verdict == true ? 'right' : 'wrong');
+      await next();
+    }
+  }
+
+  /// Types the answer a [NumberStage] is waiting for, then a wrong one.
+  Future<void> _numbers() async {
+    await shot('ready');
+    await tap(find.text(copy.mathSprintStart), 300);
+    Future<void> cues() async {
+      for (var i = 0; i < 12; i++) {
+        if (find.byType(NumberStage).evaluate().isNotEmpty) return;
+        if (!await tap(find.text(copy.mentalArithmeticNext), 200)) {
+          await tap(find.text(copy.mentalArithmeticAnswerNow), 200);
+        }
+      }
+    }
+
+    await shot('play');
+    await cues();
+    final checks = {
+      copy.check,
+      copy.divisionMasterCheck,
+      copy.missingNumberCheck,
+      copy.percentageChallengeCheck,
+      copy.mentalArithmeticCheck,
+      copy.ratioPuzzleCheck,
+      copy.financialMathCheck,
+      copy.mathSprintSubmit,
+    };
+    List<String> answers() {
+      final now = tester.widget<NumberStage>(find.byType(NumberStage)).run;
+      return switch (now) {
+        MultiplicationRun() => ['${now.question.answer}'],
+        DivisionMasterRun() => [
+          '${now.question.quotient}',
+          if (now.question.requestsRemainder) '${now.question.remainder}',
+        ],
+        MissingNumberRun() => ['${now.question.answer}'],
+        PercentageChallengeRun() => [
+          PercentageChallengeRun.format(now.question.roundedHundredths, '.'),
+        ],
+        MentalArithmeticRun() => ['${now.chain.answer}'],
+        RatioPuzzleRun() => [for (final a in now.board.answers) '$a'],
+        FinancialMathRun() => [(now.question.cents / 100).toStringAsFixed(2)],
+        MathSprintRun() => ['${now.problem.answer}'],
+        _ => throw StateError(id),
+      };
+    }
+
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      await cues();
+      for (final (i, value) in answers().indexed) {
+        if (i > 0) {
+          final slot = tester
+              .widget<NumberStage>(find.byType(NumberStage))
+              .slots[i];
+          slot.onTap?.call();
+          await run(200);
+        }
+        final sign = value.startsWith('-');
+        for (final c in (round == 1 ? '1$value' : value).split('')) {
+          final label = switch (c) {
+            '-' => null,
+            '.' => copy.percentageChallengeSeparator,
+            _ => c,
+          };
+          if (label != null) {
+            await tap(
+              find.descendant(
+                of: find.byType(PlayPad),
+                matching: find.text(label),
+              ),
+              60,
+            );
+          }
+        }
+        if (sign) await tap(find.text('±'), 60);
+      }
+      if (round == 0) await shot('mid');
+      for (final label in checks) {
+        if (await tap(find.text(label), 900)) break;
+      }
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _words() async {
+    await shot('ready');
+    await tap(pieces, 700, 0);
+    await shot('play');
+    for (var i = 0; i < 6; i++) {
+      await tap(pieces, 900, i % 3);
+      await shot(frame?.verdict == true ? 'right' : 'wrong');
+      await next();
+      await run(300);
+    }
+  }
+
+  Future<void> _crossword() async {
+    await shot('play');
+    Future<void> fill({required bool wrong}) async {
+      final puzzle = state<MiniCrosswordRun>().puzzle;
+      for (var k = 0; k < puzzle.entries.length; k++) {
+        await tap(
+          find.descendant(
+            of: find.byType(PlayPad),
+            matching: find.text('${k + 1}'),
+          ),
+          80,
+        );
+        for (var guard = 0; guard < 12; guard++) {
+          final now = state<MiniCrosswordRun>();
+          final cell = now.entry.cells
+              .where((c) => !now.fills.containsKey(c))
+              .firstOrNull;
+          if (cell == null) break;
+          var letter = now.puzzle.solution[cell]!;
+          if (wrong && k == 0 && guard == 0) {
+            letter = now.keyboard.firstWhere((l) => l != letter);
+          }
+          await tap(
+            find.descendant(
+              of: find.byType(PlayPad),
+              matching: find.text(letter.toUpperCase()),
+            ),
+            60,
+          );
+        }
+        if (k == 1 && !wrong) await shot('mid');
+      }
+      await tap(find.text(copy.miniCrosswordCheck), 1100);
+    }
+
+    await fill(wrong: false);
+    await shot('right');
+    await next();
+    await run(800);
+    await fill(wrong: true);
+    await shot('wrong');
+  }
+
+  Finder slotPiece(int i) => find.descendant(
+    of: find.byType(PlaySlots),
+    matching: find.byWidgetPredicate(
+      (w) => w is PlayMover && w.key == ValueKey(i),
+    ),
+  );
+
+  Future<void> _anagram() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<AnagramRun>().puzzle;
+      final word = puzzle.answers.first.characters.toList();
+      final used = <int>{};
+      final order = [
+        for (final letter in word)
+          () {
+            final i = [
+              for (var k = 0; k < puzzle.tiles.length; k++)
+                if (puzzle.tiles[k].toLowerCase() == letter.toLowerCase() &&
+                    !used.contains(k))
+                  k,
+            ].first;
+            used.add(i);
+            return i;
+          }(),
+      ];
+      for (final (k, i)
+          in (round == 0 ? order : order.reversed.toList()).indexed) {
+        await tap(slotPiece(i), 80);
+        if (k == 1 && round == 0) {
+          await run(300);
+          await shot('mid');
+        }
+      }
+      await tap(find.text(copy.anagramCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _sentence() async {
+    await shot('ready');
+    await tap(pieces, 700, 0);
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<SentenceOrderRun>().puzzle;
+      final used = <int>{};
+      final order = [
+        for (final part in puzzle.item.orders.first)
+          () {
+            final i = [
+              for (var k = 0; k < puzzle.shuffled.length; k++)
+                if (puzzle.shuffled[k] == part && !used.contains(k)) k,
+            ].first;
+            used.add(i);
+            return i;
+          }(),
+      ];
+      for (final (k, i)
+          in (round == 0 ? order : order.reversed.toList()).indexed) {
+        await tap(slotPiece(i), 100);
+        if (k == 1 && round == 0) {
+          await run(300);
+          await shot('mid');
+        }
+      }
+      await tap(find.text(copy.sentenceOrderCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _equation() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final puzzle = state<EquationBuilderRun>().puzzle;
+      final example = [...puzzle.example];
+      if (round == 1) {
+        final a = example.first;
+        example.first = example[puzzle.leftLength];
+        example[puzzle.leftLength] = a;
+      }
+      for (final (slot, tile) in example.indexed) {
+        tester.widget<PlaySlots>(find.byType(PlaySlots)).onDrop!(tile, slot);
+        await run(300);
+        if (slot == 1 && round == 0) await shot('mid');
+      }
+      await tap(find.text(copy.equationBuilderCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _order() async {
+    await shot('play');
+    void move(int from, int to) =>
+        tester.widget<PlayOrder>(find.byType(PlayOrder)).onMove!(from, to);
+    Future<void> sort() async {
+      for (var guard = 0; guard < 60; guard++) {
+        final now = tester
+            .widget<BufferedRoundInput>(find.byType(BufferedRoundInput).first)
+            .run;
+        final order = switch (now) {
+          NumberSortingRun() => now.order,
+          OrderPuzzleRun() => now.order,
+          _ => throw StateError(id),
+        };
+        bool before(int a, int b) => switch (now) {
+          NumberSortingRun() => now.board[a].compareValue(now.board[b]) <= 0,
+          OrderPuzzleRun() =>
+            now.puzzle.example.indexOf(a) <= now.puzzle.example.indexOf(b),
+          _ => true,
+        };
+        final at = [
+          for (var i = 0; i + 1 < order.length; i++)
+            if (!before(order[i], order[i + 1])) i,
+        ].firstOrNull;
+        if (at == null) return;
+        move(at, at + 1);
+        await run(120);
+      }
+    }
+
+    final check = id == 'MAT14'
+        ? copy.numberSortingCheck
+        : copy.orderPuzzleCheck;
+    await sort();
+    await run(300);
+    await shot('mid');
+    await tap(find.text(check), 1000);
+    await shot('right');
+    await next();
+    await run(900);
+    await sort();
+    move(0, 2);
+    await run(300);
+    await tap(find.text(check), 1000);
+    await shot('wrong');
+  }
+
+  Future<void> _groups() async {
+    await shot('play');
+    Future<void> pick(List<int> tiles) async {
+      final puzzle = state<FourGroupsRun>().puzzle;
+      for (final t in tiles) {
+        await tap(find.text(puzzle.tiles[t].toUpperCase()), 60);
+      }
+      await tap(find.text(copy.fourGroupsSubmit), 900);
+    }
+
+    List<int> group(int g) {
+      final puzzle = state<FourGroupsRun>().puzzle;
+      return [
+        for (var t = 0; t < puzzle.tiles.length; t++)
+          if (puzzle.groupOf(puzzle.tiles[t]) == g) t,
+      ];
+    }
+
+    await pick(group(0));
+    final a = group(1), b = group(2);
+    await pick([...a.take(3), b.first]);
+    await shot('mid');
+    await tap(
+      find.text(state<FourGroupsRun>().puzzle.tiles[b.first].toUpperCase()),
+      60,
+    );
+    await tap(
+      find.text(state<FourGroupsRun>().puzzle.tiles[a.last].toUpperCase()),
+      60,
+    );
+    await tap(find.text(copy.fourGroupsSubmit), 900);
+    for (var i = 0; i < 6 && frame?.verdict == null; i++) {
+      final now = state<FourGroupsRun>();
+      for (final t in [...now.selected]) {
+        await tap(find.text(now.puzzle.tiles[t].toUpperCase()), 60);
+      }
+      final c = group(2), d = group(3);
+      await pick([...c.take(2 + i % 2), ...d.skip(i ~/ 2).take(2 - i % 2)]);
+    }
+    await run(600);
     await shot('wrong');
   }
 }

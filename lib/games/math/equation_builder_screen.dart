@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'equation_builder_rules.dart';
 import 'equation_builder_session.dart';
@@ -37,7 +39,7 @@ class EquationBuilderScreen extends StatelessWidget {
         );
       },
       practice: () => EquationBuilderRun(EquationBuilderDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeEquationBuilder,
         latest: store.latestEquationBuilder,
@@ -54,245 +56,122 @@ class EquationBuilderScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   EquationBuilderRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final layout = run.slots;
+
   final puzzle = run.puzzle;
-  VoidCallback? choose(String action) =>
-      act != null && run.canApply(action) ? () => act(action) : null;
-  return [
-    ChoiceHeading(copy.equationBuilderPrompt),
-    const SizedBox(height: 8),
-    _Side(
-      label: copy.equationBuilderLeft,
-      from: 0,
-      to: puzzle.leftLength,
-      run: run,
-      layout: layout,
-      choose: choose,
-    ),
-    Semantics(
-      label: copy.equationBuilderEquals,
-      excludeSemantics: true,
-      child: Center(
-        child: Text('=', style: Theme.of(context).textTheme.titleLarge),
-      ),
-    ),
-    _Side(
-      label: copy.equationBuilderRight,
-      from: puzzle.leftLength,
-      to: layout.length,
-      run: run,
-      layout: layout,
-      choose: choose,
-    ),
-    const SizedBox(height: 12),
-    if (run.reviewing)
-      _Review(run: run)
-    else ...[
-      Text(
-        puzzle.needsNumber(run.active)
-            ? copy.equationBuilderChooseNumber
-            : copy.equationBuilderChooseOperator,
-      ),
-      const SizedBox(height: 8),
-      Wrap(
-        spacing: 6,
-        runSpacing: 5,
-        children: [
-          for (final (index, token) in puzzle.tiles.indexed)
-            _Tile(
-              label: layout.contains(index)
-                  ? copy.equationBuilderPlaced(_tileLabel(copy, index, token))
-                  : _tileLabel(copy, index, token),
-              text: _symbol(token),
-              onPressed: choose(EquationBuilderRun.tileAction(index)),
-              highlighted: layout.contains(index),
-              selected: false,
-              large: false,
-            ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      TextButton(
-        onPressed: choose(EquationBuilderRun.clearAction),
-        child: Text(copy.equationBuilderClear),
-      ),
-      FilledButton(
-        onPressed: choose(EquationBuilderRun.checkAction),
-        child: Text(copy.equationBuilderCheck),
-      ),
-    ],
+  final layout = run.slots;
+  final review = run.reviewing;
+  final left = run.leftValue, right = run.rightValue;
+  final example = [
+    for (final index in puzzle.example) _symbol(puzzle.tiles[index]),
   ];
-}
-
-class _Side extends StatelessWidget {
-  const _Side({
-    required this.label,
-    required this.from,
-    required this.to,
-    required this.run,
-    required this.layout,
-    required this.choose,
-  });
-
-  final String label;
-  final int from;
-  final int to;
-  final EquationBuilderRun run;
-  final List<int?> layout;
-  final VoidCallback? Function(String) choose;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label),
-        const SizedBox(height: 4),
-        Row(
-          children: [
-            for (var index = from; index < to; index++) ...[
-              if (index != from) const SizedBox(width: 4),
-              Expanded(child: _slot(copy, index)),
-            ],
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _slot(AppLocalizations copy, int index) {
-    final choice = layout[index];
-    final token = choice == null ? null : run.puzzle.tiles[choice];
-    final expected = run.puzzle.needsNumber(index)
-        ? copy.equationBuilderNumber
-        : copy.equationBuilderOperator;
-    final name = copy.equationBuilderSlot(
-      index + 1,
-      expected,
-      token == null ? copy.equationBuilderEmpty : _value(copy, token),
-    );
-    return _Tile(
-      label: name,
-      text: token == null
-          ? (run.puzzle.needsNumber(index) ? '?' : '·')
-          : _symbol(token),
-      onPressed: choose(EquationBuilderRun.slotAction(index)),
-      highlighted: token != null,
-      selected: !run.reviewing && run.active == index,
-      large: true,
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile({
-    required this.label,
-    required this.text,
-    required this.onPressed,
-    required this.highlighted,
-    required this.selected,
-    required this.large,
-  });
-
-  final String label;
-  final String text;
-  final VoidCallback? onPressed;
-  final bool highlighted;
-  final bool selected;
-  final bool large;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final background = selected
-        ? colors.primaryContainer
-        : highlighted
-        ? colors.secondaryContainer
-        : colors.surfaceContainerLowest;
-    final foreground = selected
-        ? colors.onPrimaryContainer
-        : highlighted
-        ? colors.onSecondaryContainer
-        : colors.onSurface;
-    final border = selected ? colors.primary : colors.outline;
-    return Tooltip(
-      message: label,
-      excludeFromSemantics: true,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          minimumSize: Size(large ? 0 : 53, 48),
-          padding: const EdgeInsets.all(5),
-          foregroundColor: foreground,
-          disabledForegroundColor:
-              onPressed == null && !selected && !highlighted
-              ? colors.onSurfaceVariant
-              : foreground,
-          backgroundColor: background,
-          disabledBackgroundColor: background,
-          side: BorderSide(color: border, width: selected ? 2 : 1),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: Semantics(
-          label: label,
-          selected: selected,
-          excludeSemantics: true,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(text, style: theme.textTheme.titleMedium),
-          ),
-        ),
+  final verdict = left == null || right == null
+      ? copy.equationBuilderInvalid
+      : copy.equationBuilderValues('$left', '$right');
+  final ask = PlayAsk(
+    copy.equationBuilderPrompt,
+    note: puzzle.needsNumber(run.active)
+        ? copy.equationBuilderChooseNumber
+        : copy.equationBuilderChooseOperator,
+  );
+  final wrong = PlayAsk(
+    copy.equationBuilderPrompt,
+    note: verdict,
+    line: copy.equationBuilderExample(
+      example.take(puzzle.leftLength).join(' '),
+      example.skip(puzzle.leftLength).join(' '),
+    ),
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [
+      for (final note in [
+        copy.equationBuilderChooseNumber,
+        copy.equationBuilderChooseOperator,
+      ])
+        PlayAsk(copy.equationBuilderPrompt, note: note),
+      wrong,
+    ],
+    said: review ? verdict : null,
+    minBoard: 330,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(EquationBuilderRun.checkAction)
+          ? () => act(EquationBuilderRun.checkAction)
+          : null,
+      child: Text(copy.equationBuilderCheck, textAlign: TextAlign.center),
+    ),
+    extras: Center(
+      child: TextButton(
+        onPressed: act != null && run.canApply(EquationBuilderRun.clearAction)
+            ? () => act(EquationBuilderRun.clearAction)
+            : null,
+        child: Text(copy.equationBuilderClear, textAlign: TextAlign.center),
       ),
-    );
-  }
-}
-
-class _Review extends StatelessWidget {
-  const _Review({required this.run});
-
-  final EquationBuilderRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final puzzle = run.puzzle;
-    final left = run.leftValue;
-    final right = run.rightValue;
-    final example = puzzle.example
-        .map((index) => _symbol(puzzle.tiles[index]))
-        .toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          left == null || right == null
-              ? copy.equationBuilderInvalid
-              : copy.equationBuilderValues('$left', '$right'),
-        ),
-        if (!run.correct) ...[
-          const SizedBox(height: 7),
-          Text(
-            copy.equationBuilderExample(
-              example.take(puzzle.leftLength).join(' '),
-              example.skip(puzzle.leftLength).join(' '),
-            ),
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) {
+        void put(int piece) => queue(EquationBuilderRun.tileAction(piece));
+        return PlaySlots(
+          rows: [puzzle.leftLength, layout.length - puzzle.leftLength],
+          joins: const {0: '='},
+          at: layout,
+          active: review ? null : run.active,
+          share: .46,
+          slotSize: const Size(70, 74),
+          size: 38,
+          columns: puzzle.tiles.length > 8 ? 5 : 4,
+          face: PlayTheme.of(context).face(run.round),
+          look: review
+              ? (_) => run.correct ? PieceLook.right : PieceLook.wrong
+              : null,
+          slotHint: (place) => puzzle.needsNumber(place) ? '?' : '±',
+          slotLabel: (place) => copy.equationBuilderSlot(
+            place + 1,
+            puzzle.needsNumber(place)
+                ? copy.equationBuilderNumber
+                : copy.equationBuilderOperator,
+            copy.equationBuilderEmpty,
           ),
-        ],
-      ],
-    );
-  }
+          onSlot: review
+              ? null
+              : (place) => queue(EquationBuilderRun.slotAction(place)),
+          onPiece: review ? null : put,
+          onDrop: (piece, place) {
+            if (place == null) return;
+            if (place != run.active) {
+              queue(EquationBuilderRun.slotAction(place));
+            }
+            put(piece);
+          },
+          pieces: [
+            for (final (i, token) in puzzle.tiles.indexed)
+              SlotPiece(
+                text: _symbol(token),
+                label: copy.equationBuilderTile(i + 1, _value(copy, token)),
+                placedLabel: copy.equationBuilderSlot(
+                  layout.indexOf(i) + 1,
+                  token.isNumber
+                      ? copy.equationBuilderNumber
+                      : copy.equationBuilderOperator,
+                  _value(copy, token),
+                ),
+                // Signs stand apart from numbers.
+                face: token.isNumber ? null : PlayTone.plain,
+                direction: TextDirection.ltr,
+              ),
+          ],
+        );
+      },
+    ),
+  );
 }
-
-String _tileLabel(AppLocalizations copy, int index, EquationToken token) =>
-    copy.equationBuilderTile(index + 1, _value(copy, token));
 
 String _symbol(EquationToken token) =>
     token.number?.toString() ?? token.operator!.symbol;

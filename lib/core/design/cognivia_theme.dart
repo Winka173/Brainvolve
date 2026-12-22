@@ -15,6 +15,16 @@ TextStyle bvButtonLabel(TextTheme text, {double size = 18}) => TextStyle(
   letterSpacing: 0,
 );
 
+/// Labels wrap centred, and stop growing before long words have to break.
+Widget _label(BuildContext context, Set<WidgetState> states, Widget? child) =>
+    MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: DefaultTextStyle.merge(
+        textAlign: TextAlign.center,
+        child: child ?? const SizedBox(),
+      ),
+    );
+
 /// Keyboard focus is a ring, never only a faint tint.
 WidgetStateProperty<BorderSide?> _ring(
   ColorScheme colors, [
@@ -26,9 +36,9 @@ WidgetStateProperty<BorderSide?> _ring(
 );
 
 ButtonStyle bvFilledButton(ColorScheme colors, TextTheme text) =>
+    // The colours are left to the widget: tonal buttons share this style.
     FilledButton.styleFrom(
-      backgroundColor: colors.primary,
-      foregroundColor: colors.onPrimary,
+      foregroundBuilder: _label,
       minimumSize: const Size(48, 54),
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
       elevation: 0,
@@ -39,6 +49,7 @@ ButtonStyle bvFilledButton(ColorScheme colors, TextTheme text) =>
 ButtonStyle bvOutlinedButton(ColorScheme colors, TextTheme text) =>
     OutlinedButton.styleFrom(
       foregroundColor: colors.primary,
+      foregroundBuilder: _label,
       minimumSize: const Size(48, 54),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
@@ -50,6 +61,7 @@ ButtonStyle bvOutlinedButton(ColorScheme colors, TextTheme text) =>
 ButtonStyle bvTextButton(ColorScheme colors, TextTheme text) =>
     TextButton.styleFrom(
       foregroundColor: colors.primary,
+      foregroundBuilder: _label,
       minimumSize: const Size(48, 48),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       textStyle: bvButtonLabel(text, size: 17),
@@ -137,10 +149,7 @@ ThemeData cogniviaTheme(
   // Cyrillic and other scripts Baloo 2 lacks via the fallback list).
   TextStyle? display(TextStyle? style) => readable
       ? style
-      : style?.copyWith(
-          fontFamily: 'Baloo 2',
-          fontFamilyFallback: const ['Nunito', 'Roboto'],
-        );
+      : style?.copyWith(fontFamily: 'Baloo 2', fontFamilyFallback: _fallback);
   final typography = base.copyWith(
     displayLarge: display(base.displayLarge),
     displayMedium: display(base.displayMedium),

@@ -490,9 +490,14 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
                   ),
                   child: Center(
                     heightFactor: 1,
-                    child: _GhostText(
-                      next.label,
-                      bvButtonLabel(Theme.of(context).textTheme),
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.5,
+                      child: Builder(
+                        builder: (context) => _GhostText(
+                          next.label,
+                          bvButtonLabel(Theme.of(context).textTheme),
+                        ),
+                      ),
                     ),
                   ),
                 ),

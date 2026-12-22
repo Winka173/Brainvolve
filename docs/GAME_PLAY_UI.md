@@ -29,6 +29,10 @@ A person with two free minutes and one thumb, on a phone; sometimes a tablet or 
 7. **Clocks.** Leaving a board is animated before the game is told to move on and timed marks show from the first frame, so exposure and active time stay as they were.
 8. **Motion** is feedback or continuity only, finite, transform-only. With reduced motion or effects off, every state is drawn in its final form at once; the verdict still stays long enough to read.
 
+## Buttons (22 Dec 2026)
+
+The board may look different from the rest of the app; a control that does the same job may not. The main button is the app's indigo (`colorScheme.primary`), the second one is outlined, text buttons are indigo, chips are the app's chips. Shape, height, padding and the Baloo 2 label come from `bvFilledButton`, `bvOutlinedButton` and `bvTextButton` in `cognivia_theme.dart`; `PlayTheme` only adds a focus ring that shows on every ground and a rest state in the ground's colours. `test/play_frame_test.dart` compares the two. From the page before a game on, the shapes behind the app's pages are gone (`SkillTheme`). Sheet: `F:\HandyDev\brainvolve-options\v5\buttons.jpg`.
+
 ## Layout
 
 - Phone: HUD, question, board, action row, shelf. The board takes all the space left. Question, HUD and controls at most 620 wide.
@@ -60,10 +64,20 @@ Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a but
 | `play_frame.dart` | `PlayFrame`: layout, verdict timeline, moving on, streak tile |
 | `play_hud.dart` | `PlayHud`: pause, line, figure, clock, score, lives |
 | `play_shelf.dart` | `PlayShelf` and Dot |
+| `play_stream.dart` | `PlayStream` and `streamRound`: one item after another on a clock, `CuePiece`, `StreamTrack`, `StreamReview` |
+| `play_cells.dart` | `PlayCells`: dense grids with clues, arrow keys and overlays; `BoardAndPad`, `BoardNote`, `PlayLines` |
+| `play_pad.dart` | `PlayPad`: rows of keys (values, letters, digits) |
+| `play_type.dart` | `NumberStage`: a question on a card, `TypeSlot`s and a keypad; `CueFormula`, `CueLines` |
+| `play_marks.dart` | `markLook`, `MarkFace`, `SampleBoard`, `PieceInk`: find every piece that fits |
+| `play_slots.dart` | `PlaySlots`: pieces into fixed places or one after the other into a line, by tap or drag |
+| `play_order.dart` | `PlayOrder`: pieces under each other to put in order |
+| `play_text.dart` | `PieceText`: words as large as fit, never broken |
 | `play_pages.dart` | `PlayPage`, `PlayRule`, `PlayPause`, `PlayResult`, `confirmPlay` |
 
-Time, score and lives in the HUD are built and tested, but none of the first three games uses them. Checks: `test/play_frame_test.dart`; pictures and films with `tool/play_films_test.dart`; frame times with `integration_test/game_perf_test.dart` (not run on a device yet).
+A clock of under ten seconds is a heavier line with a timer icon and no number (`PlayTime.quick`): seconds would change too fast to read. It turns red in its last quarter. Checks: `test/play_frame_test.dart`; pictures and films with `tool/play_films_test.dart`; frame times with `integration_test/game_perf_test.dart` (not run on a device yet).
 
 ## Adopting a game
 
 Choice games pass `playRound:` to `ChoiceTrainingScreen` and return a `PlayRound` (question, board, explanation). Screens with their own stages use `PlayFrame`, `PlayIntro`, `PlayPause` and `PlayResult` directly. Rules, sessions and stores are not touched. Rollout by board type: `F:\HandyDev\brainvolve-options\PLAN.md`.
+
+Pick the stage by what the player does: answer items on a clock (`streamRound`), fill a grid (`PlayCells`), type (`NumberStage`, or `PlayPad.wrap` for letters), mark (`SampleBoard` with `PlayGrid`), place (`PlaySlots`), order (`PlayOrder`). Send taps through `BufferedRoundInput`, so none is lost while the one before is saved. `test/support/stage_game.dart` has the checks every converted game passes (`stageChecks`, `stageTargets`); stills come from `tool/play_stages_test.dart`.

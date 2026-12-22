@@ -118,7 +118,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     final game = GameDefinition.values.firstWhere(
-      (g) => g.id == (_env['ID'] ?? 'PAT02'),
+      (g) => g.id == (_env['ID'] ?? 'PAT05'),
     );
     await tester.pumpWidget(
       RepaintBoundary(

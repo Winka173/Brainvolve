@@ -130,3 +130,10 @@ PlayRound wordAnswerRound<Q extends ChoiceQuestion>(
     ),
   );
 }
+
+/// Said once before the game instead of over every board.
+Widget contentReviewNote(BuildContext context, bool locked) => Text(
+  AppLocalizations.of(context).languageContentReview,
+  textAlign: TextAlign.center,
+  style: Theme.of(context).textTheme.bodySmall,
+);

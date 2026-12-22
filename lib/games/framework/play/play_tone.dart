@@ -276,22 +276,27 @@ class PlayTheme extends StatelessWidget {
       bodyColor: tone.ink,
       displayColor: tone.ink,
     );
-    final face = Theme.of(context).textTheme;
+    final texts = base.textTheme;
     // The app's own buttons, with a focus ring that shows on every ground and
     // a rest state in the ground's colours.
-    ButtonStyle button(ButtonStyle app, {Color? rest}) => app.copyWith(
+    ButtonStyle button(
+      ButtonStyle app, {
+      Color? face,
+      Color? ink,
+      Color? rest,
+    }) => app.copyWith(
       // Face and label change together; fading one before the other hides
       // the label for a moment.
       animationDuration: Duration.zero,
       backgroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
             ? rest ?? Colors.transparent
-            : app.backgroundColor?.resolve(states),
+            : face ?? Colors.transparent,
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
             ? tone.ink.withValues(alpha: .62)
-            : app.foregroundColor?.resolve(states),
+            : ink ?? tone.action,
       ),
       side: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.focused)
@@ -303,11 +308,6 @@ class PlayTheme extends StatelessWidget {
             : tone.outline == null
             ? app.side?.resolve(states)
             : BorderSide(color: tone.outline!, width: 2),
-      ),
-      // Long labels wrap; each line stays centred.
-      foregroundBuilder: (context, states, child) => DefaultTextStyle.merge(
-        textAlign: TextAlign.center,
-        child: child ?? const SizedBox(),
       ),
     );
     final app = base.colorScheme.copyWith(
@@ -323,13 +323,18 @@ class PlayTheme extends StatelessWidget {
           scaffoldBackgroundColor: tone.ground,
           iconTheme: base.iconTheme.copyWith(color: tone.ink),
           filledButtonTheme: FilledButtonThemeData(
-            style: button(bvFilledButton(app, face), rest: tone.well),
+            style: button(
+              bvFilledButton(app, texts),
+              face: tone.action,
+              ink: tone.onAction,
+              rest: tone.well,
+            ),
           ),
           outlinedButtonTheme: OutlinedButtonThemeData(
-            style: button(bvOutlinedButton(app, face)),
+            style: button(bvOutlinedButton(app, texts)),
           ),
           textButtonTheme: TextButtonThemeData(
-            style: button(bvTextButton(app, face)),
+            style: button(bvTextButton(app, texts)),
           ),
           switchTheme: SwitchThemeData(
             trackColor: WidgetStateProperty.resolveWith(
