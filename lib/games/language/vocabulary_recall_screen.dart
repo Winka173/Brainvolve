@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-
-import '../framework/answer_feedback.dart';
-import '../framework/board_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
-import 'language_choice.dart';
 import 'vocabulary_recall_rules.dart';
 import 'vocabulary_recall_session.dart';
+import 'word_answer_round.dart';
 
 class VocabularyRecallScreen extends StatelessWidget {
   const VocabularyRecallScreen({
@@ -38,16 +34,19 @@ class VocabularyRecallScreen extends StatelessWidget {
         return copy.vocabularyRecallScope(tier.rounds, tier.choices);
       },
       practice: VocabularyRecallRun.practice,
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey('${run.language}-${run.round}'),
-          run: run,
-          send: act,
-          builder: (context, submit) => run.language == null
-              ? ContentLanguagePicker(onPick: (l) => submit(l.action))
-              : _DefinitionBoard(run, submit),
-        ),
-      ],
+      playRound: (context, run, act) => run.language == null
+          ? contentLanguageRound(context, act)
+          : wordAnswerRound(
+              context,
+              run,
+              act,
+              title: copy.vocabularyRecallPrompt,
+              sentence: run.puzzle.item.sentence,
+              choices: run.puzzle.choices,
+              answerIndex: run.puzzle.answerIndex,
+              answer: run.puzzle.item.answer,
+              reveal: copy.vocabularyRecallAnswer,
+            ),
       actions: (
         active: store.activeVocabularyRecall,
         latest: store.latestVocabularyRecall,
@@ -60,85 +59,6 @@ class VocabularyRecallScreen extends StatelessWidget {
         saveTime: store.saveVocabularyRecallTime,
         discard: store.discardVocabularyRecall,
       ),
-    );
-  }
-}
-
-class _DefinitionBoard extends StatelessWidget {
-  const _DefinitionBoard(this.run, this.submit);
-
-  final VocabularyRecallRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final question = run.puzzle;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.vocabularyRecallPrompt
-              : run.correct
-              ? copy.languageChoiceCorrect
-              : copy.languageChoiceIncorrect,
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          container: true,
-          label: copy.languageWord(question.item.sentence),
-          excludeSemantics: true,
-          child: Text(
-            question.item.sentence,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ),
-        const SizedBox(height: 12),
-        for (final (i, choice) in question.choices.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: ChoiceMark(
-              reviewing: run.reviewing,
-              answer: i == question.answerIndex,
-              chosen: i == run.selected,
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 48),
-                  backgroundColor: run.reviewing && i == question.answerIndex
-                      ? colors.primaryContainer
-                      : run.reviewing && i == run.selected
-                      ? colors.errorContainer
-                      : null,
-                  disabledBackgroundColor:
-                      run.reviewing && i == question.answerIndex
-                      ? colors.primaryContainer
-                      : run.reviewing && i == run.selected
-                      ? colors.errorContainer
-                      : null,
-                ),
-                onPressed: run.canApply(LanguageChoiceRun.answerAction(i))
-                    ? () => submit(LanguageChoiceRun.answerAction(i))
-                    : null,
-                child: Text('${i + 1}. $choice', textAlign: TextAlign.center),
-              ),
-            ),
-          ),
-        if (!run.reviewing)
-          TypedAnswerField(
-            key: ValueKey(run.round),
-            answer: question.item.answer,
-            submit: submit,
-          ),
-        if (run.reviewing)
-          Text(copy.vocabularyRecallAnswer(question.item.answer)),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          LetterTiles(word: question.item.answer, correct: run.correct),
-        ],
-      ],
     );
   }
 }

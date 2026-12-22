@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
-import 'buffered_number_input.dart';
 import 'equation_builder_rules.dart' show EquationOperator;
 import 'mental_arithmetic_rules.dart';
 import 'mental_arithmetic_session.dart';
@@ -37,7 +37,7 @@ class MentalArithmeticScreen extends StatelessWidget {
         return copy.mentalArithmeticScope(tier.rounds, tier.steps);
       },
       practice: () => MentalArithmeticRun(MentalArithmeticDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeMentalArithmetic,
         latest: store.latestMentalArithmetic,
@@ -54,206 +54,113 @@ class MentalArithmeticScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MentalArithmeticRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
+
   final chain = run.chain;
-  final next = act == null
-      ? null
-      : () => act(MentalArithmeticRun.nextCueAction);
-  return switch (run.phase) {
-    MentalArithmeticPhase.ready => [
-      _CueCard(copy.mentalArithmeticOpening(_number(chain.opening))),
-      const SizedBox(height: 9),
-      FilledButton(onPressed: next, child: Text(copy.mentalArithmeticNext)),
-    ],
-    MentalArithmeticPhase.cue => [
-      Text(copy.mentalArithmeticProgress(run.index + 1, chain.steps.length)),
-      const SizedBox(height: 6),
-      _CueCard(_step(copy, chain.steps[run.index])),
-      const SizedBox(height: 9),
-      FilledButton(
-        onPressed: next,
-        child: Text(
-          run.index + 1 == chain.steps.length
-              ? copy.mentalArithmeticAnswerNow
-              : copy.mentalArithmeticNext,
-        ),
-      ),
-    ],
-    MentalArithmeticPhase.answer => [
-      ChoiceHeading(copy.mentalArithmeticPrompt),
-      const SizedBox(height: 9),
-      _Entry(run: run, act: act),
-    ],
-    MentalArithmeticPhase.review => [
-      ChoiceHeading(copy.mentalArithmeticAnswer(_number(chain.answer))),
-      if (!run.correct)
-        Text(copy.mentalArithmeticPicked(_number(run.submitted!))),
-      const SizedBox(height: 8),
-      _Review(chain: chain),
-    ],
+  final phase = run.phase;
+  final review = run.reviewing;
+  final steps = chain.steps.length;
+  final totals = [chain.opening, ...chain.totals];
+  final card = switch (phase) {
+    MentalArithmeticPhase.ready => (
+      copy.mentalArithmeticOpening(_number(chain.opening)),
+      _number(chain.opening),
+      null,
+      copy.mentalArithmeticNext,
+    ),
+    MentalArithmeticPhase.cue => (
+      _step(copy, chain.steps[run.index]),
+      '${chain.steps[run.index].operation.symbol} '
+          '${chain.steps[run.index].operand}',
+      copy.mentalArithmeticProgress(run.index + 1, steps),
+      run.index + 1 == steps
+          ? copy.mentalArithmeticAnswerNow
+          : copy.mentalArithmeticNext,
+    ),
+    _ => null,
   };
-}
-
-class _CueCard extends StatelessWidget {
-  const _CueCard(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.primaryContainer,
-        border: Border.all(color: colors.primary),
-        borderRadius: BorderRadius.circular(10),
+  final asks = [PlayAsk(copy.mentalArithmeticPrompt)];
+  if (card case (final title, final figure, final note, final button)) {
+    return PlayRound(
+      ask: PlayAsk(title, note: note),
+      asks: asks,
+      minBoard: 200,
+      action: FilledButton(
+        onPressed: act == null
+            ? null
+            : () => act(MentalArithmeticRun.nextCueAction),
+        child: Text(button, textAlign: TextAlign.center),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              color: colors.onPrimaryContainer,
-            ),
-          ),
-        ),
+      board: CuePiece(
+        key: ValueKey((run.round, phase, run.index)),
+        face: PlayTheme.of(context).face(run.round),
+        aspect: 1.35,
+        most: 260,
+        child: CueFormula(figure, label: title, size: 96),
       ),
     );
   }
-}
-
-class _Review extends StatelessWidget {
-  const _Review({required this.chain});
-
-  final MentalChain chain;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final totals = [chain.opening, ...chain.totals];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (index, step) in chain.steps.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 5),
-            child: Text(
-              copy.mentalArithmeticReviewStep(
-                index + 1,
-                _number(totals[index]),
-                step.operation.symbol,
-                step.operand,
-                _number(totals[index + 1]),
-              ),
-            ),
-          ),
+  final answer = _number(chain.answer);
+  return PlayRound(
+    ask: asks.single,
+    said: review ? copy.mentalArithmeticAnswer(answer) : null,
+    minBoard: NumberStage.least(cue: false),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(MentalArithmeticRun.checkAction)
+          ? () => act(MentalArithmeticRun.checkAction)
+          : null,
+      child: Text(copy.mentalArithmeticCheck, textAlign: TextAlign.center),
+    ),
+    board: NumberStage(
+      run: run,
+      send: act,
+      can: run.canApply,
+      face: PlayTheme.of(context).face(run.round),
+      slots: [
+        TypeSlot(
+          text: run.draft,
+          label: run.draft.isEmpty
+              ? copy.mentalArithmeticBlank
+              : copy.mentalArithmeticDraft(run.draft),
+          active: !review,
+          right: review ? run.correct : null,
+          answer: answer,
+        ),
       ],
-    );
-  }
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({required this.run, required this.act});
-
-  final MentalArithmeticRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) => BufferedRoundInput(
-    run: run,
-    send: act,
-    builder: (context, queue) {
-      final copy = AppLocalizations.of(context);
-      final theme = Theme.of(context);
-      final colors = theme.colorScheme;
-      VoidCallback? press(String action) =>
-          act != null && run.canApply(action) ? () => queue(action) : null;
-      final check = press(MentalArithmeticRun.checkAction);
-      return CallbackShortcuts(
-        bindings: {
-          ...digitBindings(queue),
-          if (run.allowNegative) ...{
-            const SingleActivator(LogicalKeyboardKey.minus): () =>
-                queue(MentalArithmeticRun.negativeAction),
-            const SingleActivator(LogicalKeyboardKey.numpadSubtract): () =>
-                queue(MentalArithmeticRun.negativeAction),
-          },
-          const SingleActivator(LogicalKeyboardKey.backspace): () =>
-              queue(MentalArithmeticRun.eraseAction),
-          const SingleActivator(LogicalKeyboardKey.enter): ?check,
-          const SingleActivator(LogicalKeyboardKey.numpadEnter): ?check,
-        },
-        child: Focus(
-          autofocus: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(11),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      run.draft.isEmpty
-                          ? copy.mentalArithmeticBlank
-                          : copy.mentalArithmeticDraft(run.draft),
-                      style: theme.textTheme.titleMedium,
-                    ),
+      erase: MentalArithmeticRun.eraseAction,
+      eraseLabel: copy.missingNumberDelete,
+      check: MentalArithmeticRun.checkAction,
+      extra: run.allowNegative
+          ? (
+              action: MentalArithmeticRun.negativeAction,
+              text: '±',
+              label: copy.missingNumberToggleSign,
+              keys: {
+                LogicalKeyboardKey.minus,
+                LogicalKeyboardKey.numpadSubtract,
+              },
+            )
+          : null,
+      review: review && !run.correct
+          ? SingleChildScrollView(
+              child: PlayLines([
+                for (final (i, step) in chain.steps.indexed)
+                  copy.mentalArithmeticReviewStep(
+                    i + 1,
+                    _number(totals[i]),
+                    step.operation.symbol,
+                    step.operand,
+                    _number(totals[i + 1]),
                   ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
-                runSpacing: 5,
-                children: [
-                  for (var digit = 0; digit < 10; digit++)
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(50, 50),
-                        padding: const EdgeInsets.all(7),
-                      ),
-                      onPressed: press('$digit'),
-                      child: Text('$digit'),
-                    ),
-                  if (run.allowNegative)
-                    OutlinedButton(
-                      onPressed: press(MentalArithmeticRun.negativeAction),
-                      child: Semantics(
-                        label: copy.missingNumberToggleSign,
-                        excludeSemantics: true,
-                        child: const Text('±'),
-                      ),
-                    ),
-                  TextButton(
-                    onPressed: press(MentalArithmeticRun.eraseAction),
-                    child: Text(copy.missingNumberDelete),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: check,
-                child: Text(copy.mentalArithmeticCheck),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
+              ]),
+            )
+          : null,
+    ),
   );
 }
 

@@ -7,6 +7,7 @@ import 'package:cognivia/games/language/mini_crossword_session.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -226,7 +227,12 @@ void main() {
     );
     for (var i = 0; i < run.puzzle.entries.length; i++) {
       run.apply('$i');
-      await tap(find.widgetWithText(ListTile, '${i + 1}'));
+      await tap(
+        find.descendant(
+          of: find.byType(PlayPad),
+          matching: find.text('${i + 1}'),
+        ),
+      );
       for (final (j, l) in run.entry.letters.indexed) {
         if (run.fills.containsKey(run.entry.cells[j])) continue;
         run.apply(l);
@@ -234,7 +240,7 @@ void main() {
       }
     }
     await tap(find.text(copy.miniCrosswordCheck));
-    expect(find.text(copy.miniCrosswordSolved), findsOneWidget);
+    expect(find.text(copy.miniCrosswordSolved), findsWidgets);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });

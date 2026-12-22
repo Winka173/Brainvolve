@@ -1,5 +1,12 @@
+import 'package:cognivia/games/attention/focus_target_rules.dart';
+import 'package:cognivia/games/attention/symbol_scanner_rules.dart';
+import 'package:cognivia/games/attention/target_counting_rules.dart';
+import 'package:cognivia/games/attention/visual_filter_rules.dart';
 import 'package:cognivia/games/framework/buffered_round_input.dart';
+import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/language/word_builder_rules.dart';
+import 'package:cognivia/games/language/word_guess_rules.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/games/logic/knights_tour_rules.dart';
 import 'package:cognivia/games/math/math_matrix_rules.dart';
@@ -105,6 +112,12 @@ class StageDriver {
       'MAT21' => _merge(),
       'PRB15' || 'PRB16' => _lights(),
       'PAT07' => _mosaic(),
+      'ATT01' => _marks(copy.check),
+      'ATT03' => _search(),
+      'ATT06' => _scanner(),
+      'ATT08' => _counting(),
+      'ATT14' => _marks(copy.visualFilterCheck),
+      'LAN17' => _guess(),
       _ => _stream(),
     };
   }
@@ -414,5 +427,162 @@ class StageDriver {
       await shot(name);
       await run(1500);
     }
+  }
+
+  Finder get pieces => find.descendant(
+    of: find.byType(PlayGrid),
+    matching: find.byType(PlayPiece),
+  );
+
+  /// Marks every target, then all but one and an extra.
+  Future<void> _marks(String check) async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final now = state<RoundRun>();
+      final (targets, count) = switch (now) {
+        FocusTargetRun() => (now.puzzle.targets, now.puzzle.tiles.length),
+        VisualFilterRun() => (now.panel.matches, now.panel.tiles.length),
+        _ => throw StateError(id),
+      };
+      final other = [
+        for (var i = 0; i < count; i++)
+          if (!targets.contains(i)) i,
+      ];
+      for (final (k, i) in [
+        ...targets.skip(round),
+        if (round == 1) other.first,
+      ].indexed) {
+        await tap(pieces, 60, i);
+        if (k == 1 && round == 0) {
+          await run(400);
+          await shot('mid');
+        }
+      }
+      await tap(find.text(check), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _search() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final answer = find
+          .byType(PlayGrid)
+          .evaluate()
+          .map((e) => (e.widget as PlayGrid))
+          .single;
+      final n = answer.count;
+      // The label of the right piece is known from the sample's.
+      String? places(String label) =>
+          RegExp(r'\d+(, \d+)+').allMatches(label).lastOrNull?.group(0);
+      final sample = places(
+        tester.widget<SampleBoard>(find.byType(SampleBoard)).label!,
+      );
+      final at = [
+        for (var i = 0; i < n; i++)
+          if (places(tester.widget<PlayPiece>(pieces.at(i)).label!) == sample)
+            i,
+      ].first;
+      await tap(pieces, 600, round == 0 ? at : (at + 1) % n);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _scanner() async {
+    await shot('ready');
+    await tap(find.text(copy.symbolScannerBegin), 300);
+    await shot('play');
+    final lines = state<SymbolScannerRun>().panel.lines;
+    for (final (i, line) in lines.indexed) {
+      for (var k = 0; k < line.glyphs.length; k++) {
+        final target = line.glyphs[k] == state<SymbolScannerRun>().panel.cue;
+        if (i == 1 ? k == 0 || target && k > 3 : target) {
+          await tap(pieces, 40, k);
+        }
+      }
+      if (i == 2) await shot('mid');
+      await tap(
+        find.text(
+          i + 1 == lines.length
+              ? copy.symbolScannerCheck
+              : copy.symbolScannerNext,
+        ),
+        200,
+      );
+    }
+    await run(600);
+    await shot('wrong');
+  }
+
+  Future<void> _digits(String value) async {
+    for (final digit in value.split('')) {
+      await tap(
+        find.descendant(of: find.byType(PlayPad), matching: find.text(digit)),
+        80,
+      );
+    }
+  }
+
+  Future<void> _counting() async {
+    await shot('ready');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      await tap(find.text(copy.targetCountingShow), 300);
+      if (round == 0) await shot('play');
+      if (frame?.hud.time == null) {
+        await tap(find.text(copy.targetCountingHide), 300);
+      } else {
+        await run(6000);
+      }
+      final count = state<TargetCountingRun>().puzzle.count;
+      await _digits('${count + round}');
+      if (round == 0) await shot('mid');
+      await tap(find.text(copy.targetCountingCheck), 900);
+      await shot(name);
+      if (round == 0) await run(2200);
+    }
+  }
+
+  Future<void> _guess() async {
+    Future<void> word(List<String> letters) async {
+      for (final letter in letters) {
+        await tap(
+          find.descendant(
+            of: find.byType(PlayPad),
+            matching: find.text(letter.toUpperCase()),
+          ),
+          60,
+        );
+      }
+    }
+
+    await shot('play');
+    final run0 = state<WordGuessRun>();
+    final others = [
+      for (final w in WordBoard.lexicon(run0.deck.language))
+        if (w.characters.length == run0.deck.length) w,
+    ];
+    await word(others[20].characters.toList());
+    await tap(find.text(copy.wordGuessEnter), 900);
+    await word(others[90].characters.toList());
+    await tap(find.text(copy.wordGuessEnter), 900);
+    await word(others[60].characters.take(2).toList());
+    await shot('mid');
+    for (var i = 0; i < 2; i++) {
+      await tap(find.bySemanticsLabel(copy.wordGuessDelete), 60);
+    }
+    await word(run0.answerLetters);
+    await tap(find.text(copy.wordGuessEnter), 1100);
+    await shot('right');
+    await run(1500);
+    for (var i = 0; i < 8 && frame?.verdict == null; i++) {
+      await word(others[(i * 37) % others.length].characters.toList());
+      await tap(find.text(copy.wordGuessEnter), 300);
+    }
+    await run(900);
+    await shot('wrong');
   }
 }

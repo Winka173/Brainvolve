@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../framework/candy_mark.dart';
-import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/paced_window.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'difference_hunt_art.dart';
 import 'difference_hunt_rules.dart';
@@ -54,7 +54,7 @@ class _TargetCountingScreenState extends State<TargetCountingScreen> {
         TargetCountingDeck.practice(),
         TargetCountingMode.untimed,
       ),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeTargetCounting,
         latest: store.latestTargetCounting,
@@ -99,349 +99,157 @@ class _TargetCountingScreenState extends State<TargetCountingScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   TargetCountingRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
+
   final puzzle = run.puzzle;
-  final target = _target(copy, puzzle.target);
-  return [
-    ChoiceHeading(copy.targetCountingPrompt(target)),
-    const SizedBox(height: 7),
-    switch (run.phase) {
-      CountingPhase.ready => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            run.timed
-                ? copy.targetCountingWindow(puzzle.tier.exposureMs / 1000)
-                : copy.targetCountingStudyHelp,
-          ),
-          const SizedBox(height: 11),
-          FilledButton(
-            onPressed: act == null
-                ? null
-                : () => act(TargetCountingRun.showAction),
-            child: Text(copy.targetCountingShow),
-          ),
-        ],
-      ),
-      CountingPhase.shown when run.timed => _TimedGarden(
-        key: ValueKey(run.round),
-        run: run,
-        hide: act == null ? null : () => act(TargetCountingRun.hideAction),
-      ),
-      CountingPhase.shown => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Garden(puzzle: puzzle),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: act == null
-                ? null
-                : () => act(TargetCountingRun.hideAction),
-            child: Text(copy.targetCountingHide),
-          ),
-        ],
-      ),
-      CountingPhase.answer => _NumberEntry(run: run, act: act),
-      CountingPhase.review => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(copy.targetCountingCorrect(puzzle.count)),
-          if (!run.correct) Text(copy.targetCountingPicked(run.typed)),
-          const SizedBox(height: 8),
-          _Garden(puzzle: puzzle, highlight: true),
-          const SizedBox(height: 9),
-          Text(copy.targetCountingBreakdown(_parts(puzzle), puzzle.count)),
-        ],
+  final phase = run.phase;
+  final tier = puzzle.tier;
+  final prompt = copy.targetCountingPrompt(_target(copy, puzzle.target));
+  final help = PlayAsk(
+    prompt,
+    note: run.timed
+        ? copy.targetCountingWindow(tier.exposureMs / 1000)
+        : copy.targetCountingStudyHelp,
+  );
+  final review = phase == CountingPhase.review;
+  void Function()? go(String action) => act == null ? null : () => act(action);
+  final shown = phase == CountingPhase.shown;
+  return PlayRound(
+    ask: switch (phase) {
+      CountingPhase.ready => help,
+      CountingPhase.shown => PlayAsk(prompt),
+      CountingPhase.answer => PlayAsk(prompt),
+      CountingPhase.review => PlayAsk(
+        copy.targetCountingCorrect(puzzle.count),
+        note: run.correct ? null : copy.targetCountingPicked(run.typed),
+        line: copy.targetCountingBreakdown(_parts(puzzle), puzzle.count),
       ),
     },
-  ];
+    asks: [help],
+    // The counted patches are worth a look.
+    hold: 1800,
+    minBoard: phase == CountingPhase.answer
+        ? NumberStage.least(cue: false)
+        : 230,
+    time: shown && run.timed
+        ? PlayTime(
+            id: run.round,
+            total: Duration(milliseconds: tier.exposureMs),
+            left: Duration(milliseconds: run.remainingMs),
+          )
+        : null,
+    action: switch (phase) {
+      CountingPhase.ready => FilledButton(
+        onPressed: go(TargetCountingRun.showAction),
+        child: Text(copy.targetCountingShow, textAlign: TextAlign.center),
+      ),
+      CountingPhase.shown when !run.timed => FilledButton(
+        onPressed: go(TargetCountingRun.hideAction),
+        child: Text(copy.targetCountingHide, textAlign: TextAlign.center),
+      ),
+      CountingPhase.answer => FilledButton(
+        onPressed: run.typed.isEmpty
+            ? null
+            : go(TargetCountingRun.submitAction),
+        child: Text(copy.targetCountingCheck, textAlign: TextAlign.center),
+      ),
+      _ => null,
+    },
+    board: switch (phase) {
+      CountingPhase.answer => NumberStage(
+        run: run,
+        send: act,
+        can: run.canApply,
+        face: PlayTheme.of(context).face(run.round),
+        erase: TargetCountingRun.deleteAction,
+        eraseLabel: copy.targetCountingDelete,
+        check: TargetCountingRun.submitAction,
+        slots: [
+          TypeSlot(
+            text: run.typed,
+            label: run.typed.isEmpty
+                ? copy.targetCountingEnter
+                : copy.targetCountingDraft(run.typed),
+          ),
+        ],
+      ),
+      CountingPhase.shown when run.timed => PacedWindow(
+        key: ValueKey(run.round),
+        total: tier.exposureMs,
+        left: run.remainingMs,
+        onEnd: go(TargetCountingRun.hideAction),
+        builder: (context, open) => _Garden(puzzle, run.round, hidden: !open),
+      ),
+      _ => _Garden(
+        puzzle,
+        run.round,
+        hidden: phase == CountingPhase.ready,
+        highlight: review,
+      ),
+    },
+  );
 }
 
+/// The patches: closed wells until they are shown.
 class _Garden extends StatelessWidget {
-  const _Garden({required this.puzzle, this.highlight = false});
+  const _Garden(
+    this.puzzle,
+    this.round, {
+    this.hidden = false,
+    this.highlight = false,
+  });
 
   final CountingScene puzzle;
-  final bool highlight;
+  final int round;
+  final bool hidden, highlight;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final columns = puzzle.tier.columns;
-    final rows = puzzle.tier.rows;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
-        child: AspectRatio(
-          aspectRatio: columns / rows,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              border: Border.all(color: colors.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              children: [
-                for (var row = 0; row < rows; row++)
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var column = 0; column < columns; column++)
-                          Expanded(
-                            child: _patch(
-                              context,
-                              copy,
-                              row * columns + column,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+    final grid = PlayGrid(
+      count: puzzle.scene.length,
+      columns: puzzle.tier.columns,
+      maxWidth: 130,
+      maxAspect: 1.2,
+      builder: (context, i) {
+        if (hidden) {
+          return PlayPiece(
+            quick: true,
+            face: PlayTheme.of(context).face(round),
+            look: PieceLook.idle,
+          );
+        }
+        final tile = puzzle.scene[i];
+        final counts = tile.item == puzzle.target;
+        return PlayPiece(
+          quick: true,
+          face: highlight && counts ? PlayTone.lit : PlayTone.plain,
+          look: highlight && !counts ? PieceLook.rest : PieceLook.idle,
+          label: copy.targetCountingPatch(i + 1, _contents(copy, tile)),
+          content: (look, ink) => Theme(
+            data: Theme.of(context).copyWith(colorScheme: _daylight),
+            child: FittedBox(child: GardenSceneIcon(tile)),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _patch(BuildContext context, AppLocalizations copy, int index) {
-    final colors = Theme.of(context).colorScheme;
-    final tile = puzzle.scene[index];
-    final correct = highlight && tile.item == puzzle.target;
-    final label = copy.targetCountingPatch(index + 1, _contents(copy, tile));
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: label,
-      child: Padding(
-        padding: const EdgeInsets.all(1.5),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: correct
-                ? colors.primaryContainer
-                : colors.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(7),
-          ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Center(child: GardenSceneIcon(tile)),
-              if (correct)
-                PositionedDirectional(
-                  top: 3,
-                  end: 3,
-                  child: Icon(
-                    CandyIcons.check,
-                    size: 15,
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TimedGarden extends StatefulWidget {
-  const _TimedGarden({
-    required super.key,
-    required this.run,
-    required this.hide,
-  });
-
-  final TargetCountingRun run;
-  final VoidCallback? hide;
-
-  @override
-  State<_TimedGarden> createState() => _TimedGardenState();
-}
-
-class _TimedGardenState extends State<_TimedGarden>
-    with SingleTickerProviderStateMixin {
-  late final _meter = AnimationController(
-    vsync: this,
-    duration: Duration(milliseconds: widget.run.puzzle.tier.exposureMs),
-    value: 1 - widget.run.remainingMs / widget.run.puzzle.tier.exposureMs,
-    animationBehavior: AnimationBehavior.preserve,
-  );
-  var _sent = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _meter.addStatusListener((status) {
-      if (status == AnimationStatus.completed && mounted) {
-        setState(() {});
-        _hideAfterFrame();
-      }
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (_meter.isCompleted) {
-        _hideAfterFrame();
-      } else {
-        _meter.forward();
-      }
-    });
-  }
-
-  @override
-  void didUpdateWidget(covariant _TimedGarden oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (_meter.isCompleted && widget.hide != null) _hideAfterFrame();
-  }
-
-  void _hideAfterFrame() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (!mounted || _sent) return;
-    final hide = widget.hide;
-    if (hide == null) return;
-    _sent = true;
-    hide();
-  });
-
-  @override
-  void dispose() {
-    _meter.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      ExcludeSemantics(
-        child: AnimatedBuilder(
-          animation: _meter,
-          builder: (context, _) =>
-              LinearProgressIndicator(value: 1 - _meter.value),
-        ),
-      ),
-      const SizedBox(height: 8),
-      if (!_meter.isCompleted) _Garden(puzzle: widget.run.puzzle),
-    ],
-  );
-}
-
-class _NumberEntry extends StatelessWidget {
-  const _NumberEntry({required this.run, required this.act});
-
-  final TargetCountingRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    VoidCallback? dispatch(String command) =>
-        act != null && run.canApply(command) ? () => act!(command) : null;
-    final shortcuts = <ShortcutActivator, VoidCallback>{
-      for (var digit = 0; digit < 10; digit++)
-        if (dispatch('$digit') case final handler?) ...{
-          SingleActivator(_digits[digit]): handler,
-          SingleActivator(_keypad[digit]): handler,
-        },
-      const SingleActivator(LogicalKeyboardKey.backspace): ?dispatch(
-        TargetCountingRun.deleteAction,
-      ),
-      if (dispatch(TargetCountingRun.submitAction) case final submit?) ...{
-        const SingleActivator(LogicalKeyboardKey.enter): submit,
-        const SingleActivator(LogicalKeyboardKey.numpadEnter): submit,
+        );
       },
-    };
-    return CallbackShortcuts(
-      bindings: shortcuts,
-      child: Focus(
-        autofocus: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.primaryContainer,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(11),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    run.typed.isEmpty
-                        ? copy.targetCountingEnter
-                        : copy.targetCountingDraft(run.typed),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: colors.onPrimaryContainer,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 9),
-            Wrap(
-              spacing: 7,
-              runSpacing: 5,
-              children: [
-                for (var digit = 0; digit < 10; digit++)
-                  OutlinedButton(
-                    onPressed: dispatch('$digit'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(55, 50),
-                    ),
-                    child: Text('$digit'),
-                  ),
-                TextButton(
-                  onPressed: dispatch(TargetCountingRun.deleteAction),
-                  child: Text(copy.targetCountingDelete),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            FilledButton(
-              onPressed: dispatch(TargetCountingRun.submitAction),
-              child: Text(copy.targetCountingCheck),
-            ),
-          ],
-        ),
-      ),
     );
+    return hidden ? ExcludeSemantics(child: grid) : grid;
   }
+
+  /// The garden's colours on a plain card, the same in light and dark.
+  static final _daylight = const ColorScheme.light().copyWith(
+    onSurfaceVariant: PlayTone.onFace,
+    primary: const Color(0xff23855a),
+    tertiary: const Color(0xffc2410c),
+    secondaryContainer: const Color(0xffe3d3a8),
+    surface: PlayTone.plain,
+  );
 }
-
-const _digits = [
-  LogicalKeyboardKey.digit0,
-  LogicalKeyboardKey.digit1,
-  LogicalKeyboardKey.digit2,
-  LogicalKeyboardKey.digit3,
-  LogicalKeyboardKey.digit4,
-  LogicalKeyboardKey.digit5,
-  LogicalKeyboardKey.digit6,
-  LogicalKeyboardKey.digit7,
-  LogicalKeyboardKey.digit8,
-  LogicalKeyboardKey.digit9,
-];
-
-const _keypad = [
-  LogicalKeyboardKey.numpad0,
-  LogicalKeyboardKey.numpad1,
-  LogicalKeyboardKey.numpad2,
-  LogicalKeyboardKey.numpad3,
-  LogicalKeyboardKey.numpad4,
-  LogicalKeyboardKey.numpad5,
-  LogicalKeyboardKey.numpad6,
-  LogicalKeyboardKey.numpad7,
-  LogicalKeyboardKey.numpad8,
-  LogicalKeyboardKey.numpad9,
-];
 
 String _parts(CountingScene puzzle) => puzzle.scene
     .where((item) => item.item == puzzle.target)

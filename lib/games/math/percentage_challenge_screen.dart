@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
-import 'buffered_number_input.dart';
 import 'percentage_challenge_rules.dart';
 import 'percentage_challenge_session.dart';
 
@@ -44,7 +44,7 @@ class PercentageChallengeScreen extends StatelessWidget {
       },
       practice: () =>
           PercentageChallengeRun(const PercentageChallengeDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activePercentageChallenge,
         latest: store.latestPercentageChallenge,
@@ -61,15 +61,15 @@ class PercentageChallengeScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   PercentageChallengeRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
+
   final question = run.question;
+  final review = run.reviewing;
   final suffix = question.asksForRate ? '%' : '';
   final wording = switch (question.form) {
     PercentageForm.portion => copy.percentageChallengePortion(
@@ -101,150 +101,59 @@ List<Widget> _board(
     question.roundedHundredths,
     copy.percentageChallengeSeparator,
   );
-  return [
-    DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.primaryContainer,
-        border: Border.all(color: colors.primary),
-        borderRadius: BorderRadius.circular(11),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(13),
-        child: Semantics(
-          header: true,
-          child: Text(
-            wording,
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: colors.onPrimaryContainer,
-            ),
-          ),
-        ),
-      ),
+
+  final separator = copy.percentageChallengeSeparator;
+  final draft = run.draft.replaceAll('.', separator);
+  final exact = question.value.denominator == BigInt.one;
+  return PlayRound(
+    ask: PlayAsk(wording, note: copy.percentageChallengeRounding),
+    said: review ? copy.percentageChallengeAnswer('$formatted$suffix') : null,
+    minBoard: NumberStage.least(cue: false),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(PercentageChallengeRun.checkAction)
+          ? () => act(PercentageChallengeRun.checkAction)
+          : null,
+      child: Text(copy.percentageChallengeCheck, textAlign: TextAlign.center),
     ),
-    const SizedBox(height: 10),
-    if (run.reviewing) ...[
-      Text(copy.percentageChallengeAnswer('$formatted$suffix')),
-      const SizedBox(height: 5),
-      Text(
-        '${question.calculation} = ${question.value}',
-        style: theme.textTheme.titleMedium,
-      ),
-      if (question.value.denominator != BigInt.one)
-        Text(copy.percentageChallengeRounding),
-      if (!run.correct)
-        Text(
-          copy.percentageChallengePicked(
-            '${run.draft.replaceAll('.', copy.percentageChallengeSeparator)}$suffix',
-          ),
+    board: NumberStage(
+      run: run,
+      send: act,
+      can: run.canApply,
+      face: PlayTheme.of(context).face(run.round),
+      slots: [
+        TypeSlot(
+          text: draft.isEmpty ? '' : '$draft$suffix',
+          label: draft.isEmpty
+              ? copy.percentageChallengeBlank
+              : copy.percentageChallengeDraft('$draft$suffix'),
+          active: !review,
+          right: review ? run.correct : null,
+          answer: '$formatted$suffix',
         ),
-    ] else ...[
-      Text(copy.percentageChallengeRounding),
-      const SizedBox(height: 8),
-      _Entry(run: run, act: act),
-    ],
-  ];
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({required this.run, required this.act});
-
-  final PercentageChallengeRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) => BufferedRoundInput(
-    run: run,
-    send: act,
-    builder: (context, queue) {
-      final copy = AppLocalizations.of(context);
-      final theme = Theme.of(context);
-      final colors = theme.colorScheme;
-      final separator = copy.percentageChallengeSeparator;
-      final value = run.draft.replaceAll('.', separator);
-      VoidCallback? dispatch(String action) =>
-          act != null && run.canApply(action) ? () => queue(action) : null;
-      final check = dispatch(PercentageChallengeRun.checkAction);
-      return CallbackShortcuts(
-        bindings: {
-          ...digitBindings(queue),
-          for (final key in [
-            LogicalKeyboardKey.period,
-            LogicalKeyboardKey.comma,
-            LogicalKeyboardKey.numpadDecimal,
-          ])
-            SingleActivator(key): () =>
-                queue(PercentageChallengeRun.decimalAction),
-          const SingleActivator(LogicalKeyboardKey.backspace): () =>
-              queue(PercentageChallengeRun.eraseAction),
-          const SingleActivator(LogicalKeyboardKey.enter): ?check,
-          const SingleActivator(LogicalKeyboardKey.numpadEnter): ?check,
+      ],
+      erase: PercentageChallengeRun.eraseAction,
+      eraseLabel: copy.percentageChallengeDelete,
+      check: PercentageChallengeRun.checkAction,
+      extra: (
+        action: PercentageChallengeRun.decimalAction,
+        text: separator,
+        label: copy.percentageChallengeDecimal,
+        keys: {
+          LogicalKeyboardKey.period,
+          LogicalKeyboardKey.comma,
+          LogicalKeyboardKey.numpadDecimal,
         },
-        child: Focus(
-          autofocus: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(11),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      value.isEmpty
-                          ? copy.percentageChallengeBlank
-                          : copy.percentageChallengeDraft(
-                              run.question.asksForRate ? '$value%' : value,
-                            ),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
-                runSpacing: 5,
-                children: [
-                  for (var digit = 0; digit < 10; digit++)
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(50, 50),
-                        padding: const EdgeInsets.all(7),
-                      ),
-                      onPressed: dispatch('$digit'),
-                      child: Text('$digit'),
-                    ),
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(50, 50),
-                    ),
-                    onPressed: dispatch(PercentageChallengeRun.decimalAction),
-                    child: Semantics(
-                      label: copy.percentageChallengeDecimal,
-                      excludeSemantics: true,
-                      child: Text(separator),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: dispatch(PercentageChallengeRun.eraseAction),
-                    child: Text(copy.percentageChallengeDelete),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: check,
-                child: Text(copy.percentageChallengeCheck),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
+      ),
+      review: review && !run.correct
+          ? SingleChildScrollView(
+              child: PlayLines([
+                '${question.calculation} = ${question.value}',
+                copy.percentageChallengeAnswer('$formatted$suffix'),
+                if (!exact) copy.percentageChallengeRounding,
+                copy.percentageChallengePicked('$draft$suffix'),
+              ]),
+            )
+          : null,
+    ),
   );
 }

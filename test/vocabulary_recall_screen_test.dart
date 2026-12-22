@@ -36,8 +36,8 @@ void main() {
       find.bySemanticsLabel(copy.languageWord('người lái máy bay')),
       findsOneWidget,
     );
-    await tap(tester, find.text('1. phi công'));
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    await tap(tester, find.text('phi công'));
+    expect(find.bySemanticsLabel(copy.languageChoiceCorrect), findsOneWidget);
     expect(await store.activeVocabularyRecall(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:cognivia/core/design/cognivia_theme.dart';
 import 'package:cognivia/core/design/motion.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/play/play.dart';
@@ -121,6 +122,50 @@ void main() {
     if (time == null) await tester.pumpAndSettle();
   }
 
+  testWidgets('buttons are the app\'s own', (tester) async {
+    for (final brightness in Brightness.values) {
+      for (final high in [false, true]) {
+        final app = cogniviaTheme(brightness, highContrast: high);
+        final tone = PlayTone.of(
+          SkillAxis.memory,
+          brightness,
+          highContrast: high,
+        );
+        int argb(Color color) => color.toARGB32();
+        expect(argb(tone.action), argb(app.colorScheme.primary));
+        expect(argb(tone.onAction), argb(app.colorScheme.onPrimary));
+        late ThemeData play;
+        await tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(highContrast: high),
+            child: Theme(
+              data: app,
+              child: PlayTheme(
+                skill: SkillAxis.memory,
+                child: Builder(
+                  builder: (context) {
+                    play = Theme.of(context);
+                    return const SizedBox();
+                  },
+                ),
+              ),
+            ),
+          ),
+        );
+        for (final (mine, theirs) in [
+          (play.filledButtonTheme.style!, app.filledButtonTheme.style!),
+          (play.outlinedButtonTheme.style!, app.outlinedButtonTheme.style!),
+          (play.textButtonTheme.style!, app.textButtonTheme.style!),
+        ]) {
+          expect(mine.minimumSize, theirs.minimumSize);
+          expect(mine.shape, theirs.shape);
+          expect(mine.padding, theirs.padding);
+          expect(mine.textStyle!.resolve({}), theirs.textStyle!.resolve({}));
+        }
+      }
+    }
+  });
+
   test('every colour pair of every skill is readable', () {
     for (final skill in SkillAxis.values) {
       for (final brightness in Brightness.values) {
@@ -131,6 +176,8 @@ void main() {
             (tone.ink, tone.ground, 7.0),
             (tone.ink, tone.well, 7.0),
             (tone.onAction, tone.action, 7.0),
+            // The main button, and the label of the outlined one.
+            (tone.action, tone.ground, 4.5),
             (tone.focus, tone.ground, 3.0),
             (PlayTone.onFace, tone.token, 4.5),
             for (final face in tone.faces) (PlayTone.onFace, face, 7.0),

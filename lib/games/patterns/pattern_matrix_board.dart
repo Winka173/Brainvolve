@@ -126,36 +126,45 @@ class PatternGlyphs extends StatelessWidget {
     required this.tile,
     required this.color,
     required this.usesMark,
+    this.fill = false,
   });
 
   final PatternTile tile;
   final Color color;
   final bool usesMark;
 
+  /// As large as the piece allows, whatever the number of symbols.
+  final bool fill;
+
   @override
   Widget build(BuildContext context) => CustomPaint(
-    painter: _GlyphPainter(tile, color, usesMark),
+    painter: _GlyphPainter(tile, color, usesMark, fill),
     child: const SizedBox.expand(),
   );
 }
 
 class _GlyphPainter extends CustomPainter {
-  const _GlyphPainter(this.tile, this.color, this.usesMark);
+  const _GlyphPainter(this.tile, this.color, this.usesMark, this.fill);
 
   final PatternTile tile;
   final Color color;
-  final bool usesMark;
+  final bool usesMark, fill;
 
   @override
   void paint(Canvas canvas, Size size) {
     final count = tile.count + 1;
-    final unit = math.min(32.0, math.min(size.height * .64, size.width / 3.9));
+    final unit = fill
+        ? math.min(
+            60.0,
+            math.min(size.height * .8, size.width / (count * 1.13 + .1)),
+          )
+        : math.min(32.0, math.min(size.height * .64, size.width / 3.9));
     final spacing = unit * 1.13;
     final ink = Paint()
       ..color = color
       ..strokeWidth = math.max(1, unit * .10)
       ..strokeJoin = StrokeJoin.round;
-    final fill = usesMark ? tile.mark : 1;
+    final style = usesMark ? tile.mark : 1;
     for (var i = 0; i < count; i++) {
       final center = Offset(
         size.width / 2 + (i - (count - 1) / 2) * spacing,
@@ -178,9 +187,9 @@ class _GlyphPainter extends CustomPainter {
             ),
           ),
       };
-      ink.style = fill == 1 ? PaintingStyle.fill : PaintingStyle.stroke;
+      ink.style = style == 1 ? PaintingStyle.fill : PaintingStyle.stroke;
       canvas.drawPath(path, ink);
-      if (fill == 2) {
+      if (style == 2) {
         ink.style = PaintingStyle.fill;
         for (final dx in [-.44, 0.0, .44]) {
           canvas.drawCircle(
@@ -198,5 +207,6 @@ class _GlyphPainter extends CustomPainter {
   bool shouldRepaint(_GlyphPainter oldDelegate) =>
       tile != oldDelegate.tile ||
       color != oldDelegate.color ||
-      usesMark != oldDelegate.usesMark;
+      usesMark != oldDelegate.usesMark ||
+      fill != oldDelegate.fill;
 }

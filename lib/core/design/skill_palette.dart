@@ -114,7 +114,9 @@ class SkillTheme extends StatelessWidget {
           linearTrackColor: c.glow.withValues(alpha: .18),
         ),
       ),
-      child: child,
+      // A quiet ground from the instructions on: the shapes behind the app's
+      // pages stop at the door of a game.
+      child: ColoredBox(color: base.colorScheme.surface, child: child),
     );
   }
 }

@@ -38,8 +38,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tap(tester, find.text('1. sẵn sàng'));
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    await tap(tester, find.text('sẵn sàng'));
+    expect(find.bySemanticsLabel(copy.languageChoiceCorrect), findsOneWidget);
     expect(await store.activeSpellingChallenge(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

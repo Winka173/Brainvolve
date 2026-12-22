@@ -108,6 +108,8 @@ class StageGame {
       copy.timedChoiceStart,
       copy.attentionSwitchShow,
       copy.mathSprintStart,
+      // The language of the words comes first.
+      copy.english,
     ]);
   }
 

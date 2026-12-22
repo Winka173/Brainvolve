@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import '../framework/candy_mark.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'mini_crossword_rules.dart';
 import 'mini_crossword_session.dart';
@@ -41,7 +44,7 @@ class MiniCrosswordScreen extends StatelessWidget {
         return copy.miniCrosswordScope(tier.rounds, tier.words);
       },
       practice: () => MiniCrosswordRun(MiniCrosswordDeck.practice(language)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeMiniCrossword,
         latest: store.latestMiniCrossword,
@@ -65,246 +68,292 @@ String _clueText(AppLocalizations copy, CrosswordClue clue) =>
       ClueKind.opposite => copy.miniCrosswordOpposite(clue.hint),
     };
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MiniCrosswordRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final scheme = Theme.of(context).colorScheme;
   final puzzle = run.puzzle;
-  final input = run.reviewing ? null : act;
-  final active = run.entry.cells.toSet();
-  final numbers = <(int, int), int>{
-    for (final (i, e) in puzzle.entries.indexed) (e.row, e.col): i + 1,
-  };
-  void send(String a) {
-    if (input != null && run.canApply(a)) input(a);
-  }
-
-  return [
-    Text(
-      copy.languageContentReview,
-      style: Theme.of(context).textTheme.bodySmall,
-    ),
-    const SizedBox(height: 8),
-    Semantics(
-      liveRegion: true,
-      child: ChoiceHeading(
-        run.reviewing
-            ? (run.correct
-                  ? copy.miniCrosswordSolved
-                  : copy.miniCrosswordChecked)
-            : copy.miniCrosswordClue(
-                run.selected + 1,
-                run.entry.letters.length,
-                _clueText(copy, run.entry.clue),
-              ),
-      ),
-    ),
-    const SizedBox(height: 12),
-    Focus(
-      autofocus: true,
-      includeSemantics: false,
-      onKeyEvent: (node, event) {
-        if (input == null || event is! KeyDownEvent) {
-          return KeyEventResult.ignored;
-        }
-        final key = event.logicalKey;
-        final action = key == LogicalKeyboardKey.backspace
-            ? MiniCrosswordRun.deleteAction
-            : key == LogicalKeyboardKey.enter
-            ? MiniCrosswordRun.checkAction
-            : event.character?.toLowerCase();
-        if (action == null || !run.canApply(action)) {
-          return KeyEventResult.ignored;
-        }
-        input(action);
-        return KeyEventResult.handled;
-      },
-      child: Semantics(
-        container: true,
-        label: copy.miniCrosswordGrid(puzzle.rows, puzzle.cols),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final size = (constraints.maxWidth / puzzle.cols).clamp(0.0, 46.0);
-            return Center(
-              child: Column(
-                children: [
-                  for (var r = 0; r < puzzle.rows; r++)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var c = 0; c < puzzle.cols; c++)
-                          SizedBox.square(
-                            dimension: size,
-                            child: puzzle.solution.containsKey((r, c))
-                                ? _Cell(
-                                    letter: run.reviewing
-                                        ? puzzle.solution[(r, c)]!
-                                        : run.fills[(r, c)] ?? '',
-                                    number: numbers[(r, c)],
-                                    active: active.contains((r, c)),
-                                    wrong:
-                                        run.reviewing &&
-                                        run.fills[(r, c)] !=
-                                            puzzle.solution[(r, c)],
-                                    reviewing: run.reviewing,
-                                  )
-                                : null,
-                          ),
-                      ],
-                    ),
-                ],
-              ),
-            );
-          },
+  final review = run.reviewing;
+  String clue(int i) => copy.miniCrosswordClue(
+    i + 1,
+    puzzle.entries[i].letters.length,
+    _clueText(copy, puzzle.entries[i].clue),
+  );
+  String way(int i) => puzzle.entries[i].across
+      ? copy.miniCrosswordAcross
+      : copy.miniCrosswordDown;
+  final brief = PlayAsk.tight(context);
+  final verdict = run.correct
+      ? copy.miniCrosswordSolved
+      : copy.miniCrosswordChecked;
+  final width = math.min(MediaQuery.sizeOf(context).width, 620) - 32.0;
+  final beside = PlayFrame.sideways(context);
+  final letters = PlayPad.wrap(
+    [
+      for (final letter in run.keyboard)
+        PadKey(
+          text: letter.toUpperCase(),
+          label: copy.wordGuessKey(letter.toUpperCase()),
+          onTap: act != null && run.canApply(letter) ? () => act(letter) : null,
         ),
-      ),
-    ),
-    const SizedBox(height: 12),
-    for (final (i, e) in puzzle.entries.indexed)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Semantics(
-          selected: i == run.selected,
-          child: ListTile(
-            dense: true,
-            selected: i == run.selected,
-            selectedTileColor: scheme.primaryContainer,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            leading: Text('${i + 1}'),
-            title: Text('${_clueText(copy, e.clue)} (${e.letters.length})'),
-            subtitle: Text(
-              e.across ? copy.miniCrosswordAcross : copy.miniCrosswordDown,
-            ),
-            trailing: run.reviewing
-                ? Icon(
-                    run.entryRight(e) ? CandyIcons.check : CandyIcons.cross,
-                    color: run.entryRight(e)
-                        ? const Color(0xff15803d)
-                        : scheme.error,
-                  )
+    ],
+    beside ? MediaQuery.sizeOf(context).width * .26 : width,
+    gap: 4,
+    least: 32,
+  );
+  final padHeight = 60 + letters.length * (letters.length > 5 ? 42.0 : 52.0);
+  return PlayRound(
+    ask: review
+        ? PlayAsk(verdict, brief: brief)
+        : PlayAsk(clue(run.selected), note: way(run.selected), brief: brief),
+    asks: [
+      for (var i = 0; i < puzzle.entries.length; i++)
+        PlayAsk(clue(i), note: way(i), brief: brief),
+      if (review) PlayAsk(verdict, brief: brief),
+    ],
+    said: review ? verdict : null,
+    hold: 1500,
+    minBoard:
+        PlayCells.least(puzzle.rows) +
+        (review ? puzzle.entries.length * 30 + 40 : padHeight + 12),
+    action: Row(
+      spacing: 10,
+      children: [
+        Expanded(
+          child: FilledButton(
+            onPressed: act != null && run.canApply(MiniCrosswordRun.checkAction)
+                ? () => act(MiniCrosswordRun.checkAction)
                 : null,
-            onTap: input != null && run.canApply('$i')
-                ? () => send('$i')
-                : null,
+            child: Text(copy.miniCrosswordCheck, textAlign: TextAlign.center),
           ),
         ),
-      ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 8),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 4,
-        runSpacing: 4,
-        children: [
-          for (final l in run.keyboard)
-            Semantics(
-              button: true,
-              label: copy.wordGuessKey(l.toUpperCase()),
-              excludeSemantics: true,
-              onTap: run.canApply(l) && input != null ? () => send(l) : null,
-              child: SizedBox(
-                width: 40,
-                height: 44,
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-                  onPressed: run.canApply(l) && input != null
-                      ? () => send(l)
+        SizedBox(
+          width: 72,
+          height: 54,
+          child: PlayPad(
+            rows: [
+              [
+                PadKey(
+                  icon: Icons.backspace_rounded,
+                  label: copy.wordGuessDelete,
+                  face: PlayTone.plain,
+                  onTap:
+                      act != null && run.canApply(MiniCrosswordRun.deleteAction)
+                      ? () => act(MiniCrosswordRun.deleteAction)
                       : null,
-                  child: Text(l.toUpperCase()),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => Focus(
+        key: ValueKey(run.round),
+        autofocus: true,
+        includeSemantics: false,
+        onKeyEvent: (node, event) {
+          if (review || event is KeyUpEvent) return KeyEventResult.ignored;
+          final key = event.logicalKey;
+          final enter =
+              key == LogicalKeyboardKey.enter ||
+              key == LogicalKeyboardKey.numpadEnter;
+          if (enter && !node.hasPrimaryFocus) return KeyEventResult.ignored;
+          final letter = event.character?.toLowerCase();
+          final action = key == LogicalKeyboardKey.backspace
+              ? MiniCrosswordRun.deleteAction
+              : enter
+              ? MiniCrosswordRun.checkAction
+              : run.keyboard.contains(letter)
+              ? letter
+              // The clues count from 1, their actions from 0.
+              : switch (int.tryParse(letter ?? '')) {
+                  final n? when n > 0 => '${n - 1}',
+                  _ => null,
+                };
+          if (action == null) return KeyEventResult.ignored;
+          queue(action);
+          return KeyEventResult.handled;
+        },
+        child: review
+            ? Column(
+                spacing: 12,
+                children: [
+                  Expanded(child: _Grid(run: run, onTap: null)),
+                  PlayLines(
+                    [for (var i = 0; i < puzzle.entries.length; i++) clue(i)],
+                    marks: [
+                      for (final entry in puzzle.entries) run.entryRight(entry),
+                    ],
+                  ),
+                ],
+              )
+            : BoardAndPad(
+                board: _Grid(run: run, onTap: queue),
+                padHeight: padHeight,
+                pad: (beside) => Column(
+                  spacing: 10,
+                  children: [
+                    SizedBox(
+                      height: 50,
+                      child: PlayPad(
+                        most: 420,
+                        rows: [
+                          [
+                            for (var i = 0; i < puzzle.entries.length; i++)
+                              PadKey(
+                                label: '${clue(i)}, ${way(i)}',
+                                selected: i == run.selected,
+                                face: i == run.selected ? PlayTone.lit : null,
+                                onTap: () => queue('$i'),
+                                child: (ink) => _ClueMark(
+                                  i + 1,
+                                  puzzle.entries[i].across,
+                                  ink,
+                                ),
+                              ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: PlayPad(
+                        rows: letters,
+                        gap: 4,
+                        size: 24,
+                        face: PlayTone.plain,
+                        direction: Directionality.of(context),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-        ],
       ),
-      const SizedBox(height: 8),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        children: [
-          OutlinedButton(
-            onPressed:
-                input != null && run.canApply(MiniCrosswordRun.deleteAction)
-                ? () => send(MiniCrosswordRun.deleteAction)
-                : null,
-            child: Text(copy.wordGuessDelete),
-          ),
-          FilledButton(
-            onPressed:
-                input != null && run.canApply(MiniCrosswordRun.checkAction)
-                ? () => send(MiniCrosswordRun.checkAction)
-                : null,
-            child: Text(copy.miniCrosswordCheck),
-          ),
-        ],
-      ),
-    ],
-  ];
+    ),
+  );
 }
 
-class _Cell extends StatelessWidget {
-  const _Cell({
-    required this.letter,
-    required this.number,
-    required this.active,
-    required this.wrong,
-    required this.reviewing,
-  });
+/// The number of a clue and which way its word runs.
+class _ClueMark extends StatelessWidget {
+  const _ClueMark(this.number, this.across, this.ink);
 
-  final String letter;
-  final int? number;
-  final bool active;
-  final bool wrong;
-  final bool reviewing;
+  final int number;
+  final bool across;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: MediaQuery.withNoTextScaling(
+      child: Row(
+        children: [
+          Text(
+            '$number',
+            style: playText(context, 24, display: true, color: ink),
+          ),
+          Icon(
+            // Mirrors by itself where words run from the right.
+            across ? Icons.arrow_forward_rounded : Icons.arrow_downward_rounded,
+            size: 18,
+            color: ink,
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _Grid extends StatelessWidget {
+  const _Grid({required this.run, required this.onTap});
+
+  final MiniCrosswordRun run;
+  final ValueChanged<String>? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.all(1.5),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        decoration: BoxDecoration(
-          color: reviewing
-              ? (wrong ? scheme.errorContainer : const Color(0xffdcfce7))
-              : active
-              ? scheme.primaryContainer
-              : scheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: scheme.outline),
-        ),
-        child: Stack(
-          children: [
-            if (number != null)
-              Positioned(
-                left: 3,
-                top: 1,
-                child: Text('$number', style: const TextStyle(fontSize: 9)),
-              ),
-            Center(
-              child: FittedBox(
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Text(
-                    letter.toUpperCase(),
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 18,
-                      color: reviewing
-                          ? const Color(0xff1f2937)
-                          : scheme.onSurface,
+    final copy = AppLocalizations.of(context);
+    final puzzle = run.puzzle;
+    final review = run.reviewing;
+    final active = run.entry.cells;
+    // Words of right-to-left languages start on the right.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    (int, int) at(int i) {
+      final c = i % puzzle.cols;
+      return (i ~/ puzzle.cols, rtl ? puzzle.cols - 1 - c : c);
+    }
+
+    int index((int, int) cell) =>
+        cell.$1 * puzzle.cols + (rtl ? puzzle.cols - 1 - cell.$2 : cell.$2);
+    final numbers = <(int, int), int>{
+      for (final (i, e) in puzzle.entries.indexed) (e.row, e.col): i + 1,
+    };
+    final next = active.where((c) => !run.fills.containsKey(c)).firstOrNull;
+    return PlayCells(
+      rows: puzzle.rows,
+      columns: puzzle.cols,
+      most: 62,
+      boardLabel: copy.miniCrosswordGrid(puzzle.rows, puzzle.cols),
+      selected: review || next == null ? null : index(next),
+      solved: run.correct,
+      verdict: review && !run.correct
+          ? (i) => puzzle.solution.containsKey(at(i))
+                ? run.fills[at(i)] == puzzle.solution[at(i)]
+                : null
+          : null,
+      enabled: (i) => puzzle.solution.containsKey(at(i)),
+      // A cell chooses its word; where two cross, the other one.
+      onTap: onTap == null
+          ? null
+          : (i) {
+              final words = [
+                for (final (k, e) in puzzle.entries.indexed)
+                  if (e.cells.contains(at(i))) k,
+              ];
+              final now = words.indexOf(run.selected);
+              final to = words[(now + 1) % words.length];
+              if (to != run.selected) onTap!('$to');
+            },
+      label: (i) {
+        final letter = review ? puzzle.solution[at(i)] : run.fills[at(i)];
+        return [
+          if (numbers[at(i)] case final n?) '$n',
+          letter?.toUpperCase() ?? copy.mathMatrixBlank,
+        ].join(', ');
+      },
+      cell: (i) {
+        final cell = at(i);
+        if (!puzzle.solution.containsKey(cell)) return const PlayCell.bare();
+        final letter = review ? puzzle.solution[cell]! : run.fills[cell];
+        final number = numbers[cell];
+        return PlayCell(
+          face: !review && active.contains(cell)
+              ? const Color(0xffffdf9e)
+              : PlayTone.plain,
+          value: letter,
+          content: (ink) => Stack(
+            fit: StackFit.expand,
+            children: [
+              if (letter != null) CellText(letter.toUpperCase(), ink),
+              if (number != null)
+                PositionedDirectional(
+                  start: 4,
+                  top: 1,
+                  child: MediaQuery.withNoTextScaling(
+                    child: Text(
+                      '$number',
+                      style: playText(context, 12, color: ink),
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
