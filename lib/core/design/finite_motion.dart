@@ -215,51 +215,6 @@ class LiftedDrag extends StatelessWidget {
   );
 }
 
-/// A small label showing where to tap first; it fades in once and leaves
-/// with the first action. It never loops, so game timers are unaffected.
-class FirstTapHint extends StatelessWidget {
-  const FirstTapHint({super.key, required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Semantics(
-      liveRegion: true,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: Motion.of(context, MotionToken.effects),
-        builder: (context, t, child) => Opacity(opacity: t, child: child),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(99),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.touch_app_rounded,
-                size: 18,
-                color: colors.onSecondaryContainer,
-              ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  style: TextStyle(color: colors.onSecondaryContainer),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Swings like a hanging tag a few times when it first appears, then rests.
 class Swing extends StatelessWidget {
   const Swing({super.key, required this.child, this.amount = .35});

@@ -156,7 +156,7 @@ PlayRound _play(
           spacing: 10,
           children: [
             SizedBox(
-              height: (box.maxHeight * .3).clamp(112, 170),
+              height: (box.maxHeight * .27).clamp(110, 170),
               child: Center(
                 child: SizedBox(
                   width: math.min(box.maxWidth, scenario.ticks * 54 + 40),
@@ -298,43 +298,50 @@ class _Crossing extends StatelessWidget {
         capacity,
       ),
       excludeSemantics: true,
-      child: PlayScene(
-        most: 420,
-        pad: 0,
-        painter: (size, tone) => _RoadsPainter(tone),
-        layers: (size) {
-          final road = size.width * _RoadsPainter.road;
-          final room = (size.width - road) / 2;
-          final car = math.min(road * .74, (room - 9) / capacity - 3);
-          Offset place(int lane, int i) {
-            final far = road / 2 + 6 + car / 2 + i * (car + 3);
-            final middle = size.center(Offset.zero);
-            return switch (lane) {
-              0 => middle - Offset(0, far),
-              1 => middle + Offset(far, 0),
-              2 => middle + Offset(0, far),
-              _ => middle - Offset(far, 0),
-            };
-          }
+      // As wide as the page: a low crossing has longer roads east and west.
+      child: LayoutBuilder(
+        builder: (context, box) => PlayScene(
+          most: 560,
+          aspect: (box.maxWidth / math.max(box.maxHeight, 40)).clamp(1.0, 2.2),
+          pad: 0,
+          painter: (size, tone) =>
+              _RoadsPainter(tone, _RoadsPainter.plan(size, capacity).road),
+          layers: (size) {
+            final (:road, :car) = _RoadsPainter.plan(size, capacity);
+            // Two cars stand beside each other; the front pair goes first.
+            Offset place(int lane, int i) {
+              final far = road / 2 + 7 + car / 2 + (i ~/ 2) * (car + 3);
+              final side = i == capacity - 1 && i.isEven
+                  ? 0.0
+                  : (i.isEven ? -1 : 1) * (car + 3) / 2;
+              final middle = size.center(Offset.zero);
+              return switch (lane) {
+                0 => middle + Offset(side, -far),
+                1 => middle + Offset(far, side),
+                2 => middle + Offset(side, far),
+                _ => middle + Offset(-far, side),
+              };
+            }
 
-          return [
-            for (var lane = 0; lane < laneCount; lane++)
-              for (var i = 0; i < capacity; i++)
-                Positioned.fromRect(
-                  rect: Rect.fromCenter(
-                    center: place(lane, i),
-                    width: car,
-                    height: car,
+            return [
+              for (var lane = 0; lane < laneCount; lane++)
+                for (var i = 0; i < capacity; i++)
+                  Positioned.fromRect(
+                    rect: Rect.fromCenter(
+                      center: place(lane, i),
+                      width: car,
+                      height: car,
+                    ),
+                    child: _Place(
+                      waiting: queues != null && i < queues[lane],
+                      jammed: queues == null,
+                      turns: lane,
+                      graded: run.reviewing,
+                    ),
                   ),
-                  child: _Place(
-                    waiting: queues != null && i < queues[lane],
-                    jammed: queues == null,
-                    turns: lane,
-                    graded: run.reviewing,
-                  ),
-                ),
-          ];
-        },
+            ];
+          },
+        ),
       ),
     );
   }
@@ -378,16 +385,24 @@ class _Place extends StatelessWidget {
 }
 
 class _RoadsPainter extends CustomPainter {
-  const _RoadsPainter(this.tone);
+  const _RoadsPainter(this.tone, this.road);
 
   final PlayTone tone;
+  final double road;
 
-  /// Width of a road, as a part of the board.
-  static const road = .22;
+  /// The largest car with which a lane fits between the crossing and the
+  /// edge, two cars to a row, and the road that holds two of them.
+  static ({double road, double car}) plan(Size size, int capacity) {
+    final ranks = (capacity / 2).ceil();
+    final car = math.min(
+      58.0,
+      (size.shortestSide - 11 - 2 * (ranks * 3 + 9)) / (2 + 2 * ranks),
+    );
+    return (road: 2 * car + 11, car: car);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final road = size.width * _RoadsPainter.road;
     final middle = size.center(Offset.zero);
     final face = Paint()..color = tone.ground;
     canvas
@@ -428,7 +443,7 @@ class _RoadsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RoadsPainter old) => old.tone != tone;
+  bool shouldRepaint(_RoadsPainter old) => old.tone != tone || old.road != road;
 }
 
 extension on String {

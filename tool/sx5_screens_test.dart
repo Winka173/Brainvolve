@@ -9,7 +9,6 @@ import 'package:cognivia/core/design/cognivia_theme.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/features/library/game_library_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
-import 'package:cognivia/games/framework/round_review_action.dart';
 import 'package:cognivia/games/patterns/pattern_matrix_rules.dart';
 import 'package:cognivia/games/patterns/pattern_matrix_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -234,19 +233,6 @@ void main() {
       await tester.tap(find.byKey(ValueKey('pick-$correctIdx')));
       await tester.pumpAndSettle();
       await _shot(tester, rootKey, '$lang-8-review');
-
-      // Capture 4x highlight piece of the pinned RoundReviewAction button bar
-      final reviewBtn = find.byType(RoundReviewAction);
-      if (reviewBtn.evaluate().isNotEmpty) {
-        await _saveRect(
-          tester,
-          rootKey,
-          reviewBtn.first,
-          '$lang-next-round',
-          radius: 18,
-          pad: const EdgeInsets.all(6),
-        );
-      }
     });
   }
 }

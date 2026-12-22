@@ -191,12 +191,16 @@ class _TrainPainter extends CustomPainter {
   static (int, int, double) pair(GearPuzzleRun run, int row, double k) => (
     row == 0 ? run.puzzle.driver : gearSizes[run.teeth[2 * row - 1]],
     gearSizes[run.teeth[2 * row]],
-    row == run.puzzle.axles - 1 && run.idler ? 24 * k : 0,
+    row == run.puzzle.axles - 1 && run.idler ? 2 * reach(12) * k : 0,
   );
+
+  /// The radius of a gear before scaling. Small gears are drawn larger than
+  /// their teeth ask for, so that their number can be read.
+  static double reach(int teeth) => teeth * .7 + 10.5;
 
   /// Where the left gear of a row ends; each pair stands in the middle.
   static double mesh(Size size, double k, int left, int right, double idler) =>
-      (size.width + (left - right) * 2 * k - idler) / 2;
+      (size.width + (reach(left) - reach(right)) * 2 * k - idler) / 2;
 
   /// The part of a row that belongs to its left or its right gear.
   static Rect half(Size size, GearPuzzleRun run, int row, bool right) {
@@ -218,8 +222,8 @@ class _TrainPainter extends CustomPainter {
   /// Pixels for one tooth's share of the radius, so that the largest gears
   /// of a row still fit beside each other.
   static double scale(Size size, int rows, int driver) => math.min(
-    (size.height / rows - 18) / (2 * 36 + 4),
-    size.width / (2 * (rows > 1 ? 36 : driver) + 2 * 36 + 34),
+    (size.height / rows - 12) / (2 * 36 + 4),
+    size.width / (2 * (rows > 1 ? 36 : reach(driver)) + 2 * 36 + 40),
   );
 
   @override
@@ -234,8 +238,8 @@ class _TrainPainter extends CustomPainter {
         final idle = between > 0;
         final y = (row + .5) * size.height / rows;
         final x = mesh(size, k, left, right, between);
-        final a = Offset(x - left * k - 1, y);
-        final b = Offset(x + between + right * k + 1, y);
+        final a = Offset(x - reach(left) * k - 1, y);
+        final b = Offset(x + between + reach(right) * k + 1, y);
         if (!gears && row > 0 && shaft != null) {
           // One axle: what the last gear does, this one does too.
           final path = Path()
@@ -302,8 +306,8 @@ class _TrainPainter extends CustomPainter {
     bool number = true,
     bool right = false,
   }) {
-    final radius = teeth * k;
-    final tooth = math.min(radius * .3, 6 * k * .9);
+    final radius = reach(teeth) * k;
+    final tooth = math.min(radius * .28, 5 * k);
     final path = Path();
     // Two corners out and two in for every tooth.
     for (var i = 0; i < teeth * 4; i++) {
@@ -332,7 +336,7 @@ class _TrainPainter extends CustomPainter {
     if (!number) return;
     final verdict = face == PlayTone.right || face == PlayTone.wrong;
     final ink = verdict ? PlayTone.onVerdict : PlayTone.onFace;
-    final inside = radius > 26;
+    final inside = radius > 25;
     final size = inside ? math.min(26.0, radius * .56) : 20.0;
     // Small gears carry their number beside them.
     final label = inside

@@ -40,7 +40,6 @@ Future<void> loadFonts() async {
   await load('Nunito', ['$at/Nunito-Variable.ttf']);
   await load('Baloo 2', ['$at/Baloo2-Variable.ttf']);
   await load('Roboto', ['$at/Roboto-Variable.ttf']);
-  await load('CandyMarks', ['$at/CandyMarks.ttf']);
   await load('Noto Sans Thai', ['$at/NotoSansThai-Variable.ttf']);
   await load('Noto Sans Arabic', ['$at/NotoSansArabic-Variable.ttf']);
   await load('Noto Sans Devanagari', ['$at/NotoSansDevanagari-Variable.ttf']);

@@ -64,6 +64,7 @@ PlayRound _play(
 ) {
   final copy = AppLocalizations.of(context);
   final map = run.map;
+  final chart = _WaterPainter.chart(map);
   return machineRound(
     context,
     run: run,
@@ -75,9 +76,10 @@ PlayRound _play(
     exhausted: run.exhausted,
     check: (copy.bridgeBuilderCheck, BridgeBuilderRun.checkAction),
     quiet: [(copy.bridgeBuilderClear, BridgeBuilderRun.clearAction)],
-    minBoard: map.size * 46 + 60,
+    minBoard: chart.height * 46 + 60,
     board: (send, press) => PlayScene(
       most: 520,
+      aspect: chart.width / chart.height,
       label: [
         for (final (i, (r, c)) in map.islands.indexed)
           copy.bridgeBuilderIsland(
@@ -92,7 +94,7 @@ PlayRound _play(
       layers: (size) => [
         for (var i = 0; i < map.islands.length; i++)
           () {
-            final unit = size.width / map.size;
+            final unit = _WaterPainter.unit(size, map);
             return Positioned.fromRect(
               rect: Rect.fromCenter(
                 center: _WaterPainter.at(size, map, i),
@@ -126,7 +128,7 @@ PlayRound _play(
 }
 
 Rect _strait(Size size, BridgeMap map, Link link) {
-  final unit = size.width / map.size;
+  final unit = _WaterPainter.unit(size, map);
   final a = _WaterPainter.at(size, map, link.a);
   final b = _WaterPainter.at(size, map, link.b);
   final wide = math.min(52.0, unit * .96) / 2;
@@ -217,16 +219,30 @@ class _WaterPainter extends CustomPainter {
   final BridgeBuilderRun run;
   final PlayTone tone;
 
+  /// The part of the map that has islands: empty edges are not drawn.
+  static Rect chart(BridgeMap map) {
+    final rows = [for (final (r, _) in map.islands) r];
+    final columns = [for (final (_, c) in map.islands) c];
+    return Rect.fromLTRB(
+      columns.reduce(math.min).toDouble(),
+      rows.reduce(math.min).toDouble(),
+      columns.reduce(math.max) + 1,
+      rows.reduce(math.max) + 1,
+    );
+  }
+
+  static double unit(Size size, BridgeMap map) => size.width / chart(map).width;
+
   static Offset at(Size size, BridgeMap map, int island) {
     final (r, c) = map.islands[island];
-    final unit = size.width / map.size;
-    return Offset((c + .5) * unit, (r + .5) * unit);
+    final step = unit(size, map);
+    return (Offset(c + .5, r + .5) - chart(map).topLeft) * step;
   }
 
   @override
   void paint(Canvas canvas, Size size) {
     final map = run.map;
-    final unit = size.width / map.size;
+    final unit = _WaterPainter.unit(size, map);
     void line(Offset a, Offset b, double width, Color color) => canvas.drawLine(
       a,
       b,

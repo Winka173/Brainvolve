@@ -22,12 +22,6 @@ class CreditsScreen extends StatelessWidget {
       licence: 'CC BY 4.0, unmodified',
       source: 'rive.app/marketplace/16671-31362',
     ),
-    (
-      what: 'Confetti Animation (perfect score)',
-      author: 'sergeyz-GVQH4',
-      licence: 'CC BY 4.0, unmodified',
-      source: 'rive.app/marketplace/15318-28910',
-    ),
   ];
 
   static const _sounds = <_Credit>[

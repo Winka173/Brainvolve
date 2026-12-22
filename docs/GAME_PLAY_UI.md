@@ -1,6 +1,6 @@
 # In-game screens: design contract
 
-Owner's choice, 22 Dec 2026: the 2A board (thick, bright pieces) inside a quiet frame, 2C in dark mode and 2D in light mode. Pictures: `F:\HandyDev\brainvolve-options\v3\overview.jpg`. Prototypes: `lib/prototypes/game_ui/v2/`. Production code: `lib/games/framework/play/`. First games: LOG04, MEM01, LAN01.
+Owner's choice, 22 Dec 2026: the 2A board (thick, bright pieces) inside a quiet frame, 2C in dark mode and 2D in light mode. Pictures: `F:\HandyDev\brainvolve-options\v3\overview.jpg`. Prototypes: branch `game-ui-options`. Production code: `lib/games/framework/play/`. First games: LOG04, MEM01, LAN01.
 
 Owner's reason, which settles taste questions: the play itself is fine, but in 2A everything round the board was too colourful and looked cheap. So colour belongs to the pieces the player touches. Ground, HUD, timer, intro, pause and result use one quiet colour family each game, no gradients, glow, gloss, shadows or confetti.
 
@@ -77,12 +77,17 @@ Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a but
 | `play_clues.dart` | `PlayClues`: clues on a tray, as large as they all fit, to tick off and later to judge; `ReadAndAnswer`: a text that may scroll over answers that never do |
 | `play_scale.dart` | `PlayScale`: two pans over one beam that tips; `ScaleBlocks`: letters and weights standing on a pan |
 | `play_own.dart` | Games with stages of their own: `PlayStages` (colours, back, Esc and P), `PlaySetup` (the page before the game), `playNotice`, `showPlayNotes` (rules over a board), `PlayTurn` (a `RoundRun` for runs that are not one) |
+| `lib/games/language/letter_board.dart` | `LetterBoard`: a letter grid read by drawing (`.trace`) or by its two ends (`.ends`), `WordShelf`, `SlabWord` |
+| `lib/games/spatial/block_board.dart` | `ModelWell`, `BlockModelWell` (the model to copy), `LayerGrid`, `LayerKeys` |
+| `lib/games/patterns/beat_pad.dart` | `BeatPad`: a drum that answers the touch itself, not the lifted finger |
 | `play_text.dart` | `PieceText`: words as large as fit, never broken |
 | `play_pages.dart` | `PlayPage`, `PlayRule`, `PlayPause`, `PlayResult`, `confirmPlay` |
 
 A clock of under ten seconds is a heavier line with a timer icon and no number (`PlayTime.quick`): seconds would change too fast to read. It turns red in its last quarter. Checks: `test/play_frame_test.dart`; pictures and films with `tool/play_films_test.dart`; frame times with `integration_test/game_perf_test.dart` (not run on a device yet).
 
 ## Adopting a game
+
+All 185 games are on these screens (22 Dec 2026); the old skin, verdict sheet and result card are gone, and `playRound` is required.
 
 Choice games pass `playRound:` to `ChoiceTrainingScreen` and return a `PlayRound` (question, board, explanation). Screens with their own stages use `PlayFrame`, `PlayIntro`, `PlayPause` and `PlayResult` directly. Rules, sessions and stores are not touched. Rollout by board type: `F:\HandyDev\brainvolve-options\PLAN.md`.
 
@@ -93,3 +98,5 @@ Cues one after another and then an answer: `SequenceStage` with one `PlayExposur
 A game with its own stages wraps them in `PlayStages`, opens with `PlaySetup`, and shows its board in one `PlayFrame`; its state code, clocks and stores stay as they are. `quiet: true` hides the shelf without moving the board while a reaction is measured (SPD01). A run made of one board has no shelf: the HUD shows how far it is, and the verdict comes once, at the end (MEM03, LOG06, PRB02). `test/support/own_games.dart` plays every such game through its screen, for `test/play_own_games_test.dart` and for the stills of `tool/play_own_test.dart`; group J uses the same driver.
 
 Drawn scenes and machines (group I) use `machineRound` in `lib/games/problem_solving/machine_round.dart`: prompt, solved and failed texts, one line under the board for help or a limit, one main button (Check, or Undo where there is nothing to check) and quieter ones. Its `press` stays set while the tap before is saved, so keys do not go flat in between. Grids joined by paths share `LinkBoard`, with or without drawing by finger; it takes the finger at once so the page cannot scroll away under a path, and `SwipeMoves` takes a swipe after 9 px for the same reason. In a painter use `PlayTone` only: `ink` with an alpha for what is possible, `PlayTone.lit` with a dark edge for what the player has made, `ground` for free places. `test/support/machines.dart` solves every one of these games for `own_games.dart`; `test/play_drag_test.dart` holds the gestures.
+
+`machineRound` keeps room for its prompt, solved and failed titles (`noteLines`, `helpLines`), so the board does not move when the verdict comes; `under` puts a strip between question and board, `undo` makes undo the main button and `hold`/`auto` set the wait after a verdict. A scene that moves repaints through `CustomPainter(repaint:)`; it never rebuilds the page per frame. `test/support/scenes.dart` solves and spoils the scene games for `test/play_own_games_test.dart`.
