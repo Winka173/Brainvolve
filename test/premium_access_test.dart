@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   const monthly = StoreProduct(
-    id: 'cognivia_premium_monthly',
+    id: 'brainvolve_premium_monthly',
     title: 'Monthly',
     description: 'All games',
     price: '49.000 ₫',
@@ -40,7 +40,7 @@ void main() {
       await access.buy(monthly);
       gateway.emit(
         const PurchaseUpdate(
-          productId: 'cognivia_premium_monthly',
+          productId: 'brainvolve_premium_monthly',
           state: PurchaseState.pending,
         ),
       );
@@ -48,7 +48,7 @@ void main() {
       expect(access.flow, PremiumFlow.pending);
       gateway.emit(
         const PurchaseUpdate(
-          productId: 'cognivia_premium_monthly',
+          productId: 'brainvolve_premium_monthly',
           state: PurchaseState.purchased,
           needsCompletion: true,
         ),
@@ -56,7 +56,7 @@ void main() {
       await pumpEventQueue();
       expect(access.entitled, isTrue);
       expect(gateway.completed, 1);
-      expect(cache.value?.productId, 'cognivia_premium_monthly');
+      expect(cache.value?.productId, 'brainvolve_premium_monthly');
 
       // Offline, the last verification lasts for the grace period only.
       now += PremiumAccess.offlineGrace.inMilliseconds;
@@ -78,7 +78,7 @@ void main() {
     expect(access.entitled, isFalse);
     gateway.emit(
       const PurchaseUpdate(
-        productId: 'cognivia_premium_monthly',
+        productId: 'brainvolve_premium_monthly',
         state: PurchaseState.error,
       ),
     );
@@ -86,7 +86,7 @@ void main() {
     expect((access.entitled, access.flow), (false, PremiumFlow.failed));
     gateway.emit(
       const PurchaseUpdate(
-        productId: 'cognivia_premium_monthly',
+        productId: 'brainvolve_premium_monthly',
         state: PurchaseState.canceled,
       ),
     );
@@ -98,7 +98,7 @@ void main() {
   test('the owned-purchases check restores and revokes access', () async {
     final cache = _MemoryCache()
       ..value = const PremiumEntitlement(
-        productId: 'cognivia_premium_yearly',
+        productId: 'brainvolve_premium_yearly',
         verifiedMs: 0,
       );
     final revoked = PremiumAccess(
@@ -114,7 +114,7 @@ void main() {
         products: [monthly],
         owned: const [
           PurchaseUpdate(
-            productId: 'cognivia_premium_yearly',
+            productId: 'brainvolve_premium_yearly',
             state: PurchaseState.purchased,
           ),
         ],
@@ -156,7 +156,7 @@ void main() {
     expect(await store.loadEntitlement(), isNull);
     await store.saveEntitlement(
       const PremiumEntitlement(
-        productId: 'cognivia_premium_yearly',
+        productId: 'brainvolve_premium_yearly',
         verifiedMs: 5,
       ),
     );
@@ -176,7 +176,7 @@ void main() {
     expect(await store.loadEntitlement(), isNull);
     await store.saveEntitlement(
       const PremiumEntitlement(
-        productId: 'cognivia_premium_monthly',
+        productId: 'brainvolve_premium_monthly',
         verifiedMs: 9,
       ),
     );
@@ -236,10 +236,10 @@ void main() {
     );
     await tester.tap(find.text(copy.premiumSubscribe('Monthly', '49.000 ₫')));
     await tester.pump();
-    expect(gateway.bought, ['cognivia_premium_monthly']);
+    expect(gateway.bought, ['brainvolve_premium_monthly']);
     gateway.emit(
       const PurchaseUpdate(
-        productId: 'cognivia_premium_monthly',
+        productId: 'brainvolve_premium_monthly',
         state: PurchaseState.purchased,
       ),
     );

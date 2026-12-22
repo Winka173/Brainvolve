@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Le compte et toutes les données du cloud seront supprimés. Votre progression sur cet appareil sera conservée.",
   "cloudDeleteConfirm": "Voulez-vous vraiment supprimer le compte et toutes les données du cloud ? Cette action est irréversible.",
   "cloudDeleteFailed": "Échec de la suppression. Réessayez plus tard.",
+  "cloudDeletedAppleLeft": "Compte supprimé. Il reste une étape chez Apple : sur votre iPhone ou iPad, ouvrez Réglages, touchez votre nom, puis Se connecter avec Apple, et supprimez-y Brainvolve.",
   "cloudBackupNow": "Sauvegarder maintenant",
   "cloudSyncDone": "Sauvegarde envoyée dans le cloud.",
   "cloudSyncConflict": "La sauvegarde du cloud est plus récente ou provient d’un autre appareil. Restaurez-la d’abord pour reprendre là où vous en étiez.",

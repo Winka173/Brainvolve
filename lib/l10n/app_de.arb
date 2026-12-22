@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Dein Konto und alle Daten in der Cloud werden gelöscht. Dein Fortschritt auf diesem Gerät bleibt erhalten.",
   "cloudDeleteConfirm": "Dein Konto und alle Daten in der Cloud wirklich löschen? Das lässt sich nicht rückgängig machen.",
   "cloudDeleteFailed": "Löschen fehlgeschlagen. Versuche es später erneut.",
+  "cloudDeletedAppleLeft": "Konto gelöscht. Bei Apple fehlt noch ein Schritt: Öffne auf dem iPhone oder iPad die Einstellungen, tippe auf deinen Namen, dann auf „Mit Apple anmelden“ und lösche dort Brainvolve.",
   "cloudBackupNow": "Jetzt sichern",
   "cloudSyncDone": "Sicherung hochgeladen.",
   "cloudSyncConflict": "Die Sicherung in der Cloud ist neuer oder stammt von einem anderen Gerät. Stelle sie zuerst wieder her, wenn du mit diesem Stand weiterspielen möchtest.",

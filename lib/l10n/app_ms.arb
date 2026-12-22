@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Akaun dan semua data di awan akan dipadamkan. Kemajuan yang disimpan pada peranti ini akan dikekalkan.",
   "cloudDeleteConfirm": "Anda pasti mahu memadamkan akaun dan semua data di awan? Tindakan ini tidak boleh dibuat asal.",
   "cloudDeleteFailed": "Pemadaman gagal. Cuba lagi nanti.",
+  "cloudDeletedAppleLeft": "Akaun telah dipadam. Tinggal satu langkah di Apple: pada iPhone atau iPad, buka Tetapan, ketik nama anda, pilih Log Masuk dengan Apple, kemudian padam Brainvolve di situ.",
   "cloudBackupNow": "Sandarkan sekarang",
   "cloudSyncDone": "Sandaran berjaya dimuat naik.",
   "cloudSyncConflict": "Salinan di awan lebih baharu atau berasal daripada peranti lain. Pulihkan salinan itu dahulu jika anda mahu meneruskan permainan daripada kemajuan tersebut.",

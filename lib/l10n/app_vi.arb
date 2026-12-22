@@ -3994,6 +3994,7 @@
   "cloudDeleteBody": "Xóa sẽ gỡ tài khoản và toàn bộ dữ liệu cloud. Tiến trình trên máy này vẫn giữ nguyên.",
   "cloudDeleteConfirm": "Thật sự xóa tài khoản và mọi dữ liệu cloud? Không thể hoàn tác.",
   "cloudDeleteFailed": "Xóa thất bại. Thử lại sau.",
+  "cloudDeletedAppleLeft": "Đã xóa tài khoản. Còn một bước ở phía Apple: trên iPhone hoặc iPad, mở Cài đặt, chạm vào tên của bạn, chọn Đăng nhập bằng Apple rồi xóa Brainvolve ở đó.",
   "cloudBackupNow": "Sao lưu ngay",
   "cloudSyncDone": "Đã tải bản sao lưu lên.",
   "cloudSyncConflict": "Bản trên cloud mới hơn hoặc từ máy khác. Hãy khôi phục trước nếu muốn tiếp tục ở đó.",

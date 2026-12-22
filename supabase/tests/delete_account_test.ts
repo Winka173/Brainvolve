@@ -10,8 +10,8 @@ const jwt = (amr: unknown) =>
     .join(".");
 const ago = (seconds: number) => Math.floor(Date.now() / 1000) - seconds;
 const token = jwt([{ method: "oauth", timestamp: ago(30) }]);
-type Seen = { path: string; method: string; headers: Headers };
-type Mock = { user?: number; userBody?: object; purge?: number; del?: number; slow?: string };
+type Seen = { path: string; method: string; headers: Headers; body: string };
+type Mock = { user?: number; userBody?: object; purge?: number; del?: number; slow?: string; trade?: number; revoke?: number };
 
 async function run(
   mock: Mock,
@@ -21,11 +21,14 @@ async function run(
   const seen: Seen[] = [];
   const server = Deno.serve({ port: 0, onListen() {} }, async (r) => {
     const path = new URL(r.url).pathname;
-    seen.push({ path, method: r.method, headers: r.headers });
-    await r.text();
+    seen.push({ path, method: r.method, headers: r.headers, body: await r.text() });
     if (mock.slow && path.includes(mock.slow)) {
       await new Promise((done) => setTimeout(done, 400));
     }
+    if (path === "/apple/auth/token") {
+      return Response.json({ refresh_token: "apple-refresh" }, { status: mock.trade ?? 200 });
+    }
+    if (path === "/apple/auth/revoke") return new Response(null, { status: mock.revoke ?? 200 });
     if (path === "/auth/v1/user") {
       return Response.json(mock.userBody ?? { id }, { status: mock.user ?? 200 });
     }
@@ -38,6 +41,7 @@ async function run(
   for (
     const name of ["SUPABASE_SECRET_KEYS", "SUPABASE_PUBLISHABLE_KEYS"]
   ) Deno.env.delete(name);
+  for (const name of ["TEAM_ID", "KEY_ID", "PRIVATE_KEY"]) Deno.env.delete(`BRAINVOLVE_APPLE_${name}`);
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "legacy-service");
   Deno.env.set("SUPABASE_ANON_KEY", "legacy-anon");
   Deno.env.set("SUPABASE_URL", `http://127.0.0.1:${server.addr.port}`);
@@ -48,6 +52,7 @@ async function run(
   const response = await handle(
     new Request("http://local/", { method: "POST", ...request, headers }),
     150,
+    `http://127.0.0.1:${server.addr.port}/apple`,
   );
   const body = await response.text();
   await server.shutdown();
@@ -139,6 +144,70 @@ Deno.test("a timeout at each step answers 503", async () => {
   for (const slow of ["/user", "/rpc/", "/admin/"]) {
     equal((await run({ slow })).status, 503);
   }
+});
+const appleUser = { id, app_metadata: { providers: ["google", "apple"] } };
+const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+const pkcs8 = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey));
+const pem = `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...pkcs8)).replace(/.{64}/g, "$&\n")}\n-----END PRIVATE KEY-----\n`;
+const appleKeys = {
+  BRAINVOLVE_APPLE_TEAM_ID: "TEAM123456",
+  BRAINVOLVE_APPLE_KEY_ID: "KEY1234567",
+  BRAINVOLVE_APPLE_PRIVATE_KEY: pem,
+};
+const withCode = { body: JSON.stringify({ appleCode: "one-time" }) };
+
+Deno.test("Apple: after the deletion the code is traded and the token revoked", async () => {
+  const r = await run({ userBody: appleUser }, withCode, appleKeys);
+  equal([r.status, r.body], [200, '{"deleted":true,"appleRevoked":true}']);
+  equal(steps(r.seen).slice(2), [
+    `DELETE /auth/v1/admin/users/${id}`,
+    "POST /apple/auth/token",
+    "POST /apple/auth/revoke",
+  ]);
+  const [trade, revoke] = r.seen.slice(3).map((s) => new URLSearchParams(s.body));
+  equal([trade.get("grant_type"), trade.get("code")], ["authorization_code", "one-time"]);
+  equal([revoke.get("token"), revoke.get("token_type_hint")], ["apple-refresh", "refresh_token"]);
+  equal(trade.get("client_id"), "com.apps.winka.brainvolve");
+  const bytes = (part: string) =>
+    Uint8Array.from(atob(part.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const [head, claims, signature] = trade.get("client_secret")!.split(".");
+  equal(JSON.parse(atob(head)), { alg: "ES256", kid: "KEY1234567" });
+  const { iss, aud, sub, iat, exp } = JSON.parse(new TextDecoder().decode(bytes(claims)));
+  equal([iss, aud, sub, exp - iat], ["TEAM123456", "https://appleid.apple.com", "com.apps.winka.brainvolve", 300]);
+  equal(
+    await crypto.subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" },
+      pair.publicKey,
+      bytes(signature),
+      new TextEncoder().encode(`${head}.${claims}`),
+    ),
+    true,
+  );
+});
+Deno.test("Apple: a key with escaped line breaks works too", async () => {
+  const keys = { ...appleKeys, BRAINVOLVE_APPLE_PRIVATE_KEY: pem.replace(/\n/g, "\\n") };
+  equal((await run({ userBody: appleUser }, withCode, keys)).body, '{"deleted":true,"appleRevoked":true}');
+});
+Deno.test("Apple: without key or code, or when Apple refuses, the account is still deleted", async () => {
+  const left = [200, '{"deleted":true,"appleRevoked":false}'];
+  const cases: [Mock, RequestInit, Record<string, string>, number][] = [
+    [{}, withCode, {}, 3],
+    [{}, {}, appleKeys, 3],
+    [{}, { body: "not json" }, appleKeys, 3],
+    [{}, withCode, { ...appleKeys, BRAINVOLVE_APPLE_PRIVATE_KEY: "broken" }, 3],
+    [{ trade: 400 }, withCode, appleKeys, 4],
+    [{ revoke: 400 }, withCode, appleKeys, 5],
+    [{ slow: "/auth/token" }, withCode, appleKeys, 4],
+  ];
+  for (const [mock, request, keys, calls] of cases) {
+    const r = await run({ ...mock, userBody: appleUser }, request, keys);
+    equal([r.status, r.body], left);
+    equal(r.seen.length, calls);
+  }
+});
+Deno.test("Apple: a Google account never reaches Apple", async () => {
+  const r = await run({}, withCode, appleKeys);
+  equal([r.body, r.seen.length], ['{"deleted":true}', 3]);
 });
 Deno.test("browsers: preflight and CORS headers on every answer", async () => {
   const pre = await run({}, { method: "OPTIONS", token: null });

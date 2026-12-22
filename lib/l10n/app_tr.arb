@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Hesabın ve buluttaki tüm verilerin silinir. Bu cihazdaki ilerlemen korunur.",
   "cloudDeleteConfirm": "Hesabını ve buluttaki tüm verilerini silmek istediğine emin misin? Bu işlem geri alınamaz.",
   "cloudDeleteFailed": "Silme işlemi başarısız oldu. Daha sonra tekrar dene.",
+  "cloudDeletedAppleLeft": "Hesap silindi. Apple tarafında bir adım kaldı: iPhone veya iPad'inde Ayarlar'ı aç, adına dokun, Apple ile Giriş Yap'ı seç ve Brainvolve'u oradan sil.",
   "cloudBackupNow": "Şimdi yedekle",
   "cloudSyncDone": "Yedek buluta yüklendi.",
   "cloudSyncConflict": "Buluttaki yedek daha yeni veya başka bir cihazdan geliyor. Kaldığın yerden devam etmek için önce bu yedeği geri yükle.",

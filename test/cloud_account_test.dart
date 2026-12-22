@@ -10,6 +10,7 @@ import 'package:cognivia/features/cloud/cloud_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/result_insights.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,10 @@ class _Auth {
       } else if (path == '/auth/v1/user') {
         answer = _user('a@x.org');
       } else if (path == '/auth/v1/token') {
-        final email = (jsonDecode(body) as Map)['auth_code'] as String;
+        final sent = jsonDecode(body) as Map;
+        final apple = request.uri.queryParameters['grant_type'] == 'id_token';
+        if (apple) nativeSignIns.add(sent);
+        final email = (sent[apple ? 'id_token' : 'auth_code']) as String;
         String part(Object value) => base64Url
             .encode(utf8.encode(jsonEncode(value)))
             .replaceAll('=', '');
@@ -58,7 +62,10 @@ class _Auth {
         };
       } else if (path.startsWith('/functions/')) {
         request.response.statusCode = confirmFirst ? 403 : 200;
-        answer = confirmFirst ? {'error': 'confirm'} : {'deleted': true};
+        answer = confirmFirst
+            ? {'error': 'confirm'}
+            : {'deleted': true, 'appleRevoked': ?appleRevoked};
+        deletionBodies.add(jsonDecode(body));
         deletions++;
       } else if (path.startsWith('/rest/')) {
         revisions.add((jsonDecode(body) as Map)['expected_revision']);
@@ -69,14 +76,11 @@ class _Auth {
     });
   }
 
-  static Map<String, Object?> _user(String email) => {
+  Map<String, Object?> _user(String email) => {
     'id': email,
     'aud': 'authenticated',
     'email': email,
-    'app_metadata': {
-      'provider': 'google',
-      'providers': ['google'],
-    },
+    'app_metadata': {'provider': providers.first, 'providers': providers},
     'user_metadata': <String, Object?>{},
     'created_at': '2026-12-01T00:00:00Z',
   };
@@ -88,17 +92,25 @@ class _Auth {
   var gone = false;
   var confirmFirst = false;
   var deletions = 0;
+  var providers = ['google'];
+  bool? appleRevoked;
+  final nativeSignIns = <Map<Object?, Object?>>[];
+  final deletionBodies = <Object?>[];
   final revisions = <Object?>[];
 
   late final browser = CloudBrowser('http://127.0.0.1:${server.port}');
 
-  CloudAccount account({ProgressBackupStore? backup, CloudMarks? marks}) =>
-      CloudAccount.around(
-        browser.client,
-        backup: backup,
-        marks: marks,
-        launch: browser.open,
-      );
+  CloudAccount account({
+    ProgressBackupStore? backup,
+    CloudMarks? marks,
+    AppleSheet? appleSheet,
+  }) => CloudAccount.around(
+    browser.client,
+    backup: backup,
+    marks: marks,
+    launch: browser.open,
+    appleSheet: appleSheet,
+  );
 }
 
 Widget _app(Widget home) => MaterialApp(
@@ -244,6 +256,72 @@ void main() {
     await auth.server.close(force: true);
   });
 
+  test('Apple uses the native sheet: hashed nonce to Apple, the nonce itself '
+      'to the service, the code only to the deletion', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final auth = await _Auth.start();
+    auth.providers = ['google', 'apple'];
+    final hashes = <String>[];
+    var login = 'a@x.org';
+    final account = auth.account(
+      appleSheet: (hash) async {
+        hashes.add(hash);
+        return (idToken: login, code: 'code-${hashes.length}');
+      },
+    );
+    Future<void> settle() =>
+        Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(await account.signInWith(OAuthProvider.apple), isTrue);
+    await settle();
+    expect(account.signedIn, isTrue);
+    expect(auth.browser.pages, isEmpty);
+    final sent = auth.nativeSignIns.single;
+    expect(sent['provider'], 'apple');
+    expect('${sha256.convert(utf8.encode('${sent['nonce']}'))}', hashes.single);
+    expect(sent.values, isNot(contains('code-1')));
+
+    // Linked with Google too: on iOS Apple confirms, for its code.
+    expect(account.confirmProvider, OAuthProvider.apple);
+    expect(await account.confirmIdentity(), isTrue);
+    await settle();
+    expect(account.identityConfirmed, isTrue);
+    expect(hashes.toSet(), hasLength(2));
+    auth.appleRevoked = false;
+    expect(await account.deleteAccount(), CloudDeletion.doneAppleListed);
+    expect(auth.deletionBodies, [
+      {'appleCode': 'code-2'},
+    ]);
+    expect(account.signedIn, isFalse);
+
+    // Somebody else's Apple account does not confirm.
+    await account.signInWith(OAuthProvider.apple);
+    await settle();
+    login = 'b@x.org';
+    await account.confirmIdentity();
+    await settle();
+    expect(account.signInProblem, CloudSignInProblem.wrongAccount);
+    expect(account.signedIn, isFalse);
+    expect(auth.deletions, 1);
+    await auth.server.close(force: true);
+  });
+
+  test('closing the Apple sheet is no error, a failing one is', () async {
+    final auth = await _Auth.start();
+    var fails = false;
+    final account = auth.account(
+      appleSheet: (_) async => fails ? throw StateError('sheet') : null,
+    );
+    expect(await account.signInWith(OAuthProvider.apple), isTrue);
+    fails = true;
+    expect(await account.signInWith(OAuthProvider.apple), isFalse);
+    expect(account.signedIn, isFalse);
+    expect(account.signInProblem, isNull);
+    expect(auth.nativeSignIns, isEmpty);
+    await auth.server.close(force: true);
+  });
+
   testWidgets('sign in, then delete: confirm, final question, gone', (
     tester,
   ) async {
@@ -299,9 +377,11 @@ void main() {
     auth.confirmFirst = false;
     await tap('Continue with Google');
     await tap('Delete account');
+    auth.appleRevoked = false;
     await tap('Delete account');
     expect(auth.deletions, 2);
     expect(account.signedIn, isFalse);
+    expect(find.textContaining('One step is left at Apple'), findsOneWidget);
     expect(find.text('Continue with Google'), findsOneWidget);
     await tester.runAsync(() => auth.server.close(force: true));
   });
@@ -355,13 +435,25 @@ void main() {
     );
     expect(config, contains('[auth.email]\nenable_signup = false'));
     expect(config, isNot(contains('template')));
-    final external = config.substring(config.indexOf('[auth.external.google]'));
+    final apple = config.indexOf('[auth.external.apple]');
+    final external = config.substring(
+      config.indexOf('[auth.external.google]'),
+      apple,
+    );
+    // The native sheet needs the bundle id and no secret.
+    expect(
+      config.substring(apple),
+      allOf(
+        contains('client_id = "com.apps.winka.brainvolve"'),
+        contains('secret = ""'),
+      ),
+    );
     expect(
       RegExp(
         r'^(client_id|secret) = "env\(\w+\)"$',
         multiLine: true,
       ).allMatches(external),
-      hasLength(4),
+      hasLength(2),
     );
     expect(config, contains('verify_jwt = true'));
     expect(config, contains('schemas = ["public"]'));
@@ -376,6 +468,16 @@ void main() {
           r'android:path="/callback"',
         ),
       ),
+    );
+    expect(
+      read('ios/Runner/Runner.entitlements'),
+      contains('com.apple.developer.applesignin'),
+    );
+    expect(
+      'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;'.allMatches(
+        read('ios/Runner.xcodeproj/project.pbxproj'),
+      ),
+      hasLength(3),
     );
     final plist = read('ios/Runner/Info.plist');
     expect(plist, contains('<string>brainvolve</string>'));
