@@ -27,7 +27,7 @@ a{color:#4338ca}.lang{float:right;color:#fff}footer{padding:24px;color:#555;font
 COPY = {
     "en": {
         "lang": "en", "title": "Brainvolve: 185 brain games", "other": "vi", "otherLabel": "Tiếng Việt",
-        "intro": "Short, colourful games for memory, logic, focus and more. 25 free forever, offline, no ads, no account.",
+        "intro": "Short, colourful games for memory, logic, focus and more. 25 free forever, offline, no ads, no account needed.",
         "free": "Free", "premium": "Premium", "back": "All games",
         "note": "Scores show in-app performance only. Brainvolve does not measure IQ and is not a medical product.",
     },

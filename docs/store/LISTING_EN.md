@@ -9,7 +9,7 @@ Brainvolve: Brain Games & Puzzles
 Memory, logic & focus training
 
 ## Short description (Google Play, 80 max)
-185 brain games, 25 free forever. Offline, no ads, no account.
+185 brain games, 25 free forever. Offline, no ads, no account needed.
 
 ## Keywords (App Store, 100 max, no repeats of name words)
 memory,logic,focus,math,sudoku,word,training,mind,riddle,reaction,offline,daily,challenge,mental
@@ -20,7 +20,8 @@ Train memory, logic, attention and more with short, colourful games you can play
 **Free that stays free**
 - 25 games across all ten skills, with no daily limit
 - No ads, no account and no internet connection needed
-- Your progress stays on your phone, with backups you control
+- Your progress is saved on your phone
+- Sign in only if you want a cloud backup, your progress on another device and a comparison with other players
 
 **A few minutes a day**
 - Daily Training picks three games for you each day
@@ -43,7 +44,7 @@ Scores show your in-app performance only. Brainvolve does not measure IQ and is 
 3. "Free for real: no ads, offline": the Today card with the streak
 4. "Ten skills, one profile": skill radar and achievements
 5. "Daily Training made for you": Daily Training list
-6. "Your progress, your phone": results with personal best
+6. "Your progress, your records": results with personal best
 
 ## Feature graphic (1024 x 500)
 `docs/store/feature-graphic.png`: brand gradient, app name and six game illustrations.
