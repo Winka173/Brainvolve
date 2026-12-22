@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% exposes the axis, symbol locations and coordinate review',
@@ -43,14 +45,14 @@ void main() {
       );
       await _tap(
         tester,
-        find.text(copy.mirrorImageOption(puzzle.answerIndex + 1)),
+        spoken(copy.mirrorImageOption(puzzle.answerIndex + 1)),
       );
       expect(
-        find.text(copy.mirrorImageCorrect(puzzle.answerIndex + 1)),
-        findsOneWidget,
+        spoken(copy.mirrorImageCorrect(puzzle.answerIndex + 1)),
+        findsWidgets,
       );
       expect(
-        find.text(copy.mirrorImageMapping(copy.mirrorImageCircle, 1, 1, 1, 4)),
+        spoken(copy.mirrorImageMapping(copy.mirrorImageCircle, 1, 1, 1, 4)),
         findsOneWidget,
       );
       await _tap(tester, find.text(copy.sequenceNextRound));

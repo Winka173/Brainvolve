@@ -41,11 +41,11 @@ void main() {
             : answer;
         await tapPiece(tester, pick);
         marks.add(!wrong);
-        final look = tester.widget<PlayPiece>(pieces().at(pick)).look;
+        final look = tester.widget<PlayPiece>(option(pick)).look;
         if (wrong) {
           expect(look, PieceLook.wrong);
           expect(
-            tester.widget<PlayPiece>(pieces().at(answer)).look,
+            tester.widget<PlayPiece>(option(answer)).look,
             PieceLook.answer,
           );
           final frame = tester.widget<PlayFrame>(find.byType(PlayFrame));
@@ -86,6 +86,7 @@ void main() {
     ) async {
       for (final (size, text, high) in const [
         (Size(320, 640), 2.0, true),
+        (Size(320, 640), 1.0, false),
         (Size(360, 760), 2.0, false),
         (Size(740, 340), 1.0, false),
         (Size(740, 340), 2.0, false),
@@ -118,7 +119,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      const view = PlayView(size: Size(360, 760));
+      const view = PlayView(size: Size(320, 640));
       await openGame(tester, game, store, view: view, tier: 2);
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% exposes inspection and consistent direction after rotating',
@@ -35,7 +37,15 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, find.text(copy.perspectiveMatchRotate));
-      expect(find.text(copy.perspectiveMatchCamera(90)), findsOneWidget);
+      expect(
+        spoken(
+          copy.perspectiveMatchModel(
+            PerspectiveMatchDeck.practice().puzzles.first.object.side,
+            90,
+          ),
+        ),
+        findsOneWidget,
+      );
       await _tap(tester, find.text(copy.perspectiveMatchInspect));
       expect(
         find.bySemanticsLabel(copy.perspectiveMatchHeight(1, 1, 2)),
@@ -46,11 +56,8 @@ void main() {
         findsOneWidget,
       );
       final index = PerspectiveMatchDeck.practice().puzzles.first.answerIndex;
-      await _tap(tester, find.text(copy.perspectiveMatchChoice(index + 1)));
-      expect(
-        find.text(copy.perspectiveMatchCorrect(index + 1)),
-        findsOneWidget,
-      );
+      await _tap(tester, spoken(copy.perspectiveMatchChoice(index + 1)));
+      expect(spoken(copy.perspectiveMatchCorrect(index + 1)), findsWidgets);
       expect(find.text(copy.perspectiveMatchSideRule), findsOneWidget);
       await _tap(tester, find.text(copy.sequenceNextRound));
       expect(

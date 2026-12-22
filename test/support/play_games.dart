@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 const pickGames = [
   'PAT02', 'PAT03', 'PAT05', 'PAT06', 'PAT08', 'PAT09', 'PAT10', //
   'PAT11', 'PAT12', 'PAT14', 'PAT15', 'LOG03', //
+  'SPA02', 'SPA03', 'SPA07', 'SPA09', 'SPA12', 'SPA14', //
 ];
 
 GameDefinition gameOf(String id) =>
@@ -131,11 +132,18 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await settle(tester);
 }
 
+/// Anything a screen reader says that contains [text].
+Finder spoken(String text) =>
+    find.bySemanticsLabel(RegExp(RegExp.escape(text)));
+
 Finder pieces() => find.byType(PlayPiece);
 
-/// Taps the piece at [index], counted in reading order of the board.
+/// The piece for option [index] of a "pick one" board.
+Finder option(int index) => find.byKey(ValueKey('pick-$index'));
+
+/// Taps the piece for option [index].
 Future<void> tapPiece(WidgetTester tester, int index, [int ms = 600]) async {
-  final piece = pieces().at(index);
+  final piece = option(index);
   await tester.ensureVisible(piece);
   await tester.pump();
   await tester.tap(piece);

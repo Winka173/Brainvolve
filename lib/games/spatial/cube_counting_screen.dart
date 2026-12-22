@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
+import 'cube_pictures.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'cube_counting_rules.dart';
 import 'cube_counting_session.dart';
-import 'cube_structure_painter.dart';
 
 class CubeCountingScreen extends StatelessWidget {
   const CubeCountingScreen({
@@ -36,9 +37,7 @@ class CubeCountingScreen extends StatelessWidget {
         return copy.cubeScope(tier.rounds, tier.side, tier.maxHeight);
       },
       practice: () => CubeCountingRun(const CubeCountingDeck.practice()),
-      buildBoard: (context, run, choose) => [
-        _CubeBoard(key: ValueKey(run.round), run: run, choose: choose),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeCubeCounting,
         latest: store.latestCubeCounting,
@@ -55,11 +54,116 @@ class CubeCountingScreen extends StatelessWidget {
   }
 }
 
+PlayRound _play(
+  BuildContext context,
+  CubeCountingRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
+
+  final counts = copy.cubeExplanation(
+    [
+      for (var layer = 1; layer <= puzzle.height; layer++)
+        puzzle.layer(layer).length,
+    ].join(' + '),
+    puzzle.answer,
+  );
+  final review = copy.cubeReview(
+    puzzle.choices[run.selected ?? 0],
+    puzzle.answer,
+  );
+  return pickRound(
+    context,
+    ask: PlayAsk(copy.cubePrompt, note: copy.cubeLayersHelp),
+    right: PlayAsk(copy.cubeRight(puzzle.answer), note: counts),
+    wrong: PlayAsk(review, note: counts),
+    said: run.correct
+        ? '${copy.cubeRight(puzzle.answer)} $counts'
+        : '$review $counts',
+    board: _pick(context, run, act),
+    view: _CubeBoard(key: ValueKey(run.round), run: run, act: act),
+  );
+}
+
+PlayPick _pick(
+  BuildContext context,
+  CubeCountingRun run,
+  ValueChanged<String>? act, {
+  int turn = 0,
+  int layer = 0,
+  ValueChanged<int>? onLayer,
+  VoidCallback? onTurn,
+}) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
+  final cubes = puzzle.layer(layer);
+  bool filled(int row, int column) =>
+      cubes.contains(puzzle.rotatedIndex(row, column, turn));
+  return PlayPick(
+    run: run,
+    buffered: false,
+    send: act,
+    count: puzzle.choices.length,
+    answer: puzzle.answerIndex,
+    selected: run.selected,
+    label: (index) => '${puzzle.choices[index]}',
+    content: (index, ink) => PieceText('${puzzle.choices[index]}', ink),
+    maxAspect: 1.1,
+    share: .46,
+    stimulus: PlayStimulus(
+      aspect: 1.25,
+      least: 130,
+      live: true,
+      corner: PlayTool(
+        icon: Icons.rotate_right_rounded,
+        label: copy.cubeRotate,
+        raised: true,
+        onTap: onTurn ?? () {},
+      ),
+      label: layer == 0
+          ? copy.cubeWholeDescription(puzzle.side, puzzle.height)
+          : copy.cubeLayerDescription(
+              layer,
+              [
+                for (var row = 0; row < puzzle.side; row++)
+                  for (var col = 0; col < puzzle.side; col++)
+                    if (filled(row, col)) copy.cubeCell(row + 1, col + 1),
+              ].join('; '),
+            ),
+      child: Builder(
+        builder: (context) {
+          final tone = PlayTheme.of(context);
+          return layer == 0
+              ? CubePicture(puzzle, turn: turn, face: tone.face(run.round))
+              : CellsPicture(
+                  rows: puzzle.side,
+                  columns: puzzle.side,
+                  ink: tone.ink,
+                  shade: (row, col) => filled(row, col) ? 1 : 0,
+                );
+        },
+      ),
+    ),
+    tools: (_) => PlayTools([
+      for (var i = 0; i <= puzzle.height; i++)
+        PlayTool(
+          icon: i == 0 ? Icons.view_in_ar_rounded : null,
+          figure: i == 0 ? null : '$i',
+          label: i == 0 ? copy.cubeWhole : copy.cubeLayer(i),
+          selected: layer == i,
+          onTap: () => onLayer?.call(i),
+        ),
+    ]),
+  );
+}
+
+/// Remembers how the player looks at the cubes.
 class _CubeBoard extends StatefulWidget {
-  const _CubeBoard({super.key, required this.run, required this.choose});
+  const _CubeBoard({super.key, required this.run, required this.act});
 
   final CubeCountingRun run;
-  final ValueChanged<String>? choose;
+  final ValueChanged<String>? act;
 
   @override
   State<_CubeBoard> createState() => _CubeBoardState();
@@ -70,172 +174,13 @@ class _CubeBoardState extends State<_CubeBoard> {
   int _layer = 0;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final run = widget.run;
-    final puzzle = run.puzzle;
-    final choose = widget.choose;
-    final layer = puzzle.layer(_layer);
-    final cells = [
-      for (var row = 0; row < puzzle.side; row++)
-        for (var col = 0; col < puzzle.side; col++)
-          if (layer.contains(puzzle.rotatedIndex(row, col, _turn)))
-            copy.cubeCell(row + 1, col + 1),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(copy.cubePrompt),
-        const SizedBox(height: 8),
-        Text(copy.cubeLayersHelp),
-        const SizedBox(height: 14),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerLow,
-            border: Border.all(color: colors.outlineVariant),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Semantics(
-            label: _layer == 0
-                ? copy.cubeWholeDescription(puzzle.side, puzzle.height)
-                : copy.cubeLayerDescription(_layer, cells.join('; ')),
-            liveRegion: true,
-            excludeSemantics: true,
-            child: SizedBox(
-              height: 235,
-              child: _layer == 0
-                  ? CustomPaint(
-                      painter: CubeStructurePainter(puzzle, _turn, colors),
-                      size: Size.infinite,
-                    )
-                  : Center(
-                      child: _LayerView(
-                        puzzle: puzzle,
-                        layer: layer,
-                        turn: _turn,
-                      ),
-                    ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (var layer = 0; layer <= puzzle.height; layer++)
-              ChoiceChip(
-                label: Text(
-                  layer == 0 ? copy.cubeWhole : copy.cubeLayer(layer),
-                ),
-                selected: _layer == layer,
-                onSelected: (_) => setState(() => _layer = layer),
-              ),
-            IconButton(
-              tooltip: copy.cubeRotate,
-              onPressed: () => setState(() => _turn = (_turn + 1) % 4),
-              icon: const Icon(Icons.rotate_right),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (index, value) in puzzle.choices.indexed)
-              ChoiceMark(
-                reviewing: run.reviewing,
-                answer: index == puzzle.answerIndex,
-                chosen: index == run.selected,
-                child: FilledButton.tonal(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(76, 52),
-                  ),
-                  onPressed: choose == null
-                      ? null
-                      : () => choose(index.toString()),
-                  child: Text(value.toString()),
-                ),
-              ),
-          ],
-        ),
-        if (run.reviewing) ...[
-          const SizedBox(height: 16),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              run.correct
-                  ? copy.cubeRight(puzzle.answer)
-                  : copy.cubeReview(
-                      puzzle.choices[run.selected!],
-                      puzzle.answer,
-                    ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            copy.cubeExplanation(
-              [
-                for (var layer = 1; layer <= puzzle.height; layer++)
-                  puzzle.layer(layer).length,
-              ].join(' + '),
-              puzzle.answer,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _LayerView extends StatelessWidget {
-  const _LayerView({
-    required this.puzzle,
-    required this.layer,
-    required this.turn,
-  });
-
-  final CubeCountingPuzzle puzzle;
-  final Set<int> layer;
-  final int turn;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var row = 0; row < puzzle.side; row++)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var column = 0; column < puzzle.side; column++)
-                Container(
-                  width: 40,
-                  height: 40,
-                  margin: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color:
-                        layer.contains(puzzle.rotatedIndex(row, column, turn))
-                        ? colors.primary
-                        : colors.surfaceContainerHighest,
-                    border: Border.all(color: colors.outline),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: layer.contains(puzzle.rotatedIndex(row, column, turn))
-                      ? Icon(
-                          Icons.view_in_ar,
-                          color: colors.onPrimary,
-                          size: 23,
-                        )
-                      : null,
-                ),
-            ],
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => _pick(
+    context,
+    widget.run,
+    widget.act,
+    turn: _turn,
+    layer: _layer,
+    onLayer: (layer) => setState(() => _layer = layer),
+    onTurn: () => setState(() => _turn = (_turn + 1) % 4),
+  );
 }

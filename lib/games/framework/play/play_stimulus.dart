@@ -21,6 +21,7 @@ class PlayStimulus extends StatelessWidget {
     this.least = 132,
     this.padding = const EdgeInsets.all(12),
     this.bare = false,
+    this.corner,
   });
 
   final Widget child;
@@ -38,6 +39,9 @@ class PlayStimulus extends StatelessWidget {
 
   /// Without the panel, for content that brings its own pieces.
   final bool bare;
+
+  /// A [PlayTool] in the top corner.
+  final Widget? corner;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +64,15 @@ class PlayStimulus extends StatelessWidget {
         label: label,
         excludeSemantics: label != null,
         child: inside,
+      );
+    }
+    if (corner != null) {
+      inside = Stack(
+        fit: StackFit.expand,
+        children: [
+          inside,
+          PositionedDirectional(top: 8, end: 5, child: corner!),
+        ],
       );
     }
     return bare ? inside : PlayWell(radius: 24, child: inside);
@@ -308,6 +321,139 @@ class PlayPairs extends StatelessWidget {
   );
 }
 
+/// A quiet row of equal buttons that change how something is looked at.
+class PlayTools extends StatelessWidget {
+  const PlayTools(this.tools, {super.key});
+
+  final List<PlayTool> tools;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      for (final (i, tool) in tools.indexed) ...[
+        Flexible(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: tool.text == null ? 72 : double.infinity,
+            ),
+            child: tool,
+          ),
+        ),
+      ],
+    ],
+  );
+}
+
+/// One of the [PlayTools]: an icon, a figure or both an icon and a [text].
+class PlayTool extends StatelessWidget {
+  const PlayTool({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.figure,
+    this.text,
+    this.selected,
+    this.raised = false,
+  });
+
+  final String label;
+  final IconData? icon;
+  final String? figure, text;
+  final bool? selected;
+
+  /// Stands on a stimulus instead of on the ground.
+  final bool raised;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = PlayTheme.of(context);
+    final on = selected ?? false;
+    final ink = on
+        ? tone.onAction
+        : tone.ink.withValues(alpha: onTap == null ? .5 : 1);
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: tone.outline == null
+          ? BorderSide.none
+          : BorderSide(color: tone.outline!, width: 2),
+    );
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      selected: selected,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: text == null ? label : '',
+        child: Material(
+          type: MaterialType.transparency,
+          // The target is a little wider than what is drawn, so a full row
+          // keeps 48 on a narrow phone.
+          child: InkWell(
+            onTap: onTap,
+            customBorder: shape,
+            focusColor: tone.focus.withValues(alpha: .5),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              padding: EdgeInsets.symmetric(horizontal: text == null ? 0 : 8),
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(
+                color: on
+                    ? tone.action
+                    : raised
+                    ? tone.ground
+                    : tone.well,
+                shape: shape,
+              ),
+              child: LayoutBuilder(
+                builder: (context, box) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (icon != null && (text == null || box.maxWidth > 110))
+                      Icon(icon, size: 24, color: ink),
+                    if (figure != null)
+                      Text(
+                        figure!,
+                        textScaler: TextScaler.noScaling,
+                        style: playText(context, 20, display: true, color: ink),
+                      ),
+                    if (text != null)
+                      Flexible(
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.only(
+                            start: box.maxWidth > 110 ? 8 : 0,
+                          ),
+                          child: MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: 1.15,
+                            child: Text(
+                              text!,
+                              maxLines: 2,
+                              style: playText(
+                                context,
+                                14,
+                                color: ink,
+                                height: 1.15,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Draws painters and icons written for the app's colour scheme in one
 /// [ink], so they sit on a piece in any theme.
 class PlayInk extends StatelessWidget {
@@ -328,6 +474,7 @@ class PlayInk extends StatelessWidget {
           primary: ink,
           secondary: ink,
           tertiary: ink,
+          error: ink,
           onPrimaryContainer: ink,
           outline: ink.withValues(alpha: .7),
           outlineVariant: faint,

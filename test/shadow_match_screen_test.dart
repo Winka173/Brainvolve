@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/play_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% exposes the direction, height table and correct shadow',
@@ -38,8 +40,8 @@ void main() {
         findsOneWidget,
       );
       final answer = ShadowMatchDeck.practice().puzzles.single.answerIndex + 1;
-      await tap(tester, find.text(copy.perspectiveMatchChoice(answer)));
-      expect(find.text(copy.shadowMatchCorrect(answer)), findsOneWidget);
+      await tap(tester, spoken(copy.perspectiveMatchChoice(answer)));
+      expect(spoken(copy.shadowMatchCorrect(answer)), findsWidgets);
       expect(find.text(copy.shadowMatchReview), findsOneWidget);
       expect(await store.activeShadowMatch(), isNull);
       expect(tester.takeException(), isNull);

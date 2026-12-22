@@ -40,6 +40,11 @@ class PlayPick extends StatelessWidget {
     this.text,
     this.textDirection,
     this.stacked = false,
+    this.columns,
+    this.places,
+    this.empty,
+    this.tools,
+    this.toolsHeight = 56,
     this.stimulus,
     this.share = .4,
     this.maxAspect = 1.2,
@@ -68,6 +73,17 @@ class PlayPick extends StatelessWidget {
 
   /// Wide pictures: one under another over the full width.
   final bool stacked;
+
+  /// A fixed arrangement: a grid of [columns] on a tray whose [places] hold
+  /// the index of a piece, or null for [empty].
+  final int? columns;
+  final List<int?>? places;
+  final Widget? empty;
+
+  /// Buttons that look at the stimulus in another way, between it and the
+  /// answers. They get the same buffered sender as the pieces.
+  final Widget Function(ValueChanged<String>? send)? tools;
+  final double toolsHeight;
   final PlayStimulus? stimulus;
 
   /// The most of the board's height the stimulus may take.
@@ -95,11 +111,15 @@ class PlayPick extends StatelessWidget {
     final answers = stacked
         ? _TextPieces.stack(count).height
         : text == null
-        ? (count <= 4 ? 92 : PlayGrid.least(count) + 16)
+        ? columns != null
+              ? PlayGrid.least(places!.length, columns: columns)
+              : (count <= 4 ? 92 : PlayGrid.least(count) + 16)
         : _TextPieces.plan(context, width, [
             for (var i = 0; i < count; i++) text!(i),
           ], textDirection).height;
-    return answers + (stimulus == null ? 0 : stimulus!.least + _gap);
+    return answers +
+        (stimulus == null ? 0 : stimulus!.least + _gap) +
+        (tools == null ? 0 : toolsHeight + 4);
   }
 
   @override
@@ -116,10 +136,14 @@ class PlayPick extends StatelessWidget {
     final answers = _answers(context, submit);
     final stimulus = this.stimulus;
     if (stimulus == null) return answers;
+    final tools = this.tools?.call(submit);
     return LayoutBuilder(
       builder: (context, box) {
         final size = box.biggest;
-        if (size.width > size.height * 1.35 && size.width > 420) {
+        final wide =
+            size.width > size.height * 1.35 && size.width > 420 ||
+            size.width > size.height && size.height < least(context);
+        if (wide) {
           return Row(
             children: [
               Expanded(
@@ -131,7 +155,21 @@ class PlayPick extends StatelessWidget {
                         size.width / 2 / math.min(1, stimulus.aspect),
                       ),
                     ),
-                    child: SizedBox.expand(child: stimulus),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: stimulus,
+                          ),
+                        ),
+                        if (tools != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: tools,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -148,6 +186,11 @@ class PlayPick extends StatelessWidget {
         return Column(
           children: [
             SizedBox(width: width, height: height, child: stimulus),
+            if (tools != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: SizedBox(width: width, child: tools),
+              ),
             const SizedBox(height: _gap),
             Expanded(child: answers),
           ],
@@ -161,6 +204,7 @@ class PlayPick extends StatelessWidget {
     Widget piece(int index, {bool small = false}) {
       final act = action?.call(index) ?? '$index';
       return PlayPiece(
+        key: ValueKey('pick-$index'),
         order: index,
         face: painted ? PlayTone.letter(3) : tone.face(run.round),
         settles: selected == index,
@@ -183,14 +227,34 @@ class PlayPick extends StatelessWidget {
       );
     }
 
+    Widget fitted(int index) => LayoutBuilder(
+      builder: (context, box) =>
+          piece(index, small: box.biggest.shortestSide < 72),
+    );
+    if (places != null) {
+      // Places mean left and right, so they do not mirror; words on them do.
+      final direction = Directionality.of(context);
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: PlayGrid(
+          count: places!.length,
+          columns: columns,
+          maxAspect: maxAspect,
+          builder: (context, slot) => switch (places![slot]) {
+            final index? => Directionality(
+              textDirection: direction,
+              child: fitted(index),
+            ),
+            null => empty ?? const SizedBox(),
+          },
+        ),
+      );
+    }
     return text == null && !stacked
         ? PlayGrid(
             count: count,
             maxAspect: maxAspect,
-            builder: (context, index) => LayoutBuilder(
-              builder: (context, box) =>
-                  piece(index, small: box.biggest.shortestSide < 72),
-            ),
+            builder: (context, index) => fitted(index),
           )
         : _TextPieces(
             count: count,
@@ -252,7 +316,15 @@ class _Picture extends StatelessWidget {
       return Stack(
         fit: StackFit.expand,
         children: [
-          child,
+          stacked
+              ? child
+              : Transform.scale(
+                  scale: .82,
+                  alignment: AlignmentDirectional.bottomStart.resolve(
+                    Directionality.of(context),
+                  ),
+                  child: child,
+                ),
           PositionedDirectional(
             top: 5,
             end: 5,

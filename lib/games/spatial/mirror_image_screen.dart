@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'mirror_image_rules.dart';
@@ -36,7 +38,7 @@ class MirrorImageScreen extends StatelessWidget {
         return copy.mirrorImageScope(tier.rounds, tier.size, tier.marks);
       },
       practice: () => MirrorImageRun(MirrorImageDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeMirrorImage,
         latest: store.latestMirrorImage,
@@ -53,99 +55,74 @@ class MirrorImageScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MirrorImageRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final palette = Theme.of(context).colorScheme;
   final puzzle = run.puzzle;
+
   final axis = switch (puzzle.axis) {
     MirrorAxis.vertical => copy.mirrorImageVertical,
     MirrorAxis.horizontal => copy.mirrorImageHorizontal,
     MirrorAxis.descending => copy.mirrorImageDescending,
     MirrorAxis.ascending => copy.mirrorImageAscending,
   };
-  return [
-    ChoiceHeading(copy.mirrorImagePrompt),
-    const SizedBox(height: 5),
-    Text(copy.mirrorImageAxis(axis)),
-    const SizedBox(height: 8),
-    Center(
-      child: Semantics(
-        container: true,
-        image: true,
+  final size = puzzle.reference.size;
+  final ask = PlayAsk(copy.mirrorImagePrompt, note: copy.mirrorImageAxis(axis));
+  return pickRound(
+    context,
+    ask: ask,
+    wrong: PlayAsk(copy.mirrorImageRule, note: copy.mirrorImageAxis(axis)),
+    said: [
+      if (run.correct)
+        copy.mirrorImageCorrect(puzzle.answerIndex + 1)
+      else
+        copy.mirrorImageRule,
+      for (final MapEntry(key: source, value: mark)
+          in puzzle.reference.points.entries)
+        () {
+          final target = reflectedCell(source, size, puzzle.axis);
+          return copy.mirrorImageMapping(
+            _markName(copy, mark),
+            source ~/ size + 1,
+            source % size + 1,
+            target ~/ size + 1,
+            target % size + 1,
+          );
+        }(),
+    ].join('. '),
+    board: PlayPick(
+      run: run,
+      buffered: false,
+      send: act,
+      count: puzzle.options.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      label: (index) {
+        final tag = run.reviewing && index == puzzle.answerIndex
+            ? copy.mirrorImageCorrect(index + 1)
+            : index == run.selected
+            ? copy.mirrorImagePicked(index + 1)
+            : copy.mirrorImageOption(index + 1);
+        return '$tag · ${_describe(copy, puzzle.options[index])}';
+      },
+      pad: .08,
+      content: (index, ink) => _Grid(puzzle.options[index], puzzle.axis),
+      stimulus: PlayStimulus(
+        aspect: 1.7,
+        least: 140,
         label: copy.mirrorImageReference(_describe(copy, puzzle.reference)),
-        excludeSemantics: true,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: palette.surfaceContainerLow,
-            border: Border.all(color: palette.outlineVariant),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(10),
-            child: SizedBox.square(
-              dimension: 144,
-              child: _Grid(puzzle.reference, puzzle.axis),
-            ),
+        child: Builder(
+          builder: (context) => PlayInk(
+            PlayTheme.of(context).ink,
+            child: _Grid(puzzle.reference, puzzle.axis),
           ),
         ),
       ),
     ),
-    const SizedBox(height: 10),
-    LayoutBuilder(
-      builder: (context, limits) {
-        final columns = limits.maxWidth >= 470 ? 3 : 2;
-        final width = (limits.maxWidth - 7 * (columns - 1)) / columns;
-        return Wrap(
-          spacing: 7,
-          runSpacing: 7,
-          children: [
-            for (final (index, pattern) in puzzle.options.indexed)
-              SizedBox(
-                width: width,
-                child: _Candidate(
-                  pattern: pattern,
-                  axis: puzzle.axis,
-                  index: index,
-                  correct: run.reviewing && index == puzzle.answerIndex,
-                  error:
-                      run.reviewing &&
-                      index == run.selected &&
-                      index != puzzle.answerIndex,
-                  onPressed: act == null || run.reviewing
-                      ? null
-                      : () => act('$index'),
-                ),
-              ),
-          ],
-        );
-      },
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 9),
-      Text(copy.mirrorImageRule),
-      for (final MapEntry(key: source, value: mark)
-          in puzzle.reference.points.entries)
-        Builder(
-          builder: (context) {
-            final size = puzzle.reference.size;
-            final target = reflectedCell(source, size, puzzle.axis);
-            return Text(
-              copy.mirrorImageMapping(
-                _markName(copy, mark),
-                source ~/ size + 1,
-                source % size + 1,
-                target ~/ size + 1,
-                target % size + 1,
-              ),
-            );
-          },
-        ),
-    ],
-  ];
+  );
 }
 
 String _markName(AppLocalizations copy, MirrorMark mark) => switch (mark) {
@@ -163,82 +140,16 @@ String _describe(AppLocalizations copy, MirrorPattern pattern) => [
     ),
 ].join(' · ');
 
-class _Candidate extends StatelessWidget {
-  const _Candidate({
-    required this.pattern,
-    required this.axis,
-    required this.index,
-    required this.correct,
-    required this.error,
-    required this.onPressed,
-  });
-  final MirrorPattern pattern;
-  final MirrorAxis axis;
-  final int index;
-  final bool correct;
-  final bool error;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final tag = correct
-        ? copy.mirrorImageCorrect(index + 1)
-        : error
-        ? copy.mirrorImagePicked(index + 1)
-        : copy.mirrorImageOption(index + 1);
-    final (background, foreground) = correct
-        ? (colors.primaryContainer, colors.onPrimaryContainer)
-        : error
-        ? (colors.errorContainer, colors.onErrorContainer)
-        : (colors.surfaceContainerLowest, colors.onSurface);
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.fromLTRB(6, 7, 6, 9),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-        backgroundColor: background,
-        disabledBackgroundColor: background,
-        foregroundColor: foreground,
-        disabledForegroundColor: foreground,
-        side: BorderSide(
-          color: correct
-              ? colors.primary
-              : error
-              ? colors.error
-              : colors.outlineVariant,
-        ),
-      ),
-      child: Semantics(
-        label: '$tag · ${_describe(copy, pattern)}',
-        excludeSemantics: true,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(tag, textAlign: TextAlign.center),
-            const SizedBox(height: 4),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 122),
-              child: AspectRatio(aspectRatio: 1, child: _Grid(pattern, axis)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _Grid extends StatelessWidget {
   const _Grid(this.pattern, this.axis);
   final MirrorPattern pattern;
   final MirrorAxis axis;
 
   @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(
-      painter: _MirrorPainter(pattern, axis, Theme.of(context).colorScheme),
-    ),
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.infinite,
+
+    painter: _MirrorPainter(pattern, axis, Theme.of(context).colorScheme),
   );
 }
 
@@ -252,6 +163,7 @@ class _MirrorPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final edge = math.min(size.width, size.height);
     const inset = 2.0;
+    canvas.translate((size.width - edge) / 2, (size.height - edge) / 2);
     final board = edge - 2 * inset;
     final unit = board / pattern.size;
     final grid = Paint()
@@ -280,7 +192,8 @@ class _MirrorPainter extends CustomPainter {
     };
     final line = Paint()
       ..color = colors.onSurface
-      ..strokeWidth = 1.65;
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = (edge * .02).clamp(1.6, 3.5);
     for (var segment = 0; segment < 16; segment++) {
       canvas.drawLine(
         Offset.lerp(start, finish, segment / 16)!,
@@ -288,7 +201,7 @@ class _MirrorPainter extends CustomPainter {
         line,
       );
     }
-    final radius = unit * .28;
+    final radius = unit * .33;
     for (final MapEntry(key: cell, value: mark) in pattern.points.entries) {
       final center = Offset(
         inset + (cell % pattern.size + .5) * unit,

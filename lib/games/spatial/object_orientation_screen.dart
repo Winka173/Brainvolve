@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'object_orientation_rules.dart';
 import 'landmark_shapes.dart';
@@ -42,14 +43,7 @@ class ObjectOrientationScreen extends StatelessWidget {
         );
       },
       practice: () => ObjectOrientationRun(ObjectOrientationDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _OrientationBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeObjectOrientation,
         latest: store.latestObjectOrientation,
@@ -85,167 +79,145 @@ String directionName(AppLocalizations copy, RelativeDirection direction) =>
       RelativeDirection.aheadLeft => copy.objectOrientationAheadLeft,
     };
 
-class _OrientationBoard extends StatelessWidget {
-  const _OrientationBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  ObjectOrientationRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
 
-  final ObjectOrientationRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    final landmarks = puzzle.landmarks
-        .map(
-          (item) => copy.objectOrientationLandmark(
-            shapeName(copy, item.shape),
-            item.row + 1,
-            item.column + 1,
-          ),
-        )
-        .join('; ');
-    final turns = puzzle.turns
-        .map(
-          (turn) => switch (turn) {
-            ObjectOrientationTurn.left => copy.objectOrientationTurnLeft,
-            ObjectOrientationTurn.right => copy.objectOrientationTurnRight,
-            ObjectOrientationTurn.around => copy.objectOrientationTurnAround,
-          },
-        )
-        .join(', ');
-    final target = shapeName(copy, puzzle.goal.shape);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.objectOrientationPrompt(target)
-              : run.correct
-              ? copy.objectOrientationCorrect
-              : copy.objectOrientationIncorrect,
+  final landmarks = puzzle.landmarks
+      .map(
+        (item) => copy.objectOrientationLandmark(
+          shapeName(copy, item.shape),
+          item.row + 1,
+          item.column + 1,
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 360),
-            child: Semantics(
-              container: true,
-              image: true,
-              label: copy.objectOrientationMap(
-                ObjectOrientationPuzzle.size,
-                puzzle.row + 1,
-                puzzle.column + 1,
-                headingName(copy, puzzle.facing),
-                landmarks,
-              ),
-              excludeSemantics: true,
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: OrientationMapPainter(puzzle, colors),
+      )
+      .join('; ');
+  final turns = puzzle.turns
+      .map(
+        (turn) => switch (turn) {
+          ObjectOrientationTurn.left => copy.objectOrientationTurnLeft,
+          ObjectOrientationTurn.right => copy.objectOrientationTurnRight,
+          ObjectOrientationTurn.around => copy.objectOrientationTurnAround,
+        },
+      )
+      .join(', ');
+  final target = shapeName(copy, puzzle.goal.shape);
+  final facing = copy.objectOrientationFacing(headingName(copy, puzzle.facing));
+  final turned = turns.isEmpty ? null : copy.objectOrientationTurns(turns);
+  final answer = copy.objectOrientationAnswer(
+    target,
+    directionName(copy, puzzle.answer),
+  );
+  return pickRound(
+    context,
+    ask: PlayAsk(
+      copy.objectOrientationPrompt(target),
+      note: facing,
+      line: turned,
+    ),
+    right: PlayAsk(copy.objectOrientationCorrect, note: facing, line: turned),
+    wrong: PlayAsk(
+      copy.objectOrientationIncorrect,
+      note: answer,
+      line: turned == null ? facing : '$facing $turned',
+    ),
+    said: answer,
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.options.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      action: ObjectOrientationRun.answerAction,
+      label: (index) => directionName(copy, puzzle.options[index]),
+      columns: 3,
+      places: [
+        for (final direction in _rose)
+          if (direction == null || !puzzle.options.contains(direction))
+            null
+          else
+            puzzle.options.indexOf(direction),
+      ],
+      pad: .06,
+      content: (index, ink) => _Direction(puzzle.options[index]),
+      stimulus: PlayStimulus(
+        aspect: 1.45,
+        least: 140,
+        label: copy.objectOrientationMap(
+          ObjectOrientationPuzzle.size,
+          puzzle.row + 1,
+          puzzle.column + 1,
+          headingName(copy, puzzle.facing),
+          landmarks,
+        ),
+        child: Center(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: PlayCell(
+              child: Builder(
+                builder: (context) => CustomPaint(
+                  painter: OrientationMapPainter(
+                    puzzle,
+                    Theme.of(context).colorScheme.copyWith(
+                      primaryContainer: PlayTheme.of(context).face(run.round),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        Text(copy.objectOrientationFacing(headingName(copy, puzzle.facing))),
-        if (turns.isNotEmpty) Text(copy.objectOrientationTurns(turns)),
-        const SizedBox(height: 10),
-        _Rose(run: run, submit: submit),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          Text(
-            copy.objectOrientationAnswer(
-              target,
-              directionName(copy, puzzle.answer),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
+      ),
+    ),
+  );
 }
 
-class _Rose extends StatelessWidget {
-  const _Rose({required this.run, required this.submit});
+/// The directions as the traveller sees them, ahead at the top.
+const _rose = [
+  RelativeDirection.aheadLeft,
+  RelativeDirection.ahead,
+  RelativeDirection.aheadRight,
+  RelativeDirection.left,
+  null,
+  RelativeDirection.right,
+  RelativeDirection.behindLeft,
+  RelativeDirection.behind,
+  RelativeDirection.behindRight,
+];
 
-  final ObjectOrientationRun run;
-  final ValueChanged<String> submit;
+/// An arrow with its name.
+class _Direction extends StatelessWidget {
+  const _Direction(this.direction);
 
-  static const _layout = [
-    [
-      RelativeDirection.aheadLeft,
-      RelativeDirection.ahead,
-      RelativeDirection.aheadRight,
-    ],
-    [RelativeDirection.left, null, RelativeDirection.right],
-    [
-      RelativeDirection.behindLeft,
-      RelativeDirection.behind,
-      RelativeDirection.behindRight,
-    ],
-  ];
+  final RelativeDirection direction;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final options = run.puzzle.options;
-    Widget slot(RelativeDirection? direction) {
-      if (direction == null) {
-        return Icon(Icons.navigation, color: colors.primary, size: 30);
-      }
-      final index = options.indexOf(direction);
-      if (index < 0) return const SizedBox.shrink();
-      final action = ObjectOrientationRun.answerAction(index);
-      final isAnswer = run.reviewing && index == run.puzzle.answerIndex;
-      final isWrong = run.reviewing && index == run.selected && !isAnswer;
-      return OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 52),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-          backgroundColor: isAnswer
-              ? colors.primaryContainer
-              : isWrong
-              ? colors.errorContainer
-              : null,
+    final ink = IconTheme.of(context).color!;
+    return Column(
+      children: [
+        Expanded(
+          flex: 5,
+          child: FittedBox(
+            child: Transform.rotate(
+              angle: direction.index * math.pi / 4,
+              child: const Icon(Icons.arrow_upward_rounded),
+            ),
+          ),
         ),
-        onPressed: run.canApply(action) ? () => submit(action) : null,
-        child: Text(
-          directionName(copy, direction),
-          textAlign: TextAlign.center,
+        Expanded(
+          flex: 3,
+          child: PieceText(
+            directionName(AppLocalizations.of(context), direction),
+            ink,
+            size: 14,
+          ),
         ),
-      );
-    }
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Table(
-          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-          children: [
-            for (final row in _layout)
-              TableRow(
-                children: [
-                  for (final direction in row)
-                    Padding(
-                      padding: const EdgeInsets.all(3),
-                      child: direction == null
-                          ? Center(child: slot(direction))
-                          : SizedBox(
-                              width: double.infinity,
-                              child: slot(direction),
-                            ),
-                    ),
-                ],
-              ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }
