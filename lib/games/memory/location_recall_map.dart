@@ -40,6 +40,19 @@ class LocationRecallMap extends StatelessWidget {
           final height = math.min(width * 1.25, limits.maxHeight);
           double x(MapAnchor anchor) => width * map.x(anchor) / 100;
           double y(MapAnchor anchor) => height * anchor.y / 100;
+          final places = names
+              ? _placeNames(
+                  Size(width, height),
+                  {
+                    for (final anchor in markers.keys)
+                      anchor: Offset(x(anchor), y(anchor)),
+                  },
+                  [
+                    for (final anchor in {...markers.keys, ...?chosen?.keys})
+                      Offset(x(anchor), y(anchor)),
+                  ],
+                )
+              : const <MapAnchor, Rect>{};
           return Center(
             child: SizedBox(
               width: width,
@@ -87,13 +100,8 @@ class LocationRecallMap extends StatelessWidget {
                   if (names)
                     for (final MapEntry(key: anchor, value: landmark)
                         in markers.entries)
-                      Positioned(
-                        width: 104,
-                        height: 22,
-                        left: (x(anchor) - 52).clamp(2, width - 106),
-                        top: y(anchor) > height - 48
-                            ? y(anchor) - 44
-                            : y(anchor) + 22,
+                      Positioned.fromRect(
+                        rect: places[anchor]!,
                         child: IgnorePointer(
                           child: ExcludeSemantics(
                             child: _Name(locationLandmarkName(copy, landmark)),
@@ -108,6 +116,50 @@ class LocationRecallMap extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A place for every name beside its stone, clear of other stones, their
+/// verdicts and other names as far as the map allows.
+Map<MapAnchor, Rect> _placeNames(
+  Size map,
+  Map<MapAnchor, Offset> stones,
+  List<Offset> taken,
+) {
+  const w = 104.0, h = 22.0;
+  final blocked = [
+    // A stone with the seal on its corner.
+    for (final at in taken)
+      Rect.fromLTRB(at.dx - 21, at.dy - 32, at.dx + 32, at.dy + 21),
+  ];
+  final out = <MapAnchor, Rect>{};
+  for (final MapEntry(key: anchor, value: at) in stones.entries) {
+    Rect? best;
+    var least = double.infinity;
+    for (final (x, y) in [
+      (at.dx - w / 2, at.dy + 23),
+      (at.dx - w * .3, at.dy + 23),
+      (at.dx - w * .7, at.dy + 23),
+      (at.dx - w / 2, at.dy - 33 - h),
+      (at.dx - w * .3, at.dy - 33 - h),
+      (at.dx - w * .7, at.dy - 33 - h),
+      (at.dx + 33, at.dy - h / 2),
+      (at.dx - 24 - w, at.dy - h / 2),
+    ]) {
+      if (y < 2 || y > map.height - h - 2) continue;
+      final rect = Rect.fromLTWH(x.clamp(2, map.width - w - 2), y, w, h);
+      var over = 0.0;
+      for (final other in [...blocked, ...out.values]) {
+        final both = rect.intersect(other);
+        if (both.width > 0 && both.height > 0) over += both.width * both.height;
+      }
+      if (over < least) {
+        least = over;
+        best = rect;
+      }
+    }
+    out[anchor] = best!;
+  }
+  return out;
 }
 
 class _Name extends StatelessWidget {

@@ -214,8 +214,7 @@ class _Portrait extends StatelessWidget {
       FittedBox(child: FictionalPortraitArt(portrait));
 }
 
-/// A portrait with its name, and the wrong name struck out where one was
-/// given.
+/// A portrait with its name, and the wrong name where one was given.
 class _Face extends StatelessWidget {
   const _Face(this.portrait, this.name, this.ink, {this.struck});
 
@@ -229,24 +228,28 @@ class _Face extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(4, 6, 4, 4),
     child: Column(
       children: [
-        Expanded(flex: 5, child: _Portrait(portrait)),
-        if (struck case final struck?)
+        Expanded(flex: struck == null ? 5 : 4, child: _Portrait(portrait)),
+        if (struck case final struck?) ...[
+          Expanded(flex: 2, child: _marked(false, struck)),
+          Expanded(flex: 2, child: _marked(true, name)),
+        ] else
           Expanded(
-            child: DefaultTextStyle.merge(
-              style: TextStyle(
-                decoration: TextDecoration.lineThrough,
-                decorationColor: ink,
-                decorationThickness: 2,
-              ),
-              child: PieceText(struck, color: ink, size: 18, pad: _pad),
-            ),
+            flex: 2,
+            child: PieceText(name, color: ink, size: 24, pad: _pad),
           ),
-        Expanded(
-          flex: 2,
-          child: PieceText(name, color: ink, size: 24, pad: _pad),
-        ),
       ],
     ),
+  );
+
+  /// The name given and the right one, told apart by their marks.
+  Widget _marked(bool right, String name) => Row(
+    children: [
+      const SizedBox(width: 6),
+      VerdictMark(right, 1, ink, 17),
+      Expanded(
+        child: PieceText(name, color: ink, size: 24, pad: _pad),
+      ),
+    ],
   );
 
   static const _pad = EdgeInsets.symmetric(horizontal: 4);

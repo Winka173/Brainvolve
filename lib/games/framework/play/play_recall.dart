@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -296,113 +297,130 @@ class RecallReview extends StatelessWidget {
   /// Reading direction of the texts where it is not the app's language.
   final TextDirection? direction;
 
+  static const _sizes = [24.0, 22.0, 20.0, 18.0];
+
+  List<(String, TextStyle, TextDirection?)> _texts(
+    BuildContext context,
+    RecallLine line,
+    double size,
+  ) {
+    TextStyle style(double size, FontWeight weight, double height) => playText(
+      context,
+      size,
+      color: PlayTheme.of(context).ink,
+      weight: weight,
+      height: height,
+    );
+    return [
+      if (line.title case final title?)
+        (title, style(size - 1, FontWeight.w700, 1.25), direction),
+      if (line.chosen case final chosen?)
+        (chosen, style(size - 1, FontWeight.w600, 1.25), null),
+      (line.answer, style(size, FontWeight.w800, 1.25), null),
+      if (line.reason case final reason?)
+        (reason, style(size - 1, FontWeight.w600, 1.35), direction),
+    ];
+  }
+
+  static double _lead(double size) => 56 + (size - 18) * 5;
+
+  /// The height of all rows at [size].
+  double _natural(BuildContext context, double width, double size) {
+    final painter = TextPainter(textScaler: MediaQuery.textScalerOf(context));
+    final base = DefaultTextStyle.of(context).style;
+    var sum = 0.0;
+    for (final line in lines) {
+      final room =
+          width -
+          _pad.horizontal -
+          42 -
+          (line.lead == null ? 0 : _lead(size) + 12);
+      var height = 0.0;
+      for (final (text, style, direction) in _texts(context, line, size)) {
+        painter
+          ..text = TextSpan(text: text, style: base.merge(style))
+          ..textDirection = direction ?? Directionality.of(context)
+          ..layout(maxWidth: math.max(1, room));
+        height += painter.height + 2;
+      }
+      sum +=
+          math.max(height, line.lead == null ? 30 : _lead(size)) +
+          _pad.vertical +
+          8;
+    }
+    painter.dispose();
+    return sum;
+  }
+
+  static const _pad = EdgeInsets.fromLTRB(12, 12, 14, 12);
+
   @override
-  Widget build(BuildContext context) {
-    final tone = PlayTheme.of(context);
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 620),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 8,
-            children: [
-              for (final line in lines)
-                MergeSemantics(
-                  child: PlayWell(
-                    radius: 18,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-                      child: Row(
-                        spacing: 12,
-                        children: [
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: line.right
-                                  ? PlayTone.right
-                                  : PlayTone.wrong,
-                              borderRadius: BorderRadius.circular(
-                                line.right ? 15 : 8,
-                              ),
-                            ),
-                            child: SizedBox.square(
-                              dimension: 30,
-                              child: Center(
-                                child: VerdictMark(
-                                  line.right,
-                                  1,
-                                  PlayTone.onVerdict,
-                                  17,
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (line.lead case final lead?)
-                            SizedBox.square(
-                              dimension: 56,
-                              child: CellPiece(child: lead),
-                            ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 2,
-                              children: [
-                                if (line.title case final title?)
-                                  Text(
-                                    title,
-                                    textDirection: direction,
-                                    style: playText(
-                                      context,
-                                      16,
-                                      color: tone.ink,
-                                      height: 1.25,
-                                    ),
-                                  ),
-                                if (line.chosen case final chosen?)
-                                  Text(
-                                    chosen,
-                                    style: playText(
-                                      context,
-                                      16,
-                                      color: tone.ink,
-                                      weight: FontWeight.w600,
-                                      height: 1.25,
-                                    ),
-                                  ),
-                                Text(
-                                  line.answer,
-                                  style: playText(
-                                    context,
-                                    17,
-                                    color: tone.ink,
-                                    weight: FontWeight.w800,
-                                    height: 1.25,
-                                  ),
-                                ),
-                                if (line.reason case final reason?)
-                                  Text(
-                                    reason,
-                                    textDirection: direction,
-                                    style: playText(
-                                      context,
-                                      16,
-                                      color: tone.ink,
-                                      weight: FontWeight.w600,
-                                      height: 1.35,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = math.min(620.0, box.maxWidth);
+      // As large as all rows fit.
+      final size = _sizes.firstWhere(
+        (size) => _natural(context, width, size) <= box.maxHeight,
+        orElse: () => _sizes.last,
+      );
+      return Center(
+        child: SizedBox(
+          width: width,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [for (final line in lines) _row(context, line, size)],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  Widget _row(BuildContext context, RecallLine line, double size) =>
+      MergeSemantics(
+        child: PlayWell(
+          radius: 18,
+          child: Padding(
+            padding: _pad,
+            child: Row(
+              spacing: 12,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: line.right ? PlayTone.right : PlayTone.wrong,
+                    borderRadius: BorderRadius.circular(line.right ? 15 : 8),
+                  ),
+                  child: SizedBox.square(
+                    dimension: 30,
+                    child: Center(
+                      child: VerdictMark(line.right, 1, PlayTone.onVerdict, 17),
                     ),
                   ),
                 ),
-            ],
+                if (line.lead case final lead?)
+                  SizedBox.square(
+                    dimension: _lead(size),
+                    child: CellPiece(child: lead),
+                  ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 2,
+                    children: [
+                      for (final (text, style, direction) in _texts(
+                        context,
+                        line,
+                        size,
+                      ))
+                        Text(text, textDirection: direction, style: style),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }

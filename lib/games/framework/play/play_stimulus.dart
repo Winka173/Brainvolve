@@ -25,6 +25,7 @@ class PlayStimulus extends StatelessWidget {
   }) : text = null,
        reserve = const [],
        direction = null,
+       size = null,
        reading = false;
 
   /// Words on the panel, as tall as they need to be. [reserve] holds other
@@ -36,6 +37,7 @@ class PlayStimulus extends StatelessWidget {
     this.reserve = const [],
     this.direction,
     this.reading = false,
+    this.size,
     this.label,
   }) : child = const SizedBox(),
        live = false,
@@ -51,6 +53,9 @@ class PlayStimulus extends StatelessWidget {
   final TextDirection? direction;
   final bool reading;
 
+  /// Of the letters of a passage, instead of 18.
+  final double? size;
+
   TextStyle _words(BuildContext context) {
     final more = MediaQuery.sizeOf(context).shortestSide >= 600 ? 1.3 : 1.0;
     final longest = [
@@ -58,7 +63,12 @@ class PlayStimulus extends StatelessWidget {
       ...reserve,
     ].fold(0, (most, words) => math.max(most, words.length));
     return reading
-        ? playText(context, 18 * more, weight: FontWeight.w700, height: 1.45)
+        ? playText(
+            context,
+            (size ?? 18) * more,
+            weight: FontWeight.w700,
+            height: 1.45,
+          )
         : playText(
             context,
             more *

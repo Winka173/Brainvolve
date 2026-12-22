@@ -171,11 +171,11 @@ class _Pair extends StatelessWidget {
           dimension: side * .8,
           child: CustomPaint(
             painter: _ShapePainter(binding.shape, ink),
-            // A triangle is wide enough only near its foot.
+            // On the middle of the circle inside a triangle.
             child: Align(
               alignment: binding.shape == DualMemoryShape.triangle
-                  ? const Alignment(0, .36)
-                  : const Alignment(0, .06),
+                  ? const Alignment(0, .46)
+                  : const Alignment(0, .04),
               child: SizedBox.square(
                 dimension: side * .3,
                 child: FigureText('${binding.badge}', ink, size: side * .27),
@@ -218,21 +218,28 @@ class _ShapePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final r = size.shortestSide / 2;
-    Path round(int corners, double turn, {double inner = 1}) =>
-        Path()..addPolygon([
-          for (var i = 0; i < corners; i++)
-            center +
-                Offset.fromDirection(
-                  turn + i * 2 * math.pi / corners,
-                  r * (i.isOdd ? inner : 1),
-                ),
-        ], true);
+    Path round(
+      int corners,
+      double turn, {
+      double inner = 1,
+      double drop = 0,
+      double grow = 1,
+    }) => Path()
+      ..addPolygon([
+        for (var i = 0; i < corners; i++)
+          center +
+              Offset(0, r * drop) +
+              Offset.fromDirection(
+                turn + i * 2 * math.pi / corners,
+                r * grow * (i.isOdd ? inner : 1),
+              ),
+      ], true);
     final path = switch (shape) {
       DualMemoryShape.circle =>
         Path()..addOval(Rect.fromCircle(center: center, radius: r * .86)),
       DualMemoryShape.square =>
         Path()..addRect(Rect.fromCircle(center: center, radius: r * .78)),
-      DualMemoryShape.triangle => round(3, -math.pi / 2),
+      DualMemoryShape.triangle => round(3, -math.pi / 2, drop: .25, grow: 1.12),
       DualMemoryShape.diamond => round(4, -math.pi / 2),
       DualMemoryShape.star => round(10, -math.pi / 2, inner: .6),
       DualMemoryShape.hexagon => round(6, 0),

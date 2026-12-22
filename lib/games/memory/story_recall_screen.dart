@@ -81,12 +81,20 @@ PlayRound _play(
         ask: PlayAsk(story.title),
         board: LayoutBuilder(
           builder: (context, box) {
-            final page = PlayStimulus.text(
+            final width = math.min(box.maxWidth, 620.0);
+            PlayStimulus at(double size) => PlayStimulus.text(
               passage,
               reading: true,
+              size: size,
               direction: direction,
             );
-            final width = math.min(box.maxWidth, 620.0);
+            // As large as the whole story fits.
+            final page = [26.0, 24.0, 22.0, 20.0]
+                .map(at)
+                .firstWhere(
+                  (page) => page.natural(context, width)! + 28 <= box.maxHeight,
+                  orElse: () => at(18),
+                );
             return Center(
               child: SizedBox(
                 width: width,
