@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
 import 'visual_snapshot_rules.dart';
 import 'visual_snapshot_session.dart';
 
@@ -42,7 +41,7 @@ class VisualSnapshotScreen extends StatelessWidget {
         );
       },
       practice: () => VisualSnapshotRun(const VisualSnapshotDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeVisualSnapshot,
         latest: store.latestVisualSnapshot,
@@ -59,292 +58,298 @@ class VisualSnapshotScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   VisualSnapshotRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final scene = run.scene;
-  return switch (run.phase) {
-    VisualSnapshotPhase.study => [
-      ChoiceHeading(copy.visualSnapshotStudy),
-      const SizedBox(height: 8),
-      Text(copy.visualSnapshotStudyHelp),
-      const SizedBox(height: 12),
-      _SceneGrid(side: scene.side, placements: scene.targets),
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: act == null ? null : () => act(VisualSnapshotRun.hideAction),
-        child: Text(copy.visualSnapshotHide),
-      ),
+  final total = scene.targets.length;
+  final studying = run.phase == VisualSnapshotPhase.study;
+  final building = run.phase == VisualSnapshotPhase.build;
+  final study = PlayAsk(
+    copy.visualSnapshotStudy,
+    note: copy.visualSnapshotStudyHelp,
+  );
+  final build = PlayAsk(
+    copy.visualSnapshotBuild,
+    note: copy.visualSnapshotProgress(building ? run.placed.length : 0, total),
+  );
+  final asks = [study, build];
+  final hits = run.reviewing
+      ? copy.visualSnapshotGrade(run.roundHits, total)
+      : '';
+  final board = _Scene(key: ValueKey(run.round), run: run, act: act);
+  final least = scene.side * 50.0 + 160;
+  if (run.phase == VisualSnapshotPhase.delay) {
+    return hiddenRound(
+      context,
+      duration: run.deck.delay,
+      heading: copy.visualSnapshotHidden,
+      waiting: copy.visualSnapshotWait,
+      ready: copy.visualSnapshotReady,
+      label: copy.visualSnapshotStart,
+      reveal: act == null ? null : () => act(VisualSnapshotRun.beginAction),
+      board: board,
+      asks: asks,
+      minBoard: least,
+    );
+  }
+  return PlayRound(
+    ask: studying
+        ? study
+        : building
+        ? build
+        : PlayAsk(hits, note: copy.visualSnapshotOriginal),
+    asks: [
+      ...asks,
+      PlayAsk(copy.visualSnapshotHidden, note: copy.visualSnapshotWait),
     ],
-    VisualSnapshotPhase.delay => [
-      HiddenStudyInterval(
-        duration: run.deck.delay,
-        heading: copy.visualSnapshotHidden,
-        waiting: copy.visualSnapshotWait,
-        ready: copy.visualSnapshotReady,
-        revealLabel: copy.visualSnapshotStart,
-        reveal: act == null ? null : () => act(VisualSnapshotRun.beginAction),
-      ),
-    ],
-    VisualSnapshotPhase.build => [
-      _SceneBuilder(key: ValueKey(run.round), run: run, act: act),
-    ],
-    VisualSnapshotPhase.review => [
-      ChoiceHeading(
-        copy.visualSnapshotGrade(run.roundHits, scene.targets.length),
-      ),
-      const SizedBox(height: 10),
-      Text(copy.visualSnapshotOriginal),
-      const SizedBox(height: 8),
-      _SceneGrid(side: scene.side, placements: scene.targets),
-      const SizedBox(height: 14),
-      for (final object in run.tray)
-        if (run.placed[object] != scene.targets[object])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              copy.visualSnapshotCorrection(
-                _name(copy, object),
-                _location(copy, scene.side, run.placed[object]!),
-                _location(copy, scene.side, scene.targets[object]!),
-              ),
-            ),
+    board: board,
+    minBoard: least,
+    said: run.reviewing
+        ? saidVerdict(
+            context,
+            run.correct,
+            [
+              hits,
+              for (final object in run.tray)
+                if (run.placed[object] != scene.targets[object])
+                  copy.visualSnapshotCorrection(
+                    _name(copy, object),
+                    _location(copy, scene.side, run.placed[object]!),
+                    _location(copy, scene.side, scene.targets[object]!),
+                  ),
+            ].join(' '),
+          )
+        : null,
+    action: studying
+        ? FilledButton(
+            onPressed: act == null
+                ? null
+                : () => act(VisualSnapshotRun.hideAction),
+            child: Text(copy.visualSnapshotHide),
+          )
+        : FilledButton(
+            onPressed:
+                act != null && run.canApply(VisualSnapshotRun.gradeAction)
+                ? () => act(VisualSnapshotRun.gradeAction)
+                : null,
+            child: Text(copy.visualSnapshotCheck),
           ),
-    ],
-  };
+  );
 }
 
-class _SceneBuilder extends StatefulWidget {
-  const _SceneBuilder({super.key, required this.run, required this.act});
+/// The scene, and while it is rebuilt the objects and the ways to turn them
+/// above it.
+class _Scene extends StatefulWidget {
+  const _Scene({super.key, required this.run, required this.act});
 
   final VisualSnapshotRun run;
   final ValueChanged<String>? act;
 
   @override
-  State<_SceneBuilder> createState() => _SceneBuilderState();
+  State<_Scene> createState() => _SceneState();
 }
 
-class _SceneBuilderState extends State<_SceneBuilder> {
-  late SnapshotObject _selected;
-
-  @override
-  void initState() {
-    super.initState();
-    _selected = widget.run.tray.first;
-  }
+class _SceneState extends State<_Scene> {
+  late SnapshotObject _selected = widget.run.tray.first;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final run = widget.run;
-    final scene = run.scene;
-    final placements = run.placed;
-    final placed = placements[_selected];
     final act = widget.act;
-    final selectedName = _name(copy, _selected);
+    final building = run.phase == VisualSnapshotPhase.build;
+    final grid = _grid(context, copy);
+    final placed = building ? run.placed[_selected] : null;
+    final step = run.scene.rotationStep;
+    final name = _name(copy, _selected);
 
-    void rotate(int step) {
-      if (placed == null || act == null) return;
-      act(
-        VisualSnapshotRun.place(
-          _selected,
-          placed.cell,
-          (placed.turns + step) % 4,
-        ),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(copy.visualSnapshotBuild),
-        const SizedBox(height: 8),
-        Text(
-          copy.visualSnapshotProgress(placements.length, scene.targets.length),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final object in run.tray)
-              ChoiceChip(
-                selected: object == _selected,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 10,
-                  horizontal: 5,
-                ),
-                label: Text(_name(copy, object)),
-                onSelected: act == null
-                    ? null
-                    : (_) => setState(() => _selected = object),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            placed == null
-                ? copy.visualSnapshotPlace(selectedName)
-                : copy.visualSnapshotMove(
-                    selectedName,
-                    _direction(copy, placed.turns),
+    void turn(int by) => act!(
+      VisualSnapshotRun.place(_selected, placed!.cell, (placed.turns + by) % 4),
+    );
+    final tray = Visibility.maintain(
+      visible: building,
+      child: Column(
+        children: [
+          Expanded(
+            child: PlayGrid(
+              count: run.tray.length,
+              maxWidth: 74,
+              maxAspect: 1,
+              minAspect: .9,
+              builder: (context, index) {
+                final object = run.tray[index];
+                return PlayPiece(
+                  face: PlayTone.plain,
+                  quick: true,
+                  look: building && object == _selected
+                      ? PieceLook.lit
+                      : PieceLook.idle,
+                  selected: object == _selected,
+                  label: _name(copy, object),
+                  onTap: act == null || !building
+                      ? null
+                      : () => setState(() => _selected = object),
+                  content: (look, ink) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _Oriented(object, 0, ink, pointer: false),
+                      if (building && run.placed.containsKey(object))
+                        PositionedDirectional(
+                          top: 4,
+                          end: 4,
+                          child: VerdictMark(true, 1, ink, 13),
+                        ),
+                    ],
                   ),
+                );
+              },
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        _SceneGrid(
-          side: scene.side,
-          placements: placements,
-          selected: _selected,
-          onPlace: act == null
-              ? null
-              : (cell) => act(
-                  VisualSnapshotRun.place(_selected, cell, placed?.turns ?? 0),
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            label: placed == null
+                ? copy.visualSnapshotPlace(name)
+                : copy.visualSnapshotMove(name, _direction(copy, placed.turns)),
+            child: PlayTools([
+              if (step == 1)
+                PlayTool(
+                  label: copy.visualSnapshotLeft,
+                  text: copy.visualSnapshotLeft,
+                  icon: Icons.rotate_left_rounded,
+                  onTap: placed == null || act == null ? null : () => turn(3),
                 ),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            if (scene.rotationStep == 1)
-              OutlinedButton(
-                onPressed: placed == null || act == null
-                    ? null
-                    : () => rotate(3),
-                child: Text(copy.visualSnapshotLeft),
-              ),
-            OutlinedButton(
-              onPressed: placed == null || act == null
-                  ? null
-                  : () => rotate(scene.rotationStep),
-              child: Text(
-                scene.rotationStep == 2
+              PlayTool(
+                label: step == 2
                     ? copy.visualSnapshotFlip
                     : copy.visualSnapshotRight,
+                text: step == 2
+                    ? copy.visualSnapshotFlip
+                    : copy.visualSnapshotRight,
+                icon: step == 2
+                    ? Icons.swap_vert_rounded
+                    : Icons.rotate_right_rounded,
+                onTap: placed == null || act == null ? null : () => turn(step),
               ),
+            ]),
+          ),
+        ],
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, box) => box.maxWidth > box.maxHeight * 1.2
+          ? Row(
+              spacing: 16,
+              children: [
+                Expanded(flex: 2, child: tray),
+                Expanded(flex: 3, child: grid),
+              ],
+            )
+          : Column(
+              children: [
+                SizedBox(
+                  height: (box.maxHeight * .26).clamp(118.0, 200.0),
+                  child: tray,
+                ),
+                const SizedBox(height: 12),
+                Expanded(child: grid),
+              ],
             ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        FilledButton(
-          onPressed: act != null && run.canApply(VisualSnapshotRun.gradeAction)
-              ? () => act(VisualSnapshotRun.gradeAction)
-              : null,
-          child: Text(copy.visualSnapshotCheck),
-        ),
-      ],
     );
   }
-}
 
-class _SceneGrid extends StatelessWidget {
-  const _SceneGrid({
-    required this.side,
-    required this.placements,
-    this.selected,
-    this.onPlace,
-  });
-
-  final int side;
-  final Map<SnapshotObject, SnapshotPlacement> placements;
-  final SnapshotObject? selected;
-  final ValueChanged<int>? onPlace;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final copy = AppLocalizations.of(context);
+  Widget _grid(BuildContext context, AppLocalizations copy) {
+    final run = widget.run;
+    final scene = run.scene;
+    final building = run.phase == VisualSnapshotPhase.build;
+    final studying = run.phase == VisualSnapshotPhase.study;
+    final placements = studying || run.reviewing
+        ? scene.targets
+        : building
+        ? run.placed
+        : const <SnapshotObject, SnapshotPlacement>{};
     final occupied = {
       for (final entry in placements.entries) entry.value.cell: entry,
     };
-    return LayoutBuilder(
-      builder: (context, limits) => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: SizedBox.square(
-          dimension: math.min(405.0, limits.maxWidth),
-          child: GridView.count(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: side,
-            crossAxisSpacing: 4,
-            mainAxisSpacing: 4,
-            children: [
-              for (var cell = 0; cell < side * side; cell++)
-                Builder(
-                  builder: (context) {
-                    final entry = occupied[cell];
-                    final coordinate = copy.memoryPathCoordinate(
-                      cell ~/ side + 1,
-                      cell % side + 1,
-                    );
-                    final active = entry != null && entry.key == selected;
-                    final select = onPlace != null && entry == null
-                        ? () => onPlace!(cell)
-                        : null;
-                    final shape = RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      side: BorderSide(
-                        color: active ? colors.primary : colors.outlineVariant,
-                        width: active ? 2 : 1,
-                      ),
-                    );
-                    return Semantics(
-                      container: true,
-                      label: entry == null
-                          ? coordinate
-                          : copy.visualSnapshotObjectAt(
-                              _name(copy, entry.key),
-                              coordinate,
-                              _direction(copy, entry.value.turns),
-                            ),
-                      excludeSemantics: true,
-                      button: onPlace == null ? null : true,
-                      enabled: onPlace == null ? null : select != null,
-                      onTap: select,
-                      child: Material(
-                        shape: shape,
-                        color: entry == null
-                            ? colors.surfaceContainerLow
-                            : colors.primaryContainer,
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: select,
-                          child: Center(
-                            child: entry == null
-                                ? const SizedBox.shrink()
-                                : _OrientedObject(
-                                    object: entry.key,
-                                    turns: entry.value.turns,
-                                  ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-            ],
-          ),
+    // Where something was put that does not belong there.
+    final wrong = {
+      if (run.reviewing)
+        for (final entry in run.placed.entries)
+          if (scene.targets[entry.key] != entry.value &&
+              !occupied.containsKey(entry.value.cell))
+            entry.value.cell: entry,
+    };
+    final placed = building ? run.placed[_selected] : null;
+    return RecallGrid(
+      run: run,
+      send: widget.act,
+      count: scene.side * scene.side,
+      columns: scene.side,
+      look: (cell) => run.reviewing
+          ? switch (occupied[cell]) {
+              final entry? =>
+                run.placed[entry.key] == entry.value
+                    ? PieceLook.right
+                    : PieceLook.answer,
+              null =>
+                wrong.containsKey(cell) ? PieceLook.wrong : PieceLook.rest,
+            }
+          : occupied.containsKey(cell)
+          ? PieceLook.lit
+          : PieceLook.idle,
+      content: (cell, look, ink) => switch (occupied[cell] ?? wrong[cell]) {
+        final entry? => _Oriented(
+          entry.key,
+          entry.value.turns,
+          ink,
+          ring: building && entry.key == _selected,
         ),
-      ),
+        null => null,
+      },
+      label: (cell) {
+        final place = copy.memoryPathCoordinate(
+          cell ~/ scene.side + 1,
+          cell % scene.side + 1,
+        );
+        final entry = occupied[cell] ?? wrong[cell];
+        return entry == null
+            ? place
+            : copy.visualSnapshotObjectAt(
+                _name(copy, entry.key),
+                place,
+                _direction(copy, entry.value.turns),
+              );
+      },
+      action: building
+          ? (cell) => occupied.containsKey(cell)
+                ? null
+                : VisualSnapshotRun.place(_selected, cell, placed?.turns ?? 0)
+          : null,
     );
   }
 }
 
-class _OrientedObject extends StatelessWidget {
-  const _OrientedObject({required this.object, required this.turns});
+/// An object turned to one side, with a pointer to where its top is.
+class _Oriented extends StatelessWidget {
+  const _Oriented(
+    this.object,
+    this.turns,
+    this.ink, {
+    this.pointer = true,
+    this.ring = false,
+  });
 
   final SnapshotObject object;
   final int turns;
+  final Color ink;
+  final bool pointer, ring;
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.onPrimaryContainer;
     final icon = switch (object) {
       SnapshotObject.arrow => Icons.north_rounded,
       SnapshotObject.boat => Icons.sailing_rounded,
@@ -354,18 +359,36 @@ class _OrientedObject extends StatelessWidget {
       SnapshotObject.rocket => Icons.rocket_launch_outlined,
       SnapshotObject.pencil => Icons.edit_outlined,
     };
-    return RotatedBox(
-      quarterTurns: turns,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.navigation_rounded, size: 14, color: color),
-          if (icon != null)
-            Icon(icon, size: 24, color: color)
-          else
-            CustomPaint(size: const Size.square(24), painter: _Kite(color)),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, box) {
+        final side = box.biggest.shortestSide;
+        final picture = icon == null
+            ? CustomPaint(size: Size.square(side * .56), painter: _Kite(ink))
+            : Icon(icon, size: side * .56, color: ink);
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(side * .18),
+            border: ring ? Border.all(color: ink, width: 3) : null,
+          ),
+          child: Center(
+            child: RotatedBox(
+              quarterTurns: turns,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (pointer)
+                    Icon(
+                      Icons.navigation_rounded,
+                      size: side * .26,
+                      color: ink,
+                    ),
+                  picture,
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -391,7 +414,7 @@ class _Kite extends CustomPainter {
       outline,
       Paint()
         ..color = color
-        ..strokeWidth = 1.7
+        ..strokeWidth = w * .08
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,

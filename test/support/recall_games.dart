@@ -1,0 +1,146 @@
+import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/memory/dual_memory_rules.dart';
+import 'package:cognivia/games/memory/face_name_rules.dart';
+import 'package:cognivia/games/memory/hidden_objects_rules.dart';
+import 'package:cognivia/games/memory/location_recall_rules.dart';
+import 'package:cognivia/games/memory/object_recall_rules.dart';
+import 'package:cognivia/games/memory/story_recall_rules.dart';
+import 'package:cognivia/games/memory/visual_snapshot_rules.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'play_games.dart';
+
+/// Games that show something, hide it and ask for it.
+const recallGames = [
+  'MEM04', 'MEM07', 'MEM10', 'MEM14', 'MEM16', 'MEM17', 'MEM18', //
+];
+
+/// Presses [button] and looks again before a hidden interval is over; the
+/// pieces take a second to settle.
+Future<void> pressOnly(WidgetTester tester, Finder button) async {
+  await tester.ensureVisible(button);
+  await tester.tap(button);
+  await settle(tester, 300);
+}
+
+/// Presses the board's own button.
+Future<void> pressMain(WidgetTester tester) async {
+  final button = find.descendant(
+    of: find.byType(PlayFrame),
+    matching: find.byType(FilledButton),
+  );
+  await tester.ensureVisible(button.last);
+  await tester.tap(button.last);
+  await settle(tester, 700);
+}
+
+/// Taps the piece at [index] of a [RecallGrid].
+Future<void> tapRecall(WidgetTester tester, int index) async {
+  final piece = find.byKey(ValueKey('recall-$index'));
+  await tester.ensureVisible(piece);
+  await tester.pump();
+  await tester.tap(piece);
+  await settle(tester, 300);
+}
+
+/// Hides what is being studied and waits until answers are taken.
+Future<void> toRecall(WidgetTester tester) async {
+  await pressMain(tester);
+  await settle(tester, 6000);
+  await pressMain(tester);
+}
+
+/// Answers the whole board; [midway] runs while part of it is answered.
+Future<void> recall(
+  WidgetTester tester, {
+  required bool right,
+  Future<void> Function()? midway,
+}) async {
+  final off = right ? 0 : 1;
+  switch (await savedRun(tester)) {
+    case ObjectRecallRun(:final puzzle):
+      final targets = [
+        for (final (i, object) in puzzle.options.indexed)
+          if (puzzle.contains(object)) i,
+      ];
+      final others = [
+        for (var i = 0; i < puzzle.options.length; i++)
+          if (!targets.contains(i)) i,
+      ];
+      for (final index in [...targets.skip(off), if (!right) others.first]) {
+        await tapRecall(tester, index);
+      }
+      await midway?.call();
+      await pressMain(tester);
+    case HiddenObjectsRun(:final puzzle):
+      final cells = [for (final item in puzzle.query) item.cell];
+      if (!right) {
+        cells.last = [
+          for (var i = 0; i < puzzle.side * puzzle.side; i++) i,
+        ].firstWhere((cell) => puzzle.study.every((p) => p.cell != cell));
+      }
+      for (final (i, cell) in cells.indexed) {
+        if (i == cells.length - 1) await midway?.call();
+        await tapRecall(tester, cell);
+      }
+      await pressMain(tester);
+    case StoryRecallRun(:final story):
+      for (final (i, question) in story.questions.indexed) {
+        if (i == 0) await midway?.call();
+        await tapPiece(
+          tester,
+          i == 0
+              ? (question.answer + off) % question.options.length
+              : question.answer,
+        );
+      }
+    case FaceNameRun(:final puzzle):
+      final names = [for (final item in puzzle.query) item.name];
+      if (!right) {
+        names.last = puzzle.options.firstWhere((name) => !names.contains(name));
+      }
+      for (final (i, name) in names.indexed) {
+        if (i == 1) await midway?.call();
+        await tapRecall(tester, puzzle.options.indexOf(name));
+      }
+      await pressMain(tester);
+    case DualMemoryRun(:final board):
+      for (final (i, probe) in board.probes.indexed) {
+        if (i == 0) await midway?.call();
+        final answer = probe.options.indexOf(board.bindings[probe.tag]);
+        await tapRecall(
+          tester,
+          i == 0 ? (answer + off) % probe.options.length : answer,
+        );
+      }
+    case LocationRecallRun(:final map):
+      final places = [for (final item in map.placements) item.anchor];
+      if (!right) {
+        places.last = map.anchors.firstWhere((a) => !places.contains(a));
+      }
+      for (final (i, anchor) in places.indexed) {
+        if (i == places.length - 1) await midway?.call();
+        await tester.ensureVisible(find.byKey(ValueKey(anchor)));
+        await tester.tap(find.byKey(ValueKey(anchor)));
+        await settle(tester, 300);
+      }
+      await pressMain(tester);
+    case VisualSnapshotRun(:final scene, :final tray):
+      for (final (i, object) in tray.indexed) {
+        await tester.tap(find.byType(PlayPiece).at(i));
+        await settle(tester, 200);
+        final target = scene.targets[object]!;
+        await tapRecall(tester, target.cell);
+        if (i == tray.length - 1) await midway?.call();
+        final by = right || i > 0 ? target.turns : target.turns + 2;
+        for (var t = 0; t < by % 4; t += scene.rotationStep) {
+          await tester.tap(find.byType(PlayTool).last);
+          await settle(tester, 200);
+        }
+      }
+      await pressMain(tester);
+    default:
+      fail('no driver');
+  }
+}

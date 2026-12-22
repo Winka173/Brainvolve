@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text announces both attributes and grades exact bindings',
@@ -35,7 +37,7 @@ void main() {
         '${copy.dualMemoryTag('A')}, $circleTwo',
       );
       expect(tagged, findsOneWidget);
-      await _tap(tester, find.text(copy.dualMemoryHide));
+      await pressOnly(tester, find.text(copy.dualMemoryHide));
       expect(tagged, findsNothing);
       final begin = find.widgetWithText(FilledButton, copy.dualMemoryStart);
       expect(tester.widget<FilledButton>(begin).onPressed, isNull);

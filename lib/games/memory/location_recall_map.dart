@@ -3,139 +3,135 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import 'location_recall_rules.dart';
 
+/// The map with a stone on every place. What was found out about a place is
+/// on its stone; places nothing is known about are small and pale.
 class LocationRecallMap extends StatelessWidget {
   const LocationRecallMap({
     super.key,
     required this.map,
     required this.markers,
+    this.chosen,
+    this.names = false,
     this.onChoose,
   });
 
   final LocationMap map;
   final Map<MapAnchor, MapLandmark> markers;
+
+  /// The player's answers, once they are judged against [markers].
+  final Map<MapAnchor, MapLandmark>? chosen;
+
+  /// Writes what a landmark is under its stone.
+  final bool names;
   final ValueChanged<MapAnchor>? onChoose;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final tone = PlayTheme.of(context);
     final copy = AppLocalizations.of(context);
-    return LayoutBuilder(
-      builder: (context, limits) {
-        final width = math.max(280.0, math.min(520.0, limits.maxWidth));
-        final height = math.max(370.0, width * .88);
-        final scene = ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                CustomPaint(
-                  painter: _Terrain(colors, reflected: map.reflected),
-                ),
-                for (final anchor in map.anchors)
-                  Positioned(
-                    width: 48,
-                    height: 48,
-                    left: width * map.x(anchor) / 100 - 24,
-                    top: height * anchor.y / 100 - 24,
-                    child: _Pin(
-                      label: switch (markers[anchor]) {
-                        final MapLandmark landmark => copy.locationRecallAt(
-                          locationLandmarkName(copy, landmark),
-                          locationAnchorName(copy, anchor),
-                        ),
-                        null => locationAnchorName(copy, anchor),
-                      },
-                      landmark: markers[anchor],
-                      interactive: onChoose != null,
-                      onTap: onChoose != null && !markers.containsKey(anchor)
-                          ? () => onChoose!(anchor)
-                          : null,
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: LayoutBuilder(
+        builder: (context, limits) {
+          final width = math.min(560.0, limits.maxWidth);
+          final height = math.min(width * 1.25, limits.maxHeight);
+          double x(MapAnchor anchor) => width * map.x(anchor) / 100;
+          double y(MapAnchor anchor) => height * anchor.y / 100;
+          return Center(
+            child: SizedBox(
+              width: width,
+              height: height,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: CustomPaint(
+                      painter: _Terrain(tone, reflected: map.reflected),
                     ),
                   ),
-              ],
+                  for (final anchor in map.anchors)
+                    Positioned(
+                      width: 48,
+                      height: 48,
+                      left: x(anchor) - 24,
+                      top: y(anchor) - 24,
+                      child: _Pin(
+                        key: ValueKey(anchor),
+                        label: switch (markers[anchor] ?? chosen?[anchor]) {
+                          final MapLandmark landmark => copy.locationRecallAt(
+                            locationLandmarkName(copy, landmark),
+                            locationAnchorName(copy, anchor),
+                          ),
+                          null => locationAnchorName(copy, anchor),
+                        },
+                        landmark: markers[anchor] ?? chosen?[anchor],
+                        verdict: chosen == null
+                            ? null
+                            : markers.containsKey(anchor)
+                            ? (chosen![anchor] == markers[anchor]
+                                  ? PieceLook.right
+                                  : PieceLook.answer)
+                            : chosen!.containsKey(anchor)
+                            ? PieceLook.wrong
+                            : null,
+                        interactive: onChoose != null,
+                        onTap: onChoose != null && !markers.containsKey(anchor)
+                            ? () => onChoose!(anchor)
+                            : null,
+                      ),
+                    ),
+                  if (names)
+                    for (final MapEntry(key: anchor, value: landmark)
+                        in markers.entries)
+                      Positioned(
+                        width: 104,
+                        height: 22,
+                        left: (x(anchor) - 52).clamp(2, width - 106),
+                        top: y(anchor) > height - 48
+                            ? y(anchor) - 44
+                            : y(anchor) + 22,
+                        child: IgnorePointer(
+                          child: ExcludeSemantics(
+                            child: _Name(locationLandmarkName(copy, landmark)),
+                          ),
+                        ),
+                      ),
+                ],
+              ),
             ),
-          ),
-        );
-        return Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: limits.maxWidth < width
-              ? SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: scene,
-                )
-              : scene,
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
 
-class _Pin extends StatelessWidget {
-  const _Pin({
-    required this.label,
-    required this.landmark,
-    required this.interactive,
-    required this.onTap,
-  });
+class _Name extends StatelessWidget {
+  const _Name(this.name);
 
-  final String label;
-  final MapLandmark? landmark;
-  final bool interactive;
-  final VoidCallback? onTap;
+  final String name;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final marker = landmark;
-    if (marker == null && !interactive) {
-      return Center(
+    final tone = PlayTheme.of(context);
+    return Center(
+      child: FittedBox(
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.surface.withValues(alpha: .6),
-            border: Border.all(color: colors.outline),
-            shape: BoxShape.circle,
+            color: tone.ground.withValues(alpha: .88),
+            borderRadius: BorderRadius.circular(8),
           ),
-          child: const SizedBox.square(dimension: 11),
-        ),
-      );
-    }
-    return Semantics(
-      container: true,
-      label: label,
-      button: interactive ? true : null,
-      enabled: interactive ? onTap != null : null,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Material(
-        color: Colors.transparent,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: Center(
-            child: Container(
-              width: marker == null ? 28 : 38,
-              height: marker == null ? 28 : 38,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: marker == null ? colors.surface : colors.primary,
-                border: Border.all(
-                  color: marker == null ? colors.primary : colors.surface,
-                  width: 2,
-                ),
-              ),
-              child: Icon(
-                marker == null
-                    ? Icons.add_rounded
-                    : locationLandmarkIcon(marker),
-                color: marker == null ? colors.primary : colors.onPrimary,
-                size: marker == null ? 17 : 21,
-              ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 7),
+            child: Text(
+              name,
+              maxLines: 1,
+              textScaler: TextScaler.noScaling,
+              style: playText(context, 16, color: tone.ink, height: 1.3),
             ),
           ),
         ),
@@ -144,31 +140,93 @@ class _Pin extends StatelessWidget {
   }
 }
 
-class _Terrain extends CustomPainter {
-  const _Terrain(this.colors, {required this.reflected});
+class _Pin extends StatelessWidget {
+  const _Pin({
+    super.key,
+    required this.label,
+    required this.landmark,
+    required this.verdict,
+    required this.interactive,
+    required this.onTap,
+  });
 
-  final ColorScheme colors;
+  final String label;
+  final MapLandmark? landmark;
+  final PieceLook? verdict;
+  final bool interactive;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = PlayTheme.of(context);
+    final marker = landmark;
+    if (marker == null && !interactive) {
+      return Center(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tone.ground,
+            border: Border.all(color: tone.ink, width: 2),
+            shape: BoxShape.circle,
+          ),
+          child: const SizedBox.square(dimension: 14),
+        ),
+      );
+    }
+    final right = switch (verdict) {
+      PieceLook.right || PieceLook.answer => true,
+      PieceLook.wrong => false,
+      _ => null,
+    };
+    final piece = PlayPiece(
+      face: PlayTone.plain,
+      stays: true,
+      look: verdict ?? (marker == null ? PieceLook.idle : PieceLook.lit),
+      label: label,
+      onTap: onTap,
+      content: (look, ink) => marker == null
+          ? Center(
+              child: SizedBox.square(
+                dimension: 10,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
+                ),
+              ),
+            )
+          : Icon(locationLandmarkIcon(marker), color: ink, size: 25),
+    );
+    return right == null
+        ? piece
+        : Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              piece,
+              Positioned(
+                top: -6,
+                right: -6,
+                child: ExcludeSemantics(child: VerdictSeal(right, 1, 21)),
+              ),
+            ],
+          );
+  }
+}
+
+class _Terrain extends CustomPainter {
+  const _Terrain(this.tone, {required this.reflected});
+
+  final PlayTone tone;
   final bool reflected;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final background = colors.surfaceContainerLow;
-    final woods = Color.alphaBlend(
-      colors.primary.withValues(alpha: .15),
-      background,
-    );
-    final water = Color.alphaBlend(
-      colors.tertiary.withValues(alpha: .30),
-      background,
-    );
-    final trail = Color.alphaBlend(
-      colors.onSurface.withValues(alpha: .18),
-      background,
-    );
-    final meadow = Color.alphaBlend(
-      colors.secondary.withValues(alpha: .16),
-      background,
-    );
+    final background = tone.well;
+    // Quiet tints of the land and the water; the stones carry the colour.
+    Color tint(Color color, double part) =>
+        Color.alphaBlend(color.withValues(alpha: part), background);
+    final woods = tint(const Color(0xff4f9d69), tone.dark ? .30 : .26);
+    final water = tint(const Color(0xff3d8fd1), tone.dark ? .50 : .42);
+    final meadow = tint(const Color(0xffd9a441), tone.dark ? .24 : .24);
+    final trail = tint(tone.ink, .34);
     canvas.drawColor(background, BlendMode.src);
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
@@ -242,7 +300,7 @@ class _Terrain extends CustomPainter {
         ..lineTo(x + 3.4, y - .8)
         ..moveTo(x - 3.4, y + .8)
         ..lineTo(x + 3.4, y + .8);
-      _stroke(canvas, bridge, colors.outline, .48);
+      _stroke(canvas, bridge, tint(tone.ink, .6), .6);
     }
     for (final origin in const [Offset(5, 15), Offset(22, 9), Offset(35, 17)]) {
       _ridge(canvas, origin, trail);
@@ -308,7 +366,7 @@ class _Terrain extends CustomPainter {
 
   @override
   bool shouldRepaint(_Terrain oldDelegate) =>
-      oldDelegate.colors != colors || oldDelegate.reflected != reflected;
+      oldDelegate.tone != tone || oldDelegate.reflected != reflected;
 }
 
 IconData locationLandmarkIcon(MapLandmark landmark) => switch (landmark) {

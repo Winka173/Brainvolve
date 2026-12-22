@@ -2,8 +2,11 @@ import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/face_name_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/recall_games.dart';
 
 void main() {
   testWidgets(
@@ -32,7 +35,7 @@ void main() {
       const withGlasses = 'Chân dung tóc xoăn, đeo kính tròn';
       expect(find.bySemanticsLabel('$withGlasses. Tên An'), findsOneWidget);
       expect(find.bySemanticsLabel('$withScarf. Tên Bảo'), findsOneWidget);
-      await _tap(tester, find.text(copy.faceNameHide));
+      await pressOnly(tester, find.text(copy.faceNameHide));
       expect(find.bySemanticsLabel('$withScarf. Tên Bảo'), findsNothing);
       final reveal = find.widgetWithText(FilledButton, copy.faceNameBegin);
       expect(tester.widget<FilledButton>(reveal).onPressed, isNull);
@@ -42,9 +45,7 @@ void main() {
       await _tap(tester, find.text('Bảo'));
       expect(find.bySemanticsLabel(withGlasses), findsOneWidget);
       expect(
-        tester
-            .widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Bảo'))
-            .onPressed,
+        tester.widget<PlayPiece>(find.widgetWithText(PlayPiece, 'Bảo')).onTap,
         isNull,
       );
       await _tap(tester, find.text(copy.faceNameUndo));

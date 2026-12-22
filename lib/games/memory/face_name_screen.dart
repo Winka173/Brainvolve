@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
 import 'face_name_art.dart';
 import 'face_name_rules.dart';
 import 'face_name_session.dart';
@@ -37,7 +38,7 @@ class FaceNameScreen extends StatelessWidget {
         return copy.faceNameScope(tier.rounds, tier.pairs, tier.delaySeconds);
       },
       practice: () => FaceNameRun(FaceNameDeck.practice(local)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeFaceName,
         latest: store.latestFaceName,
@@ -55,182 +56,198 @@ class FaceNameScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
-  BuildContext context,
-  FaceNameRun run,
-  ValueChanged<String>? act,
-) {
-  final copy = AppLocalizations.of(context);
-  return switch (run.phase) {
-    FaceNamePhase.study => [
-      ChoiceHeading(copy.faceNameStudy),
-      const SizedBox(height: 8),
-      Text(copy.faceNameStudyHint),
-      const SizedBox(height: 12),
-      _profiles(context, run.puzzle.study),
-      const SizedBox(height: 18),
-      FilledButton(
-        onPressed: act == null ? null : () => act(FaceNameRun.hideAction),
-        child: Text(copy.faceNameHide),
-      ),
-    ],
-    FaceNamePhase.delay => [
-      HiddenStudyInterval(
-        duration: run.deck.delay,
-        heading: copy.faceNameHidden,
-        waiting: copy.faceNameWaiting,
-        ready: copy.faceNameReady,
-        revealLabel: copy.faceNameBegin,
-        reveal: act == null ? null : () => act(FaceNameRun.revealAction),
-      ),
-    ],
-    FaceNamePhase.matching => _matching(context, run, act),
-    FaceNamePhase.review => [
-      ChoiceHeading(copy.faceNameHits(run.roundHits, run.puzzle.query.length)),
-      const SizedBox(height: 12),
-      _profiles(context, run.puzzle.query, guesses: run.answers),
-    ],
-  };
-}
-
 String _description(AppLocalizations copy, FictionalPortrait portrait) =>
     copy.faceNameDescribe(
       copy.faceNameHair(portrait.hair.name),
       copy.faceNameAccessory(portrait.accessory.name),
     );
 
-Widget _profiles(
-  BuildContext context,
-  List<FaceBinding> pairs, {
-  List<String>? guesses,
-}) {
-  final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
-  return LayoutBuilder(
-    builder: (context, limits) {
-      const gap = 8.0;
-      final columns = limits.maxWidth >= 450 ? 3 : 2;
-      return Wrap(
-        spacing: gap,
-        runSpacing: gap,
-        children: [
-          for (final (index, pair) in pairs.indexed)
-            Semantics(
-              container: true,
-              label: [
-                copy.faceNameProfile(
-                  _description(copy, pair.portrait),
-                  pair.name,
-                ),
-                if (guesses != null)
-                  guesses[index] == pair.name
-                      ? copy.faceNameMatch
-                      : copy.faceNameGuessed(guesses[index]),
-              ].join('. '),
-              excludeSemantics: true,
-              child: Container(
-                width: (limits.maxWidth - (columns - 1) * gap) / columns - .1,
-                padding: const EdgeInsets.fromLTRB(4, 6, 4, 9),
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: colors.outlineVariant),
-                ),
-                child: Column(
-                  children: [
-                    FictionalPortraitArt(pair.portrait),
-                    Text(
-                      pair.name,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    if (guesses != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          guesses[index] == pair.name
-                              ? copy.faceNameMatch
-                              : copy.faceNameGuessed(guesses[index]),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: guesses[index] == pair.name
-                                ? colors.primary
-                                : colors.error,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-        ],
-      );
-    },
-  );
-}
-
-List<Widget> _matching(
+PlayRound _play(
   BuildContext context,
   FaceNameRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final total = run.puzzle.query.length;
-  return [
-    ChoiceHeading(run.hasAll ? copy.faceNameAllChosen : copy.faceNamePrompt),
-    const SizedBox(height: 8),
-    Text(copy.faceNameProgress(run.count, total)),
-    const SizedBox(height: 12),
-    if (run.hasAll)
-      FilledButton(
-        onPressed: act == null ? null : () => act(FaceNameRun.submitAction),
-        child: Text(copy.faceNameCheck),
-      )
-    else ...[
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Semantics(
-          container: true,
-          liveRegion: true,
-          label: _description(copy, run.current.portrait),
-          excludeSemantics: true,
-          child: FictionalPortraitArt(run.current.portrait, size: 126),
-        ),
-      ),
-      const SizedBox(height: 12),
-      LayoutBuilder(
-        builder: (context, limits) {
-          final columns = limits.maxWidth >= 420 ? 3 : 2;
-          const gap = 8.0;
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (final (index, name) in run.puzzle.options.indexed)
-                SizedBox(
-                  width: (limits.maxWidth - (columns - 1) * gap) / columns - .1,
-                  child: OutlinedButton(
-                    onPressed: act != null && run.canApply('$index')
-                        ? () => act('$index')
-                        : null,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(48, 48),
-                    ),
-                    child: Text(name),
-                  ),
-                ),
-            ],
-          );
+  final studying = run.phase == FaceNamePhase.study;
+  final matching = run.phase == FaceNamePhase.matching;
+  final query = run.puzzle.query;
+  final total = query.length;
+  final study = PlayAsk(copy.faceNameStudy, note: copy.faceNameStudyHint);
+  PlayAsk match(bool all) => PlayAsk(
+    all ? copy.faceNameAllChosen : copy.faceNamePrompt,
+    note: copy.faceNameProgress(all ? total : run.count, total),
+  );
+  final asks = [study, match(true), match(false)];
+  final hits = run.reviewing ? copy.faceNameHits(run.roundHits, total) : '';
+  // Faces with a name under them: to learn, as answered, and as they were.
+  Widget faces(List<FaceBinding> pairs, String? Function(int index) name) =>
+      RecallGrid(
+        run: run,
+        count: pairs.length,
+        maxAspect: 1.3,
+        minAspect: 1,
+        look: (index) => studying
+            ? PieceLook.lit
+            : run.reviewing
+            ? run.answers[index] == pairs[index].name
+                  ? PieceLook.right
+                  : PieceLook.wrong
+            : PieceLook.idle,
+        content: (index, look, ink) => switch (name(index)) {
+          final name? => _Face(
+            pairs[index].portrait,
+            name,
+            ink,
+            struck: run.reviewing && run.answers[index] != pairs[index].name
+                ? run.answers[index]
+                : null,
+          ),
+          null => null,
         },
+        label: (index) => switch (name(index)) {
+          final name? => [
+            copy.faceNameProfile(
+              _description(copy, pairs[index].portrait),
+              name,
+            ),
+            if (run.reviewing)
+              run.answers[index] == name
+                  ? copy.faceNameMatch
+                  : copy.faceNameGuessed(run.answers[index]),
+          ].join('. '),
+          null => null,
+        },
+      );
+  final names = run.puzzle.options;
+  final Widget board = switch (run.phase) {
+    FaceNamePhase.study => faces(
+      run.puzzle.study,
+      (index) => run.puzzle.study[index].name,
+    ),
+    FaceNamePhase.delay => faces(run.puzzle.study, (_) => null),
+    FaceNamePhase.review => faces(query, (index) => query[index].name),
+    FaceNamePhase.matching when run.hasAll => faces(
+      query,
+      (index) => run.answers[index],
+    ),
+    FaceNamePhase.matching => SampleBoard(
+      height: 210,
+      aspect: 1,
+      share: .38,
+      label: _description(copy, run.current.portrait),
+      sample: _Portrait(run.current.portrait),
+      board: RecallGrid(
+        run: run,
+        send: act,
+        count: names.length,
+        maxAspect: .7,
+        minAspect: .45,
+        look: (index) =>
+            run.canApply('$index') ? PieceLook.idle : PieceLook.rest,
+        content: (index, look, ink) =>
+            PieceText(names[index], color: ink, size: 26),
+        label: (index) => names[index],
+        action: (index) => run.canApply('$index') ? '$index' : null,
       ),
+    ),
+  };
+  final least = PlayGrid.least(names.length) + 150;
+  final extras = Visibility.maintain(
+    visible: matching,
+    child: TextButton(
+      onPressed: act != null && matching && run.count > 0
+          ? () => act(FaceNameRun.undoAction)
+          : null,
+      child: Text(copy.faceNameUndo),
+    ),
+  );
+  if (run.phase == FaceNamePhase.delay) {
+    return hiddenRound(
+      context,
+      duration: run.deck.delay,
+      heading: copy.faceNameHidden,
+      waiting: copy.faceNameWaiting,
+      ready: copy.faceNameReady,
+      label: copy.faceNameBegin,
+      reveal: act == null ? null : () => act(FaceNameRun.revealAction),
+      board: board,
+      asks: asks,
+      minBoard: least,
+      extras: extras,
+    );
+  }
+  return PlayRound(
+    ask: studying
+        ? study
+        : matching
+        ? match(run.hasAll)
+        : PlayAsk(hits),
+    asks: [
+      ...asks,
+      PlayAsk(copy.faceNameHidden, note: copy.faceNameWaiting),
     ],
-    if (run.count > 0) ...[
-      const SizedBox(height: 8),
-      TextButton(
-        onPressed: act == null ? null : () => act(FaceNameRun.undoAction),
-        child: Text(copy.faceNameUndo),
-      ),
-    ],
-  ];
+    board: board,
+    minBoard: least,
+    said: run.reviewing ? saidVerdict(context, run.correct, hits) : null,
+    action: studying
+        ? FilledButton(
+            onPressed: act == null ? null : () => act(FaceNameRun.hideAction),
+            child: Text(copy.faceNameHide),
+          )
+        : FilledButton(
+            onPressed: act != null && run.hasAll
+                ? () => act(FaceNameRun.submitAction)
+                : null,
+            child: Text(copy.faceNameCheck),
+          ),
+    extras: extras,
+  );
+}
+
+class _Portrait extends StatelessWidget {
+  const _Portrait(this.portrait);
+
+  final FictionalPortrait portrait;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(child: FictionalPortraitArt(portrait));
+}
+
+/// A portrait with its name, and the wrong name struck out where one was
+/// given.
+class _Face extends StatelessWidget {
+  const _Face(this.portrait, this.name, this.ink, {this.struck});
+
+  final FictionalPortrait portrait;
+  final String name;
+  final Color ink;
+  final String? struck;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 6, 4, 4),
+    child: Column(
+      children: [
+        Expanded(flex: 5, child: _Portrait(portrait)),
+        if (struck case final struck?)
+          Expanded(
+            child: DefaultTextStyle.merge(
+              style: TextStyle(
+                decoration: TextDecoration.lineThrough,
+                decorationColor: ink,
+                decorationThickness: 2,
+              ),
+              child: PieceText(struck, color: ink, size: 18, pad: _pad),
+            ),
+          ),
+        Expanded(
+          flex: 2,
+          child: PieceText(name, color: ink, size: 24, pad: _pad),
+        ),
+      ],
+    ),
+  );
+
+  static const _pad = EdgeInsets.symmetric(horizontal: 4);
 }

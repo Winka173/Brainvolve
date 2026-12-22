@@ -65,6 +65,7 @@ class PlayRound {
     this.progress,
     this.auto = true,
     this.hold = 900,
+    this.wait,
   });
 
   /// The question, or after a wrong answer the reason.
@@ -96,6 +97,10 @@ class PlayRound {
 
   /// How long a right answer stays, in milliseconds.
   final double hold;
+
+  /// A pause the player has to sit out, and what the board turns into after
+  /// it.
+  final (Duration, PlayRound)? wait;
 }
 
 class ChoiceTrainingScreen<
@@ -966,10 +971,7 @@ class _ChoiceTrainingScreenState<
             ?widget.ruleLine?.call(copy),
             if (widget.par?.call(run) case final par?) copy.parOnly(par),
           ].join(' · ');
-    final ask = hint.isEmpty || run.reviewing
-        ? play.ask
-        : PlayAsk(play.ask.title, note: play.ask.note, line: hint);
-    return PlayFrame(
+    Widget frame(PlayRound play) => PlayFrame(
       round: (_active?.seed ?? _latest?.seed, _practice, run.round),
       hud: PlayHud(
         onPause: locked || run.complete ? null : _pause,
@@ -993,7 +995,9 @@ class _ChoiceTrainingScreenState<
         score: play.score,
         lives: play.lives,
       ),
-      ask: ask,
+      ask: hint.isEmpty || run.reviewing
+          ? play.ask
+          : PlayAsk(play.ask.title, note: play.ask.note, line: hint),
       asks: [
         ...play.asks,
         // The rule line goes once the board is judged; its room stays.
@@ -1033,6 +1037,10 @@ class _ChoiceTrainingScreenState<
               ],
             )
           : _playNotice(),
+    );
+    return PlayWait(
+      duration: play.wait?.$1,
+      builder: (context, over) => frame(over ? play.wait?.$2 ?? play : play),
     );
   }
 

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
 import 'dual_memory_rules.dart';
 import 'dual_memory_session.dart';
 
@@ -37,7 +38,7 @@ class DualMemoryScreen extends StatelessWidget {
         return copy.dualMemoryScope(tier.rounds, tier.tags, tier.delaySeconds);
       },
       practice: () => DualMemoryRun(const DualMemoryDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeDualMemory,
         latest: store.latestDualMemory,
@@ -54,179 +55,200 @@ class DualMemoryScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   DualMemoryRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  return switch (run.phase) {
-    DualMemoryPhase.study => [
-      ChoiceHeading(copy.dualMemoryStudy),
-      const SizedBox(height: 8),
-      Text(copy.dualMemoryStudyHelp),
-      const SizedBox(height: 14),
-      Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: [
-          for (final (tag, binding) in run.board.bindings.indexed)
-            Semantics(
-              label:
-                  '${copy.dualMemoryTag(_tag(tag))}, ${_label(copy, binding)}',
-              container: true,
-              excludeSemantics: true,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                constraints: const BoxConstraints(minWidth: 96),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerLow,
-                  border: Border.all(color: theme.colorScheme.outlineVariant),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_tag(tag), style: theme.textTheme.titleMedium),
-                    const SizedBox(height: 6),
-                    _Pair(binding),
-                  ],
-                ),
+  final probes = run.board.probes;
+  final bindings = run.board.bindings;
+  final studying = run.phase == DualMemoryPhase.study;
+  final study = PlayAsk(copy.dualMemoryStudy, note: copy.dualMemoryStudyHelp);
+  PlayAsk ask(int index) => PlayAsk(
+    copy.dualMemoryAsk(_tag(probes[index].tag)),
+    note: copy.dualMemoryPrompt(index + 1, probes.length),
+  );
+  final asks = [study, ask(0)];
+  switch (run.phase) {
+    case DualMemoryPhase.study || DualMemoryPhase.delay:
+      final board = RecallGrid(
+        run: run,
+        count: bindings.length,
+        look: (index) => studying ? PieceLook.lit : PieceLook.idle,
+        content: (index, look, ink) =>
+            studying ? _Bound(_tag(index), bindings[index], ink) : null,
+        label: (index) => studying
+            ? '${copy.dualMemoryTag(_tag(index))}, '
+                  '${_label(copy, bindings[index])}'
+            : null,
+      );
+      final least = PlayGrid.least(bindings.length);
+      return studying
+          ? PlayRound(
+              ask: study,
+              asks: [
+                ...asks,
+                PlayAsk(copy.dualMemoryHidden, note: copy.dualMemoryWait),
+              ],
+              board: board,
+              minBoard: least,
+              action: FilledButton(
+                onPressed: act == null
+                    ? null
+                    : () => act(DualMemoryRun.hideAction),
+                child: Text(copy.dualMemoryHide),
               ),
-            ),
-        ],
-      ),
-      const SizedBox(height: 18),
-      FilledButton(
-        onPressed: act == null ? null : () => act(DualMemoryRun.hideAction),
-        child: Text(copy.dualMemoryHide),
-      ),
-    ],
-    DualMemoryPhase.delay => [
-      HiddenStudyInterval(
-        duration: run.deck.delay,
-        heading: copy.dualMemoryHidden,
-        waiting: copy.dualMemoryWait,
-        ready: copy.dualMemoryReady,
-        revealLabel: copy.dualMemoryStart,
-        reveal: act == null ? null : () => act(DualMemoryRun.beginAction),
-      ),
-    ],
-    DualMemoryPhase.recall => [
-      Text(
-        copy.dualMemoryPrompt(run.answers.length + 1, run.board.probes.length),
-      ),
-      const SizedBox(height: 8),
-      ChoiceHeading(copy.dualMemoryAsk(_tag(run.current.tag))),
-      const SizedBox(height: 12),
-      Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: [
-          for (final (index, option) in run.current.options.indexed)
-            OutlinedButton(
-              onPressed: act == null ? null : () => act('$index'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(96, 52)),
-              child: Semantics(
-                label: _label(copy, option),
-                excludeSemantics: true,
-                child: _Pair(option),
-              ),
-            ),
-        ],
-      ),
-    ],
-    DualMemoryPhase.review => [
-      ChoiceHeading(
-        copy.dualMemoryCount(run.roundHits, run.board.probes.length),
-      ),
-      const SizedBox(height: 12),
-      for (final (index, probe) in run.board.probes.indexed)
-        _ReviewBinding(
-          tag: probe.tag,
-          selected: probe.options[run.answers[index]],
-          expected: run.board.bindings[probe.tag],
+            )
+          : hiddenRound(
+              context,
+              duration: run.deck.delay,
+              heading: copy.dualMemoryHidden,
+              waiting: copy.dualMemoryWait,
+              ready: copy.dualMemoryReady,
+              label: copy.dualMemoryStart,
+              reveal: act == null ? null : () => act(DualMemoryRun.beginAction),
+              board: board,
+              asks: asks,
+              minBoard: least,
+            );
+    case DualMemoryPhase.recall:
+      final options = run.current.options;
+      return PlayRound(
+        ask: ask(run.answers.length),
+        asks: asks,
+        minBoard: PlayGrid.least(options.length),
+        board: RecallGrid(
+          run: run,
+          send: act,
+          count: options.length,
+          look: (index) => PieceLook.idle,
+          content: (index, look, ink) => _Pair(options[index], ink),
+          label: (index) => _label(copy, options[index]),
+          action: (index) => '$index',
         ),
-    ],
-  };
+      );
+    case DualMemoryPhase.review:
+      final hits = copy.dualMemoryCount(run.roundHits, probes.length);
+      return PlayRound(
+        ask: PlayAsk(hits),
+        said: saidVerdict(context, run.correct, hits),
+        auto: false,
+        board: RecallReview([
+          for (final (index, probe) in probes.indexed)
+            (
+              right: probe.options[run.answers[index]] == bindings[probe.tag],
+              lead: _Pair(bindings[probe.tag], PlayTone.onFace),
+              title: copy.dualMemoryTag(_tag(probe.tag)),
+              chosen: probe.options[run.answers[index]] == bindings[probe.tag]
+                  ? null
+                  : copy.dualMemorySelected(
+                      _label(copy, probe.options[run.answers[index]]),
+                    ),
+              answer: copy.dualMemoryExpected(
+                _label(copy, bindings[probe.tag]),
+              ),
+              reason: null,
+            ),
+        ]),
+      );
+  }
 }
 
+/// A shape with its number on it.
 class _Pair extends StatelessWidget {
-  const _Pair(this.binding);
+  const _Pair(this.binding, this.ink);
 
   final DualMemoryBinding binding;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final icon = switch (binding.shape) {
-      DualMemoryShape.circle => Icons.circle_outlined,
-      DualMemoryShape.square => Icons.crop_square_rounded,
-      DualMemoryShape.triangle => Icons.change_history_rounded,
-      DualMemoryShape.diamond => Icons.crop_square_rounded,
-      DualMemoryShape.star => Icons.star_border_rounded,
-      DualMemoryShape.hexagon => Icons.hexagon_outlined,
-    };
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox.square(
-          dimension: 28,
-          child: binding.shape == DualMemoryShape.diamond
-              ? Transform.rotate(
-                  angle: math.pi / 4,
-                  child: Icon(icon, size: 23),
-                )
-              : Icon(icon, size: 28),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final side = box.biggest.shortestSide;
+      return Center(
+        child: SizedBox.square(
+          dimension: side * .8,
+          child: CustomPaint(
+            painter: _ShapePainter(binding.shape, ink),
+            // A triangle is wide enough only near its foot.
+            child: Align(
+              alignment: binding.shape == DualMemoryShape.triangle
+                  ? const Alignment(0, .36)
+                  : const Alignment(0, .06),
+              child: SizedBox.square(
+                dimension: side * .3,
+                child: FigureText('${binding.badge}', ink, size: side * .27),
+              ),
+            ),
+          ),
         ),
-        const SizedBox(width: 8),
-        Text('${binding.badge}', style: theme.textTheme.titleLarge),
-      ],
-    );
-  }
+      );
+    },
+  );
 }
 
-class _ReviewBinding extends StatelessWidget {
-  const _ReviewBinding({
-    required this.tag,
-    required this.selected,
-    required this.expected,
-  });
+/// What belongs to a letter.
+class _Bound extends StatelessWidget {
+  const _Bound(this.tag, this.binding, this.ink);
 
-  final int tag;
-  final DualMemoryBinding selected;
-  final DualMemoryBinding expected;
+  final String tag;
+  final DualMemoryBinding binding;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              copy.dualMemoryTag(_tag(tag)),
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            if (selected != expected) ...[
-              Text(copy.dualMemorySelected(_label(copy, selected))),
-              const SizedBox(height: 4),
-            ],
-            Text(copy.dualMemoryExpected(_label(copy, expected))),
-          ],
-        ),
-      ),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(6),
+    child: Column(
+      children: [
+        Expanded(flex: 2, child: FigureText(tag, ink, size: 40)),
+        Expanded(flex: 5, child: _Pair(binding, ink)),
+      ],
+    ),
+  );
+}
+
+class _ShapePainter extends CustomPainter {
+  const _ShapePainter(this.shape, this.ink);
+
+  final DualMemoryShape shape;
+  final Color ink;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    Path round(int corners, double turn, {double inner = 1}) =>
+        Path()..addPolygon([
+          for (var i = 0; i < corners; i++)
+            center +
+                Offset.fromDirection(
+                  turn + i * 2 * math.pi / corners,
+                  r * (i.isOdd ? inner : 1),
+                ),
+        ], true);
+    final path = switch (shape) {
+      DualMemoryShape.circle =>
+        Path()..addOval(Rect.fromCircle(center: center, radius: r * .86)),
+      DualMemoryShape.square =>
+        Path()..addRect(Rect.fromCircle(center: center, radius: r * .78)),
+      DualMemoryShape.triangle => round(3, -math.pi / 2),
+      DualMemoryShape.diamond => round(4, -math.pi / 2),
+      DualMemoryShape.star => round(10, -math.pi / 2, inner: .6),
+      DualMemoryShape.hexagon => round(6, 0),
+    };
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = r * .13,
     );
   }
+
+  @override
+  bool shouldRepaint(_ShapePainter old) => old.shape != shape || old.ink != ink;
 }
 
 String _tag(int index) => String.fromCharCode(65 + index);

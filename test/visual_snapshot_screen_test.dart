@@ -5,6 +5,9 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+import 'support/play_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text exposes coordinates and feedback for a wrong rotation',
@@ -39,7 +42,7 @@ void main() {
         ),
       );
       expect(clue, findsOneWidget);
-      await _tap(tester, find.text(copy.visualSnapshotHide));
+      await pressOnly(tester, find.text(copy.visualSnapshotHide));
       expect(clue, findsNothing);
       final begin = find.widgetWithText(FilledButton, copy.visualSnapshotStart);
       expect(tester.widget<FilledButton>(begin).onPressed, isNull);
@@ -48,12 +51,12 @@ void main() {
       await _tap(tester, find.bySemanticsLabel(top));
       await _tap(tester, find.text(copy.visualSnapshotRight));
       expect(clue, findsOneWidget);
-      await _tap(tester, find.text(copy.visualSnapshotKey));
+      await _tap(tester, find.bySemanticsLabel(copy.visualSnapshotKey));
       await _tap(tester, find.bySemanticsLabel(bottom));
       await _tap(tester, find.text(copy.visualSnapshotCheck));
       expect(find.text(copy.visualSnapshotGrade(1, 2)), findsOneWidget);
       expect(
-        find.text(
+        spoken(
           copy.visualSnapshotCorrection(
             copy.visualSnapshotKey,
             copy.visualSnapshotLocation(bottom, copy.visualSnapshotUp),

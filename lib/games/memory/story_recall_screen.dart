@@ -1,8 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
+import '../language/language_pick.dart';
 import 'story_recall_rules.dart';
 import 'story_recall_session.dart';
 import '../language/language_choice.dart';
@@ -44,7 +48,7 @@ class StoryRecallScreen extends StatelessWidget {
         );
       },
       practice: () => StoryRecallRun(StoryRecallDeck.practice(language)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeStoryRecall,
         latest: store.latestStoryRecall,
@@ -62,106 +66,109 @@ class StoryRecallScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   StoryRecallRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
   final story = run.story;
-  return switch (run.phase) {
-    StoryRecallPhase.read => [
-      ChoiceHeading(story.title),
-      const SizedBox(height: 12),
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: theme.colorScheme.outlineVariant),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (index, paragraph) in story.paragraphs.indexed)
-              Padding(
-                padding: EdgeInsets.only(top: index == 0 ? 0 : 12),
-                child: Text(
-                  paragraph,
-                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
+  final direction = wordDirection(run.deck.language);
+  final passage = story.paragraphs.join('\n\n');
+  switch (run.phase) {
+    case StoryRecallPhase.read:
+      return PlayRound(
+        ask: PlayAsk(story.title),
+        board: LayoutBuilder(
+          builder: (context, box) {
+            final page = PlayStimulus.text(
+              passage,
+              reading: true,
+              direction: direction,
+            );
+            final width = math.min(box.maxWidth, 620.0);
+            return Center(
+              child: SizedBox(
+                width: width,
+                height: math.min(
+                  page.natural(context, width)! + 28,
+                  box.maxHeight,
                 ),
+                child: page,
               ),
-          ],
+            );
+          },
         ),
-      ),
-      const SizedBox(height: 18),
-      FilledButton(
-        onPressed: act == null ? null : () => act(StoryRecallRun.hideAction),
-        child: Text(copy.storyRecallHide),
-      ),
-    ],
-    StoryRecallPhase.delay => [
-      HiddenStudyInterval(
+        action: FilledButton(
+          onPressed: act == null ? null : () => act(StoryRecallRun.hideAction),
+          child: Text(copy.storyRecallHide),
+        ),
+      );
+    case StoryRecallPhase.delay:
+      return hiddenRound(
+        context,
         duration: run.deck.delay,
         heading: copy.storyRecallHidden,
         waiting: copy.storyRecallWait,
         ready: copy.storyRecallReady,
-        revealLabel: copy.storyRecallAsk,
+        label: copy.storyRecallAsk,
         reveal: act == null ? null : () => act(StoryRecallRun.askAction),
-      ),
-    ],
-    StoryRecallPhase.questions => [
-      Text(
-        copy.storyRecallQuestion(
-          run.answers.length + 1,
-          story.questions.length,
-        ),
-      ),
-      const SizedBox(height: 8),
-      ChoiceHeading(run.current.prompt),
-      const SizedBox(height: 14),
-      for (final (index, option) in run.current.options.indexed)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: OutlinedButton(
-            onPressed: act == null ? null : () => act('$index'),
-            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
-            child: Text(option, textAlign: TextAlign.center),
+        board: const Center(child: CuePiece.empty(aspect: 1.5)),
+      );
+    case StoryRecallPhase.questions:
+      final board = PlayPick(
+        run: run,
+        send: act,
+        buffered: false,
+        count: run.current.options.length,
+        answer: run.current.answer,
+        selected: null,
+        label: (index) => run.current.options[index],
+        text: (index) => run.current.options[index],
+        textDirection: direction,
+      );
+      return PlayRound(
+        ask: PlayAsk(
+          run.current.prompt,
+          note: copy.storyRecallQuestion(
+            run.answers.length + 1,
+            story.questions.length,
           ),
         ),
-    ],
-    StoryRecallPhase.review => [
-      ChoiceHeading(
-        copy.choiceCorrectCount(run.currentHits, story.questions.length),
-      ),
-      const SizedBox(height: 12),
-      for (final (index, prompt) in story.questions.indexed)
-        Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(prompt.prompt, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 6),
-                if (run.answers[index] != prompt.answer)
-                  Text(
-                    copy.storyRecallSelected(
+        asks: [
+          for (final (index, question) in story.questions.indexed)
+            PlayAsk(
+              question.prompt,
+              note: copy.storyRecallQuestion(index + 1, story.questions.length),
+            ),
+        ],
+        board: board,
+        minBoard: board.least(context),
+      );
+    case StoryRecallPhase.review:
+      final hits = copy.choiceCorrectCount(
+        run.currentHits,
+        story.questions.length,
+      );
+      return PlayRound(
+        ask: PlayAsk(hits),
+        said: saidVerdict(context, run.correct, hits),
+        auto: false,
+        board: RecallReview([
+          for (final (index, prompt) in story.questions.indexed)
+            (
+              right: run.answers[index] == prompt.answer,
+              lead: null,
+              title: prompt.prompt,
+              chosen: run.answers[index] == prompt.answer
+                  ? null
+                  : copy.storyRecallSelected(
                       prompt.options[run.answers[index]],
                     ),
-                  ),
-                Text(copy.storyRecallAnswer(prompt.options[prompt.answer])),
-                const SizedBox(height: 8),
-                Text(
-                  story.paragraphs[prompt.paragraph],
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
-                ),
-              ],
+              answer: copy.storyRecallAnswer(prompt.options[prompt.answer]),
+              reason: story.paragraphs[prompt.paragraph],
             ),
-          ),
-        ),
-    ],
-  };
+        ], direction: direction),
+      );
+  }
 }

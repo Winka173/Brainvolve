@@ -14,6 +14,7 @@ export 'play_pad.dart';
 export 'play_pages.dart';
 export 'play_pick.dart';
 export 'play_piece.dart';
+export 'play_recall.dart';
 export 'play_shelf.dart' hide paintDot;
 export 'play_slots.dart';
 export 'play_stimulus.dart';

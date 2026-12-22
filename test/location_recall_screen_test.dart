@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese 200% map shows landmark and site names without leaking concealed pins',
@@ -36,7 +38,7 @@ void main() {
         ),
       );
       expect(beacon, findsOneWidget);
-      await _tap(tester, find.text(copy.locationRecallHide));
+      await pressOnly(tester, find.text(copy.locationRecallHide));
       expect(beacon, findsNothing);
       final begin = find.widgetWithText(FilledButton, copy.locationRecallStart);
       expect(tester.widget<FilledButton>(begin).onPressed, isNull);

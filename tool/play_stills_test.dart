@@ -7,12 +7,15 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/support/play_games.dart';
+import '../test/support/recall_games.dart';
 import 'play_films_test.dart' show loadFonts;
 
 void main() {
@@ -69,9 +72,28 @@ Future<void> playStills(
   Future<void> Function(String name) still,
 ) async {
   await still('play');
+  if (recallGames.contains(id)) {
+    await toRecall(tester);
+    await recall(tester, right: true, midway: () => still('answer'));
+    await still('right');
+    await settle(tester, 1500);
+    if (find.text(viewCopy(tester).sequenceNextRound).evaluate().isNotEmpty) {
+      await tapText(tester, viewCopy(tester).sequenceNextRound);
+    }
+    await pressMain(tester);
+    await still('hidden');
+    await settle(tester, 6000);
+    await pressMain(tester);
+    await recall(tester, right: false);
+    await still('wrong');
+    return;
+  }
   await solve(tester, right: true, ms: 400);
   await still('right');
   await settle(tester, 1500);
   await solve(tester, right: false);
   await still('wrong');
 }
+
+AppLocalizations viewCopy(WidgetTester tester) =>
+    AppLocalizations.of(tester.element(find.byType(PlayFrame)));

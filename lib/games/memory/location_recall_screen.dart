@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
 import 'location_recall_map.dart';
 import 'location_recall_rules.dart';
 import 'location_recall_session.dart';
@@ -41,7 +42,7 @@ class LocationRecallScreen extends StatelessWidget {
         );
       },
       practice: () => LocationRecallRun(LocationRecallDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeLocationRecall,
         latest: store.latestLocationRecall,
@@ -58,165 +59,138 @@ class LocationRecallScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   LocationRecallRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final map = run.map;
-  switch (run.phase) {
-    case LocationRecallPhase.study:
-      return [
-        ChoiceHeading(copy.locationRecallStudy),
-        const SizedBox(height: 8),
-        Text(copy.locationRecallStudyHelp),
-        const SizedBox(height: 12),
-        LocationRecallMap(
-          map: map,
-          markers: {
-            for (final item in map.placements) item.anchor: item.landmark,
-          },
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 14,
-          runSpacing: 8,
-          children: [
-            for (final landmark in map.placements.map((item) => item.landmark))
-              _LandmarkLabel(landmark),
-          ],
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: act == null
-              ? null
-              : () => act(LocationRecallRun.hideAction),
-          child: Text(copy.locationRecallHide),
-        ),
-      ];
-    case LocationRecallPhase.delay:
-      return [
-        HiddenStudyInterval(
-          duration: run.deck.delay,
-          heading: copy.locationRecallHidden,
-          waiting: copy.locationRecallWait,
-          ready: copy.locationRecallReady,
-          revealLabel: copy.locationRecallStart,
-          reveal: act == null ? null : () => act(LocationRecallRun.beginAction),
-        ),
-      ];
-    case LocationRecallPhase.locate:
-      return [
-        ChoiceHeading(copy.locationRecallLocate),
-        const SizedBox(height: 8),
-        Text(
-          copy.locationRecallProgress(
-            run.answers.length,
-            map.placements.length,
-          ),
-        ),
-        if (!run.allPlaced) ...[
-          const SizedBox(height: 10),
-          _LandmarkLabel(run.current, highlighted: true),
-        ],
-        const SizedBox(height: 12),
-        LocationRecallMap(
-          map: map,
-          markers: {
-            for (final (index, anchor) in run.answers.indexed)
-              anchor: map.placements[index].landmark,
-          },
-          onChoose: act == null || run.allPlaced
-              ? null
-              : (anchor) => act(LocationRecallRun.choose(anchor)),
-        ),
-        const SizedBox(height: 14),
-        FilledButton(
-          onPressed: act != null && run.allPlaced
-              ? () => act(LocationRecallRun.gradeAction)
-              : null,
-          child: Text(copy.locationRecallCheck),
-        ),
-        TextButton(
-          onPressed: act != null && run.answers.isNotEmpty
-              ? () => act(LocationRecallRun.undoAction)
-              : null,
-          child: Text(copy.locationRecallUndo),
-        ),
-      ];
-    case LocationRecallPhase.review:
-      return [
-        ChoiceHeading(
-          copy.locationRecallGrade(run.roundHits, map.placements.length),
-        ),
-        const SizedBox(height: 10),
-        Text(copy.locationRecallOriginal),
-        const SizedBox(height: 10),
-        LocationRecallMap(
-          map: map,
-          markers: {
-            for (final item in map.placements) item.anchor: item.landmark,
-          },
-        ),
-        const SizedBox(height: 14),
-        for (final (index, item) in map.placements.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              run.answers[index] == item.anchor
-                  ? copy.locationRecallAt(
-                      locationLandmarkName(copy, item.landmark),
-                      locationAnchorName(copy, item.anchor),
-                    )
-                  : copy.locationRecallCorrection(
-                      locationLandmarkName(copy, item.landmark),
-                      locationAnchorName(copy, run.answers[index]),
-                      locationAnchorName(copy, item.anchor),
-                    ),
-            ),
-          ),
-      ];
-  }
-}
-
-class _LandmarkLabel extends StatelessWidget {
-  const _LandmarkLabel(this.landmark, {this.highlighted = false});
-
-  final MapLandmark landmark;
-  final bool highlighted;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final name = locationLandmarkName(copy, landmark);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: highlighted
-            ? colors.primaryContainer
-            : colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.outlineVariant),
+  final total = map.placements.length;
+  final studying = run.phase == LocationRecallPhase.study;
+  final locating = run.phase == LocationRecallPhase.locate;
+  final original = {
+    for (final item in map.placements) item.anchor: item.landmark,
+  };
+  final chosen = {
+    for (final (index, anchor) in run.answers.indexed)
+      anchor: map.placements[index].landmark,
+  };
+  final study = PlayAsk(
+    copy.locationRecallStudy,
+    note: copy.locationRecallStudyHelp,
+  );
+  PlayAsk find(String title, int done) =>
+      PlayAsk(title, note: copy.locationRecallProgress(done, total));
+  final asks = [
+    study,
+    find(copy.locationRecallLocate, total),
+    for (final item in map.placements)
+      find(
+        copy.locationRecallFind(locationLandmarkName(copy, item.landmark)),
+        total,
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Row(
-          mainAxisSize: highlighted ? MainAxisSize.max : MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: Icon(locationLandmarkIcon(landmark), size: 22),
-            ),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Semantics(
-                liveRegion: highlighted,
-                child: Text(highlighted ? copy.locationRecallFind(name) : name),
-              ),
-            ),
-          ],
-        ),
-      ),
+  ];
+  final hits = run.reviewing
+      ? copy.locationRecallGrade(run.roundHits, total)
+      : '';
+  final current = locating && !run.allPlaced ? run.current : null;
+  final board = SampleBoard(
+    height: 76,
+    aspect: 1.2,
+    share: .16,
+    label: current == null ? null : locationLandmarkName(copy, current),
+    sample: current == null
+        ? null
+        : FittedBox(
+            child: Icon(locationLandmarkIcon(current), color: PlayTone.onFace),
+          ),
+    board: LocationRecallMap(
+      map: map,
+      markers: studying || run.reviewing
+          ? original
+          : locating
+          ? chosen
+          : const {},
+      // Where a landmark was put that belongs somewhere else.
+      chosen: run.reviewing ? chosen : null,
+      names: studying || run.reviewing,
+      onChoose: act == null || current == null
+          ? null
+          : (anchor) => act(LocationRecallRun.choose(anchor)),
+    ),
+  );
+  final least = SampleBoard.least(330, height: 76);
+  final extras = Visibility.maintain(
+    visible: locating,
+    child: TextButton(
+      onPressed: act != null && locating && run.answers.isNotEmpty
+          ? () => act(LocationRecallRun.undoAction)
+          : null,
+      child: Text(copy.locationRecallUndo),
+    ),
+  );
+  if (run.phase == LocationRecallPhase.delay) {
+    return hiddenRound(
+      context,
+      duration: run.deck.delay,
+      heading: copy.locationRecallHidden,
+      waiting: copy.locationRecallWait,
+      ready: copy.locationRecallReady,
+      label: copy.locationRecallStart,
+      reveal: act == null ? null : () => act(LocationRecallRun.beginAction),
+      board: board,
+      asks: asks,
+      minBoard: least,
+      extras: extras,
     );
   }
+  return PlayRound(
+    ask: studying
+        ? study
+        : current != null
+        ? find(
+            copy.locationRecallFind(locationLandmarkName(copy, current)),
+            run.answers.length,
+          )
+        : locating
+        ? find(copy.locationRecallLocate, total)
+        : PlayAsk(hits, note: copy.locationRecallOriginal),
+    asks: [
+      ...asks,
+      PlayAsk(copy.locationRecallHidden, note: copy.locationRecallWait),
+    ],
+    board: board,
+    minBoard: least,
+    said: run.reviewing
+        ? saidVerdict(
+            context,
+            run.correct,
+            [
+              hits,
+              for (final (index, item) in map.placements.indexed)
+                if (run.answers[index] != item.anchor)
+                  copy.locationRecallCorrection(
+                    locationLandmarkName(copy, item.landmark),
+                    locationAnchorName(copy, run.answers[index]),
+                    locationAnchorName(copy, item.anchor),
+                  ),
+            ].join(' '),
+          )
+        : null,
+    action: studying
+        ? FilledButton(
+            onPressed: act == null
+                ? null
+                : () => act(LocationRecallRun.hideAction),
+            child: Text(copy.locationRecallHide),
+          )
+        : FilledButton(
+            onPressed: act != null && locating && run.allPlaced
+                ? () => act(LocationRecallRun.gradeAction)
+                : null,
+            child: Text(copy.locationRecallCheck),
+          ),
+    extras: extras,
+  );
 }

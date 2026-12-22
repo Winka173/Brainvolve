@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text conceals the passage and restores its evidence only in review',
@@ -31,7 +33,7 @@ void main() {
       expect(find.text('Chuyến giao hàng sớm'), findsOneWidget);
       final paragraph = find.textContaining('Mai mang một giỏ lê');
       expect(paragraph, findsOneWidget);
-      await _tap(tester, copy.storyRecallHide);
+      await pressOnly(tester, find.text(copy.storyRecallHide));
       expect(paragraph, findsNothing);
       final ask = find.widgetWithText(FilledButton, copy.storyRecallAsk);
       expect(tester.widget<FilledButton>(ask).onPressed, isNull);

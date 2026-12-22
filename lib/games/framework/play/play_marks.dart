@@ -90,8 +90,9 @@ class SampleBoard extends StatelessWidget {
     this.share = .2,
   });
 
-  /// Drawn in [PlayTone.onFace] on a plain card.
-  final Widget sample;
+  /// Drawn in [PlayTone.onFace] on a plain card; null leaves its
+  /// room free.
+  final Widget? sample;
   final Widget board;
   final String? label;
   final double height, aspect;
@@ -109,7 +110,9 @@ class SampleBoard extends StatelessWidget {
       container: true,
       label: label,
       excludeSemantics: label != null,
-      child: CuePiece(aspect: aspect, most: height, child: sample),
+      child: sample == null
+          ? const SizedBox.expand()
+          : CuePiece(aspect: aspect, most: height, child: sample!),
     );
     if (PlayFrame.sideways(context)) {
       return Row(
