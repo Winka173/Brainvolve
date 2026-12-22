@@ -1,7 +1,5 @@
 import 'dart:math' as math;
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -9,15 +7,13 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_score_card.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/puzzle_level_ui.dart';
 import '../framework/puzzle_levels.dart';
-import '../framework/game_definition.dart';
 import '../framework/result_insights.dart';
+import '../framework/result_widgets.dart';
 import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
@@ -324,25 +320,15 @@ class _WaterSortScreenState
   Future<void> _restart(AppLocalizations copy) async {
     if (_run!.moves > 0) {
       _trainingTime.stop();
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(copy.waterRestart),
-          content: Text(copy.waterRestartHelp),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(copy.waterRestart),
-            ),
-          ],
-        ),
+      final confirmed = await confirmPlay(
+        context,
+        title: copy.waterRestart,
+        body: copy.waterRestartHelp,
+        stay: MaterialLocalizations.of(context).cancelButtonLabel,
+        go: copy.waterRestart,
       );
       if (!mounted || _stage != _Stage.puzzle) return;
-      if (confirmed != true) {
+      if (!confirmed) {
         _startPuzzleTime();
         return;
       }
@@ -392,27 +378,16 @@ class _WaterSortScreenState
       if (saveStatus == null) Navigator.pop(context);
       return;
     }
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: copy.quitBody,
+      stay: copy.keepPlaying,
+      go: copy.quit,
     );
     if (!mounted) return;
     _confirming = false;
-    if (leave == true) {
+    if (confirmed) {
       Navigator.pop(context);
     } else if (!alreadyPaused &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -423,24 +398,14 @@ class _WaterSortScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardWater(session);
       if (!mounted) return;
@@ -456,106 +421,72 @@ class _WaterSortScreenState
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.problemSolving,
       canPop:
           !storageLocked &&
           (!_inProgress ||
               (_session != null &&
                   (_stage == _Stage.paused || _session!.activeMs == null))),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave(copy);
+      onLeave: () => _leave(copy),
+      onPause: _stage == _Stage.puzzle && !_run!.board.solved ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy),
+        _Stage.puzzle => _puzzle(copy),
+        _Stage.paused => PlayPause(
+          title: copy.waterTitle,
+          message: _restored ? copy.waterRestored(_run!.moves) : copy.pauseHelp,
+          notice: _storageNotice(copy),
+          onResume: storageLocked ? null : _resume,
+          onLeave: storageBusy ? null : () => Navigator.maybePop(context),
+          onDiscard:
+              _session != null &&
+                  _session!.completedMs == null &&
+                  !storageLocked
+              ? () => _discard(copy)
+              : null,
+          rules: [copy.waterIntro],
+        ),
+        _Stage.result => _result(copy),
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.waterTitle),
-          actions: [
-            if (_stage == _Stage.puzzle)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        body: SafeArea(
-          top: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 722),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (saveStatus case final status?)
-                      _saveNotice(copy, status),
-                    if (storageBusy && _stage == _Stage.setup)
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: copy.loadingSession,
-                        ),
-                      )
-                    else
-                      switch (_stage) {
-                        _Stage.setup => _setup(copy),
-                        _Stage.puzzle => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _puzzle(copy),
-                        ),
-                        _Stage.paused => _paused(copy),
-                        _Stage.result => _result(copy),
-                      },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _saveNotice(AppLocalizations copy, SessionSaveStatus status) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: SessionStorageNotice(
-          status: status,
-          busy: storageBusy,
-          reload: _load,
-          retry: _pending != null ? _save : retryStoredSession,
-        ),
-      );
+  Widget? _storageNotice(AppLocalizations copy) => playNotice(
+    status: saveStatus,
+    busy: storageBusy,
+    reload: _load,
+    retry: _pending != null ? _save : retryStoredSession,
+  );
 
   Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final temporary = saveStatus == SessionSaveStatus.unavailable || _temporary;
+    final tier = _levelMode
+        ? WaterTier.values[puzzleTierIndex(_level, WaterTier.values.length)]
+        : _tier;
+    return PlaySetup(
+      title: copy.waterTitle,
+      rule: copy.waterIntro,
+      notice: _storageNotice(copy),
+      locked: storageLocked,
+      temporary: temporary,
+      startLabel: copy.logicStart,
+      onStart: () {
+        if (temporary) {
+          _temporary = true;
+          clearStorageNotice();
+        }
+        _start();
+      },
+      onTutorial: storageLocked ? null : () => _start(practice: true),
+      onLastResult: switch (_lastResult) {
+        final result? => () => setState(() {
+          _apply(result);
+          _stage = _Stage.result;
+        }),
+        null => null,
+      },
       children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ExcludeSemantics(
-                child: Icon(Icons.water_drop_outlined, size: 38),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                copy.waterIntro,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
         if (widget.levelStore != null) ...[
           Builder(
             builder: (context) {
@@ -574,331 +505,210 @@ class _WaterSortScreenState
             onModeChanged: (mode) => setState(() => _levelMode = mode),
             onLevelChanged: (level) => setState(() => _level = level),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
         ],
-        if (!_levelMode) ...[
+        if (!_levelMode)
           TierPicker(
             values: WaterTier.values,
             selected: _tier,
             locked: storageLocked,
             onSelected: (tier) => setState(() => _tier = tier),
           ),
-        ],
         const SizedBox(height: 8),
-        Text(
-          copy.waterDifficulty(
-            _levelMode
-                ? WaterTier
-                      .values[puzzleTierIndex(_level, WaterTier.values.length)]
-                      .colors
-                : _tier.colors,
-            _levelMode
-                ? WaterTier
-                      .values[puzzleTierIndex(_level, WaterTier.values.length)]
-                      .capacity
-                : _tier.capacity,
-          ),
-        ),
-        const SizedBox(height: 14),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
-          onStart: _start,
-          onTemporary: () {
-            _temporary = true;
-            clearStorageNotice();
-            _start();
-          },
-          onTutorial: () => _start(practice: true),
-          onLastResult: switch (_lastResult) {
-            final result? => () => setState(() {
-              _apply(result);
-              _stage = _Stage.result;
-            }),
-            null => null,
-          },
-          startLabel: copy.logicStart,
-        ),
+        PlayText(copy.waterDifficulty(tier.colors, tier.capacity)),
       ],
     );
   }
 
   Widget _puzzle(AppLocalizations copy) {
-    final theme = Theme.of(context);
     final run = _run!;
     final board = run.board;
     final solved = board.solved;
+    final open = !storageLocked && _pending == null && !solved;
     final notice = _notice;
-    final message = solved
-        ? copy.waterSolved
-        : _atLimit
-        ? copy.waterHistoryLimit
-        : switch (notice) {
-            _Notice.source => copy.waterFrom(_selected! + 1),
-            _Notice.empty => copy.waterEmptySource,
-            _Notice.blocked => copy.waterBlocked,
-            _Notice.moved => copy.waterPoured(_transferred),
-            _Notice.undo => copy.waterUndone,
-            null => copy.waterChooseSource,
-          };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          spacing: 12,
-          alignment: WrapAlignment.spaceBetween,
-          children: [
-            if (_practice)
-              Text(copy.practice, style: theme.textTheme.labelLarge),
-            if (_levelMode && !_practice)
-              Text(copy.puzzleLevel(_level), style: theme.textTheme.labelLarge),
-            Text(copy.waterMoves(run.moves), style: theme.textTheme.labelLarge),
-            if (!_practice)
-              Text(
-                copy.parOnly(run.puzzle.solution.length),
-                style: theme.textTheme.labelLarge,
+    final percent = (board.progress * 100).round();
+    final count = [
+      if (_levelMode && !_practice) copy.puzzleLevel(_level),
+      copy.waterMoves(run.moves),
+      if (!_practice) copy.parOnly(run.puzzle.solution.length),
+    ].join(' · ');
+    PlayAsk ask(String title, String? note) =>
+        PlayAsk(title, note: note, line: count);
+    final rule = _practice ? copy.waterPracticeHelp : copy.ruleWaterSort;
+    final feedback = switch (notice) {
+      _Notice.empty => copy.waterEmptySource,
+      _Notice.blocked => copy.waterBlocked,
+      _Notice.moved => copy.waterPoured(_transferred),
+      _Notice.undo => copy.waterUndone,
+      _Notice.source || null => null,
+    };
+    return PlayFrame(
+      round: (_seed, _tier, _practice, _level),
+      hud: PlayHud(
+        onPause: solved ? null : _pause,
+        progress: board.progress,
+        figure: '$percent%',
+        figureLabel: copy.puzzleSortedPercent(percent),
+      ),
+      ask: solved
+          ? ask(copy.waterSolved, null)
+          : _atLimit
+          ? PlayAsk(copy.waterHistoryLimit)
+          : ask(
+              _selected == null
+                  ? copy.waterChooseSource
+                  : copy.waterFrom(_selected! + 1),
+              feedback ?? rule,
+            ),
+      asks: [
+        ask(copy.waterFrom(1), copy.waterBlocked),
+        ask(copy.waterChooseSource, rule),
+      ],
+      minBoard: board.tubes.length > 4 ? 330 : 200,
+      board: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        liveRegion: feedback != null,
+        label: feedback,
+        child: LayoutBuilder(builder: (context, box) => _tubes(box, open)),
+      ),
+      verdict: solved ? true : null,
+      said: solved ? saidVerdict(context, true, copy.waterSolved) : null,
+      hold: 1800,
+      action: OutlinedButton(
+        onPressed: run.canUndo && open && !_atLimit ? _undo : null,
+        child: Text(copy.waterUndo, textAlign: TextAlign.center),
+      ),
+      extras: TextButton(
+        onPressed: !open
+            ? null
+            : _practice
+            ? () => setState(() => _stage = _Stage.setup)
+            : () => _restart(copy),
+        child: Text(
+          _practice ? copy.practiceDone : copy.waterRestart,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      next: PlayNext(
+        label: _practice ? copy.practiceDone : copy.viewResults,
+        auto: !_practice,
+        go: storageLocked
+            ? null
+            : () => setState(
+                () => _stage = _practice ? _Stage.setup : _Stage.result,
               ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            copy.ruleWaterSort,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.outline,
-            ),
-          ),
-        ),
-        if (!_practice) ...[
-          const SizedBox(height: 6),
-          Semantics(
-            label: copy.puzzleSortedPercent((board.progress * 100).round()),
-            excludeSemantics: true,
-            child: Row(
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(end: board.progress),
-                      duration: const Duration(milliseconds: 300),
-                      builder: (context, value, _) =>
-                          LinearProgressIndicator(value: value, minHeight: 6),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  copy.puzzleSortedPercent((board.progress * 100).round()),
-                  style: theme.textTheme.labelMedium,
-                ),
-              ],
-            ),
-          ),
-        ],
-        const SizedBox(height: 6),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final available = (constraints.maxWidth / 86).floor().clamp(
-              2,
-              board.tubes.length,
-            );
-            final columns = available >= board.tubes.length
-                ? available
-                : (board.tubes.length / (board.tubes.length / available).ceil())
-                      .ceil();
-            final width = (constraints.maxWidth - (columns - 1) * 8) / columns;
-            return Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              runSpacing: 9,
-              children: [
-                for (final (index, tube) in board.tubes.indexed)
-                  _PourTilt(
-                    key: _tubeKeys.putIfAbsent(index, GlobalKey.new),
-                    tick: _pour?.from == index ? _pourTick : null,
-                    toRight: (_pour?.to ?? 0) > index,
-                    target: _pour?.from == index ? _tubeKeys[_pour!.to] : null,
-                    color:
-                        _pour?.from == index &&
-                            board.tubes[_pour!.to].isNotEmpty
-                        ? WaterTube.pigment(board.tubes[_pour!.to].last)
-                        : null,
-                    child: SizedBox(
-                      width: width,
-                      // Drag one tube onto another to pour; taps still work.
-                      child: DragTarget<int>(
-                        onWillAcceptWithDetails: (d) {
-                          if (d.data == index) return false;
-                          Haptics.selection();
-                          return true;
-                        },
-                        onAcceptWithDetails: (d) {
-                          if (_selected != d.data) {
-                            _selected = null;
-                            _pick(d.data);
-                          }
-                          _pick(index);
-                        },
-                        builder: (context, hovering, _) => Draggable<int>(
-                          data: index,
-                          maxSimultaneousDrags:
-                              solved ||
-                                  storageLocked ||
-                                  _pending != null ||
-                                  _atLimit ||
-                                  tube.isEmpty
-                              ? 0
-                              : 1,
-                          feedback: LiftedDrag(
-                            child: SizedBox(
-                              width: width,
-                              child: WaterTube(
-                                index: index,
-                                volume: tube,
-                                capacity: board.capacity,
-                                selected: true,
-                                onPress: null,
-                              ),
-                            ),
-                          ),
-                          childWhenDragging: Opacity(
-                            opacity: .35,
-                            child: WaterTube(
-                              index: index,
-                              volume: tube,
-                              capacity: board.capacity,
-                              selected: false,
-                              onPress: null,
-                            ),
-                          ),
-                          child: WaterTube(
-                            key: ValueKey('water-tube-$index'),
-                            index: index,
-                            volume: tube,
-                            capacity: board.capacity,
-                            selected: _selected == index || hovering.isNotEmpty,
-                            onPress:
-                                solved ||
-                                    storageLocked ||
-                                    _pending != null ||
-                                    _atLimit
-                                ? null
-                                : () => _pick(index),
-                          ),
+      ),
+      notice: _storageNotice(copy),
+    );
+  }
+
+  /// All tubes at the largest size that fits.
+  Widget _tubes(BoxConstraints box, bool open) {
+    final board = _run!.board;
+    final can = open && !_atLimit;
+    final rects = packPieces(
+      board.tubes.length,
+      box.biggest,
+      gap: 14,
+      minAspect: board.capacity * .5,
+      maxAspect: board.capacity * .82,
+      maxWidth: 92,
+      rtl: Directionality.of(context) == TextDirection.rtl,
+    );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        for (final (index, tube) in board.tubes.indexed)
+          Positioned.fromRect(
+            rect: rects[index],
+            child: _PourTilt(
+              key: _tubeKeys.putIfAbsent(index, GlobalKey.new),
+              tick: _pour?.from == index ? _pourTick : null,
+              toRight:
+                  _pour != null &&
+                  rects[_pour!.to].center.dx > rects[index].center.dx,
+              target: _pour?.from == index ? _tubeKeys[_pour!.to] : null,
+              color: _pour?.from == index && board.tubes[_pour!.to].isNotEmpty
+                  ? WaterTube.pigment(board.tubes[_pour!.to].last)
+                  : null,
+              // Drag one tube onto another to pour; taps still work.
+              child: DragTarget<int>(
+                onWillAcceptWithDetails: (d) {
+                  if (d.data == index) return false;
+                  Haptics.selection();
+                  return true;
+                },
+                onAcceptWithDetails: (d) {
+                  if (_selected != d.data) {
+                    _selected = null;
+                    _pick(d.data);
+                  }
+                  _pick(index);
+                },
+                builder: (context, hovering, _) {
+                  WaterTube glass({
+                    Key? key,
+                    bool selected = false,
+                    VoidCallback? onPress,
+                  }) => WaterTube(
+                    key: key,
+                    index: index,
+                    volume: tube,
+                    capacity: board.capacity,
+                    selected: selected,
+                    onPress: onPress,
+                  );
+                  return Draggable<int>(
+                    data: index,
+                    maxSimultaneousDrags: can && tube.isNotEmpty ? 1 : 0,
+                    feedback: LiftedDrag(
+                      child: PlayTheme(
+                        skill: SkillAxis.problemSolving,
+                        child: SizedBox.fromSize(
+                          size: rects[index].size,
+                          child: glass(selected: true),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 12),
-        Semantics(
-          liveRegion: true,
-          child: Text(message, style: theme.textTheme.titleMedium),
-        ),
-        const SizedBox(height: 10),
-        if (solved)
-          FilledButton(
-            onPressed: () => setState(
-              () => _stage = _practice ? _Stage.setup : _Stage.result,
+                    childWhenDragging: Opacity(opacity: .35, child: glass()),
+                    child: glass(
+                      key: ValueKey('water-tube-$index'),
+                      selected: _selected == index || hovering.isNotEmpty,
+                      onPress: can ? () => _pick(index) : null,
+                    ),
+                  );
+                },
+              ),
             ),
-            child: Text(_practice ? copy.practiceDone : copy.viewResults),
-          )
-        else ...[
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            children: [
-              OutlinedButton(
-                onPressed:
-                    run.canUndo &&
-                        !storageLocked &&
-                        _pending == null &&
-                        !_atLimit
-                    ? _undo
-                    : null,
-                child: Text(copy.waterUndo, textAlign: TextAlign.center),
-              ),
-              TextButton(
-                onPressed: storageLocked || _pending != null
-                    ? null
-                    : _practice
-                    ? () => setState(() => _stage = _Stage.setup)
-                    : () => _restart(copy),
-                child: Text(_practice ? copy.practiceDone : copy.waterRestart),
-              ),
-            ],
           ),
-          if (_practice) ...[
-            const SizedBox(height: 6),
-            Text(copy.waterPracticeHelp),
-          ],
-        ],
       ],
     );
   }
 
-  Widget _paused(AppLocalizations copy) => SessionPausePanel(
-    message: _restored ? copy.waterRestored(_run!.moves) : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null && _session!.completedMs == null
-        ? () => _discard(copy)
-        : null,
-  );
-
   Widget _result(AppLocalizations copy) {
-    final theme = Theme.of(context);
     final run = _run!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.waterSolved, style: theme.textTheme.headlineMedium),
-        ),
+    final par = run.puzzle.solution.length;
+    return PlayResult(
+      title: copy.waterSolved,
+      onBack: () => Navigator.maybePop(context),
+      figure: copy.scoreCount(run.points, 100),
+      marks: const [true],
+      total: 1,
+      lines: [
+        copy.waterResult(run.moves, par),
+        if (run.board.solved && run.moves <= par) copy.resultOptimal,
+        if (_temporary) copy.sessionOnlyResult,
+      ],
+      more: [
         const SizedBox(height: 12),
-        SessionScoreCard(
-          points: run.points,
-          tone: ScoreCardTone.tertiary,
-          details: [
-            Text(copy.waterResult(run.moves, run.puzzle.solution.length)),
-            if (run.board.solved && run.moves <= run.puzzle.solution.length)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.verified_rounded,
-                      color: Color(0xfff59e0b),
-                      size: 20,
-                    ),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        copy.resultOptimal,
-                        style: const TextStyle(fontWeight: FontWeight.w900),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
         ResultInsights(
           game: GameDefinition.water,
           score: run.points,
           maximum: 100,
         ),
-        const SizedBox(height: 12),
-        if (_temporary) ...[
-          Text(copy.sessionOnlyResult),
-          const SizedBox(height: 14),
-        ],
+      ],
+      buttons: [
         FilledButton(
           onPressed: storageLocked
               ? null
@@ -913,9 +723,11 @@ class _WaterSortScreenState
                     _start(freshSeed: true);
                   }
                 },
-          child: Text(_levelMode ? copy.puzzleNextLevel : copy.logicNext),
+          child: Text(
+            _levelMode ? copy.puzzleNextLevel : copy.logicNext,
+            textAlign: TextAlign.center,
+          ),
         ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked
               ? null
@@ -923,7 +735,7 @@ class _WaterSortScreenState
                   _session = null;
                   _stage = _Stage.setup;
                 }),
-          child: Text(copy.changeDifficulty),
+          child: Text(copy.changeDifficulty, textAlign: TextAlign.center),
         ),
       ],
     );

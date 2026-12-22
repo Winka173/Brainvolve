@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Games that run their own stages inside the play frame.
 const ownGames = [
   'MEM02', 'MEM03', 'SPD01', 'MAT01', 'ATT02', 'SPA01', 'PAT01', //
-  'MUL01', 'LOG01', 'LOG06', //
+  'MUL01', 'LOG01', 'LOG06', 'PRB02', //
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -107,6 +107,8 @@ class OwnDriver {
         await _neighbours();
       case 'LOG06':
         await _sudoku();
+      case 'PRB02':
+        await _water();
       case 'MUL01':
         await _dual();
       case 'SPA01':
@@ -356,6 +358,33 @@ class OwnDriver {
       if (i == open.length ~/ 3) await shot('play');
     }
     await wait(300);
+    expect(frame.verdict, isTrue);
+    await shot('right');
+    await next();
+    await shot('result');
+  }
+
+  Future<void> _water() async {
+    final run = (await store.activeWater())!.replay();
+    Finder tube(int index) => find.byKey(ValueKey('water-tube-$index'));
+    await shot('play');
+    for (final (i, move) in run.puzzle.solution.indexed) {
+      await press(tube(move.from), 200);
+      if (i == 1) {
+        // Onto a tube that cannot take it, then the right one.
+        final board = (await store.activeWater())!.replay().board;
+        final full = [
+          for (var to = 0; to < board.tubes.length; to++)
+            if (to != move.from &&
+                board.pourAmount((from: move.from, to: to)) == 0)
+              to,
+        ];
+        await press(tube(full.first), 200);
+        await shot('wrong');
+      }
+      if (i == run.puzzle.solution.length ~/ 2) await shot('answer');
+      await press(tube(move.to), 600);
+    }
     expect(frame.verdict, isTrue);
     await shot('right');
     await next();
