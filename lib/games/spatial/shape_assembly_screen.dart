@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'shape_assembly_rules.dart';
 import 'shape_assembly_session.dart';
 
@@ -38,7 +38,7 @@ class ShapeAssemblyScreen extends StatelessWidget {
         return copy.shapeAssemblyScope(tier.rounds, tier.size, tier.pieces);
       },
       practice: () => ShapeAssemblyRun(ShapeAssemblyDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeShapeAssembly,
         latest: store.latestShapeAssembly,
@@ -55,150 +55,261 @@ class ShapeAssemblyScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
-  BuildContext context,
-  ShapeAssemblyRun run,
-  ValueChanged<String>? act,
-) => run.reviewing
-    ? _panel(context, run, null)
-    : [
-        BufferedRoundInput(
-          run: run,
-          send: act,
-          builder: (context, queue) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: _panel(context, run, queue),
-          ),
-        ),
-      ];
-
-List<Widget> _panel(
+PlayRound _play(
   BuildContext context,
   ShapeAssemblyRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
   final panel = run.panel;
   final size = panel.tier.size;
-  final pieces = run.placed;
-  final reconstructed = run.reconstructed;
-  VoidCallback? press(String action) =>
-      act != null && run.canApply(action) ? () => act(action) : null;
-  return [
-    ChoiceHeading(
-      run.reviewing
-          ? (run.correct
-                ? copy.shapeAssemblyComplete
-                : copy.shapeAssemblyIncomplete)
-          : copy.shapeAssemblyPrompt,
-    ),
-    const SizedBox(height: 7),
-    LayoutBuilder(
-      builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 530;
-        final grid = _AssemblyGrid(run: run, choose: act, cells: reconstructed);
-        final reference = _Reference(size: size, target: panel.target);
-        final scale = wide
-            ? CrossAxisAlignment.start
-            : CrossAxisAlignment.center;
-        return Flex(
-          direction: wide ? Axis.horizontal : Axis.vertical,
-          crossAxisAlignment: scale,
-          children: [
-            if (wide) SizedBox(width: 168, child: reference) else reference,
-            if (wide) const SizedBox(width: 10) else const SizedBox(height: 9),
-            if (wide) Expanded(child: grid) else grid,
-          ],
-        );
-      },
-    ),
-    const SizedBox(height: 8),
-    if (!run.reviewing) ...[
-      Text(copy.shapeAssemblyProgress(pieces.length, panel.pieces.length)),
-      const SizedBox(height: 6),
-      Wrap(
-        spacing: 5,
-        runSpacing: 5,
-        children: [
-          for (final (index, piece) in panel.pieces.indexed)
-            OutlinedButton(
-              onPressed: press(ShapeAssemblyRun.selectAction(index)),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.all(7),
-                backgroundColor: index == run.active
-                    ? colors.secondaryContainer
-                    : null,
-                disabledBackgroundColor: index == run.active
-                    ? colors.secondaryContainer
-                    : null,
-                disabledForegroundColor: colors.onSecondaryContainer,
-              ),
-              child: Semantics(
-                label: copy.shapeAssemblyPiece(
-                  index + 1,
-                  pieces.containsKey(index)
-                      ? copy.shapeAssemblyPlaced
-                      : copy.shapeAssemblyAvailable,
-                  _description(
-                    copy,
-                    piece.rotate(index == run.active ? run.turns : 0).cells,
+  final cells = run.reconstructed;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.shapeAssemblyPrompt,
+    solved: copy.shapeAssemblyComplete,
+    failed: copy.shapeAssemblyIncomplete,
+    note: copy.shapeAssemblyProgress(run.placed.length, panel.pieces.length),
+    help: run.rejected
+        ? copy.shapeAssemblyTryPlacement
+        : copy.shapeAssemblyAnchor,
+    check: (copy.shapeAssemblyCheck, ShapeAssemblyRun.checkAction),
+    minBoard: 434,
+    board: (send, press) {
+      final board = PlayScene(
+        most: 520,
+        pad: 6,
+        painter: (box, tone) => _MosaicPainter(
+          cells: cells,
+          size: size,
+          tone: tone,
+          verdict: run.reviewing
+              ? {
+                  for (final cell in panel.target.keys)
+                    cell: cells.containsKey(cell),
+                }
+              : null,
+        ),
+        spots: (box) {
+          final unit = box.width / size;
+          return [
+            for (var row = 0; row < size; row++)
+              for (var column = 0; column < size; column++)
+                SceneSpot(
+                  at: Rect.fromLTWH(column * unit, row * unit, unit, unit),
+                  radius: 8,
+                  tapKey: actionKey(
+                    ShapeAssemblyRun.placeAction(row, column, size),
+                  ),
+                  label: copy.shapeAssemblyAnchorCell(
+                    row + 1,
+                    column + 1,
+                    _mark(copy, panel.target[(row, column)]!),
+                    cells.containsKey((row, column))
+                        ? copy.shapeAssemblyFilled
+                        : copy.shapeAssemblyBlank,
+                  ),
+                  onTap: run.reviewing
+                      ? null
+                      : () => send(
+                          ShapeAssemblyRun.placeAction(row, column, size),
+                        ),
+                ),
+          ];
+        },
+      );
+      final reference = PlayScene(
+        pad: 5,
+        most: 420,
+        label: copy.shapeAssemblyReference(_description(copy, panel.target)),
+        painter: (box, tone) =>
+            _MosaicPainter(cells: panel.target, size: size, tone: tone),
+      );
+      final active = _Active(run: run, press: press);
+      final pieces = _Pieces(run: run, press: press);
+      return LayoutBuilder(
+        builder: (context, box) {
+          if (box.maxWidth > box.maxHeight * 1.15) {
+            return Row(
+              spacing: 14,
+              children: [
+                Expanded(flex: 5, child: board),
+                Expanded(
+                  flex: 6,
+                  child: Column(
+                    spacing: 8,
+                    children: [
+                      Expanded(
+                        flex: 5,
+                        child: Row(
+                          spacing: 10,
+                          children: [
+                            Expanded(child: reference),
+                            Expanded(child: active),
+                          ],
+                        ),
+                      ),
+                      Expanded(flex: 2, child: pieces),
+                    ],
                   ),
                 ),
-                excludeSemantics: true,
+              ],
+            );
+          }
+          final top = math.min(
+            (box.maxWidth - 84) / 2,
+            math.max(box.maxHeight - box.maxWidth - 78, box.maxHeight * .28),
+          );
+          return Column(
+            spacing: 9,
+            children: [
+              SizedBox(
+                height: top,
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 10,
                   children: [
-                    SizedBox.square(
-                      dimension: 59,
-                      child: _AssemblyDiagram(
-                        piece.rotate(index == run.active ? run.turns : 0).cells,
-                        math.max(piece.width, piece.height),
-                        grid: false,
+                    SizedBox(width: top, child: reference),
+                    SizedBox(width: top + 62, child: active),
+                  ],
+                ),
+              ),
+              SizedBox(height: 56, child: pieces),
+              Expanded(child: board),
+            ],
+          );
+        },
+      );
+    },
+  );
+}
+
+/// The chosen piece, large enough to read its marks, as it is turned now.
+class _Active extends StatelessWidget {
+  const _Active({required this.run, required this.press});
+
+  final ShapeAssemblyRun run;
+  final MachinePress press;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final piece = run.panel.pieces[run.active].rotate(run.turns);
+    PadKey tool(IconData icon, String label, String action) => PadKey(
+      icon: icon,
+      label: label,
+      tapKey: actionKey(action),
+      onTap: press(action),
+    );
+    return Row(
+      spacing: 6,
+      children: [
+        Expanded(
+          child: Semantics(
+            container: true,
+            label: copy.shapeAssemblyActive(run.active + 1, run.turns * 90),
+            child: SceneSlab(
+              flat: true,
+              radius: 14,
+              face: PlayTone.lit,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: _piece(piece),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 56,
+          child: PlayPad(
+            gap: 4,
+            face: PlayTheme.of(context).face(run.round),
+            rows: [
+              [
+                tool(
+                  Icons.rotate_right_rounded,
+                  copy.shapeAssemblyRotate,
+                  ShapeAssemblyRun.rotateAction,
+                ),
+              ],
+              [
+                tool(
+                  Icons.delete_outline_rounded,
+                  copy.shapeAssemblyRemove,
+                  ShapeAssemblyRun.removeAction,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+Widget _piece(AssemblyPiece piece) => Center(
+  child: AspectRatio(
+    aspectRatio: piece.width / piece.height,
+    child: CustomPaint(
+      painter: _MosaicPainter(cells: piece.cells, size: piece.width),
+    ),
+  ),
+);
+
+class _Pieces extends StatelessWidget {
+  const _Pieces({required this.run, required this.press});
+
+  final ShapeAssemblyRun run;
+  final MachinePress press;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final pieces = run.panel.pieces;
+    final placed = run.placed;
+    return PlayPad(
+      gap: 6,
+      rows: [
+        [
+          for (final (i, piece) in pieces.indexed)
+            PadKey(
+              label: copy.shapeAssemblyPiece(
+                i + 1,
+                placed.containsKey(i)
+                    ? copy.shapeAssemblyPlaced
+                    : copy.shapeAssemblyAvailable,
+                _description(
+                  copy,
+                  piece.rotate(i == run.active ? run.turns : 0).cells,
+                ),
+              ),
+              face: placed.containsKey(i) ? PlayCell.fixed : PlayTone.plain,
+              look: i == run.active ? PieceLook.lit : PieceLook.idle,
+              selected: i == run.active,
+              tapKey: actionKey(ShapeAssemblyRun.selectAction(i)),
+              onTap: press(ShapeAssemblyRun.selectAction(i)),
+              child: (ink) => Padding(
+                padding: const EdgeInsets.all(4),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    // Lying down, a piece is drawn largest.
+                    _piece(piece.rotate(piece.height > piece.width ? 1 : 0)),
+                    if (placed.containsKey(i))
+                      const Align(
+                        alignment: Alignment.topRight,
+                        child: VerdictMark(true, 1, PlayTone.onFace, 14),
                       ),
-                    ),
-                    const SizedBox(width: 3),
-                    Text('${index + 1}'),
-                    if (pieces.containsKey(index))
-                      const Icon(CandyIcons.check, size: 14),
                   ],
                 ),
               ),
             ),
         ],
-      ),
-      const SizedBox(height: 8),
-      Text(copy.shapeAssemblyActive(run.active + 1, run.turns * 90)),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          run.rejected
-              ? copy.shapeAssemblyTryPlacement
-              : copy.shapeAssemblyAnchor,
-        ),
-      ),
-      const SizedBox(height: 6),
-      Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        children: [
-          OutlinedButton(
-            onPressed: press(ShapeAssemblyRun.rotateAction),
-            child: Text(copy.shapeAssemblyRotate),
-          ),
-          OutlinedButton(
-            onPressed: press(ShapeAssemblyRun.removeAction),
-            child: Text(copy.shapeAssemblyRemove),
-          ),
-        ],
-      ),
-      const SizedBox(height: 7),
-      FilledButton(
-        onPressed: press(ShapeAssemblyRun.checkAction),
-        child: Text(copy.shapeAssemblyCheck),
-      ),
-    ],
-  ];
+      ],
+    );
+  }
 }
 
 String _mark(AppLocalizations copy, AssemblyMark mark) {
@@ -224,235 +335,156 @@ String _description(
     copy.shapeAssemblyCell(row + 1, col + 1, _mark(copy, mark)),
 ].join(' · ');
 
-class _Reference extends StatelessWidget {
-  const _Reference({required this.size, required this.target});
-  final int size;
-  final Map<AssemblyCell, AssemblyMark> target;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return Column(
-      children: [
-        Text(
-          copy.shapeAssemblyTarget,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        const SizedBox(height: 4),
-        Semantics(
-          container: true,
-          image: true,
-          excludeSemantics: true,
-          label: copy.shapeAssemblyReference(_description(copy, target)),
-          child: SizedBox.square(
-            dimension: 155,
-            child: _AssemblyDiagram(target, size),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _AssemblyGrid extends StatelessWidget {
-  const _AssemblyGrid({
-    required this.run,
+/// Tiles with their marks; free places too where there is a [tone].
+class _MosaicPainter extends CustomPainter {
+  const _MosaicPainter({
     required this.cells,
-    required this.choose,
+    required this.size,
+    this.tone,
+    this.verdict,
   });
-  final ShapeAssemblyRun run;
-  final Map<AssemblyCell, AssemblyMark> cells;
-  final ValueChanged<String>? choose;
 
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final size = run.panel.tier.size;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final edge = math.max(
-          44.0 * size,
-          math.min(constraints.maxWidth, 350.0),
-        );
-        final side = edge / size;
-        final board = SizedBox.square(
-          dimension: edge,
-          child: Stack(
-            children: [
-              Positioned.fill(child: _AssemblyDiagram(cells, size)),
-              if (choose != null)
-                for (var row = 0; row < size; row++)
-                  for (var column = 0; column < size; column++)
-                    Positioned(
-                      left: side * column,
-                      top: side * row,
-                      width: side,
-                      height: side,
-                      child: TextButton(
-                        onPressed: () => choose!(
-                          ShapeAssemblyRun.placeAction(row, column, size),
-                        ),
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: Size.zero,
-                          shape: const RoundedRectangleBorder(),
-                        ),
-                        child: Semantics(
-                          label: copy.shapeAssemblyAnchorCell(
-                            row + 1,
-                            column + 1,
-                            _mark(copy, run.panel.target[(row, column)]!),
-                            cells.containsKey((row, column))
-                                ? copy.shapeAssemblyFilled
-                                : copy.shapeAssemblyBlank,
-                          ),
-                          excludeSemantics: true,
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                    ),
-            ],
-          ),
-        );
-        return Column(
-          children: [
-            Text(
-              copy.shapeAssemblyBoard,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 4),
-            if (edge <= constraints.maxWidth)
-              board
-            else
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: board,
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _AssemblyDiagram extends StatelessWidget {
-  const _AssemblyDiagram(this.cells, this.size, {this.grid = true});
   final Map<AssemblyCell, AssemblyMark> cells;
   final int size;
-  final bool grid;
+  final PlayTone? tone;
+
+  /// Covered or not, once judged.
+  final Map<AssemblyCell, bool>? verdict;
+
+  static const _faces = [
+    Color(0xffffe08a),
+    Color(0xffa9e0ff),
+    Color(0xffffb7a0),
+    Color(0xffd9b8ff),
+  ];
 
   @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(
-      painter: _AssemblyPainter(
-        cells,
-        size,
-        grid,
-        Theme.of(context).colorScheme,
-      ),
-    ),
-  );
-}
-
-class _AssemblyPainter extends CustomPainter {
-  const _AssemblyPainter(this.cells, this.gridSize, this.grid, this.colors);
-  final Map<AssemblyCell, AssemblyMark> cells;
-  final int gridSize;
-  final bool grid;
-  final ColorScheme colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final unit = math.min(size.width, size.height) / gridSize;
-    if (grid) {
-      canvas.drawRect(
-        Offset.zero & size,
-        Paint()..color = colors.surfaceContainerLowest,
-      );
+  void paint(Canvas canvas, Size box) {
+    final unit = box.width / size;
+    Rect at(int row, int column) => Rect.fromLTWH(
+      column * unit,
+      row * unit,
+      unit,
+      unit,
+    ).deflate(math.min(1.5, unit * .05));
+    RRect tile(int row, int column) =>
+        RRect.fromRectAndRadius(at(row, column), Radius.circular(unit * .12));
+    if (tone case final tone?) {
+      for (var row = 0; row < size; row++) {
+        for (var column = 0; column < size; column++) {
+          canvas.drawRRect(tile(row, column), Paint()..color = tone.ground);
+          if (verdict?[(row, column)] == false) {
+            _sign(
+              canvas,
+              at(row, column).center,
+              unit * .16,
+              false,
+              tone.ink.withValues(alpha: .6),
+            );
+          }
+        }
+      }
     }
-    final fill = Paint();
-    for (final MapEntry(key: (r, c), value: mark) in cells.entries) {
-      final region = Rect.fromLTWH(
-        c * unit,
-        r * unit,
-        unit,
-        unit,
-      ).deflate(math.min(1, unit * .08));
-      final (background, ink) = switch (mark.color) {
-        0 => (colors.primaryContainer, colors.onPrimaryContainer),
-        1 => (colors.secondaryContainer, colors.onSecondaryContainer),
-        _ => (colors.tertiaryContainer, colors.onTertiaryContainer),
-      };
-      fill.color = background;
+    final ink = Paint()..color = PlayTone.onFace;
+    for (final MapEntry(key: (row, column), value: mark) in cells.entries) {
+      final rect = at(row, column);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(region, Radius.circular(unit * .06)),
-        fill,
+        tile(row, column),
+        Paint()..color = _faces[mark.color % _faces.length],
       );
-      fill.color = ink;
-      final center = region.center.translate(0, -unit * .067);
-      final radius = unit * .23;
+      if (tone?.outline case final outline?) {
+        canvas.drawRRect(
+          tile(row, column).deflate(1),
+          Paint()
+            ..color = outline
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+      }
+      final c = rect.center.translate(0, -unit * .09);
+      final r = unit * .25;
+      canvas
+        ..save()
+        ..translate(c.dx, c.dy);
       switch (mark.glyph) {
         case AssemblyGlyph.circle:
-          canvas.drawCircle(center, radius, fill);
+          canvas.drawCircle(Offset.zero, r, ink);
         case AssemblyGlyph.square:
           canvas.drawRect(
             Rect.fromCenter(
-              center: center,
-              width: radius * 1.65,
-              height: radius * 1.65,
+              center: Offset.zero,
+              width: r * 1.7,
+              height: r * 1.7,
             ),
-            fill,
+            ink,
           );
         case AssemblyGlyph.diamond:
           canvas.drawPath(
             Path()..addPolygon([
-              center + Offset(0, -radius),
-              center + Offset(radius, 0),
-              center + Offset(0, radius),
-              center + Offset(-radius, 0),
+              Offset(0, -r),
+              Offset(r, 0),
+              Offset(0, r),
+              Offset(-r, 0),
             ], true),
-            fill,
+            ink,
           );
         case AssemblyGlyph.triangle:
-          canvas.save();
-          canvas.translate(center.dx, center.dy);
-          canvas.rotate(mark.direction * math.pi / 2);
-          canvas.drawPath(
-            Path()..addPolygon([
-              Offset(0, -radius),
-              Offset(radius, radius),
-              Offset(-radius, radius),
-            ], true),
-            fill,
-          );
-          canvas.restore();
+          canvas
+            ..rotate(mark.direction * math.pi / 2)
+            ..drawPath(
+              Path()..addPolygon([
+                Offset(0, -r),
+                Offset(r, r * .8),
+                Offset(-r, r * .8),
+              ], true),
+              ink,
+            );
       }
+      canvas.restore();
       for (var dot = 0; dot <= mark.color; dot++) {
         canvas.drawCircle(
           Offset(
-            region.center.dx + (dot - mark.color / 2) * unit * .105,
-            region.bottom - unit * .15,
+            rect.center.dx + (dot - mark.color / 2) * unit * .16,
+            rect.bottom - unit * .13,
           ),
-          unit * .03,
-          fill,
+          unit * .055,
+          ink,
         );
       }
-    }
-    if (!grid) return;
-    final lines = Paint()
-      ..color = colors.outlineVariant
-      ..strokeWidth = .85;
-    for (var index = 0; index <= gridSize; index++) {
-      final line = index * unit;
-      canvas.drawLine(Offset(line, 0), Offset(line, size.height), lines);
-      canvas.drawLine(Offset(0, line), Offset(size.width, line), lines);
+      if (verdict != null) {
+        final seal = rect.topRight + Offset(-unit * .14, unit * .14);
+        canvas.drawCircle(seal, unit * .15, Paint()..color = PlayTone.right);
+        _sign(canvas, seal, unit * .07, true, PlayTone.onVerdict);
+      }
     }
   }
 
+  void _sign(Canvas canvas, Offset c, double r, bool tick, Color color) {
+    final pen = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = math.max(2, r * .45);
+    tick
+        ? canvas.drawPath(
+            Path()..addPolygon([
+              c + Offset(-r, 0),
+              c + Offset(-r * .3, r * .75),
+              c + Offset(r, -r * .7),
+            ], false),
+            pen,
+          )
+        : canvas.drawPath(
+            Path()
+              ..moveTo(c.dx - r, c.dy - r)
+              ..lineTo(c.dx + r, c.dy + r)
+              ..moveTo(c.dx - r, c.dy + r)
+              ..lineTo(c.dx + r, c.dy - r),
+            pen,
+          );
+  }
+
   @override
-  bool shouldRepaint(_AssemblyPainter oldDelegate) =>
-      oldDelegate.cells != cells ||
-      oldDelegate.gridSize != gridSize ||
-      oldDelegate.grid != grid ||
-      oldDelegate.colors != colors;
+  bool shouldRepaint(_MosaicPainter old) => true;
 }

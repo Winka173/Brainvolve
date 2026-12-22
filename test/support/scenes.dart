@@ -6,6 +6,9 @@ import 'package:cognivia/games/language/theme_search_rules.dart';
 import 'package:cognivia/games/language/word_grid_rules.dart';
 import 'package:cognivia/games/math/arithmetic_path_rules.dart';
 import 'package:cognivia/games/math/number_tower_rules.dart';
+import 'package:cognivia/games/spatial/paper_folding_rules.dart';
+import 'package:cognivia/games/spatial/shape_assembly_rules.dart';
+import 'package:cognivia/games/spatial/tangram_rules.dart';
 
 /// Drawn scenes, moving ones and beats.
 const sceneGames = [
@@ -16,6 +19,9 @@ const sceneGames = [
   'ATT04',
   'ATT05',
   'ATT12',
+  'SPA04',
+  'SPA05',
+  'SPA06',
 ];
 
 /// Actions that solve the board of [run] from where it starts, with the
@@ -52,6 +58,29 @@ List<String> solveScene(Object run) => switch (run) {
   ],
   TrailConnectRun() => [
     for (final cell in run.board.path) TrailConnectRun.select(cell),
+  ],
+  PaperFoldingRun() => [
+    for (final _ in run.puzzle.folds) PaperFoldingRun.foldAction,
+    PaperFoldingRun.foldAction,
+    for (final hole in run.puzzle.solution)
+      PaperFoldingRun.markAction(hole, run.puzzle.size),
+    PaperFoldingRun.checkAction,
+  ],
+  TangramRun() => [
+    for (final at in run.panel.witness) ...[
+      for (var turn = 0; turn < at.turns; turn++) TangramRun.rotateAction,
+      if (at.flipped) TangramRun.reflectAction,
+      TangramRun.anchorAction(at.row, at.column, run.panel.size),
+      TangramRun.placeAction,
+    ],
+    TangramRun.checkAction,
+  ],
+  ShapeAssemblyRun() => [
+    for (final at in run.panel.witness) ...[
+      for (var turn = 0; turn < at.turns; turn++) ShapeAssemblyRun.rotateAction,
+      ShapeAssemblyRun.placeAction(at.row, at.column, run.panel.tier.size),
+    ],
+    ShapeAssemblyRun.checkAction,
   ],
   _ => throw ArgumentError('$run'),
 };
@@ -90,6 +119,18 @@ List<String> spoilScene(Object run) => switch (run) {
     TrailConnectRun.select(run.board.path[1]),
     ...solveScene(run),
   ],
+  PaperFoldingRun() => [
+    ...solveScene(run).reversed.skip(2).toList().reversed,
+    PaperFoldingRun.markAction(
+      [
+        for (var i = 0; i < run.puzzle.size; i++)
+          for (var j = 0; j < run.puzzle.size; j++) (i, j),
+      ].firstWhere((hole) => !run.puzzle.solution.contains(hole)),
+      run.puzzle.size,
+    ),
+    PaperFoldingRun.checkAction,
+  ],
+  TangramRun() || ShapeAssemblyRun() => _half(run),
   _ => throw ArgumentError('$run'),
 };
 
@@ -103,6 +144,17 @@ List<String> _watched(MovingTargetRun run) => [
     MovingTargetRun.selectAction,
   ],
 ];
+
+/// Only the first piece.
+List<String> _half(Object run) {
+  final all = solveScene(run);
+  final end = all.indexWhere(
+    (action) => run is TangramRun
+        ? action == TangramRun.placeAction
+        : action.codeUnitAt(0) >= 0x0600,
+  );
+  return [...all.take(end + 1), '+'];
+}
 
 List<int> wordPath(WordGridBoard board, String word) {
   final letters = word.characters.toList();

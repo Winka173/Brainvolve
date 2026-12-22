@@ -97,7 +97,7 @@ PlayRound _play(
       false => copy.themeSearchMiss,
     },
     helpLines: 1,
-    quiet: [(copy.wordGridFinish, ThemeSearchRun.finishAction)],
+    undo: (copy.wordGridFinish, ThemeSearchRun.finishAction),
     minBoard:
         n *
             (n <= 5

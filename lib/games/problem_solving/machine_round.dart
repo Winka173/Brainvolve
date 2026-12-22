@@ -28,6 +28,9 @@ PlayRound machineRound(
 
   /// Room the note keeps on every board, where it changes with the play.
   int noteLines = 0,
+
+  /// What else the question says on the way, so its room is kept.
+  List<PlayAsk> more = const [],
   String? help,
   int helpLines = 2,
   bool exhausted = false,
@@ -47,6 +50,7 @@ PlayRound machineRound(
     PlayAsk(prompt, note: note),
     PlayAsk(solved, note: note),
     PlayAsk(failed, note: note),
+    ...more,
     if (noteLines > 0)
       PlayAsk(prompt, note: List.filled(noteLines, ' ').join('\n')),
   ];

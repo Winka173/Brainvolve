@@ -543,7 +543,7 @@ class OwnDriver {
       await shot('moving');
       return wait(5000);
     }
-    if (on.evaluate().isEmpty && '+.!?~'.contains(action)) {
+    if (on.evaluate().isEmpty && '+.!?~>'.contains(action)) {
       return main(300);
     }
     await press(on, 80);
