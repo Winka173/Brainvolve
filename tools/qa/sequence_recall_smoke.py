@@ -61,7 +61,7 @@ def transfer_result(page, browser, url, viewport, evidence):
     with fresh.expect_file_chooser() as opened:
         press(fresh, "Open backup file")
     opened.value.set_files({
-        "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": data,
+        "name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": data,
     })
     expect(button(fresh, "Merge with local progress")).to_be_enabled()
     capture(fresh, button(fresh, "Merge with local progress"), "web-sequence-backup-v18-en", evidence)
@@ -176,7 +176,7 @@ def chrome(evidence):
 
 
 def android(serial, evidence):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-sequence-smoke.xml"
 
     def adb(*args):

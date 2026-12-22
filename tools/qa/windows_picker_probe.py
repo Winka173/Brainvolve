@@ -182,8 +182,8 @@ def exercise(app, desktop, profile):
     assert json_file.read_bytes() == b'{"fixture":"Windows picker","score":500}'
     print("Windows Save As wrote expected JSON bytes.")
     previous = saved_json
-    for expected, original in (("cognivia-history-part-1.csv", csv),
-                               ("cognivia-history-part-2.json", json_file)):
+    for expected, original in (("brainvolve-history-part-1.csv", csv),
+                               ("brainvolve-history-part-2.json", json_file)):
         numbered = dialog(app, desktop, "Save As", previous)
         editor = wait_for(app, desktop, "numbered file name", lambda: controls(numbered).get("file name"))
         proposed = ct.create_unicode_buffer(260)

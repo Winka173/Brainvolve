@@ -1,4 +1,4 @@
-package com.example.cognivia
+package com.apps.winka.brainvolve
 
 import android.Manifest
 import android.app.Activity
@@ -279,11 +279,11 @@ class MainActivity : FlutterActivity() {
         private const val REMINDER_PERMISSION = 7011
         private const val MAX_BYTES = 4 * 1024 * 1024
         private val EXPORT_TYPES = mapOf(
-            "cognivia-progress.json" to "application/json",
-            "cognivia-history.json" to "application/json",
-            "cognivia-history.csv" to "text/csv",
+            "brainvolve-progress.json" to "application/json",
+            "brainvolve-history.json" to "application/json",
+            "brainvolve-history.csv" to "text/csv",
         )
-        private val HISTORY_PART = Regex("cognivia-history-part-[1-9][0-9]{0,8}\\.(csv|json)")
+        private val HISTORY_PART = Regex("brainvolve-history-part-[1-9][0-9]{0,8}\\.(csv|json)")
 
         private fun exportType(name: String): String? = EXPORT_TYPES[name]
             ?: when (HISTORY_PART.matchEntire(name)?.groupValues?.get(1)) {

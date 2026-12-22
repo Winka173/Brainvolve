@@ -136,7 +136,7 @@ def run(build, evidence, backup_output=None):
                 with restored.expect_file_chooser() as chooser:
                     press(restored, "Mở tệp sao lưu")
                 chooser.value.set_files({
-                    "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw,
+                    "name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": raw,
                 })
                 press(restored, "Gộp với tiến độ trên thiết bị")
                 expect(restored.get_by_text("Đã nhập 1 · Đã cập nhật 0", exact=True).last).to_be_visible()

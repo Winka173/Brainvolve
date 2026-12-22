@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 PLUGIN_VERSION = "3.3.1"
-APPLICATION_ID = "com.example.cognivia.billingprobe"
+APPLICATION_ID = "com.apps.winka.brainvolve.billingprobe"
 PROBE = r"""
 import 'dart:async';
 
@@ -90,7 +90,7 @@ def main():
     entrypoint.write_text(PROBE, encoding="utf-8")
     gradle = source / "android" / "app" / "build.gradle.kts"
     document = gradle.read_text(encoding="utf-8")
-    updated, changes = re.subn(r'applicationId = "[^"]+"', f'applicationId = "{APPLICATION_ID}"', document)
+    updated, changes = re.subn(r'applicationId = \S+', f'applicationId = "{APPLICATION_ID}"', document)
     assert changes == 1, "Could not set the isolated probe package ID."
     gradle.write_text(updated, encoding="utf-8")
 
@@ -108,7 +108,7 @@ def main():
         run(*adb, "install", "-r", str(apk), cwd=root)
         run(*adb, "shell", "am", "force-stop", APPLICATION_ID, cwd=root)
         run(*adb, "shell", "am", "start", "-n",
-            f"{APPLICATION_ID}/com.example.cognivia.MainActivity", cwd=root, timeout=15)
+            f"{APPLICATION_ID}/com.apps.winka.brainvolve.MainActivity", cwd=root, timeout=15)
         stop = time.monotonic() + 45
         while time.monotonic() < stop:
             try:

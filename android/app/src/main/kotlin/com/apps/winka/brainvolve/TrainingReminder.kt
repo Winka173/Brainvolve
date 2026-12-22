@@ -1,4 +1,4 @@
-package com.example.cognivia
+package com.apps.winka.brainvolve
 
 import android.Manifest
 import android.app.AlarmManager
@@ -189,7 +189,7 @@ internal class TrainingReminder(private val context: Context) {
     companion object {
         private const val CHANNEL = "training_reminders"
         private const val NOTIFICATION_ID = 421
-        internal const val DELIVER = "com.example.cognivia.TRAINING_REMINDER"
+        internal const val DELIVER = "com.apps.winka.brainvolve.TRAINING_REMINDER"
         internal const val EXTRA_DUE = "due"
     }
 }

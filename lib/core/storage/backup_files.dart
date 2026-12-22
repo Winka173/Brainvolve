@@ -4,8 +4,8 @@ import 'progress_backup.dart';
 
 enum LocalExportFile {
   backup(ProgressBackup.fileName, 'application/json'),
-  historyJson('cognivia-history.json', 'application/json'),
-  historyCsv('cognivia-history.csv', 'text/csv');
+  historyJson('brainvolve-history.json', 'application/json'),
+  historyCsv('brainvolve-history.csv', 'text/csv');
 
   const LocalExportFile(this.filename, this.mimeType);
 
@@ -17,9 +17,9 @@ enum LocalExportFile {
     if (part < 1 || part > 999999999) {
       throw ArgumentError.value(part, 'part');
     }
-    if (this == backup) return 'cognivia-progress-part-$part.json';
+    if (this == backup) return 'brainvolve-progress-part-$part.json';
     final extension = this == historyCsv ? 'csv' : 'json';
-    return 'cognivia-history-part-$part.$extension';
+    return 'brainvolve-history-part-$part.$extension';
   }
 }
 

@@ -1,6 +1,6 @@
-# Cognivia
+# Brainvolve
 
-Cognivia is the product specified in the Brainvolve workspace. Memory Grid and Logic Grid are playable reference games.
+Brainvolve (working title Cognivia, still the Dart package name) is the product specified in this workspace. Memory Grid and Logic Grid are playable reference games.
 
 Use Flutter 3.44.9 and Dart 3.12.2 for the verified development baseline.
 

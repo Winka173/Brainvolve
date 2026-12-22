@@ -73,7 +73,7 @@ def transfer(page, browser, url, viewport):
     with restored.expect_file_chooser() as opened:
         press(restored, "Open backup file")
     opened.value.set_files({
-        "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": data,
+        "name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": data,
     })
     press(restored, "Merge with local progress")
     expect(restored.get_by_text(re.compile(r"^Imported 1 .* Updated 0$")).last).to_be_visible()
@@ -164,7 +164,7 @@ def go(build, evidence):
 
 
 def android(serial, evidence):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-odd-one-out-smoke.xml"
 
     def adb(*args):

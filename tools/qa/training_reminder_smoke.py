@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, press, start_page
 
-PACKAGE = "com.example.cognivia"
+PACKAGE = "com.apps.winka.brainvolve"
 PERMISSION = "android.permission.POST_NOTIFICATIONS"
 MESSAGE = "Ready for a short training session?"
 

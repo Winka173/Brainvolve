@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 from xml.etree import ElementTree
 
-PACKAGE = "com.example.cognivia"
+PACKAGE = "com.apps.winka.brainvolve"
 DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 MEASURED_GAMES = {
@@ -55,7 +55,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     def backups():
         return {
             name for name in adb("shell", "ls", DOWNLOADS).decode().splitlines()
-            if name.startswith("cognivia-progress") and name.endswith(".json")
+            if name.startswith("brainvolve-progress") and name.endswith(".json")
         }
 
     previous_files = backups()
@@ -74,7 +74,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     created_files = backups() - previous_files
     assert len(created_files) == 1, created_files
     filename = created_files.pop()
-    assert re.fullmatch(r"cognivia-progress(?: \(\d+\))?\.json", filename), filename
+    assert re.fullmatch(r"brainvolve-progress(?: \(\d+\))?\.json", filename), filename
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]

@@ -1,4 +1,4 @@
-﻿package com.example.cognivia
+﻿package com.apps.winka.brainvolve
 
 import android.content.res.AssetManager
 import android.media.AudioAttributes
