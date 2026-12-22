@@ -170,7 +170,7 @@ class _Pair extends StatelessWidget {
         child: SizedBox.square(
           dimension: side * .8,
           child: CustomPaint(
-            painter: _ShapePainter(binding.shape, ink),
+            painter: MemoryShapePainter(binding.shape, ink),
             // On the middle of the circle inside a triangle.
             child: Align(
               alignment: binding.shape == DualMemoryShape.triangle
@@ -208,8 +208,9 @@ class _Bound extends StatelessWidget {
   );
 }
 
-class _ShapePainter extends CustomPainter {
-  const _ShapePainter(this.shape, this.ink);
+/// The outline of a [DualMemoryShape].
+class MemoryShapePainter extends CustomPainter {
+  const MemoryShapePainter(this.shape, this.ink);
 
   final DualMemoryShape shape;
   final Color ink;
@@ -255,7 +256,8 @@ class _ShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ShapePainter old) => old.shape != shape || old.ink != ink;
+  bool shouldRepaint(MemoryShapePainter old) =>
+      old.shape != shape || old.ink != ink;
 }
 
 String _tag(int index) => String.fromCharCode(65 + index);

@@ -1,9 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'ignore_noise_rules.dart';
 import 'ignore_noise_session.dart';
 
@@ -54,7 +56,7 @@ class _IgnoreNoiseScreenState extends State<IgnoreNoiseScreen> {
       setupExtra: _modePicker,
       practice: () =>
           IgnoreNoiseRun(IgnoreNoiseDeck.practice(), IgnoreNoiseMode.untimed),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeIgnoreNoise,
         latest: store.latestIgnoreNoise,
@@ -99,173 +101,177 @@ class _IgnoreNoiseScreenState extends State<IgnoreNoiseScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   IgnoreNoiseRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final cue = run.cue;
-  if (run.reviewing) {
-    return [
-      ChoiceHeading(copy.ignoreNoiseAnswer(_direction(copy, cue.target))),
-      const SizedBox(height: 7),
-      _Arrows(cue: cue),
-      const SizedBox(height: 10),
-      Text(cue.aligned ? copy.ignoreNoiseAligned : copy.ignoreNoiseOpposed),
-      if (run.timedOut) Text(copy.ignoreNoiseTimeout),
-      if (run.selected case final selected? when !run.correct)
-        Text(copy.ignoreNoisePicked(_direction(copy, selected))),
-    ];
-  }
-  if (run.showing) {
-    final board = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Arrows(cue: cue),
-        const SizedBox(height: 16),
-        _DirectionButtons(directions: cue.tier.directions, act: act),
-      ],
-    );
-    return [
-      ChoiceHeading(copy.ignoreNoisePrompt),
-      const SizedBox(height: 8),
-      if (run.timed)
-        TimedExposure(
-          key: ValueKey(run.round),
-          duration: Duration(milliseconds: run.remainingMs),
-          visible: board,
-          concealed: Text(copy.ignoreNoiseTimeout),
-          hide: act == null ? null : () => act(IgnoreNoiseRun.timeoutAction),
-        )
-      else
-        board,
-    ];
-  }
-  return [
-    ChoiceHeading(copy.ignoreNoisePrompt),
-    const SizedBox(height: 8),
-    Text(
-      run.timed
-          ? copy.ignoreNoiseWindow(cue.tier.windowMs / 1000)
-          : copy.ignoreNoiseChooseHelp,
+  final directions = cue.tier.directions.toList();
+  final brief = PlayAsk.tight(context);
+  final ask = PlayAsk(
+    copy.ignoreNoisePrompt,
+    brief: brief,
+    note: run.showing && brief
+        ? null
+        : run.timed
+        ? copy.ignoreNoiseWindow(cue.tier.windowMs / 1000)
+        : copy.ignoreNoiseChooseHelp,
+  );
+  PlayAsk answer(String? picked) => PlayAsk(
+    copy.ignoreNoiseAnswer(_direction(copy, cue.target)),
+    note: cue.aligned ? copy.ignoreNoiseAligned : copy.ignoreNoiseOpposed,
+    line: picked,
+  );
+  final chosen = run.selected;
+  final reviewed = answer(
+    run.timedOut
+        ? copy.ignoreNoiseTimeout
+        : chosen != null && !run.correct
+        ? copy.ignoreNoisePicked(_direction(copy, chosen))
+        : null,
+  );
+  return PlayRound(
+    ask: run.reviewing ? reviewed : ask,
+    asks: [ask, if (!brief) answer(copy.ignoreNoiseTimeout)],
+    said: run.reviewing
+        ? saidVerdict(context, run.correct, reviewed.title)
+        : null,
+    minBoard: directions.length > 2 ? 310 : 230,
+    hold: 480,
+    time: run.showing && run.timed
+        ? PlayTime(
+            id: run.round,
+            total: Duration(milliseconds: cue.tier.windowMs),
+            left: Duration(milliseconds: run.remainingMs),
+          )
+        : null,
+    action: run.showing || run.reviewing
+        ? null
+        : FilledButton(
+            autofocus: true,
+            onPressed: act == null
+                ? null
+                : () => act(IgnoreNoiseRun.showAction),
+            child: Text(copy.ignoreNoiseShow, textAlign: TextAlign.center),
+          ),
+    board: PlayStream(
+      item: run.round,
+      live: run.showing || run.reviewing,
+      empty: const CuePiece.empty(aspect: 2.2),
+      // Left stays left in every language.
+      spatial: true,
+      cue: _Arrows(cue: cue, judged: run.reviewing),
+      count: directions.length,
+      face: PlayTheme.of(context).face(run.round),
+      option: (i) =>
+          (look, ink) => NamedFace(
+            name: _direction(copy, directions[i]),
+            ink: ink,
+            child: SizedBox.square(
+              dimension: 40,
+              child: ArrowMark(_turns(directions[i]), ink),
+            ),
+          ),
+      optionLabel: (i) => _direction(copy, directions[i]),
+      look: (i) => gradedLook(
+        i,
+        answer: directions.indexOf(cue.target),
+        chosen: chosen == null ? null : directions.indexOf(chosen),
+        graded: run.reviewing,
+      ),
+      settles: chosen == null ? null : directions.indexOf(chosen),
+      keys: {
+        for (final (i, direction) in directions.indexed) _key(direction): i,
+      },
+      left: run.showing && run.timed
+          ? Duration(milliseconds: run.remainingMs)
+          : null,
+      onExpire: act == null || !run.showing
+          ? null
+          : () => act(IgnoreNoiseRun.timeoutAction),
+      busy: act == null,
+      onAnswer: run.showing ? (i) => act?.call(directions[i].action) : null,
     ),
-    const SizedBox(height: 12),
-    FilledButton(
-      onPressed: act == null ? null : () => act(IgnoreNoiseRun.showAction),
-      child: Text(copy.ignoreNoiseShow),
-    ),
-  ];
+  );
 }
 
+/// A row of arrows on one card. The middle one, which counts, stands on a
+/// plate of its own; the others weigh as much as the level says.
 class _Arrows extends StatelessWidget {
-  const _Arrows({required this.cue});
+  const _Arrows({required this.cue, required this.judged});
 
   final NoiseCue cue;
+  final bool judged;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final copy = AppLocalizations.of(context);
     final middle = cue.tier.flankersPerSide;
+    final weight = cue.tier.flankerWeight;
     final arrows = cue.arrows.toList(growable: false);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final side = (constraints.maxWidth / arrows.length).clamp(0.0, 56.0);
-        return Center(
-          child: Row(
+    return CuePiece(
+      aspect: 2.2,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final side = math.min(box.maxWidth / arrows.length, box.maxHeight);
+          return Row(
             textDirection: TextDirection.ltr,
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (var index = 0; index < arrows.length; index++)
+              for (final (index, arrow) in arrows.indexed)
                 Semantics(
                   container: true,
                   excludeSemantics: true,
                   label: index == middle
-                      ? copy.ignoreNoiseCenter(_direction(copy, arrows[index]))
+                      ? copy.ignoreNoiseCenter(_direction(copy, arrow))
                       : copy.ignoreNoiseFlanker(
                           index + 1,
-                          _direction(copy, arrows[index]),
+                          _direction(copy, arrow),
                         ),
                   child: SizedBox.square(
                     dimension: side,
                     child: index == middle
                         ? DecoratedBox(
                             decoration: BoxDecoration(
-                              color: colors.primaryContainer,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: colors.primary,
-                                width: 1.5,
-                              ),
+                              color: PlayTone.pop,
+                              borderRadius: BorderRadius.circular(side * .2),
                             ),
-                            child: Icon(
-                              _arrow(arrows[index]),
-                              size: side * 0.66,
-                              color: colors.onPrimaryContainer,
+                            child: Transform.scale(
+                              scale: 1.35,
+                              child: ArrowMark(_turns(arrow), PlayTone.onFace),
                             ),
                           )
-                        : Icon(
-                            _arrow(arrows[index]),
-                            size: side * (0.42 + cue.tier.flankerWeight * 0.25),
-                            color: Color.lerp(
-                              colors.onSurfaceVariant,
-                              colors.onSurface,
-                              cue.tier.flankerWeight,
+                        : Center(
+                            child: SizedBox.square(
+                              dimension: side * (.7 + weight * .3),
+                              child: Transform.scale(
+                                scale: 1.35,
+                                child: ArrowMark(
+                                  _turns(arrow),
+                                  PlayTone.onFace.withValues(
+                                    alpha: judged ? .3 : .5 + weight * .5,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                   ),
                 ),
             ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _DirectionButtons extends StatelessWidget {
-  const _DirectionButtons({required this.directions, required this.act});
-
-  final Iterable<NoiseDirection> directions;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return CallbackShortcuts(
-      bindings: {
-        if (act case final answer?)
-          for (final item in directions)
-            SingleActivator(_key(item)): () => answer(item.action),
-      },
-      child: Focus(
-        autofocus: true,
-        child: Wrap(
-          spacing: 8,
-          runSpacing: 5,
-          children: [
-            for (final item in directions)
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(85, 50),
-                ),
-                onPressed: act == null ? null : () => act!(item.action),
-                icon: Icon(_arrow(item)),
-                label: Text(_direction(copy, item)),
-              ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 }
 
-IconData _arrow(NoiseDirection direction) => switch (direction) {
-  NoiseDirection.left => Icons.arrow_back_rounded,
-  NoiseDirection.up => Icons.arrow_upward_rounded,
-  NoiseDirection.right => Icons.arrow_forward_rounded,
-  NoiseDirection.down => Icons.arrow_downward_rounded,
+int _turns(NoiseDirection direction) => switch (direction) {
+  NoiseDirection.up => 0,
+  NoiseDirection.right => 1,
+  NoiseDirection.down => 2,
+  NoiseDirection.left => 3,
 };
 
 LogicalKeyboardKey _key(NoiseDirection direction) => switch (direction) {

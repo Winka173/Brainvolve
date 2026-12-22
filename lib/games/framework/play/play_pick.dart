@@ -49,6 +49,7 @@ class PlayPick extends StatelessWidget {
     this.stimulus,
     this.share = .4,
     this.maxAspect = 1.2,
+    this.minAspect = .78,
     this.painted = false,
     this.pad = .1,
     this.buffered = true,
@@ -93,6 +94,9 @@ class PlayPick extends StatelessWidget {
   /// The most of the board's height the stimulus may take.
   final double share;
   final double maxAspect;
+
+  /// Height against width; lower for contents that are wide.
+  final double minAspect;
 
   /// The pictures have colours of their own: they sit on pale pieces, and on
   /// a pale plate once the piece turns green or red.
@@ -288,6 +292,7 @@ class PlayPick extends StatelessWidget {
           count: places!.length,
           columns: columns,
           maxAspect: maxAspect,
+          minAspect: minAspect,
           builder: (context, slot) => switch (places![slot]) {
             final index? => Directionality(
               textDirection: direction,
@@ -302,6 +307,7 @@ class PlayPick extends StatelessWidget {
         ? PlayGrid(
             count: count,
             maxAspect: maxAspect,
+            minAspect: minAspect,
             builder: (context, index) => fitted(index),
           )
         : _TextPieces(

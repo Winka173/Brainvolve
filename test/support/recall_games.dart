@@ -1,6 +1,21 @@
+import 'package:cognivia/games/attention/ignore_noise_rules.dart';
+import 'package:cognivia/games/attention/ignore_noise_screen.dart';
+import 'package:cognivia/games/attention/peripheral_focus_rules.dart';
+import 'package:cognivia/games/attention/peripheral_focus_screen.dart';
+import 'package:cognivia/games/attention/selective_attention_rules.dart';
+import 'package:cognivia/games/attention/selective_attention_screen.dart';
+import 'package:cognivia/games/attention/signal_watch_rules.dart';
+import 'package:cognivia/games/attention/signal_watch_screen.dart';
 import 'package:cognivia/games/framework/cue_recall_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/memory/n_back_rules.dart';
+import 'package:cognivia/games/memory/n_back_screen.dart';
+import 'package:cognivia/games/memory/no_repeat_rules.dart';
+import 'package:cognivia/games/memory/no_repeat_screen.dart';
 import 'package:cognivia/games/memory/number_recall_rules.dart';
+import 'package:cognivia/games/memory/pinball_recall_rules.dart';
+import 'package:cognivia/games/memory/pinball_recall_screen.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:cognivia/games/memory/symbol_recall_rules.dart';
 import 'package:cognivia/games/memory/dual_memory_rules.dart';
 import 'package:cognivia/games/memory/face_name_rules.dart';
@@ -21,12 +36,20 @@ import 'play_games.dart';
 const recallGames = [
   'MEM04', 'MEM07', 'MEM10', 'MEM14', 'MEM16', 'MEM17', 'MEM18', //
   ...cueGames,
+  ...liveGames,
+  ...showGames,
 ];
 
 /// Games that show for a set time and then ask by themselves.
 const cueGames = [
   'MEM05', 'MEM06', 'MEM08', 'MEM09', 'MEM11', 'MEM12', 'MEM13', 'MEM19', //
 ];
+
+/// Games that take answers from the first frame.
+const liveGames = ['MEM20', 'MEM21', 'MEM22'];
+
+/// Games that show their item when the player asks for it.
+const showGames = ['ATT09', 'ATT10', 'ATT11', 'ATT13'];
 
 /// Presses [button] and looks again before a hidden interval is over; the
 /// pieces take a second to settle.
@@ -58,6 +81,25 @@ Future<void> tapRecall(WidgetTester tester, int index) async {
 
 /// Hides what is being studied and waits until answers are taken.
 Future<void> toRecall(WidgetTester tester) async {
+  if ([
+    NBackScreen,
+    PinballRecallScreen,
+    NoRepeatScreen,
+  ].any((type) => find.byType(type).evaluate().isNotEmpty)) {
+    return;
+  }
+  if ([
+    IgnoreNoiseScreen,
+    SelectiveAttentionScreen,
+    SignalWatchScreen,
+    PeripheralFocusScreen,
+  ].any((type) => find.byType(type).evaluate().isNotEmpty)) {
+    await pressMain(tester);
+    if (find.byType(PeripheralFocusScreen).evaluate().isNotEmpty) {
+      await pressMain(tester);
+    }
+    return;
+  }
   final asks = tester.widget<PlayFrame>(find.byType(PlayFrame)).ask.title;
   bool waits() => find.byType(PlayExposure).evaluate().isNotEmpty;
   if (waits() || find.byType(SequenceStage).evaluate().isNotEmpty) {
@@ -75,6 +117,18 @@ Future<void> toRecall(WidgetTester tester) async {
   await pressMain(tester);
   await settle(tester, 6000);
   await pressMain(tester);
+}
+
+/// Taps answer [index] of a [PlayStream].
+Future<void> tapStream(WidgetTester tester, int index) async {
+  final piece = find.descendant(
+    of: find.byType(PlayStream),
+    matching: find.byKey(ValueKey(index)),
+  );
+  await tester.ensureVisible(piece);
+  await tester.pump();
+  await tester.tap(piece);
+  await settle(tester, 300);
 }
 
 /// Answers the whole board; [midway] runs while part of it is answered.
@@ -265,7 +319,86 @@ Future<void> recall(
         }
         await pressMain(tester);
       }
+    case NBackRun(:final deck):
+      for (var i = 0; i < deck.cues.length; i++) {
+        if (i == deck.n) await midway?.call();
+        for (final channel in deck.channels) {
+          if (i < deck.n || !right && i == deck.n) continue;
+          final match = deck.matches(i, channel);
+          final keys = find.descendant(
+            of: find
+                .byType(PlayPad)
+                .at(deck.channels.toList().indexOf(channel)),
+            matching: find.byType(PlayPiece),
+          );
+          await tester.ensureVisible(keys.at(match ? 0 : 1));
+          await tester.tap(keys.at(match ? 0 : 1));
+          await settle(tester, 100);
+        }
+        for (var t = 0; t < 100 && _cueOf(await savedRun(tester)) == i; t++) {
+          await settle(tester, 100);
+        }
+        await settle(tester, 100);
+      }
+    case PinballRecallRun(:final puzzle):
+      await settle(tester, 3200);
+      await midway?.call();
+      await tapPiece(
+        tester,
+        (puzzle.answerIndex + off) % puzzle.options.length,
+      );
+    case NoRepeatRun run:
+      if (!right && run.round == 0) {
+        await tapRecall(tester, 0);
+        for (var t = 0; t < 40; t++) {
+          run = (await savedRun(tester))! as NoRepeatRun;
+          if (run.round > 0) break;
+          await settle(tester, 100);
+          if (t == 30) await tapText(tester, _next(tester));
+        }
+        await settle(tester, 700);
+      }
+      await midway?.call();
+      await tapRecall(
+        tester,
+        run.layout.indexWhere((item) => run.opened.contains(item) != right),
+      );
+    case IgnoreNoiseRun(:final cue):
+      await midway?.call();
+      final sides = cue.tier.directions.toList();
+      await tapStream(tester, (sides.indexOf(cue.target) + off) % sides.length);
+    case SelectiveAttentionRun(:final valid):
+      await midway?.call();
+      await tapStream(tester, valid == right ? 0 : 1);
+    case SignalWatchRun(:final stream):
+      var missed = right;
+      for (final (i, cue) in stream.indexed) {
+        if (i == 1) await midway?.call();
+        if (cue.mark == SignalMark.doubleBeacon) {
+          if (missed) await tapStream(tester, 0);
+          missed = true;
+        }
+        await tapStream(tester, 1);
+      }
+    case PeripheralFocusRun(:final panel):
+      final zones = [...panel.signalZones];
+      if (!right) {
+        zones.last = panel.tier.zones.firstWhere(
+          (zone) => !panel.signalZones.contains(zone),
+        );
+      }
+      for (final (i, zone) in zones.indexed) {
+        await tapRecall(tester, zone);
+        if (i == 0) await midway?.call();
+      }
+      await pressMain(tester);
     default:
       fail('no driver');
   }
 }
+
+String _next(WidgetTester tester) => AppLocalizations.of(
+  tester.element(find.byType(PlayFrame)),
+).sequenceNextRound;
+
+int? _cueOf(Object? run) => run is NBackRun ? run.index : null;

@@ -76,11 +76,12 @@ Future<void> playStills(
     await toRecall(tester);
     await recall(tester, right: true, midway: () => still('answer'));
     await still('right');
-    await settle(tester, 1500);
+    if (id == 'MEM20') return;
+    await settle(tester, 2500);
     if (find.text(viewCopy(tester).sequenceNextRound).evaluate().isNotEmpty) {
       await tapText(tester, viewCopy(tester).sequenceNextRound);
     }
-    if (cueGames.contains(id)) {
+    if (!recallGames.take(7).contains(id)) {
       await toRecall(tester);
       await still('hidden');
     } else {

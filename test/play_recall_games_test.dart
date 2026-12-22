@@ -1,3 +1,4 @@
+import 'package:cognivia/games/attention/peripheral_focus_rules.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -51,7 +52,9 @@ void main() {
           fits(tester);
           await recall(tester, right: right, midway: () async => fits(tester));
           fits(tester);
-          expect((await savedRun(tester))!.correct, right);
+          final run =
+              await savedRun(tester) ?? await savedRun(tester, latest: true);
+          expect(run!.correct, right);
           expect(frame(tester).verdict, right);
           expect(frame(tester).said, isNotEmpty);
           expect(tester.takeException(), isNull, reason: '$tier $right');
@@ -112,6 +115,44 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       handle.dispose();
+    });
+  }
+
+  // What the clock does when the player does nothing.
+  for (final id in ids.where(showGames.contains)) {
+    testWidgets('$id runs its clock in timed mode', (tester) async {
+      const view = PlayView();
+      final copy = view.copy;
+      await openGame(tester, gameOf(id), store, view: view);
+      final chip = id == 'ATT11' ? copy.signalWatchTimed : copy.historyTimed;
+      await tapText(tester, chip);
+      await tester.ensureVisible(find.byType(FilledButton).first);
+      await tester.tap(find.byType(FilledButton).first);
+      await settle(tester);
+      expect(find.byType(PlayFrame), findsOneWidget);
+      await pressMain(tester);
+      final before = (await savedRun(tester))! as dynamic;
+      if (id == 'ATT11') expect(before.cueIndex, 0);
+      if (id == 'ATT13') expect(before.phase, PeripheralPhase.visible);
+      expect(before.reviewing, isFalse);
+      expect(before.timed, isTrue);
+      // The rules check the active time, which a real stopwatch measures.
+      await tester.runAsync(
+        () => Future<void>.delayed(
+          Duration(milliseconds: (before.remainingMs as int) + 200),
+        ),
+      );
+      await settle(tester, (before.remainingMs as int) + 500);
+      final after = (await savedRun(tester))! as dynamic;
+      switch (id) {
+        case 'ATT11':
+          expect(after.cueIndex, greaterThan(0));
+        case 'ATT13':
+          expect(after.phase, PeripheralPhase.answer);
+        default:
+          expect(after.reviewing || after.round as int > 0, isTrue);
+      }
+      expect(tester.takeException(), isNull);
     });
   }
 }

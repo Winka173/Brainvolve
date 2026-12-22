@@ -1,11 +1,12 @@
-import 'dart:async';
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../framework/buffered_round_input.dart';
 import 'dual_memory_rules.dart';
+import 'dual_memory_screen.dart' show MemoryShapePainter;
 import 'n_back_rules.dart';
 import 'n_back_session.dart';
 
@@ -42,7 +43,7 @@ class NBackScreen extends StatelessWidget {
         );
       },
       practice: () => NBackRun(const NBackDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       showRoundProgress: false,
       actions: (
         active: store.activeNBack,
@@ -58,116 +59,142 @@ class NBackScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
-  BuildContext context,
-  NBackRun run,
-  ValueChanged<String>? act,
-) {
+PlayRound _play(BuildContext context, NBackRun run, ValueChanged<String>? act) {
   final copy = AppLocalizations.of(context);
-  if (!run.complete) {
-    return [_PacedCue(key: ValueKey(run.index), run: run, act: act)];
+  final deck = run.deck;
+  final total = deck.cues.length;
+  if (run.complete) {
+    return PlayRound(
+      ask: PlayAsk(copy.nBackReview, note: copy.nBackScoreDescription),
+      said: saidVerdict(context, run.correct, copy.nBackReview),
+      auto: false,
+      figure: '$total/$total',
+      progress: 1,
+      board: _Scores(run),
+    );
   }
-  return [
-    ChoiceHeading(copy.nBackReview),
-    const SizedBox(height: 8),
-    Text(copy.nBackScoreDescription),
-    const SizedBox(height: 12),
-    for (final channel in run.deck.channels)
-      _ChannelReview(title: _channel(copy, channel), score: run.score(channel)),
-  ];
+  PlayAsk ask(int index) => index < deck.n
+      ? PlayAsk(copy.nBackWarmup(index + 1, deck.n), note: copy.nBackObserve)
+      : PlayAsk(
+          copy.nBackTrial(index - deck.n + 1, total - deck.n),
+          note: copy.nBackCompare(deck.n),
+        );
+  final brief = PlayAsk.tight(context);
+  PlayAsk short(PlayAsk ask) =>
+      brief ? PlayAsk(ask.title, note: ask.note, brief: true) : ask;
+  return PlayRound(
+    ask: short(ask(run.index)),
+    asks: [short(ask(0)), short(ask(total - 1))],
+    minBoard: 170 + 86.0 * deck.channels.length,
+    figure: '${run.index + 1}/$total',
+    figureLabel: copy.timedChoicePosition(run.index + 1, total),
+    progress: run.index / total,
+    // As before, no clock is drawn where motion is turned off.
+    time: Motion.still(context)
+        ? null
+        : PlayTime(id: run.index, total: deck.interval, left: deck.interval),
+    board: PlayExposure(
+      id: run.index,
+      duration: deck.interval,
+      hide: act == null ? null : () => act(NBackRun.timeoutAction),
+      builder: (context, shown) => _Stage(run: run, act: act, shown: shown),
+    ),
+  );
 }
 
-class _PacedCue extends StatefulWidget {
-  const _PacedCue({super.key, required this.run, required this.act});
+/// The cue, and under it a row of two answers for everything it is
+/// compared by.
+class _Stage extends StatelessWidget {
+  const _Stage({required this.run, required this.act, required this.shown});
 
   final NBackRun run;
   final ValueChanged<String>? act;
-
-  @override
-  State<_PacedCue> createState() => _PacedCueState();
-}
-
-class _PacedCueState extends State<_PacedCue> {
-  Timer? _timer;
-  bool _expired = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _timer = Timer(widget.run.deck.interval, () {
-        setState(() => _expired = true);
-        widget.act?.call(NBackRun.timeoutAction);
-      });
-    });
-  }
-
-  @override
-  void didUpdateWidget(_PacedCue oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (_expired && oldWidget.act == null && widget.act != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _expired) widget.act?.call(NBackRun.timeoutAction);
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  final bool shown;
 
   @override
   Widget build(BuildContext context) {
+    final channels = run.deck.channels.toList();
+    return BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, submit) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final row = ((box.maxHeight * .5) / channels.length).clamp(
+                84.0,
+                144.0,
+              );
+              return Column(
+                spacing: 12,
+                children: [
+                  Expanded(child: _cue(context)),
+                  for (final channel in channels)
+                    SizedBox(
+                      height: row - 12,
+                      child: run.warmingUp || !shown
+                          ? null
+                          : _answers(context, channel, submit),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _answers(
+    BuildContext context,
+    NBackChannel channel,
+    ValueChanged<String> submit,
+  ) {
     final copy = AppLocalizations.of(context);
-    final run = widget.run;
-    final delay = run.deck.n;
-    final trial = run.index - delay + 1;
-    if (_expired) return Text(copy.nBackMoving);
+    final name = _channel(copy, channel);
+    final picked = run.answer(channel);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ChoiceHeading(
-          run.warmingUp
-              ? copy.nBackWarmup(run.index + 1, delay)
-              : copy.nBackTrial(trial, run.deck.cues.length - delay),
-        ),
-        const SizedBox(height: 8),
-        Text(run.warmingUp ? copy.nBackObserve : copy.nBackCompare(delay)),
-        const SizedBox(height: 12),
-        if (!MediaQuery.disableAnimationsOf(context)) ...[
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 1, end: 0),
-            duration: run.deck.interval,
-            builder: (context, remaining, _) => ExcludeSemantics(
-              child: LinearProgressIndicator(value: remaining),
-            ),
+        SizedBox(
+          height: 24,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(name, style: playText(context, 17)),
           ),
-          const SizedBox(height: 14),
-        ],
-        _Stimulus(cue: run.cue, dual: run.deck.dual),
-        if (!run.warmingUp) ...[
-          const SizedBox(height: 14),
-          for (final channel in run.deck.channels)
-            _ResponseRow(run: run, channel: channel, act: widget.act),
-        ],
+        ),
+        Expanded(
+          child: PlayPad(
+            face: PlayTheme.of(context).faces.first,
+            direction: Directionality.of(context),
+            size: 24,
+            rows: [
+              [
+                for (final match in [true, false])
+                  PadKey(
+                    text: match ? copy.nBackSame : copy.nBackDifferent,
+                    label: match
+                        ? copy.nBackSameNamed(name)
+                        : copy.nBackDifferentNamed(name),
+                    look: picked == match ? PieceLook.lit : PieceLook.idle,
+                    selected: picked == match,
+                    onTap: picked == null
+                        ? () => submit(NBackRun.respond(channel, match))
+                        : null,
+                  ),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }
-}
 
-class _Stimulus extends StatelessWidget {
-  const _Stimulus({required this.cue, required this.dual});
-
-  final NBackCue cue;
-  final bool dual;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _cue(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final cue = run.cue;
+    final dual = run.deck.dual;
     final shape = switch (cue.shape) {
       DualMemoryShape.circle => copy.dualMemoryCircle,
       DualMemoryShape.square => copy.dualMemorySquare,
@@ -182,154 +209,116 @@ class _Stimulus extends StatelessWidget {
       NBackPosition.lowerLeft => copy.nBackLowerLeft,
       NBackPosition.lowerRight => copy.nBackLowerRight,
     };
-    final label = dual
-        ? copy.nBackCueAt(shape, position)
-        : copy.nBackCueShape(shape);
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: Semantics(
-        container: true,
-        liveRegion: true,
-        label: label,
-        excludeSemantics: true,
-        child: SizedBox.square(
-          dimension: dual ? 188 : 126,
-          child: dual
-              ? GridView.count(
-                  padding: EdgeInsets.zero,
-                  physics: const NeverScrollableScrollPhysics(),
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 6,
-                  crossAxisSpacing: 6,
-                  children: [
-                    for (final slot in NBackPosition.values)
-                      _CueWell(shape: slot == cue.position ? cue.shape : null),
-                  ],
-                )
-              : ColoredBox(
-                  color: colors.surface,
-                  child: _CueWell(shape: cue.shape),
-                ),
-        ),
+    final art = Padding(
+      padding: const EdgeInsets.all(10),
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: MemoryShapePainter(cue.shape, PlayTone.onFace),
       ),
     );
-  }
-}
-
-class _CueWell extends StatelessWidget {
-  const _CueWell({this.shape});
-
-  final DualMemoryShape? shape;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final icon = switch (shape) {
-      DualMemoryShape.circle => Icons.circle_outlined,
-      DualMemoryShape.square ||
-      DualMemoryShape.diamond => Icons.crop_square_rounded,
-      DualMemoryShape.triangle => Icons.change_history_rounded,
-      DualMemoryShape.star => Icons.star_border_rounded,
-      DualMemoryShape.hexagon => Icons.hexagon_outlined,
-      null => null,
-    };
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: icon == null
-            ? colors.surfaceContainerLow
-            : colors.primaryContainer,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: Center(
-        child: shape == DualMemoryShape.diamond
-            ? Transform.rotate(
-                angle: math.pi / 4,
-                child: Icon(icon, size: 38, color: colors.onPrimaryContainer),
-              )
-            : Icon(icon, size: 44, color: colors.onPrimaryContainer),
-      ),
+    Widget place(NBackPosition at) => Expanded(
+      child: shown && at == cue.position
+          ? CuePiece(aspect: 1.2, most: 160, child: art)
+          : const CuePiece.empty(aspect: 1.2, most: 160),
     );
-  }
-}
-
-class _ResponseRow extends StatelessWidget {
-  const _ResponseRow({
-    required this.run,
-    required this.channel,
-    required this.act,
-  });
-
-  final NBackRun run;
-  final NBackChannel channel;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final label = _channel(copy, channel);
-    final picked = run.answer(channel);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              for (final match in [true, false])
-                OutlinedButton(
-                  onPressed: act == null || picked != null
-                      ? null
-                      : () => act!(NBackRun.respond(channel, match)),
-                  child: Semantics(
-                    excludeSemantics: true,
-                    label: match
-                        ? copy.nBackSameNamed(label)
-                        : copy.nBackDifferentNamed(label),
-                    child: Text(match ? copy.nBackSame : copy.nBackDifferent),
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: !shown
+          ? null
+          : dual
+          ? copy.nBackCueAt(shape, position)
+          : copy.nBackCueShape(shape),
+      excludeSemantics: true,
+      // It settles into place, so two equal cues in a row read as two.
+      child: TweenAnimationBuilder<double>(
+        key: ValueKey(run.index),
+        tween: Tween(begin: Motion.still(context) ? 1 : 1.06, end: 1),
+        duration: const Duration(milliseconds: 160),
+        builder: (context, scale, child) =>
+            Transform.scale(scale: scale, child: child),
+        child: dual
+            ? Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 400),
+                  child: Column(
+                    spacing: 10,
+                    children: [
+                      for (var row = 0; row < 2; row++)
+                        Expanded(
+                          child: Row(
+                            // Left stays left in every language.
+                            textDirection: TextDirection.ltr,
+                            spacing: 10,
+                            children: [
+                              for (var column = 0; column < 2; column++)
+                                place(NBackPosition.values[row * 2 + column]),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-            ],
-          ),
-          if (picked != null)
-            Text(
-              picked ? copy.nBackSameSaved : copy.nBackDifferentSaved,
-              style: theme.textTheme.bodySmall,
-            ),
-        ],
+              )
+            : shown
+            ? CuePiece(child: art)
+            : const CuePiece.empty(),
       ),
     );
   }
 }
 
-class _ChannelReview extends StatelessWidget {
-  const _ChannelReview({required this.title, required this.score});
+/// How well each channel went.
+class _Scores extends StatelessWidget {
+  const _Scores(this.run);
 
-  final String title;
-  final NBackChannelScore score;
+  final NBackRun run;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 6),
-            Text(copy.nBackMatches(score.matched, score.matches)),
-            Text(copy.nBackNonMatches(score.rejected, score.nonMatches)),
-            Text(copy.nBackMissed(score.missed)),
-          ],
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 14,
+            children: [
+              for (final channel in run.deck.channels)
+                () {
+                  final score = run.score(channel);
+                  return PlayWell(
+                    radius: 22,
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 6,
+                        children: [
+                          Text(
+                            _channel(copy, channel),
+                            style: playText(context, 26, display: true),
+                          ),
+                          for (final line in [
+                            copy.nBackMatches(score.matched, score.matches),
+                            copy.nBackNonMatches(
+                              score.rejected,
+                              score.nonMatches,
+                            ),
+                            copy.nBackMissed(score.missed),
+                          ])
+                            Text(
+                              line,
+                              style: playText(context, 20, height: 1.3),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                }(),
+            ],
+          ),
         ),
       ),
     );

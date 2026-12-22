@@ -16,6 +16,7 @@ import 'play_hud.dart';
 import 'play_motion.dart';
 import 'play_piece.dart';
 import 'play_shelf.dart';
+import 'play_stimulus.dart';
 import 'play_tone.dart';
 
 /// One item to look at and two to four answers under it, for games on a
@@ -442,6 +443,113 @@ class CuePiece extends StatelessWidget {
         ),
       );
     },
+  );
+}
+
+/// The item of a stream that is judged where it lies, with the verdict on
+/// its corner.
+class JudgedCue extends StatelessWidget {
+  const JudgedCue({
+    super.key,
+    required this.child,
+    this.right,
+    this.aspect = 1.15,
+  });
+
+  final Widget child;
+  final bool? right;
+  final double aspect;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final height = math.min(
+        250.0,
+        math.min(box.maxHeight, box.maxWidth / aspect),
+      );
+      return Center(
+        child: SizedBox(
+          width: height * aspect,
+          height: height,
+          child: Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              CuePiece(aspect: aspect, child: child),
+              if (right case final right?)
+                PositionedDirectional(
+                  top: -4,
+                  end: -8,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: right ? PlayTone.right : PlayTone.wrong,
+                      borderRadius: BorderRadius.circular(right ? 22 : 12),
+                      border: Border.all(
+                        color: PlayTheme.of(context).ground,
+                        width: 3,
+                      ),
+                    ),
+                    child: SizedBox.square(
+                      dimension: 44,
+                      child: Center(
+                        child: VerdictMark(right, 1, PlayTone.onVerdict, 24),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// What to look for in a stream, small and still above its items.
+class PinnedTarget extends StatelessWidget {
+  const PinnedTarget({
+    super.key,
+    required this.title,
+    required this.label,
+    required this.child,
+  });
+
+  final String title, label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    excludeSemantics: true,
+    label: label,
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: PlayWell(
+        radius: 18,
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Center(
+            child: FittedBox(
+              child: Row(
+                spacing: 14,
+                children: [
+                  Text(
+                    title,
+                    textScaler: TextScaler.noScaling,
+                    style: playText(context, 21, display: true),
+                  ),
+                  SizedBox(
+                    width: 70,
+                    height: 58,
+                    child: CellPiece(child: child),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }
 

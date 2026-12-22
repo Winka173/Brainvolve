@@ -175,6 +175,7 @@ class RecallGrid extends StatelessWidget {
     this.face,
     this.faceOf,
     this.before,
+    this.gaps = const {},
   });
 
   final RoundRun run;
@@ -210,6 +211,9 @@ class RecallGrid extends StatelessWidget {
   /// Runs with a tap itself, before its answer is sent.
   final ValueChanged<int>? before;
 
+  /// Places of a board with [columns] that hold no piece.
+  final Set<int> gaps;
+
   @override
   Widget build(BuildContext context) => BufferedRoundInput(
     key: ValueKey(run.round),
@@ -225,6 +229,7 @@ class RecallGrid extends StatelessWidget {
         minAspect: columns == null ? minAspect : 1,
         maxWidth: columns == null ? 230 : 130,
         builder: (context, index) {
+          if (gaps.contains(index)) return const SizedBox();
           final act = send == null && action == null
               ? null
               : action?.call(index);
