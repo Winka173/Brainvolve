@@ -97,6 +97,57 @@ class SlotPiece {
   );
 }
 
+/// Words as pieces in reading lines, such as a sentence to tap in.
+class PlayFlow extends StatelessWidget {
+  const PlayFlow({
+    super.key,
+    required this.texts,
+    required this.builder,
+    this.size = 28,
+    this.gap = 8,
+    this.rtl = false,
+  });
+
+  final List<String> texts;
+
+  /// Builds a piece whose text takes [font] at the most.
+  final Widget Function(BuildContext context, int index, double font) builder;
+  final double size, gap;
+  final bool rtl;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final wide = math.min(box.maxWidth, 620.0);
+      final flow = flowPieces(
+        context,
+        texts,
+        Size(wide, box.maxHeight),
+        size: size,
+        gap: gap,
+        rtl: rtl,
+      );
+      final shift = Offset(
+        (box.maxWidth - wide) / 2,
+        math.max(0, (box.maxHeight - flow.height) / 2),
+      );
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final (i, rect) in flow.rects.indexed)
+            Positioned.fromRect(
+              rect: rect.shift(shift),
+              child: FocusTraversalOrder(
+                order: NumericFocusOrder(i.toDouble()),
+                child: builder(context, i, flow.font),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
 /// Pieces that go from their homes into places, by a tap or by dragging: into
 /// fixed slots in one or more rows, or with [PlaySlots.line] one after the
 /// other into a line of words.
@@ -208,7 +259,7 @@ class PlaySlots extends StatelessWidget {
     var font = size;
 
     if (rows case final rows?) {
-      const gap = 7.0, joinH = 30.0;
+      const gap = 7.0, joinH = 36.0;
       final most = rows.reduce(math.max);
       final w = math.min(slotSize.width, (wide - gap * (most - 1)) / most);
       final h = math.min(
@@ -351,7 +402,12 @@ class PlaySlots extends StatelessWidget {
             PieceText(
               item.text!,
               color: ink,
-              size: rows == null ? font : size,
+              // Room for the mark in the corner.
+              size: rows == null
+                  ? font
+                  : look == PieceLook.right || look == PieceLook.wrong
+                  ? size * .78
+                  : size,
               pad: rows == null
                   ? const EdgeInsets.symmetric(horizontal: 6, vertical: 3)
                   : const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -457,10 +513,25 @@ class PlaySlots extends StatelessWidget {
                 );
               }),
             ),
+        // Pieces of a line are too low for a mark of their own.
+        if (tray != null && look != null && at.isNotEmpty)
+          Positioned(
+            left: rtl ? tray.left - 6 : null,
+            right: rtl ? null : space.width - tray.right - 6,
+            top: tray.top - 14,
+            child: ExcludeSemantics(
+              child: VerdictSeal(look!(0) == PieceLook.right, 1, 34),
+            ),
+          ),
         for (final (sign, rect) in signs)
           Positioned.fromRect(
             rect: rect,
-            child: PieceText(sign, color: tone.ink, size: 28),
+            child: PieceText(
+              sign,
+              color: tone.ink,
+              size: 32,
+              pad: EdgeInsets.zero,
+            ),
           ),
         for (final rect in homes)
           Positioned.fromRect(

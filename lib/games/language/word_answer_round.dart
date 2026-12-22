@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -57,6 +59,9 @@ PlayRound wordAnswerRound<Q extends ChoiceQuestion>(
   final copy = AppLocalizations.of(context);
   final review = run.reviewing;
   final typing = !review && MediaQuery.viewInsetsOf(context).bottom > 0;
+  // Words read best on wide pieces.
+  final columns = choices.length == 4 ? 2 : 1;
+  final need = (choices.length / columns).ceil() * 60 + 24.0;
   final ask = PlayAsk(title, brief: typing || PlayAsk.tight(context));
   final wrong = PlayAsk(title, note: reveal(answer), brief: ask.brief);
   return PlayRound(
@@ -67,65 +72,69 @@ PlayRound wordAnswerRound<Q extends ChoiceQuestion>(
         : run.correct
         ? copy.languageChoiceCorrect
         : '${copy.languageChoiceIncorrect} ${reveal(answer)}',
-    minBoard: typing ? 140 : 104 + PlayGrid.least(choices.length) + 66,
+    minBoard: typing ? 140 : need + 176,
     board: BufferedRoundInput(
       key: ValueKey(run.round),
       run: run,
       send: act,
-      builder: (context, submit) => Column(
-        children: [
-          Expanded(
-            flex: 4,
-            child: Semantics(
-              container: true,
-              label: copy.languageWord(sentence),
-              excludeSemantics: true,
-              child: CuePiece(
-                aspect: 2.3,
-                most: 170,
-                child: PieceText(sentence, color: PlayTone.onFace, size: 28),
-              ),
-            ),
-          ),
-          if (!typing) ...[
-            const SizedBox(height: 14),
+      builder: (context, submit) => LayoutBuilder(
+        builder: (context, box) => Column(
+          children: [
             Expanded(
-              flex: 6,
-              child: PlayGrid(
-                count: choices.length,
-                maxAspect: 2.6,
-                builder: (context, i) => PlayPiece(
-                  order: i,
-                  look: gradedLook(
-                    i,
-                    answer: answerIndex,
-                    chosen: run.selected,
-                    graded: review,
-                  ),
-                  face: PlayTheme.of(context).face(run.round),
-                  settles: i == run.selected,
-                  label: choices[i],
-                  onTap: run.canApply(LanguageChoiceRun.answerAction(i))
-                      ? () => submit(LanguageChoiceRun.answerAction(i))
-                      : null,
-                  content: (look, ink) =>
-                      PieceText(choices[i], color: ink, size: 26),
+              child: Semantics(
+                container: true,
+                label: copy.languageWord(sentence),
+                excludeSemantics: true,
+                child: CuePiece(
+                  aspect: 2.3,
+                  most: 170,
+                  child: PieceText(sentence, color: PlayTone.onFace, size: 28),
                 ),
               ),
             ),
-          ],
-          const SizedBox(key: ValueKey('gap'), height: 10),
-          // Its room stays once the round is judged.
-          Visibility.maintain(
-            key: const ValueKey('field'),
-            visible: !review,
-            child: TypedAnswerField(
-              enabled: !review,
-              answer: answer,
-              submit: submit,
+            if (!typing) ...[
+              const SizedBox(height: 14),
+              SizedBox(
+                height: math.max(need, (box.maxHeight - 90) * .58),
+                child: PlayGrid(
+                  count: choices.length,
+                  columns: columns,
+                  maxWidth: 420,
+                  minAspect: .12,
+                  maxAspect: .5,
+                  builder: (context, i) => PlayPiece(
+                    order: i,
+                    look: gradedLook(
+                      i,
+                      answer: answerIndex,
+                      chosen: run.selected,
+                      graded: review,
+                    ),
+                    face: PlayTheme.of(context).face(run.round),
+                    settles: i == run.selected,
+                    label: choices[i],
+                    onTap: run.canApply(LanguageChoiceRun.answerAction(i))
+                        ? () => submit(LanguageChoiceRun.answerAction(i))
+                        : null,
+                    content: (look, ink) =>
+                        PieceText(choices[i], color: ink, size: 26),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(key: ValueKey('gap'), height: 10),
+            // Its room stays once the round is judged.
+            Visibility.maintain(
+              key: const ValueKey('field'),
+              visible: !review,
+              child: TypedAnswerField(
+                enabled: !review,
+                answer: answer,
+                submit: submit,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

@@ -780,12 +780,15 @@ class BoardNote extends StatelessWidget {
 
 /// Clues or steps to read beside a board, in a well of their own.
 class PlayLines extends StatelessWidget {
-  const PlayLines(this.lines, {super.key, this.marks});
+  const PlayLines(this.lines, {super.key, this.marks, this.labels});
 
   final List<String> lines;
 
   /// A tick or a cross before each line.
   final List<bool>? marks;
+
+  /// The lines with their verdict in words, for screen readers.
+  final List<String>? labels;
 
   @override
   Widget build(BuildContext context) => PlayWell(
@@ -806,6 +809,7 @@ class PlayLines extends StatelessWidget {
                   Expanded(
                     child: Text(
                       line,
+                      semanticsLabel: labels?[i],
                       style: playText(context, 16, height: 1.25),
                     ),
                   ),

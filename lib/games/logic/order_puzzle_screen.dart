@@ -109,6 +109,14 @@ PlayRound _play(
             child: SingleChildScrollView(
               child: PlayLines(
                 [for (final clue in puzzle.clues) _clue(copy, clue)],
+                labels: review
+                    ? [
+                        for (final clue in puzzle.clues)
+                          puzzle.satisfies(run.order, clue)
+                              ? copy.orderPuzzleSatisfied(_clue(copy, clue))
+                              : copy.orderPuzzleViolated(_clue(copy, clue)),
+                      ]
+                    : null,
                 marks: review
                     ? [
                         for (final clue in puzzle.clues)
@@ -121,6 +129,9 @@ PlayRound _play(
           Expanded(
             child: PlayOrder(
               face: PlayTheme.of(context).face(run.round),
+              verdicts: run.correct
+                  ? List.filled(run.order.length, true)
+                  : null,
               onMove: review
                   ? null
                   : (from, to) {

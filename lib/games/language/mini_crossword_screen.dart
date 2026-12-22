@@ -189,6 +189,11 @@ PlayRound _play(
                   Expanded(child: _Grid(run: run, onTap: null)),
                   PlayLines(
                     [for (var i = 0; i < puzzle.entries.length; i++) clue(i)],
+                    labels: [
+                      for (final (i, entry) in puzzle.entries.indexed)
+                        '${run.entryRight(entry) ? copy.languageChoiceCorrect : copy.languageChoiceIncorrect} '
+                            '${clue(i)}',
+                    ],
                     marks: [
                       for (final entry in puzzle.entries) run.entryRight(entry),
                     ],

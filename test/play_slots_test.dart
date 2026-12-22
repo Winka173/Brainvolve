@@ -4,7 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/stage_game.dart';
 
-const _slots = ['LAN02', 'LAN06', 'MAT06', 'MAT14', 'LOG10', 'LAN18'];
+const _slots = [
+  'LAN02',
+  'LAN06',
+  'MAT06',
+  'MAT14',
+  'LOG10',
+  'LAN18',
+  'LAN19',
+  'LAN21',
+  'MAT15',
+  'MAT24',
+  'LOG07',
+  'LOG08',
+];
 
 void main() {
   stageChecks(_slots);
@@ -57,6 +70,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(placed(tester)[0], isNull);
     expect(placed(tester)[2], isNotNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a piece can move from one place to another', (tester) async {
+    final game = StageGame(tester);
+    await game.open('LOG07');
+    await game.practise();
+    PlaySlots slots() => tester.widget<PlaySlots>(find.byType(PlaySlots));
+    slots().onPiece!(0);
+    await tester.pumpAndSettle();
+    expect(placed(tester).first, 0);
+    slots().onSlot!(0);
+    await tester.pumpAndSettle();
+    expect(slots().active, 0, reason: 'picked up');
+    slots().onSlot!(2);
+    await tester.pumpAndSettle();
+    expect(placed(tester)[0], isNull);
+    expect(placed(tester)[2], 0);
+    slots().onDrop!(1, 2);
+    await tester.pumpAndSettle();
+    expect(placed(tester)[2], 1);
     expect(tester.takeException(), isNull);
   });
 }

@@ -221,6 +221,7 @@ class _TypedAnswerFieldState extends State<TypedAnswerField> {
               constraints: const BoxConstraints.tightFor(width: 56, height: 56),
               icon: Icon(
                 Icons.check_rounded,
+                color: Theme.of(context).colorScheme.onPrimary,
                 semanticLabel: copy.languageTypeCheck,
               ),
             ),

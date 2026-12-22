@@ -7,10 +7,13 @@ import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/language/anagram_rules.dart';
 import 'package:cognivia/games/language/four_groups_rules.dart';
+import 'package:cognivia/games/language/letter_hive_rules.dart';
 import 'package:cognivia/games/language/mini_crossword_rules.dart';
 import 'package:cognivia/games/language/sentence_order_rules.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_guess_rules.dart';
+import 'package:cognivia/games/logic/code_breaker_rules.dart';
+import 'package:cognivia/games/logic/constraint_puzzle_rules.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/games/logic/knights_tour_rules.dart';
 import 'package:cognivia/games/logic/order_puzzle_rules.dart';
@@ -25,6 +28,7 @@ import 'package:cognivia/games/math/multiplication_rush_rules.dart';
 import 'package:cognivia/games/math/number_sorting_rules.dart';
 import 'package:cognivia/games/math/percentage_challenge_rules.dart';
 import 'package:cognivia/games/math/ratio_puzzle_rules.dart';
+import 'package:cognivia/games/math/target_number_rules.dart';
 import 'package:cognivia/games/math/prime_hunter_rules.dart';
 import 'package:cognivia/games/patterns/mosaic_match_rules.dart';
 import 'package:cognivia/games/problem_solving/lights_out_rules.dart';
@@ -149,6 +153,12 @@ class StageDriver {
       'MAT06' => _equation(),
       'MAT14' || 'LOG10' => _order(),
       'LAN18' => _groups(),
+      'LAN19' => _trim(),
+      'LAN21' => _hive(),
+      'MAT15' => _target(),
+      'MAT24' => _make(),
+      'LOG07' => _constraint(),
+      'LOG08' => _code(),
       _ => _stream(),
     };
   }
@@ -764,6 +774,7 @@ class StageDriver {
     await shot('right');
     await next();
     await run(800);
+    await tap(find.text(copy.playAnotherSession), 900);
     await fill(wrong: true);
     await shot('wrong');
   }
@@ -951,6 +962,160 @@ class StageDriver {
       await pick([...c.take(2 + i % 2), ...d.skip(i ~/ 2).take(2 - i % 2)]);
     }
     await run(600);
+    await shot('wrong');
+  }
+
+  Future<void> _trim() async {
+    await shot('play');
+    for (var i = 0; i < 5; i++) {
+      await tap(find.byType(PlayPiece), 800, i);
+      await shot(frame?.verdict == true ? 'right' : 'wrong');
+      await next();
+      await run(700);
+    }
+  }
+
+  Future<void> _hive() async {
+    await shot('play');
+    final now = state<LetterHiveRun>();
+    final words = (now.hive.words.toList()
+      ..sort((a, b) => b.length.compareTo(a.length)));
+    Future<void> type(String word) async {
+      for (final letter in word.characters) {
+        await tap(
+          find
+              .bySemanticsLabel(copy.wordGuessKey(letter.toUpperCase()))
+              .hitTestable(),
+          60,
+        );
+        if (letter == now.hive.centre) {
+          await tap(
+            find.bySemanticsLabel(copy.letterHiveCentre(letter.toUpperCase())),
+            60,
+          );
+        }
+      }
+    }
+
+    await type(words.first);
+    await tap(find.text(copy.wordGuessEnter), 400);
+    await type(words[1]);
+    await tap(find.text(copy.wordGuessEnter), 400);
+    await type(words[2]);
+    await shot('mid');
+    await tap(find.text(copy.wordGridFinish), 900);
+    await shot('wrong');
+  }
+
+  Future<void> _target() async {
+    await shot('play');
+    Future<void> merge(int a, int b, int op) async {
+      await tap(pieces, 80, a);
+      await tap(pieces, 80, b);
+      await tap(pad, 200, op);
+    }
+
+    // The example of the round, step by step.
+    Future<void> solve(TargetExpression e) async {
+      final steps = <TargetExpression>[];
+      void walk(TargetExpression e) {
+        if (e.isLeaf) return;
+        walk(e.left!);
+        walk(e.right!);
+        steps.add(e);
+      }
+
+      walk(e);
+      for (final (k, step) in steps.indexed) {
+        final now = state<TargetNumberRun>();
+        int lane(TargetExpression e) =>
+            now.lanes.indexWhere((l) => l != null && l.label == e.label);
+        final a = lane(step.left!), b = lane(step.right!);
+        final live = [
+          for (final (i, l) in now.lanes.indexed)
+            if (l != null) i,
+        ];
+        await tap(pieces, 80, live.indexOf(a));
+        await tap(pieces, 80, live.indexOf(b));
+        if (k == 1) await shot('mid');
+        await tap(
+          pad,
+          200,
+          now.puzzle.tier.operators.toList().indexOf(step.operator!),
+        );
+      }
+    }
+
+    await solve(state<TargetNumberRun>().puzzle.witness);
+    await tap(find.text(copy.targetNumberCheck), 900);
+    await shot('right');
+    await run(2400);
+    for (var i = 0; i < 5 && state<TargetNumberRun>().remaining > 1; i++) {
+      await merge(0, 1, 0);
+    }
+    await tap(find.text(copy.targetNumberCheck), 900);
+    await shot('wrong');
+  }
+
+  Future<void> _make() async {
+    await shot('play');
+    for (var i = 0; i < 5; i++) {
+      await tap(pieces, 800, i % 3);
+      await shot(frame?.verdict == true ? 'right' : 'wrong');
+      await next();
+      await run(700);
+    }
+  }
+
+  Future<void> _constraint() async {
+    await shot('play');
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final positions = state<ConstraintPuzzleRun>().puzzle.positions;
+      for (final (item, slot) in positions.indexed) {
+        tester.widget<PlaySlots>(find.byType(PlaySlots)).onDrop!(
+          item,
+          round == 0 ? slot : (slot + (slot < 2 ? 1 - 2 * slot : 0)),
+        );
+        await run(300);
+        if (item == 1 && round == 0) await shot('mid');
+      }
+      await tap(find.text(copy.constraintPuzzleCheck), 1000);
+      await shot(name);
+      if (round == 0) await next();
+      await run(900);
+    }
+  }
+
+  Future<void> _code() async {
+    await shot('play');
+    Future<void> guess(String code) async {
+      for (final letter in code.split('')) {
+        await tap(
+          find.descendant(
+            of: find.byType(PlayPad),
+            matching: find.text(letter.toUpperCase()),
+          ),
+          60,
+        );
+      }
+      if (code == 'abc') await shot('mid');
+      await tap(find.text(copy.codeBreakerSubmit), 300);
+    }
+
+    final secret = state<CodeBreakerRun>().puzzle.secret;
+    await guess('abc');
+    await guess('bcd');
+    await guess(secret);
+    await run(900);
+    await shot('right');
+    await tap(find.text(copy.viewResults), 900);
+    await tap(find.text(copy.playAnotherSession), 900);
+    for (var i = 0; i < 5; i++) {
+      await guess(
+        state<CodeBreakerRun>().puzzle.secret == 'dcb' ? 'abd' : 'dcb',
+      );
+    }
+    await run(900);
     await shot('wrong');
   }
 }

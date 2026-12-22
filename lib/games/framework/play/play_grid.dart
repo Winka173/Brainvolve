@@ -74,13 +74,16 @@ class PlayGrid extends StatelessWidget {
     required this.builder,
     this.columns,
     this.maxWidth = 230,
+    this.minAspect = .78,
     this.maxAspect = 1.55,
   });
 
   final int count;
   final int? columns;
   final double maxWidth;
-  final double maxAspect;
+
+  /// Height against width.
+  final double minAspect, maxAspect;
   final Widget Function(BuildContext context, int index) builder;
 
   /// The least height a board of [count] pieces is usable at.
@@ -107,6 +110,7 @@ class PlayGrid extends StatelessWidget {
             columns: columns,
             gap: tray ? math.min(9, inner.width * .03) : 12,
             maxWidth: maxWidth,
+            minAspect: minAspect,
             maxAspect: maxAspect,
             rtl: Directionality.of(context) == TextDirection.rtl,
           ))

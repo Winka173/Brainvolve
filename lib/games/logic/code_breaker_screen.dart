@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/board_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'code_breaker_rules.dart';
 import 'code_breaker_session.dart';
@@ -35,7 +36,7 @@ class CodeBreakerScreen extends StatelessWidget {
         return copy.codeBreakerScope(tier.length, tier.alphabet, tier.attempts);
       },
       practice: () => CodeBreakerRun(const CodeBreakerDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       showRoundProgress: false,
       actions: (
         active: store.activeCodeBreaker,
@@ -53,195 +54,198 @@ class CodeBreakerScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   CodeBreakerRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
+
   final tier = run.puzzle.tier;
-  final remaining = tier.attempts - run.guesses.length;
   final draft = run.draft;
-  final draftFull = draft.length == tier.length;
-  return [
-    if (run.reviewing) ...[
-      ChoiceHeading(
-        run.solved ? copy.codeBreakerSolved : copy.codeBreakerFailed,
-      ),
-      const SizedBox(height: 8),
-      Text(copy.codeBreakerRevealed(_codeText(run.puzzle.secret))),
-      const SizedBox(height: 10),
-      Text(copy.codeBreakerUsed(run.guesses.length, tier.attempts)),
-    ] else ...[
-      ChoiceHeading(copy.codeBreakerPrompt),
-      const SizedBox(height: 8),
-      Text(copy.codeBreakerRemaining(remaining)),
-      const SizedBox(height: 6),
-      Text(tier.repeats ? copy.codeBreakerRepeats : copy.codeBreakerUnique),
-      const SizedBox(height: 10),
-      _Draft(code: draft, length: tier.length),
-      const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
-        runSpacing: 6,
-        children: [
-          for (var index = 0; index < tier.alphabet; index++)
-            _SymbolButton(index: index, run: run, action: act),
-        ],
-      ),
-      if (draftFull && !run.canApply(CodeBreakerRun.submitAction)) ...[
-        const SizedBox(height: 8),
-        Text(copy.codeBreakerDuplicate),
-      ],
-      const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
-        runSpacing: 6,
-        children: [
-          FilledButton(
+  final review = run.reviewing;
+  final left = tier.attempts - run.guesses.length;
+  final brief = PlayAsk.tight(context);
+  final twice =
+      draft.length == tier.length && !run.canApply(CodeBreakerRun.submitAction);
+  PlayAsk ask(String note) => PlayAsk(
+    copy.codeBreakerPrompt,
+    note: note,
+    line: copy.codeBreakerRemaining(left),
+    brief: brief,
+  );
+  final rule = tier.repeats ? copy.codeBreakerRepeats : copy.codeBreakerUnique;
+  final over = PlayAsk(
+    run.solved ? copy.codeBreakerSolved : copy.codeBreakerFailed,
+    note: copy.codeBreakerRevealed(_codeText(run.puzzle.secret)),
+    line: copy.codeBreakerUsed(run.guesses.length, tier.attempts),
+    brief: brief,
+  );
+  final keys = tier.alphabet;
+  return PlayRound(
+    ask: review ? over : ask(twice ? copy.codeBreakerDuplicate : rule),
+    asks: [ask(rule), ask(copy.codeBreakerDuplicate), if (review) over],
+    said: review ? over.title : null,
+    // The clues are worth another look once the code is known.
+    auto: false,
+    figure: '${run.guesses.length}/${tier.attempts}',
+    figureLabel: copy.codeBreakerUsed(run.guesses.length, tier.attempts),
+    progress: run.guesses.length / tier.attempts,
+    minBoard: review ? 220 : 330,
+    action: Row(
+      spacing: 10,
+      children: [
+        Expanded(
+          child: FilledButton(
             onPressed: act != null && run.canApply(CodeBreakerRun.submitAction)
                 ? () => act(CodeBreakerRun.submitAction)
                 : null,
-            child: Text(copy.codeBreakerSubmit),
+            child: Text(copy.codeBreakerSubmit, textAlign: TextAlign.center),
           ),
-          OutlinedButton(
-            onPressed: act != null && run.canApply(CodeBreakerRun.undoAction)
-                ? () => act(CodeBreakerRun.undoAction)
-                : null,
-            child: Text(copy.codeBreakerUndo),
-          ),
-        ],
-      ),
-    ],
-    const SizedBox(height: 16),
-    Text(copy.codeBreakerClues, style: theme.textTheme.titleMedium),
-    const SizedBox(height: 5),
-    Text(copy.codeBreakerHint),
-    const SizedBox(height: 8),
-    for (final (index, clue) in run.puzzle.clues.indexed)
-      _ClueRow(clue: clue, label: copy.codeBreakerOpening(index + 1)),
-    if (run.guesses.isNotEmpty) ...[
-      const SizedBox(height: 10),
-      Text(copy.codeBreakerHistory, style: theme.textTheme.titleMedium),
-      const SizedBox(height: 6),
-      for (final (index, guess) in run.guesses.indexed)
-        _ClueRow(clue: guess, label: copy.codeBreakerGuess(index + 1)),
-    ],
-  ];
-}
-
-class _Draft extends StatelessWidget {
-  const _Draft({required this.code, required this.length});
-
-  final String code;
-  final int length;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return Semantics(
-      liveRegion: true,
-      label: code.isEmpty
-          ? copy.codeBreakerEmptyDraft
-          : copy.codeBreakerDraft(_codeText(code)),
-      excludeSemantics: true,
-      child: Wrap(
-        spacing: 7,
-        runSpacing: 6,
-        children: [
-          for (var slot = 0; slot < length; slot++)
-            Container(
-              width: 47,
-              height: 51,
-              alignment: Alignment.center,
-              // Filled slots are glossy beads that pop in; empty ones are
-              // sunken sockets.
-              decoration: BoxDecoration(
-                gradient: slot < code.length
-                    ? RadialGradient(
-                        center: const Alignment(-.35, -.45),
-                        colors: [
-                          Color.lerp(colors.primary, Colors.white, .55)!,
-                          colors.primary,
-                        ],
-                      )
-                    : null,
-                color: slot < code.length ? null : colors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: slot < code.length
-                      ? Color.lerp(colors.primary, Colors.black, .2)!
-                      : colors.outlineVariant,
-                  width: 1.5,
+        ),
+        SizedBox(
+          width: 72,
+          height: 54,
+          child: PlayPad(
+            rows: [
+              [
+                PadKey(
+                  icon: Icons.backspace_rounded,
+                  label: copy.codeBreakerUndo,
+                  face: PlayTone.plain,
+                  onTap: act != null && run.canApply(CodeBreakerRun.undoAction)
+                      ? () => act(CodeBreakerRun.undoAction)
+                      : null,
                 ),
-                boxShadow: slot < code.length
-                    ? [
-                        BoxShadow(
-                          color: colors.primary.withValues(alpha: .35),
-                          blurRadius: 8,
-                          offset: const Offset(0, 3),
-                        ),
-                      ]
-                    : null,
-              ),
-              child: slot < code.length
-                  ? PopIn(
-                      key: ValueKey((slot, code[slot])),
-                      child: Text(
-                        code[slot].toUpperCase(),
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: colors.onPrimary,
-                          fontWeight: FontWeight.w900,
+              ],
+            ],
+          ),
+        ),
+      ],
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) {
+        final log = _ClueLog(run);
+        if (review) return log;
+        return BoardAndPad(
+          board: log,
+          padHeight: 138,
+          pad: (beside) => Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 14,
+            children: [
+              Semantics(
+                container: true,
+                liveRegion: true,
+                label: draft.isEmpty
+                    ? copy.codeBreakerEmptyDraft
+                    : copy.codeBreakerDraft(_codeText(draft)),
+                excludeSemantics: true,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 7,
+                  children: [
+                    for (var i = 0; i < tier.length; i++)
+                      Flexible(
+                        child: SizedBox(
+                          width: 58,
+                          height: 62,
+                          child: i < draft.length
+                              ? PlayPiece(
+                                  key: ValueKey((i, draft[i])),
+                                  face: _face(draft[i]),
+                                  content: (look, ink) => PieceText(
+                                    draft[i].toUpperCase(),
+                                    color: ink,
+                                    size: 34,
+                                  ),
+                                )
+                              : const PlayWell(radius: 14),
                         ),
                       ),
-                    )
-                  : Icon(
-                      Icons.horizontal_rule_rounded,
-                      color: colors.onSurfaceVariant,
-                    ),
-            ),
-        ],
-      ),
-    );
-  }
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 60,
+                child: PlayPad(
+                  most: 480,
+                  rows: [
+                    [
+                      for (var i = 0; i < keys; i++)
+                        PadKey(
+                          text: String.fromCharCode(65 + i),
+                          label: copy.codeBreakerAdd(
+                            String.fromCharCode(65 + i),
+                          ),
+                          face: _face(String.fromCharCode(97 + i)),
+                          onTap: run.canApply(String.fromCharCode(97 + i))
+                              ? () => queue(String.fromCharCode(97 + i))
+                              : null,
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 }
 
-class _SymbolButton extends StatelessWidget {
-  const _SymbolButton({
-    required this.index,
-    required this.run,
-    required this.action,
-  });
+/// Every letter keeps one colour in the keys, the draft and the clues.
+Color _face(String letter) => PlayTone.letter(letter.codeUnitAt(0) - 97);
 
-  final int index;
+/// The opening clues and the guesses so far, the newest at the bottom.
+class _ClueLog extends StatelessWidget {
+  const _ClueLog(this.run);
+
   final CodeBreakerRun run;
-  final ValueChanged<String>? action;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final symbol = String.fromCharCode(97 + index);
-    return OutlinedButton(
-      onPressed: action != null && run.canApply(symbol)
-          ? () => action!(symbol)
-          : null,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-      ),
-      child: Semantics(
-        label: copy.codeBreakerAdd(symbol.toUpperCase()),
-        excludeSemantics: true,
-        child: Text(symbol.toUpperCase()),
-      ),
+    final rows = [
+      for (final (i, clue) in run.puzzle.clues.indexed)
+        _ClueRow(clue, copy.codeBreakerOpening(i + 1)),
+      for (final (i, guess) in run.guesses.indexed)
+        _ClueRow(guess, copy.codeBreakerGuess(i + 1)),
+    ];
+    return Column(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: Column(spacing: 6, children: rows),
+              ),
+            ),
+          ),
+        ),
+        // What the two marks mean.
+        Text(
+          copy.codeBreakerHint,
+          textAlign: TextAlign.center,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: playText(context, 14, weight: FontWeight.w700),
+        ),
+      ],
     );
   }
 }
 
+/// One code and what is right about it: a full mark for each letter in its
+/// place, a ring for each one that belongs elsewhere.
 class _ClueRow extends StatelessWidget {
-  const _ClueRow({required this.clue, required this.label});
+  const _ClueRow(this.clue, this.label);
 
   final CodeClue clue;
   final String label;
@@ -249,34 +253,100 @@ class _ClueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              container: true,
-              header: true,
-              label: copy.codeBreakerClueCode(label, _codeText(clue.code)),
-              excludeSemantics: true,
-              child: Text(
-                '$label · ${_codeText(clue.code)}',
-                style: theme.textTheme.titleMedium,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 16,
-              runSpacing: 5,
+    final tone = PlayTheme.of(context);
+    final exact = copy.codeBreakerExact(clue.feedback.exact);
+    final misplaced = copy.codeBreakerMisplaced(clue.feedback.misplaced);
+    return Semantics(
+      container: true,
+      label:
+          '${copy.codeBreakerClueCode(label, _codeText(clue.code))}. '
+          '$exact. $misplaced',
+      excludeSemantics: true,
+      child: PlayWell(
+        radius: 14,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: Row(
               children: [
-                Text(copy.codeBreakerExact(clue.feedback.exact)),
-                Text(copy.codeBreakerMisplaced(clue.feedback.misplaced)),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 76),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(label, style: playText(context, 15)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  flex: 2,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      textDirection: TextDirection.ltr,
+                      spacing: 4,
+                      children: [
+                        for (final letter in clue.code.split(''))
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: _face(letter),
+                              borderRadius: BorderRadius.circular(8),
+                              border: tone.outline == null
+                                  ? null
+                                  : Border.all(color: tone.outline!),
+                            ),
+                            child: SizedBox.square(
+                              dimension: 32,
+                              child: Center(
+                                child: Text(
+                                  letter.toUpperCase(),
+                                  style: playText(
+                                    context,
+                                    20,
+                                    display: true,
+                                    color: PlayTone.onFace,
+                                    height: 1.1,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      children: [
+                        for (final (icon, count) in [
+                          (Icons.check_circle_rounded, clue.feedback.exact),
+                          (Icons.circle_outlined, clue.feedback.misplaced),
+                        ]) ...[
+                          Icon(icon, size: 22, color: tone.ink),
+                          SizedBox(
+                            width: 24,
+                            child: Text(
+                              ' $count',
+                              style: playText(
+                                context,
+                                20,
+                                display: true,
+                                height: 1.1,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
