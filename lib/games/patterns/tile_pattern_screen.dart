@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/color_rush_screen.dart';
 import 'tile_pattern_rules.dart';
@@ -37,14 +37,7 @@ class TilePatternScreen extends StatelessWidget {
         return copy.tilePatternScope(tier.rounds, tier.size, tier.colours);
       },
       practice: () => TilePatternRun(TilePatternDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _TileBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeTilePattern,
         latest: store.latestTilePattern,
@@ -68,149 +61,63 @@ String tileText(AppLocalizations copy, EdgeTile tile) => copy.tilePatternTile(
   categoryName(copy, tile.left),
 );
 
-class _TileBoard extends StatelessWidget {
-  const _TileBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  TilePatternRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
 
-  final TilePatternRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    final n = puzzle.size;
-    final needs = puzzle.needs;
-    String need(int side) => needs[side] == null
-        ? copy.tilePatternBorder
-        : categoryName(copy, needs[side]!);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.tilePatternPrompt
-              : run.correct
-              ? copy.colorPatternCorrect
-              : copy.colorPatternIncorrect,
+  final n = puzzle.size;
+  final needs = puzzle.needs;
+  String need(int side) => needs[side] == null
+      ? copy.tilePatternBorder
+      : categoryName(copy, needs[side]!);
+  Widget tile(EdgeTile tile) => FittedBox(child: EdgeTileView(tile, 120));
+  return pickRound(
+    context,
+    ask: PlayAsk(copy.tilePatternPrompt),
+    right: PlayAsk(copy.colorPatternCorrect),
+    wrong: PlayAsk(copy.colorPatternIncorrect),
+    said: copy.shapeTransformationAnswer(puzzle.answerIndex + 1),
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.choices.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      action: TilePatternRun.answerAction,
+      painted: true,
+      label: (index) =>
+          '${copy.shapeTransformationOption(index + 1)}. '
+          '${tileText(copy, puzzle.choices[index])}',
+      content: (index, ink) => tile(puzzle.choices[index]),
+      share: .44,
+      stimulus: PlayStimulus(
+        aspect: 1.3,
+        least: 190,
+        label: copy.tilePatternGap(
+          puzzle.gap ~/ n + 1,
+          puzzle.gap % n + 1,
+          need(0),
+          need(1),
+          need(2),
+          need(3),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: Semantics(
-            container: true,
-            label: copy.tilePatternGap(
-              puzzle.gap ~/ n + 1,
-              puzzle.gap % n + 1,
-              need(0),
-              need(1),
-              need(2),
-              need(3),
-            ),
-            excludeSemantics: true,
-            child: Column(
-              children: [
-                for (var r = 0; r < n; r++)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var c = 0; c < n; c++)
-                        Padding(
-                          padding: const EdgeInsets.all(1),
-                          child: r * n + c == puzzle.gap && !run.reviewing
-                              ? Container(
-                                  width: 62,
-                                  height: 62,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: colors.primary,
-                                      width: 2.5,
-                                    ),
-                                  ),
-                                  child: const Text('?'),
-                                )
-                              : EdgeTileView(puzzle.tiles[r * n + c], 62),
-                        ),
-                    ],
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final (index, tile) in puzzle.choices.indexed)
-              ChoiceMark(
-                reviewing: run.reviewing,
-                answer: index == puzzle.answerIndex,
-                chosen: index == run.selected,
-                child: _Choice(
-                  run: run,
-                  index: index,
-                  tile: tile,
-                  submit: submit,
-                ),
-              ),
-          ],
-        ),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          Text(copy.shapeTransformationAnswer(puzzle.answerIndex + 1)),
-        ],
-      ],
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.run,
-    required this.index,
-    required this.tile,
-    required this.submit,
-  });
-
-  final TilePatternRun run;
-  final int index;
-  final EdgeTile tile;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final action = TilePatternRun.answerAction(index);
-    final isAnswer = run.reviewing && index == run.puzzle.answerIndex;
-    final isWrong = run.reviewing && index == run.selected && !isAnswer;
-    final title = copy.shapeTransformationOption(index + 1);
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        backgroundColor: isAnswer
-            ? colors.primaryContainer
-            : isWrong
-            ? colors.errorContainer
-            : null,
-      ),
-      onPressed: run.canApply(action) ? () => submit(action) : null,
-      child: Semantics(
-        excludeSemantics: true,
-        label: '$title. ${tileText(copy, tile)}',
-        child: Column(
-          children: [
-            Text(title),
-            const SizedBox(height: 4),
-            EdgeTileView(tile, 72),
-          ],
+        child: PlayCells(
+          count: n * n,
+          columns: n,
+          spacing: 2,
+          maxCell: 110,
+          pad: 0,
+          gap: puzzle.gap,
+          known: run.reviewing,
+          builder: (index) => tile(puzzle.tiles[index]),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// A square split into four triangles, one per edge, each with its colour and
@@ -223,14 +130,13 @@ class EdgeTileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final mark = dimension * .2;
     return SizedBox.square(
       dimension: dimension,
       child: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(painter: _TilePainter(tile, colors.outline)),
+            child: CustomPaint(painter: _TilePainter(tile, PlayTone.onFace)),
           ),
           for (final (side, offset) in const [
             (0, Alignment(0, -.66)),
@@ -243,7 +149,7 @@ class EdgeTileView extends StatelessWidget {
               child: RushToken(
                 tile.edges[side],
                 size: mark,
-                color: colors.surface,
+                color: PlayTone.onVerdict,
               ),
             ),
         ],

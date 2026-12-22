@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
+import 'token_pictures.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/color_rush_screen.dart';
 import 'color_pattern_rules.dart';
@@ -37,14 +38,7 @@ class ColorPatternScreen extends StatelessWidget {
         return copy.colorPatternScope(tier.rounds, tier.length, tier.maxUnit);
       },
       practice: () => ColorPatternRun(ColorPatternDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _PatternBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeColorPattern,
         latest: store.latestColorPattern,
@@ -61,132 +55,50 @@ class ColorPatternScreen extends StatelessWidget {
   }
 }
 
-class _PatternBoard extends StatelessWidget {
-  const _PatternBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  ColorPatternRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
 
-  final ColorPatternRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    final names = [
-      for (final (index, token) in puzzle.row.indexed)
-        index == puzzle.blank
-            ? copy.colorPatternBlank
-            : categoryName(copy, token),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.colorPatternPrompt
-              : run.correct
-              ? copy.colorPatternCorrect
-              : copy.colorPatternIncorrect,
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          container: true,
-          label: copy.colorPatternRow(names.join(', ')),
-          excludeSemantics: true,
-          child: Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final (index, token) in puzzle.row.indexed)
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceContainerLow,
-                    border: Border.all(
-                      color: index == puzzle.blank
-                          ? colors.primary
-                          : colors.outlineVariant,
-                      width: index == puzzle.blank ? 2.5 : 1,
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: index == puzzle.blank && !run.reviewing
-                      ? Text('?', style: Theme.of(context).textTheme.titleLarge)
-                      : RushToken(token, size: 32),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        for (final (index, choice) in puzzle.choices.indexed)
-          ChoiceMark(
-            reviewing: run.reviewing,
-            answer: index == puzzle.answerIndex,
-            chosen: index == run.selected,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _Choice(
-                run: run,
-                index: index,
-                choice: choice,
-                submit: submit,
-              ),
-            ),
-          ),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          Text(copy.colorPatternAnswer(categoryName(copy, puzzle.answer))),
-        ],
-      ],
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.run,
-    required this.index,
-    required this.choice,
-    required this.submit,
-  });
-
-  final ColorPatternRun run;
-  final int index;
-  final RushCategory choice;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final action = ColorPatternRun.answerAction(index);
-    final isAnswer = run.reviewing && index == run.puzzle.answerIndex;
-    final isWrong = run.reviewing && index == run.selected && !isAnswer;
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(0, 56),
-        alignment: AlignmentDirectional.centerStart,
-        backgroundColor: isAnswer
-            ? colors.primaryContainer
-            : isWrong
-            ? colors.errorContainer
-            : null,
+  final names = [
+    for (final (index, token) in puzzle.row.indexed)
+      index == puzzle.blank
+          ? copy.colorPatternBlank
+          : categoryName(copy, token),
+  ];
+  final answer = copy.colorPatternAnswer(categoryName(copy, puzzle.answer));
+  return pickRound(
+    context,
+    ask: PlayAsk(copy.colorPatternPrompt),
+    right: PlayAsk(copy.colorPatternCorrect),
+    wrong: PlayAsk(copy.colorPatternIncorrect, note: answer),
+    said: answer,
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.choices.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      action: ColorPatternRun.answerAction,
+      painted: true,
+      label: (index) => copy.colorRushOption(
+        index + 1,
+        categoryName(copy, puzzle.choices[index]),
       ),
-      onPressed: run.canApply(action) ? () => submit(action) : null,
-      child: Semantics(
-        excludeSemantics: true,
-        label: copy.colorRushOption(index + 1, categoryName(copy, choice)),
-        child: Row(
-          children: [
-            RushToken(choice, size: 30),
-            const SizedBox(width: 10),
-            Expanded(child: Text(categoryName(copy, choice))),
-          ],
+      content: (index, ink) => TokenPicture(puzzle.choices[index]),
+      stimulus: PlayStimulus(
+        aspect: 1.9,
+        label: copy.colorPatternRow(names.join(', ')),
+        child: PlayCells(
+          count: puzzle.row.length,
+          gap: puzzle.blank,
+          known: run.reviewing,
+          builder: (index) => TokenPicture(puzzle.row[index]),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
