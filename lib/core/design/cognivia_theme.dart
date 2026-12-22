@@ -1,7 +1,19 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import 'bv_kit.dart';
+
+/// Status bar icons that can be read on a [ground] of this brightness. Bars
+/// and pages say nothing about the navigation bar, which keeps its own ground.
+SystemUiOverlayStyle bvSystemBars(Brightness ground) => SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  // iOS is told the ground, Android the icons.
+  statusBarBrightness: ground,
+  statusBarIconBrightness: ground == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark,
+);
 
 /// Labels of buttons: the bold rounded face of the headings, or the reading
 /// face where that is on.
@@ -201,6 +213,9 @@ ThemeData cogniviaTheme(
     ),
     appBarTheme: AppBarThemeData(
       backgroundColor: Colors.transparent,
+      // Judged from the transparent colour above, a bar would always ask for
+      // white status bar icons.
+      systemOverlayStyle: bvSystemBars(brightness),
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       centerTitle: false,

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:quick_actions/quick_actions.dart';
 
 import '../core/audio/feedback_audio.dart';
@@ -560,11 +561,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
                 final scaler => scaler,
               },
             ),
-            child: FeedbackAudio(
-              enabled: settings.soundEffects,
-              child: HistoryScope(
-                store: widget.historyStore,
-                child: child ?? const SizedBox.shrink(),
+            // Pages without a bar of their own would keep the icons of the
+            // page before them.
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: bvSystemBars(Theme.of(context).brightness),
+              child: FeedbackAudio(
+                enabled: settings.soundEffects,
+                child: HistoryScope(
+                  store: widget.historyStore,
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           );

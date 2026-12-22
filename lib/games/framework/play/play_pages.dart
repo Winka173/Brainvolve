@@ -25,6 +25,7 @@ class PlayPage extends StatefulWidget {
     this.onBack,
     this.trailing,
     this.centred = false,
+    this.keepButtons = false,
   });
 
   final String title;
@@ -42,6 +43,9 @@ class PlayPage extends StatefulWidget {
 
   /// Centres short content in the height that is left.
   final bool centred;
+
+  /// Keeps the buttons in view at every text size; the text scrolls behind.
+  final bool keepButtons;
 
   @override
   State<PlayPage> createState() => _PlayPageState();
@@ -76,9 +80,13 @@ class _PlayPageState extends State<PlayPage>
     final sideways = PlayFrame.sideways(context);
     // On a tablet or desktop the buttons follow the content instead.
     final roomy = size.shortestSide >= 600;
-    final pinned = size.height >= 560 && scale <= 1.35 && !roomy;
+    final large = scale > 1.35;
+    final pinned = widget.keepButtons
+        ? !sideways && size.height >= 420 && (large || !roomy)
+        : size.height >= 560 && !large && !roomy;
     // On its side the first two buttons share a row under the text.
-    final row = sideways && scale <= 1.35 && widget.buttons.isNotEmpty;
+    final row =
+        sideways && (!large || widget.keepButtons) && widget.buttons.isNotEmpty;
     final buttons = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -352,6 +360,7 @@ class PlayPause extends StatelessWidget {
       title: title,
       onBack: onBack,
       centred: true,
+      keepButtons: true,
       aside: const Padding(
         padding: EdgeInsets.only(bottom: 14),
         child: Center(heightFactor: 1, child: PlayDot(mood: DotMood.asleep)),

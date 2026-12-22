@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -417,7 +418,7 @@ class _ReactionTapScreenState
                   !storageLocked
               ? () => _discard(copy)
               : null,
-          rules: [copy.reactionIntro, copy.reactionControls],
+          rules: [copy.reactionIntro, if (_keys) copy.reactionControls],
         ),
         _Stage.result => _result(copy),
         _ => _board(copy),
@@ -470,6 +471,12 @@ class _ReactionTapScreenState
     ],
   );
 
+  /// Phones and tablets are not told to press Space or Enter.
+  static bool get _keys => switch (defaultTargetPlatform) {
+    TargetPlatform.android || TargetPlatform.iOS => false,
+    _ => true,
+  };
+
   /// The HUD, one large signal and nothing that moves beside it: the shelf
   /// waits until the trial is over.
   Widget _board(AppLocalizations copy) {
@@ -486,7 +493,7 @@ class _ReactionTapScreenState
     };
     final ready = PlayAsk(
       _attempt > 0 ? copy.reactionRestarted : copy.reactionReady,
-      note: copy.reactionControls,
+      note: _keys ? copy.reactionControls : copy.reactionTryAgain,
       line: _practice ? copy.reactionPracticeHelp : null,
     );
     return PlayFrame(

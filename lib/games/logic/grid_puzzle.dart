@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../framework/choice_run.dart';
 
 /// A grid puzzle with one solution. Cells hold small integers; 0 is empty.
@@ -77,8 +79,9 @@ final class GridPuzzleRun<P extends GridPuzzle> implements RoundRun {
   @override
   bool get complete => reviewing && round + 1 == roundCount;
 
-  /// A solved grid is worth 1; otherwise half the share of player cells
-  /// that are right.
+  /// A solved grid is worth 1; otherwise half the share of the work that is
+  /// right. Cells that are right when left alone (no star, no lamp) are not
+  /// work, so an untouched grid scores nothing.
   @override
   int get points =>
       (100 * _scores.fold(0.0, (a, b) => a + b) / roundCount).round();
@@ -121,7 +124,12 @@ final class GridPuzzleRun<P extends GridPuzzle> implements RoundRun {
             if (!isGiven(i)) i,
         ];
         final right = player.where(cellRight).length;
-        _scores.add(right == player.length ? 1 : .5 * right / player.length);
+        final free = player.where((i) => puzzle.accepts(i, 0)).length;
+        _scores.add(
+          right == player.length
+              ? 1
+              : .5 * math.max(0, right - free) / (player.length - free),
+        );
         _selected = null;
         _reviewing = true;
       case undoAction:
