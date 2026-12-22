@@ -620,15 +620,20 @@ class _Notes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final across = size.side > 4 ? 3 : 2;
-    final down = (size.side / across).ceil();
+    // Nine places are too small to read, so a few notes share four.
+    final few = size.side > 6 && notes.length <= 4;
+    final places = few
+        ? (notes.toList()..sort())
+        : [for (var digit = 1; digit <= size.side; digit++) digit];
+    final across = size.side > 4 && !few ? 3 : 2;
+    final down = few ? 2 : (size.side / across).ceil();
     return LayoutBuilder(
       builder: (context, box) {
         final step = math.min(
           box.maxWidth / across,
           box.maxHeight / math.max(down, across),
         );
-        final digit = math.min(24.0, step * (across > 2 ? .98 : .72));
+        final digit = math.min(24.0, step * (size.side > 6 ? 1.05 : .72));
         return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -643,9 +648,9 @@ class _Notes extends StatelessWidget {
                         dimension: step,
                         child: _note(
                           context,
-                          row * across + column + 1,
+                          places.elementAtOrNull(row * across + column),
                           digit,
-                          dots: step >= 16,
+                          dots: size.side <= 6 && step >= 16,
                         ),
                       ),
                   ],
@@ -659,7 +664,7 @@ class _Notes extends StatelessWidget {
 
   Widget? _note(
     BuildContext context,
-    int digit,
+    int? digit,
     double height, {
     required bool dots,
   }) {
@@ -678,7 +683,7 @@ class _Notes extends StatelessWidget {
         ),
       );
     }
-    if (!dots || digit > size.side) return null;
+    if (!dots || digit == null) return null;
     return Center(
       child: SizedBox.square(
         dimension: 4,
