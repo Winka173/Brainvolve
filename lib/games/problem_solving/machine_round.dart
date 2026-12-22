@@ -9,6 +9,9 @@ import '../framework/play/play.dart';
 /// Null while [action] does nothing. Taps wait while the one before is saved.
 typedef MachinePress = VoidCallback? Function(String action);
 
+/// What stands for [action] on a board, for tests and tools.
+Key actionKey(String action) => ValueKey('act-$action');
+
 /// The round of a game whose board is a machine to set or a yard to move in:
 /// a drawing, a line under it that explains or warns, one main button and
 /// quieter ones. The verdict comes once, at the end.
@@ -22,20 +25,30 @@ PlayRound machineRound(
   required Widget Function(ValueChanged<String> send, MachinePress press) board,
   required double minBoard,
   String? note,
+
+  /// Room the note keeps on every board, where it changes with the play.
+  int noteLines = 0,
   String? help,
+  int helpLines = 2,
   bool exhausted = false,
+
+  /// Words, a list or a legend between the board and the buttons.
+  Widget? under,
 
   /// The board is checked by hand with the first; undo and restart otherwise.
   (String label, String action)? check,
   (String label, String action)? undo,
   List<(String label, String action)> quiet = const [],
   double hold = 1500,
+  bool auto = true,
 }) {
   final copy = AppLocalizations.of(context);
   final asks = [
     PlayAsk(prompt, note: note),
     PlayAsk(solved, note: note),
     PlayAsk(failed, note: note),
+    if (noteLines > 0)
+      PlayAsk(prompt, note: List.filled(noteLines, ' ').join('\n')),
   ];
   final ask =
       asks[!run.reviewing
@@ -53,6 +66,7 @@ PlayRound machineRound(
     said: run.reviewing ? saidVerdict(context, run.correct, ask.title) : null,
     minBoard: minBoard,
     hold: hold,
+    auto: auto,
     action: main == null
         ? null
         : check != null
@@ -89,7 +103,9 @@ PlayRound machineRound(
                   : exhausted
                   ? copy.spatialGridLimit
                   : help,
+              lines: helpLines,
             ),
+          ?under,
         ],
       ),
     ),

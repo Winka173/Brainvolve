@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'difference_hunt_art.dart';
 import 'difference_hunt_rules.dart';
 import 'difference_hunt_session.dart';
@@ -42,7 +45,7 @@ class DifferenceHuntScreen extends StatelessWidget {
         );
       },
       practice: () => DifferenceHuntRun(DifferenceHuntDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeDifferenceHunt,
         latest: store.latestDifferenceHunt,
@@ -59,264 +62,167 @@ class DifferenceHuntScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   DifferenceHuntRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
+  final tier = puzzle.tier;
   final count = puzzle.changes.length;
-  return [
-    ChoiceHeading(
-      run.reviewing
-          ? copy.differenceHuntGrade(run.matches, count)
-          : copy.differenceHuntCompare,
-    ),
-    const SizedBox(height: 6),
-    if (!run.reviewing)
-      Text(copy.differenceHuntSelected(run.picked.length, count)),
-    const SizedBox(height: 8),
-    _Comparison(key: const ValueKey('scene-comparison'), run: run, act: act),
-    const SizedBox(height: 10),
-    if (run.reviewing)
-      for (final cell in puzzle.changes.keys.toList()..sort())
-        Padding(
-          padding: const EdgeInsets.only(top: 5),
-          child: Text(
-            copy.differenceHuntChanged(
-              _coordinate(puzzle, cell),
-              _sceneText(copy, puzzle.before[cell]),
-              _sceneText(copy, puzzle.after[cell]),
-            ),
-          ),
-        )
-    else
-      FilledButton(
-        onPressed: act != null && run.canApply(DifferenceHuntRun.gradeAction)
-            ? () => act(DifferenceHuntRun.gradeAction)
-            : null,
-        child: Text(copy.differenceHuntCheck),
-      ),
-  ];
-}
-
-class _Comparison extends StatefulWidget {
-  const _Comparison({super.key, required this.run, required this.act});
-
-  final DifferenceHuntRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  State<_Comparison> createState() => _ComparisonState();
-}
-
-class _ComparisonState extends State<_Comparison> {
-  var _second = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final before = _Scene(
-          title: copy.differenceHuntFirst,
-          second: false,
-          run: widget.run,
-          act: widget.act,
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.differenceHuntCompare,
+    solved: copy.differenceHuntGrade(run.matches, count),
+    failed: copy.differenceHuntGrade(run.matches, count),
+    note: run.reviewing
+        ? null
+        : copy.differenceHuntSelected(run.picked.length, count),
+    check: (copy.differenceHuntCheck, DifferenceHuntRun.gradeAction),
+    minBoard: tier.rows * (tier.rows <= 3 ? 106 : 100) + 34,
+    hold: 2200,
+    board: (send, press) => LayoutBuilder(
+      builder: (context, box) {
+        Widget scene(bool second) =>
+            _Scene(run: run, second: second, send: send);
+        // Beside each other where that makes the places larger.
+        final beside = math.min(
+          (box.maxWidth - 12) / 2 / tier.columns,
+          box.maxHeight / tier.rows,
         );
-        final after = _Scene(
-          title: copy.differenceHuntSecond,
-          second: true,
-          run: widget.run,
-          act: widget.act,
+        final stacked = math.min(
+          box.maxWidth / tier.columns,
+          box.maxHeight / 2 / tier.rows,
         );
-        if (constraints.maxWidth >= 520) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: before),
-              const SizedBox(width: 10),
-              Expanded(child: after),
-            ],
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final second in [false, true])
-                  ChoiceChip(
-                    label: Text(
-                      second
-                          ? copy.differenceHuntSecond
-                          : copy.differenceHuntFirst,
-                    ),
-                    selected: _second == second,
-                    onSelected: (_) => setState(() => _second = second),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 7),
-            _second ? after : before,
-          ],
-        );
+        return beside > stacked
+            ? Row(
+                spacing: 12,
+                children: [
+                  Expanded(child: scene(false)),
+                  Expanded(child: scene(true)),
+                ],
+              )
+            : Column(
+                spacing: 8,
+                children: [
+                  Expanded(child: scene(false)),
+                  Expanded(child: scene(true)),
+                ],
+              );
       },
-    );
-  }
+    ),
+  );
 }
 
+/// One of the two gardens. A place marked in one is marked in both.
 class _Scene extends StatelessWidget {
-  const _Scene({
-    required this.title,
-    required this.second,
-    required this.run,
-    required this.act,
-  });
+  const _Scene({required this.run, required this.second, required this.send});
 
-  final String title;
-  final bool second;
   final DifferenceHuntRun run;
-  final ValueChanged<String>? act;
+  final bool second;
+  final ValueChanged<String> send;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final tier = run.puzzle.tier;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: theme.textTheme.titleSmall),
-        const SizedBox(height: 5),
-        AspectRatio(
-          aspectRatio: tier.columns / tier.rows,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              border: Border.all(color: colors.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              children: [
-                for (var row = 0; row < tier.rows; row++)
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var column = 0; column < tier.columns; column++)
-                          Expanded(
-                            child: _cell(context, row * tier.columns + column),
-                          ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
+    final copy = AppLocalizations.of(context);
+    final puzzle = run.puzzle;
+    final tier = puzzle.tier;
+    final title = second ? copy.differenceHuntSecond : copy.differenceHuntFirst;
+    return LayoutBuilder(
+      builder: (context, box) => PlayScene(
+        aspect:
+            box.maxWidth.clamp(
+              0,
+              box.maxHeight * tier.columns / tier.rows * 1.5,
+            ) /
+            box.maxHeight,
+        most: 720,
+        pad: 6,
+        label: title,
+        layers: (size) {
+          final w = size.width / tier.columns;
+          final h = size.height / tier.rows;
+          return [
+            for (var cell = 0; cell < puzzle.slots; cell++)
+              Positioned.fromRect(
+                rect: Rect.fromLTWH(
+                  cell % tier.columns * w,
+                  cell ~/ tier.columns * h,
+                  w,
+                  h,
+                ).deflate(2),
+                child: _place(context, title, cell),
+              ),
+          ];
+        },
+      ),
     );
   }
 
-  Widget _cell(BuildContext context, int cell) {
+  Widget _place(BuildContext context, String title, int cell) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     final puzzle = run.puzzle;
     final tile = (second ? puzzle.after : puzzle.before)[cell];
     final picked = run.picked.contains(cell);
     final changed = puzzle.changes.containsKey(cell);
+    final action = DifferenceHuntRun.pick(cell);
     final label = copy.differenceHuntCell(
       title,
       _coordinate(puzzle, cell),
       _sceneText(copy, tile),
     );
-    final error = run.reviewing && picked != changed;
-    final fill = error
-        ? colors.errorContainer
-        : picked
-        ? colors.primaryContainer
-        : cell.isEven
-        ? colors.surfaceContainer
-        : colors.surfaceContainerLow;
-    final icon = run.reviewing && picked != changed
-        ? changed
-              ? Icons.add_circle_outline
-              : CandyIcons.cross
-        : picked
-        ? CandyIcons.check
-        : null;
-    final content = Stack(
-      fit: StackFit.expand,
-      children: [
-        Center(child: GardenSceneIcon(tile)),
-        if (icon != null)
-          PositionedDirectional(
-            top: 3,
-            end: 3,
-            child: Icon(
-              icon,
-              size: 16,
-              color: error
-                  ? colors.onErrorContainer
-                  : colors.onPrimaryContainer,
+    return PlayPiece(
+      quick: true,
+      steady: true,
+      face: PlayTone.plain,
+      look: run.reviewing
+          ? changed
+                ? picked
+                      ? PieceLook.right
+                      : PieceLook.answer
+                : picked
+                ? PieceLook.wrong
+                : PieceLook.rest
+          : picked
+          ? PieceLook.lit
+          : PieceLook.idle,
+      label: run.reviewing
+          ? copy.differenceHuntReviewCell(
+              label,
+              changed
+                  ? picked
+                        ? copy.differenceHuntFound
+                        : copy.differenceHuntMissed
+                  : picked
+                  ? copy.differenceHuntExtra
+                  : copy.differenceHuntUnchanged,
+            )
+          : label,
+      selected: run.reviewing ? null : picked,
+      tapKey: second ? null : actionKey(action),
+      onTap: !run.reviewing && run.canApply(action) ? () => send(action) : null,
+      // The drawings keep their colours, so a judged one stands on a plate.
+      content: (look, ink) => PieceSeal(
+        look: look,
+        shrink: false,
+        child: Center(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: ink == PlayTone.onVerdict ? PlayTone.plain : null,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(3),
+                child: GardenSceneIcon(tile),
+              ),
             ),
           ),
-      ],
-    );
-    final action = DifferenceHuntRun.pick(cell);
-    return Padding(
-      padding: const EdgeInsets.all(1.4),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(7),
-          border: Border.all(
-            color: picked || error
-                ? error
-                      ? colors.error
-                      : colors.primary
-                : colors.outlineVariant,
-          ),
         ),
-        child: run.reviewing
-            ? Semantics(
-                container: true,
-                excludeSemantics: true,
-                label: copy.differenceHuntReviewCell(
-                  label,
-                  changed
-                      ? picked
-                            ? copy.differenceHuntFound
-                            : copy.differenceHuntMissed
-                      : picked
-                      ? copy.differenceHuntExtra
-                      : copy.differenceHuntUnchanged,
-                ),
-                child: content,
-              )
-            : MergeSemantics(
-                child: Semantics(
-                  checked: picked,
-                  child: TextButton(
-                    onPressed: act != null && run.canApply(action)
-                        ? () => act!(action)
-                        : null,
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                    ),
-                    child: Semantics(
-                      label: label,
-                      excludeSemantics: true,
-                      child: content,
-                    ),
-                  ),
-                ),
-              ),
       ),
     );
   }

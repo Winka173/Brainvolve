@@ -55,7 +55,13 @@ void main() {
       await _tap(tester, find.text(copy.arithmeticPathCheck));
       expect(find.text(copy.arithmeticPathHit), findsOneWidget);
       expect(
-        find.text(copy.arithmeticPathWorked(6, 4, 4, '23', '+', 3, '26')),
+        find.bySemanticsLabel(
+          RegExp(
+            RegExp.escape(
+              copy.arithmeticPathWorked(6, 4, 4, '23', '+', 3, '26'),
+            ),
+          ),
+        ),
         findsOneWidget,
       );
       await _tap(tester, find.text(copy.practiceDone));

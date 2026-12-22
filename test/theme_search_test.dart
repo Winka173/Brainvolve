@@ -156,6 +156,12 @@ void main() {
     }
   });
 
+  test('every language has a practice board', () {
+    for (final language in FourGroupsDeck.languages) {
+      expect(ThemeSearchDeck.practice(language).boards, hasLength(1));
+    }
+  });
+
   testWidgets('Vietnamese practice at 200% and 320 px finds a word by drag', (
     tester,
   ) async {

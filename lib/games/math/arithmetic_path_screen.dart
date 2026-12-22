@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'arithmetic_path_rules.dart';
 import 'arithmetic_path_session.dart';
 import 'exact_fraction.dart';
@@ -35,7 +37,7 @@ class ArithmeticPathScreen extends StatelessWidget {
         return copy.arithmeticPathScope(tier.rounds, tier.size, tier.moves);
       },
       practice: () => ArithmeticPathRun(ArithmeticPathDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeArithmeticPath,
         latest: store.latestArithmeticPath,
@@ -52,238 +54,280 @@ class ArithmeticPathScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ArithmeticPathRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final value = _shown(run.value);
-  final goal = _shown(run.panel.total);
-  final cells = run.route;
-  VoidCallback? press(String action) =>
-      act != null && run.canApply(action) ? () => act(action) : null;
-  return [
-    ChoiceHeading(copy.arithmeticPathTarget(goal)),
-    const SizedBox(height: 6),
-    Text(copy.arithmeticPathCurrent(value, run.moves, run.panel.tier.moves)),
-    const SizedBox(height: 8),
-    Table(
-      children: [
-        for (var row = 0; row < run.panel.tier.size; row++)
-          TableRow(
+  final panel = run.panel;
+  final n = panel.tier.size;
+  final route = run.route;
+  final missed = run.reviewing && !run.correct;
+  final shown = missed ? panel.witness : route;
+  String label(int i) {
+    final sum = panel.cells[i];
+    final what = i == panel.start
+        ? copy.arithmeticPathStartValue(panel.opening)
+        : i == panel.goal
+        ? copy.arithmeticPathFinishValue(sum!.operation.symbol, sum.amount)
+        : copy.arithmeticPathOperation(sum!.operation.symbol, sum.amount);
+    final place = copy.arithmeticPathCell(i ~/ n + 1, i % n + 1, what);
+    final step = route.indexOf(i);
+    return step > 0 ? copy.arithmeticPathVisited(place, step) : place;
+  }
+
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.arithmeticPathTarget(_shown(panel.total)),
+    solved: copy.arithmeticPathHit,
+    failed: run.atGoal
+        ? copy.arithmeticPathWrongTotal
+        : copy.arithmeticPathWrongFinish,
+    note: copy.arithmeticPathCurrent(
+      _shown(run.value),
+      run.moves,
+      panel.tier.moves,
+    ),
+    noteLines: 2,
+    under: SizedBox(
+      height: 92,
+      child: run.reviewing
+          ? _Workings(run: run)
+          : BoardNote(copy.arithmeticPathRule),
+    ),
+    check: (copy.arithmeticPathCheck, ArithmeticPathRun.checkAction),
+    quiet: [(copy.arithmeticPathUndo, ArithmeticPathRun.undoAction)],
+    minBoard: PlayCells.least(n) + 92,
+    hold: 2200,
+    board: (send, press) => PlayCells(
+      rows: n,
+      columns: n,
+      most: 116,
+      boardLabel: copy.arithmeticPathTarget(_shown(panel.total)),
+      label: label,
+      cellKey: (i) => actionKey(ArithmeticPathRun.cellAction(i)),
+      enabled: (i) => run.canApply(ArithmeticPathRun.cellAction(i)),
+      onTap: run.reviewing
+          ? null
+          : (i) => send(ArithmeticPathRun.cellAction(i)),
+      verdict: (i) => run.reviewing && shown.contains(i) ? true : null,
+      overlay: (pitch) => _StepsPainter(
+        size: n,
+        routes: [
+          if (missed) (route, PlayTone.lit),
+          (shown, run.reviewing ? PlayTone.right : PlayTone.lit),
+        ],
+      ),
+      cell: (i) {
+        final on = route.contains(i);
+        final here = i == run.position && !run.reviewing;
+        final next = run.canApply(ArithmeticPathRun.cellAction(i));
+        return PlayCell(
+          face: here
+              ? PlayTone.lit
+              : on
+              ? const Color(0xffffc98a)
+              : next || run.reviewing
+              ? PlayTone.plain
+              : PlayCell.fixed,
+          sunk: !next && !here,
+          content: (ink) => _Tile(
+            ink: ink,
+            text: i == panel.start
+                ? '${panel.opening}'
+                : '${panel.cells[i]!.operation.symbol}'
+                      '${panel.cells[i]!.amount}',
+            icon: i == panel.start
+                ? Icons.play_arrow_rounded
+                : i == panel.goal
+                ? Icons.flag_rounded
+                : null,
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({required this.ink, required this.text, this.icon});
+
+  final Color ink;
+  final String text;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final side = box.biggest.shortestSide;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: icon == null ? 0 : side * .18),
+            child: CellText(text, ink, size: icon == null ? .44 : .52),
+          ),
+          if (icon != null)
+            Positioned(
+              left: side * .06,
+              top: side * .04,
+              child: Icon(icon, color: ink, size: side * .34),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+/// Arrows from square to square along each route.
+class _StepsPainter extends CustomPainter {
+  const _StepsPainter({required this.size, required this.routes});
+
+  final int size;
+  final List<(List<int>, Color)> routes;
+
+  @override
+  void paint(Canvas canvas, Size box) {
+    final pitch = box.width / size;
+    Offset middle(int i) =>
+        Offset((i % size + .5) * pitch, (i ~/ size + .5) * pitch);
+    final r = (pitch * .12).clamp(6.0, 12.0);
+    for (final (route, color) in routes) {
+      for (var i = 1; i < route.length; i++) {
+        final a = middle(route[i - 1]), b = middle(route[i]);
+        final at = (a + b) / 2;
+        final along = (b - a) / pitch;
+        final side = Offset(-along.dy, along.dx);
+        canvas
+          ..drawCircle(at, r + 2, Paint()..color = PlayTone.onFace)
+          ..drawCircle(at, r, Paint()..color = color)
+          ..drawPath(
+            Path()
+              ..moveTo((at + along * r * .62).dx, (at + along * r * .62).dy)
+              ..lineTo(
+                (at - along * r * .4 + side * r * .6).dx,
+                (at - along * r * .4 + side * r * .6).dy,
+              )
+              ..lineTo(
+                (at - along * r * .4 - side * r * .6).dx,
+                (at - along * r * .4 - side * r * .6).dy,
+              )
+              ..close(),
+            Paint()
+              ..color = color == PlayTone.right
+                  ? PlayTone.onVerdict
+                  : PlayTone.onFace,
+          );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StepsPainter old) => true;
+}
+
+/// The sums along the player's route and, after a miss, along one that works.
+class _Workings extends StatelessWidget {
+  const _Workings({required this.run});
+
+  final ArithmeticPathRun run;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final panel = run.panel;
+    final n = panel.tier.size;
+    Widget line(String title, List<int> route, Color dot, bool right) {
+      var value = ExactFraction(panel.opening);
+      final said = StringBuffer(title);
+      final sum = StringBuffer(_shown(value));
+      for (final (i, cell) in route.skip(1).indexed) {
+        final step = panel.cells[cell]!;
+        final next = step.apply(value);
+        said.write(
+          '. ${copy.arithmeticPathWorked(i + 1, cell ~/ n + 1, cell % n + 1, _shown(value), step.operation.symbol, step.amount, _shown(next))}',
+        );
+        sum.write(' ${step.operation.symbol}${step.amount}');
+        value = next;
+      }
+      sum.write(' = ${_shown(value)}');
+      return Expanded(
+        child: Semantics(
+          container: true,
+          label: '$said',
+          excludeSemantics: true,
+          child: Row(
+            spacing: 8,
             children: [
-              for (var col = 0; col < run.panel.tier.size; col++)
-                _PathTile(
-                  run: run,
-                  row: row,
-                  column: col,
-                  route: cells,
-                  press: press(
-                    ArithmeticPathRun.cellAction(
-                      row * run.panel.tier.size + col,
+              DecoratedBox(
+                decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                child: SizedBox.square(
+                  dimension: 22,
+                  child: Center(
+                    child: VerdictMark(
+                      right,
+                      1,
+                      right ? PlayTone.onVerdict : PlayTone.onFace,
+                      12,
                     ),
                   ),
                 ),
-            ],
-          ),
-      ],
-    ),
-    const SizedBox(height: 8),
-    if (run.reviewing) ...[
-      ChoiceHeading(
-        run.correct
-            ? copy.arithmeticPathHit
-            : run.atGoal
-            ? copy.arithmeticPathWrongTotal
-            : copy.arithmeticPathWrongFinish,
-      ),
-      _RouteDetails(copy.arithmeticPathYourRoute, run.panel, cells),
-      if (!run.correct)
-        _RouteDetails(copy.arithmeticPathExample, run.panel, run.panel.witness),
-    ] else ...[
-      Text(copy.arithmeticPathRule),
-      const SizedBox(height: 5),
-      TextButton(
-        onPressed: press(ArithmeticPathRun.undoAction),
-        child: Text(copy.arithmeticPathUndo),
-      ),
-      FilledButton(
-        onPressed: press(ArithmeticPathRun.checkAction),
-        child: Text(copy.arithmeticPathCheck),
-      ),
-    ],
-  ];
-}
-
-class _PathTile extends StatelessWidget {
-  const _PathTile({
-    required this.run,
-    required this.row,
-    required this.column,
-    required this.route,
-    required this.press,
-  });
-  final ArithmeticPathRun run;
-  final int row;
-  final int column;
-  final List<int> route;
-  final VoidCallback? press;
-
-  @override
-  Widget build(BuildContext context) {
-    final panel = run.panel;
-    final index = row * panel.tier.size + column;
-    final calculation = panel.cells[index];
-    final step = route.indexOf(index);
-    final first = index == panel.start;
-    final last = index == panel.goal;
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final label = first
-        ? copy.arithmeticPathStartValue(panel.opening)
-        : last
-        ? copy.arithmeticPathFinishValue(
-            calculation!.operation.symbol,
-            calculation.amount,
-          )
-        : copy.arithmeticPathOperation(
-            calculation!.operation.symbol,
-            calculation.amount,
-          );
-    final positionLabel = copy.arithmeticPathCell(row + 1, column + 1, label);
-    final description = step > 0
-        ? copy.arithmeticPathVisited(positionLabel, step)
-        : positionLabel;
-    final (background, foreground, outline) = switch ((
-      index == run.position,
-      step >= 0,
-      last,
-      press != null,
-    )) {
-      (true, _, _, _) => (
-        colors.primaryContainer,
-        colors.onPrimaryContainer,
-        colors.primary,
-      ),
-      (false, true, _, _) => (
-        colors.secondaryContainer,
-        colors.onSecondaryContainer,
-        colors.secondary,
-      ),
-      (false, false, true, _) => (
-        colors.tertiaryContainer,
-        colors.onTertiaryContainer,
-        colors.tertiary,
-      ),
-      (false, false, false, true) => (
-        colors.surfaceContainerLowest,
-        colors.onSurface,
-        colors.primary,
-      ),
-      _ => (
-        colors.surfaceContainerHighest,
-        colors.onSurface,
-        colors.outlineVariant,
-      ),
-    };
-    final theme = Theme.of(context).textTheme;
-    final content = Semantics(
-      label: description,
-      excludeSemantics: true,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (first || last || step > 0)
-              Text(
-                first
-                    ? copy.arithmeticPathStart
-                    : last
-                    ? copy.arithmeticPathFinish
-                    : copy.arithmeticPathMove(step),
-                style: theme.labelSmall?.copyWith(color: foreground),
               ),
-            Text(
-              first
-                  ? '${panel.opening}'
-                  : '${calculation!.operation.symbol}${calculation.amount}',
-              style: theme.titleMedium?.copyWith(color: foreground),
-            ),
-          ],
-        ),
-      ),
-    );
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(7),
-    );
-    return Padding(
-      padding: const EdgeInsets.all(2),
-      child: SizedBox(
-        height: 53,
-        child: OutlinedButton(
-          onPressed: press,
-          style: OutlinedButton.styleFrom(
-            shape: shape,
-            padding: const EdgeInsets.all(3),
-            minimumSize: Size.zero,
-            backgroundColor: background,
-            disabledBackgroundColor: background,
-            foregroundColor: foreground,
-            disabledForegroundColor: foreground,
-            side: BorderSide(
-              color: outline,
-              width: index == run.position ? 2 : 1,
-            ),
-          ),
-          child: content,
-        ),
-      ),
-    );
-  }
-}
-
-class _RouteDetails extends StatelessWidget {
-  const _RouteDetails(this.title, this.panel, this.route);
-  final String title;
-  final ArithmeticPathPanel panel;
-  final List<int> route;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    var current = ExactFraction(panel.opening);
-    final steps = <Widget>[];
-    for (final (index, cell) in route.skip(1).indexed) {
-      final calculation = panel.cells[cell]!;
-      final next = calculation.apply(current);
-      steps.add(
-        Text(
-          copy.arithmeticPathWorked(
-            index + 1,
-            cell ~/ panel.tier.size + 1,
-            cell % panel.tier.size + 1,
-            _shown(current),
-            calculation.operation.symbol,
-            calculation.amount,
-            _shown(next),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(title, style: playText(context, 14)),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 5,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '$sum',
+                          textDirection: TextDirection.ltr,
+                          style: playText(context, 19, display: true),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       );
-      current = next;
     }
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(11),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 5),
-            ...steps,
-          ],
-        ),
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        spacing: 4,
+        children: [
+          line(
+            copy.arithmeticPathYourRoute,
+            run.route,
+            run.correct ? PlayTone.right : PlayTone.lit,
+            run.correct,
+          ),
+          if (!run.correct)
+            line(
+              copy.arithmeticPathExample,
+              panel.witness,
+              PlayTone.right,
+              true,
+            )
+          else
+            const Spacer(),
+        ],
       ),
     );
   }

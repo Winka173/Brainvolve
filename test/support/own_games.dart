@@ -1,6 +1,7 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/language/letter_board.dart';
 import 'package:cognivia/games/logic/deduction_cards_rules.dart';
 import 'package:cognivia/games/logic/detective_logic_content.dart';
 import 'package:cognivia/games/logic/detective_logic_rules.dart';
@@ -35,6 +36,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'machines.dart';
+import 'scenes.dart';
 import 'play_games.dart' show choiceScreen;
 
 /// Machines and yards: drawn boards that are set or moved in.
@@ -50,6 +52,7 @@ const ownGames = [
   'LOG05', 'LOG11', 'LOG14', //
   'LOG09', 'LOG13', 'LOG19', 'LOG20', 'MAT05', 'MAT11', 'ATT07', //
   ...machineGames,
+  ...sceneGames,
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -152,6 +155,8 @@ class OwnDriver {
         await _rounds();
       case _ when machineGames.contains(id):
         await _machine();
+      case _ when sceneGames.contains(id):
+        await _scene();
       case 'MUL01':
         await _dual();
       case 'LOG09' || 'ATT07' || 'MAT11':
@@ -490,6 +495,58 @@ class OwnDriver {
       await next();
     }
     await shot('result');
+  }
+
+  /// Solves every board but the second.
+  Future<void> _scene() async {
+    for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
+      final Object run = await _run() as Object;
+      final wrong = round == 1;
+      await shot(wrong ? 'play2' : 'play');
+      final actions = wrong ? spoilScene(run) : solveScene(run);
+      for (final (i, action) in actions.indexed) {
+        await _do(action);
+        if (i == actions.length ~/ 2 && !wrong) {
+          await wait(200);
+          await shot('answer');
+        }
+      }
+      await wait(300);
+      expect(frame.verdict, !wrong, reason: '$id round $round');
+      await shot(wrong ? 'wrong' : 'right');
+      await next();
+    }
+    await shot('result');
+  }
+
+  Future<void> _do(String action) async {
+    if (action == '!' && id.startsWith('LAN')) {
+      return press(find.text(copy.wordGridFinish), 300);
+    }
+    final board = find.byType(LetterBoard);
+    if (board.evaluate().isNotEmpty && action != '.') {
+      final widget = tester.widget<LetterBoard>(board);
+      final box = tester.getRect(
+        find.descendant(of: board, matching: find.byType(RawGestureDetector)),
+      );
+      final i = action.codeUnitAt(0) - (id == 'LAN16' ? 65 : 48);
+      final pitch = box.width / widget.side;
+      await tester.tapAt(
+        box.topLeft +
+            Offset(i % widget.side + .5, i ~/ widget.side + .5) * pitch,
+      );
+      return wait(60);
+    }
+    final on = find.byKey(ValueKey('act-$action'));
+    if (action.isEmpty) {
+      await wait(900);
+      await shot('moving');
+      return wait(5000);
+    }
+    if (on.evaluate().isEmpty && '+.!?~'.contains(action)) {
+      return main(300);
+    }
+    await press(on, 80);
   }
 
   /// Taps what stands for [action] on the board of a machine.
