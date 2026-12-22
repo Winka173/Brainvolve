@@ -75,15 +75,18 @@ Future<void> checkQuickPractice(
   await tester.ensureVisible(start);
   await tester.tap(start);
   await tester.pumpAndSettle();
-  final answer = find.widgetWithText(
-    OutlinedButton,
-    label(copy, practice.puzzle.answerIndex),
-  );
+  // A button on the older boards, a piece on the play frame.
+  final answer = find.text(label(copy, practice.puzzle.answerIndex)).last;
   await tester.ensureVisible(answer);
   await tester.tap(answer);
   await tester.pump(const Duration(seconds: 3));
   await tester.pumpAndSettle();
-  expect(find.text(copy.quickChoiceRight), findsOneWidget);
+  // Written on the older boards, announced on the play frame.
+  expect(
+    find.text(copy.quickChoiceRight).evaluate().isNotEmpty ||
+        find.bySemanticsLabel(copy.quickChoiceRight).evaluate().isNotEmpty,
+    isTrue,
+  );
   expect(tester.takeException(), isNull);
   semantics.dispose();
 }

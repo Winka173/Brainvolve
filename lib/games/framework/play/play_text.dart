@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+
+import 'play_tone.dart';
+
+/// Words on a piece: as large as fit, wrapping between words and never inside
+/// one, so long languages and 200% text stay on their piece.
+class PieceText extends StatelessWidget {
+  const PieceText(
+    this.text, {
+    super.key,
+    required this.color,
+    this.size = 34,
+    this.least = 9,
+    this.pad = const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    this.direction,
+  });
+
+  final String text;
+  final Color color;
+
+  /// The largest and smallest size in use. The largest grows with the
+  /// player's text size.
+  final double size, least;
+  final EdgeInsets pad;
+
+  /// For formulas and codes that read left to right in every language.
+  final TextDirection? direction;
+
+  static final _space = RegExp(r'\s+');
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth - pad.horizontal;
+      final height = box.maxHeight - pad.vertical;
+      if (width <= 0 || height <= 0) return const SizedBox();
+      final direction = this.direction ?? Directionality.of(context);
+      final base = DefaultTextStyle.of(context).style;
+      TextStyle style(double size) => base.merge(
+        playText(context, size, display: true, color: color, height: 1.12),
+      );
+      bool fits(double size) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style(size)),
+          textDirection: direction,
+          textAlign: TextAlign.center,
+        )..layout(maxWidth: width);
+        var ok = painter.height <= height;
+        // Word by word: the painter's own least width lets joined scripts
+        // break inside a word.
+        for (final word in ok ? text.split(_space) : const <String>[]) {
+          painter
+            ..text = TextSpan(text: word, style: style(size))
+            ..layout();
+          ok = ok && painter.width <= width;
+        }
+        painter.dispose();
+        return ok;
+      }
+
+      var top = MediaQuery.textScalerOf(
+        context,
+      ).scale(size).clamp(size, size * 1.6);
+      if (!fits(top)) {
+        var low = least;
+        while (top - low > .5) {
+          final middle = (low + top) / 2;
+          fits(middle) ? low = middle : top = middle;
+        }
+        top = low;
+      }
+      return Padding(
+        padding: pad,
+        child: Center(
+          child: MediaQuery.withNoTextScaling(
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              textDirection: direction,
+              style: style(top),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

@@ -63,7 +63,8 @@ class PlayShelf extends StatelessWidget {
   );
 }
 
-void _slab(
+/// A small thick block, for places where a widget each would be too much.
+void paintSlab(
   Canvas canvas,
   Rect rect,
   Color face,
@@ -80,21 +81,20 @@ void _slab(
     r,
   );
   final side = RRect.fromRectAndRadius(rect, r);
-  canvas
-    ..drawRRect(side, Paint()..color = PlayTone.edge(face))
-    ..drawRRect(top, Paint()..color = face);
-  if (outline != null) {
-    final line = Paint()
-      ..color = outline
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    canvas
-      ..drawRRect(side.deflate(1), line)
-      ..drawRRect(top.deflate(1), line);
-  }
+  final line = outline == null
+      ? null
+      : (Paint()
+          ..color = outline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2);
+  canvas.drawRRect(side, Paint()..color = PlayTone.edge(face));
+  if (line != null) canvas.drawRRect(side.deflate(1), line);
+  canvas.drawRRect(top, Paint()..color = face);
+  if (line != null) canvas.drawRRect(top.deflate(1), line);
 }
 
-void _mark(Canvas canvas, Offset c, double size, bool right, Color color) {
+/// A finished tick or cross centred on [c].
+void paintMark(Canvas canvas, Offset c, double size, bool right, Color color) {
   final pen = Paint()
     ..color = color
     ..style = PaintingStyle.stroke
@@ -190,7 +190,7 @@ class _ShelfPainter extends CustomPainter {
       final h = (block + 4) * (1 - squash * .13);
       final wide = (slot * run.$2 - 6) * (1 + squash * .06);
       final rect = Rect.fromLTWH(mid - wide / 2, floor - h, wide, h);
-      _slab(canvas, rect, PlayTone.pop, 6, block * .28, tone.outline);
+      paintSlab(canvas, rect, PlayTone.pop, 6, block * .28, tone.outline);
       final text = TextPainter(
         text: TextSpan(
           text: '×${run.$2}',
@@ -311,8 +311,8 @@ class _ShelfPainter extends CustomPainter {
       ..rotate(turn);
     final rect = Rect.fromCenter(center: Offset.zero, width: block, height: h);
     final face = right ? tone.token : tone.well;
-    _slab(canvas, rect, face, 5, block * (right ? .28 : .2), tone.outline);
-    _mark(
+    paintSlab(canvas, rect, face, 5, block * (right ? .28 : .2), tone.outline);
+    paintMark(
       canvas,
       rect.center - const Offset(0, 2.5),
       right ? block * .5 : block * .32,

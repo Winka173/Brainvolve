@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import '../speed/color_rush_screen.dart';
 import 'signal_manager_rules.dart';
@@ -61,40 +62,33 @@ class _SignalManagerScreenState extends State<SignalManagerScreen> {
         SignalManagerDeck.practice(),
         TimedChoiceMode.untimed,
       ),
-      buildBoard: (context, run, act) => timedChoiceBoard<SignalItem>(
+      playRound: (context, run, act) => streamRound<SignalItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, SignalItem item) => _Slots(item),
-          describe: (BuildContext context, SignalItem item) =>
-              copy.signalManagerItem(
-                [
-                  for (final s in item.slots)
-                    if (s != null) categoryName(copy, s),
-                ].join(', '),
-              ),
-          option: (BuildContext context, SignalItem item, int option) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('${option + 1}. '),
-              RushToken(RushCategory.values[option], size: 22),
-            ],
-          ),
-          optionLabel: (BuildContext context, SignalItem item, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                categoryName(copy, RushCategory.values[option]),
-              ),
+        title: (item) => copy.signalManagerPriority(
+          item.priority.map((c) => categoryName(copy, c)).join(', '),
         ),
-        subtitle: run.reviewing
-            ? null
-            : copy.signalManagerPriority(
-                run.problem.priority
-                    .map((c) => categoryName(copy, c))
-                    .join(', '),
-              ),
+        StreamArt(
+          empty: const _Slots(null),
+          face: PlayTone.plain,
+          pinned: (context, item) => _Priority(item.priority),
+          cue: (context, item) => _Slots(item),
+          describe: (item) => copy.signalManagerItem(
+            [
+              for (final s in item.slots)
+                if (s != null) categoryName(copy, s),
+            ].join(', '),
+          ),
+          option: (item, i) =>
+              (look, ink) => TokenOption(RushCategory.values[i], ink: ink),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            categoryName(copy, RushCategory.values[i]),
+          ),
+        ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -114,32 +108,56 @@ class _SignalManagerScreenState extends State<SignalManagerScreen> {
   }
 }
 
-/// Three signal lamps; empty lamps stay dark.
+/// The order of importance as drawings, first to last.
+class _Priority extends StatelessWidget {
+  const _Priority(this.order);
+
+  final List<RushCategory> order;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final (i, category) in order.indexed) ...[
+          if (i > 0)
+            Icon(
+              Icons.chevron_right_rounded,
+              color: PlayTheme.of(context).ink,
+              size: 26,
+            ),
+          Flexible(
+            child: CuePiece(
+              aspect: 1,
+              most: 54,
+              child: FittedBox(child: RushToken(category, size: 60)),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+}
+
+/// Three places for signals; those without one stay empty.
 class _Slots extends StatelessWidget {
   const _Slots(this.item);
 
-  final SignalItem item;
+  final SignalItem? item;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final s in item.slots)
-          Container(
-            width: 76,
-            height: 76,
-            margin: const EdgeInsets.symmetric(horizontal: 6),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest,
-              border: Border.all(color: colors.outline, width: 2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: s == null ? null : RushToken(s, size: 48),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Row(
+    spacing: 12,
+    children: [
+      for (final signal in item?.slots ?? const [null, null, null])
+        Expanded(
+          child: signal == null
+              ? const CuePiece.empty(aspect: .9)
+              : CuePiece(
+                  aspect: .9,
+                  child: FittedBox(child: RushToken(signal, size: 80)),
+                ),
+        ),
+    ],
+  );
 }

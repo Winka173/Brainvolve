@@ -9,4 +9,6 @@ export 'play_motion.dart';
 export 'play_pages.dart';
 export 'play_piece.dart';
 export 'play_shelf.dart' hide paintDot;
+export 'play_stream.dart';
+export 'play_text.dart';
 export 'play_tone.dart';

@@ -676,10 +676,13 @@ class _HeadPainter extends CustomPainter {
         ? 3
         : total <= 16
         ? 4
-        : 5;
+        : total <= 25
+        ? 5
+        // A long stream becomes a mosaic.
+        : math.sqrt(total * 1.12).ceil();
     final rows = (total / columns).ceil();
     final pitch = math.min(math.min(216 / columns, 196 / rows), 82.0);
-    final cube = pitch - 9;
+    final cube = pitch - math.min(9.0, pitch * .2);
     final top = 131 - rows * pitch / 2 + 4.5;
     Rect cell(int i) {
       final row = i ~/ columns;

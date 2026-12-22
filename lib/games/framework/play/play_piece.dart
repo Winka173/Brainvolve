@@ -31,6 +31,20 @@ enum PieceLook {
   rest,
 }
 
+/// The look of answer [index] on a board with one right answer.
+PieceLook gradedLook(
+  int index, {
+  required int answer,
+  int? chosen,
+  bool? graded,
+}) => !(graded ?? chosen != null)
+    ? PieceLook.idle
+    : index == answer
+    ? (chosen == index ? PieceLook.right : PieceLook.answer)
+    : chosen == index
+    ? PieceLook.wrong
+    : PieceLook.rest;
+
 /// What the frame tells the pieces: which board this is, and how far it has
 /// left the screen. Provided by PlayFrame.
 class PlayScope extends InheritedWidget {
@@ -77,6 +91,7 @@ class PlayPiece extends StatefulWidget {
     this.wave = 0,
     this.stays = false,
     this.instant = false,
+    this.quick = false,
     this.settles = false,
     this.tapKey,
   });
@@ -110,6 +125,10 @@ class PlayPiece extends StatefulWidget {
 
   /// Shows a new look from the first frame, for marks on a study clock.
   final bool instant;
+
+  /// For games on a clock: the piece is there from the first frame, and its
+  /// verdict shows at once, with a small hop and without turning over.
+  final bool quick;
 
   /// This piece decided the round.
   final bool settles;
@@ -178,7 +197,7 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
     // A board that is already graded when it appears is drawn at rest.
     final graded =
         widget.look != PieceLook.idle && widget.look != PieceLook.lit;
-    if (Motion.still(context) || (fresh && graded)) {
+    if (Motion.still(context) || (fresh && (graded || widget.quick))) {
       _event.value = 1;
       return;
     }
@@ -270,15 +289,17 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
     } else if (from != look) {
       switch (look) {
         case PieceLook.right:
-          lift = hopOf(t, math.min(54, big * .36));
-          flip = seg(t, 80, 310, Curves.easeInOut);
-          squash = squashOf(t, 360, 1.1);
+          lift = hopOf(t, math.min(54, big * .36) * (widget.quick ? .3 : 1));
+          flip = widget.quick ? 1 : seg(t, 80, 310, Curves.easeInOut);
+          squash = squashOf(t, 360, widget.quick ? .5 : 1.1);
         case PieceLook.wrong:
           flip = from == PieceLook.lit ? seg(t, 0, 160, Curves.easeInOut) : 1;
           tilt = rattleOf(t);
         case PieceLook.answer:
-          lift = hopOf(t - 320, math.min(30, big * .22));
-          squash = squashOf(t, 680);
+          if (!widget.quick) {
+            lift = hopOf(t - 320, math.min(30, big * .22));
+            squash = squashOf(t, 680);
+          }
         case PieceLook.missed:
           flip = seg(t, 260, 480, Curves.easeInOut);
           lift = math.sin(flip * math.pi) * 12;
@@ -328,7 +349,13 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
     sink = math.max(sink, _press.value);
     if (_hover && widget.onTap != null) lift += 2;
 
-    final marked = t - (look == PieceLook.answer ? 420 : 190);
+    final marked =
+        t -
+        (widget.quick
+            ? 0
+            : look == PieceLook.answer
+            ? 420
+            : 190);
     final (face, ink) = switch (shown) {
       PieceLook.idle || PieceLook.answer => (idle, PlayTone.onFace),
       PieceLook.lit || PieceLook.missed => (PlayTone.lit, PlayTone.onFace),
@@ -390,7 +417,9 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
         depth: depth,
         radius: radius,
         outline: tone.outline,
-        ring: shown == PieceLook.answer ? seg(t, 380, 520) : 0,
+        ring: shown == PieceLook.answer
+            ? (widget.quick ? seg(t, 0, 120) : seg(t, 380, 520))
+            : 0,
         focus: _focus ? tone.focus : null,
       ),
       child: Padding(
@@ -452,6 +481,15 @@ class SlabPainter extends CustomPainter {
     );
     if (sink < 1 && depth > 0) {
       canvas.drawRRect(side, Paint()..color = PlayTone.edge(face));
+      if (outline case final color?) {
+        canvas.drawRRect(
+          side.deflate(1.25),
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.5,
+        );
+      }
     }
     canvas.drawRRect(top, Paint()..color = face);
     Paint line(Color color, double width) => Paint()
@@ -468,9 +506,7 @@ class SlabPainter extends CustomPainter {
         ..drawRRect(top.deflate(w * .5), line(PlayTone.right, w));
     }
     if (outline case final color?) {
-      canvas
-        ..drawRRect(side.deflate(1.25), line(color, 2.5))
-        ..drawRRect(top.deflate(1.25), line(color, 2.5));
+      canvas.drawRRect(top.deflate(1.25), line(color, 2.5));
     }
     if (focus case final color?) {
       canvas.drawRRect(

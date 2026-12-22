@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'direction_rush_rules.dart';
 import 'direction_rush_session.dart';
@@ -62,19 +64,21 @@ class _DirectionRushScreenState extends State<DirectionRushScreen> {
         DirectionRushDeck.practice(),
         TimedChoiceMode.untimed,
       ),
-      buildBoard: (context, run, act) => timedChoiceBoard<ArrowItem>(
+      playRound: (context, run, act) => streamRound<ArrowItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, ArrowItem item) => SizedBox(
-            width: 300,
-            height: 110,
+        StreamArt(
+          empty: const CuePiece.empty(aspect: 1.9),
+          spatial: true,
+          cue: (context, item) => CuePiece(
+            aspect: 1.9,
             child: CustomPaint(
-              painter: _ArrowPainter(item, Theme.of(context).colorScheme),
+              size: Size.infinite,
+              painter: _ArrowPainter(item),
             ),
           ),
-          describe: (BuildContext context, ArrowItem item) {
+          describe: (item) {
             final middle = copy.directionRushItem(
               directionName(copy, item.direction),
               placeName(copy, item.place),
@@ -84,25 +88,16 @@ class _DirectionRushScreenState extends State<DirectionRushScreen> {
                 ? middle
                 : '$middle ${copy.directionRushFlankers(directionName(copy, flanker))}';
           },
-          option: (BuildContext context, ArrowItem item, int option) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(_icons[item.options[option]]),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  '${option + 1}. ${directionName(copy, item.options[option])}',
-                ),
-              ),
-            ],
-          ),
-          optionLabel: (BuildContext context, ArrowItem item, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                directionName(copy, item.options[option]),
-              ),
+          option: (item, i) =>
+              (look, ink) => ArrowMark(item.options[i].index, ink),
+          optionLabel: (item, i) =>
+              copy.colorRushOption(i + 1, directionName(copy, item.options[i])),
+          keys: (item) => {
+            for (final (i, option) in item.options.indexed) _keys[option]!: i,
+          },
         ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -122,11 +117,11 @@ class _DirectionRushScreenState extends State<DirectionRushScreen> {
   }
 }
 
-const _icons = {
-  ArrowDirection.up: Icons.arrow_upward,
-  ArrowDirection.right: Icons.arrow_forward,
-  ArrowDirection.down: Icons.arrow_downward,
-  ArrowDirection.left: Icons.arrow_back,
+const _keys = {
+  ArrowDirection.up: LogicalKeyboardKey.arrowUp,
+  ArrowDirection.right: LogicalKeyboardKey.arrowRight,
+  ArrowDirection.down: LogicalKeyboardKey.arrowDown,
+  ArrowDirection.left: LogicalKeyboardKey.arrowLeft,
 };
 
 String directionName(AppLocalizations copy, ArrowDirection direction) =>
@@ -144,63 +139,42 @@ String placeName(AppLocalizations copy, ArrowPlace place) => switch (place) {
 };
 
 class _ArrowPainter extends CustomPainter {
-  _ArrowPainter(this.item, this.colors);
+  const _ArrowPainter(this.item);
 
   final ArrowItem item;
-  final ColorScheme colors;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(12)),
-      Paint()..color = colors.surfaceContainerLow,
-    );
     final x = switch (item.place) {
       ArrowPlace.left => size.width * .3,
       ArrowPlace.centre => size.width * .5,
       ArrowPlace.right => size.width * .7,
     };
+    final big = math.min(size.height * .8, size.width * .26);
     final centre = Offset(x, size.height / 2);
-    final flanker = item.flanker;
-    if (flanker != null) {
+    if (item.flanker case final flanker?) {
+      final step = math.min(big * .8, size.width * .135);
       for (final dx in [-2, -1, 1, 2]) {
-        _arrow(
+        paintArrow(
           canvas,
-          centre + Offset(dx * 34.0, 0),
-          flanker,
-          24,
-          colors.onSurfaceVariant,
+          centre + Offset(dx * step, 0),
+          flanker.index,
+          step * .78,
+          const Color(0xff6b7388),
         );
       }
+      paintArrow(
+        canvas,
+        centre,
+        item.direction.index,
+        step * 1.1,
+        PlayTone.onFace,
+      );
+    } else {
+      paintArrow(canvas, centre, item.direction.index, big, PlayTone.onFace);
     }
-    _arrow(canvas, centre, item.direction, 40, colors.primary);
-  }
-
-  void _arrow(
-    Canvas canvas,
-    Offset at,
-    ArrowDirection direction,
-    double size,
-    Color color,
-  ) {
-    canvas.save();
-    canvas.translate(at.dx, at.dy);
-    canvas.rotate(direction.index * math.pi / 2);
-    final path = Path()
-      ..addPolygon([
-        Offset(0, -size * .5),
-        Offset(size * .42, 0),
-        Offset(size * .16, 0),
-        Offset(size * .16, size * .5),
-        Offset(-size * .16, size * .5),
-        Offset(-size * .16, 0),
-        Offset(-size * .42, 0),
-      ], true);
-    canvas.drawPath(path, Paint()..color = color);
-    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_ArrowPainter oldDelegate) =>
-      oldDelegate.item != item || oldDelegate.colors != colors;
+  bool shouldRepaint(_ArrowPainter old) => old.item != item;
 }

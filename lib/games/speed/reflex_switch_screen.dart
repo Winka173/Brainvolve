@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'reflex_switch_rules.dart';
 import 'reflex_switch_session.dart';
@@ -58,18 +59,22 @@ class _ReflexSwitchScreenState extends State<ReflexSwitchScreen> {
       ),
       practice: () =>
           ReflexSwitchRun(ReflexSwitchDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) =>
-          timedChoiceBoard<SwitchItem>(context, run, act, (
-            stimulus: (BuildContext context, SwitchItem item) => _Cue(item),
-            describe: (BuildContext context, SwitchItem item) =>
-                copy.reflexSwitchItem(ruleName(copy, item.rule), item.number),
-            option: (BuildContext context, SwitchItem item, int option) => Text(
-              '${option + 1}. ${optionName(copy, option)}',
-              textAlign: TextAlign.center,
-            ),
-            optionLabel: (BuildContext context, SwitchItem item, int option) =>
-                copy.colorRushOption(option + 1, optionName(copy, option)),
-          )),
+      playRound: (context, run, act) => streamRound<SwitchItem>(
+        context,
+        run,
+        act,
+        StreamArt(
+          empty: const CuePiece.empty(aspect: 1),
+          cue: (context, item) => _Cue(item),
+          describe: (item) =>
+              copy.reflexSwitchItem(ruleName(copy, item.rule), item.number),
+          option: (item, i) =>
+              (look, ink) => PieceText(optionName(copy, i), color: ink),
+          optionLabel: (item, i) =>
+              copy.colorRushOption(i + 1, optionName(copy, i)),
+        ),
+      ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -97,40 +102,38 @@ String ruleName(AppLocalizations copy, SwitchRule rule) => switch (rule) {
 String optionName(AppLocalizations copy, int option) =>
     option == 0 ? copy.reflexSwitchFirst : copy.reflexSwitchSecond;
 
-/// The rule cue uses both a word and a frame shape, plus its own colour.
+/// The rule is told by a word and by the outline round the number: a square
+/// for size, a circle for parity.
 class _Cue extends StatelessWidget {
   const _Cue(this.item);
 
   final SwitchItem item;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final size = item.rule == SwitchRule.size;
-    final tint = size ? colors.primary : colors.tertiary;
-    return Column(
+  Widget build(BuildContext context) => CuePiece(
+    aspect: 1,
+    child: Column(
       children: [
-        Text(
-          ruleName(copy, item.rule).toUpperCase(),
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: tint),
-        ),
-        const SizedBox(height: 6),
-        Container(
-          width: 110,
-          height: 110,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: size ? BoxShape.rectangle : BoxShape.circle,
-            borderRadius: size ? BorderRadius.circular(10) : null,
-            border: Border.all(color: tint, width: 5),
+        Expanded(
+          flex: 2,
+          child: PieceText(
+            ruleName(AppLocalizations.of(context), item.rule),
+            color: PlayTone.onFace,
+            size: 28,
           ),
-          child: Text(
-            '${item.number}',
-            style: Theme.of(context).textTheme.displayMedium,
+        ),
+        Expanded(
+          flex: 5,
+          child: CueRing(
+            round: item.rule != SwitchRule.size,
+            child: PieceText(
+              '${item.number}',
+              color: PlayTone.onFace,
+              size: 72,
+            ),
           ),
         ),
       ],
-    );
-  }
+    ),
+  );
 }
