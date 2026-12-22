@@ -182,6 +182,7 @@ class _Hud extends StatelessWidget {
           final low = session.low;
           final into = 1000 - (ms % 1000);
           final beat = low && !still && !session.frozen;
+          if (look.calm) return _calm(ms, low);
           return Row(
             children: [
               Semantics(
@@ -257,6 +258,69 @@ class _Hud extends StatelessWidget {
       ),
     );
   }
+
+  /// Pause, a thin line for the time, the seconds: no blocks, one ink.
+  Widget _calm(double ms, bool low) => SizedBox(
+    height: 52,
+    child: Row(
+      children: [
+        Semantics(
+          button: true,
+          label: 'Tạm dừng',
+          child: SizedBox.square(
+            dimension: 48,
+            child: Icon(Icons.pause_rounded, size: 30, color: look.onGround),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: SizedBox(
+              height: 6,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ColoredBox(color: look.well),
+                  FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: (ms / session.timeTotalMs * 2.6).clamp(
+                      0.0,
+                      1.0,
+                    ),
+                    child: ColoredBox(color: low ? wrongInk : look.onGround),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: 74,
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: low ? wrongInk : look.ground,
+            borderRadius: BorderRadius.circular(19),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              children: [
+                if (low) ...[
+                  const Icon(Icons.timer_rounded, size: 18, color: _white),
+                  const SizedBox(width: 3),
+                ],
+                Text(clock(ms), style: baloo(23, low ? _white : look.onGround)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _Tube extends CustomPainter {
@@ -316,7 +380,7 @@ class _Stage extends StatelessWidget {
       builder: (context, box) {
         final width = box.maxWidth;
         final n = session.total, marks = session.marks;
-        final slot = math.min(62.0, (width - 28) / n);
+        final slot = math.min(look.calm ? 46.0 : 62.0, (width - 28) / n);
         final block = slot - 6;
         final left = (width - slot * n) / 2;
         const floor = height - 22;
@@ -392,28 +456,29 @@ class _Stage extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: look.panel,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(30),
-                    ),
+                    borderRadius: look.calm
+                        ? null
+                        : const BorderRadius.vertical(top: Radius.circular(30)),
                   ),
                 ),
               ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: floor,
-                bottom: 0,
-                child: ColoredBox(color: edgeOf(look.panel)),
-              ),
+              if (!look.calm)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: floor,
+                  bottom: 0,
+                  child: ColoredBox(color: edgeOf(look.panel)),
+                ),
               for (var i = k; i < n; i++)
                 Positioned(
                   left: midX(i) - block * .3,
-                  top: floor + 7,
+                  top: look.calm ? floor - 5 : floor + 7,
                   width: block * .6,
-                  height: 6,
+                  height: look.calm ? 5 : 6,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: look.panel,
+                      color: look.calm ? look.well : look.panel,
                       borderRadius: BorderRadius.circular(3),
                     ),
                   ),
@@ -525,13 +590,21 @@ class _Stage extends StatelessWidget {
           squash: squash,
           tilt: turn,
           front: _Tile(
-            right ? look.block(i) : wrongInk,
-            depth: 8,
+            right
+                ? look.block(i)
+                : look.calm
+                ? look.well
+                : wrongInk,
+            depth: look.calm ? 5 : 8,
             radius: block * (right ? .28 : .2),
             child: _mark(
               right,
               1,
-              right ? look.onPieces : _white,
+              right
+                  ? look.onPieces
+                  : look.calm
+                  ? look.onGround
+                  : _white,
               right ? block * .52 : block * .34,
             ),
           ),
@@ -1564,8 +1637,13 @@ class _ResultState extends State<_Result> with SingleTickerProviderStateMixin {
                             ),
                             const SizedBox(height: 10),
                             for (final (text, face, ink) in [
-                              ('Trò tiếp theo', look.onPanel, _white),
-                              ('Chơi lại', _white, const Color(0xff14213d)),
+                              if (look.calm) ...[
+                                ('Trò tiếp theo', look.hud, look.onHud),
+                                ('Chơi lại', look.well, look.onGround),
+                              ] else ...[
+                                ('Trò tiếp theo', look.onPanel, _white),
+                                ('Chơi lại', _white, const Color(0xff14213d)),
+                              ],
                             ])
                               Padding(
                                 padding: const EdgeInsets.only(top: 8),
@@ -1576,6 +1654,7 @@ class _ResultState extends State<_Result> with SingleTickerProviderStateMixin {
                                     child: _Tile(
                                       face,
                                       radius: 24,
+                                      depth: look.calm ? 0.0 : 10.0,
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 22,
@@ -1658,7 +1737,7 @@ class _ResultState extends State<_Result> with SingleTickerProviderStateMixin {
                       opacity: seg(d, 0, 80),
                       front: right
                           ? _Tile(
-                              look.block(i),
+                              look.calm ? look.pop : look.block(i),
                               depth: 8 * k,
                               radius: cube * .24,
                               child: _mark(true, 1, look.onPieces, cube * .5),

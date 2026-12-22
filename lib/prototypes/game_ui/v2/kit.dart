@@ -33,6 +33,7 @@ class Look {
     required this.onPieces,
     required this.hud,
     required this.onHud,
+    this.token,
   });
 
   /// Behind everything; [well] is an empty place in it.
@@ -55,12 +56,19 @@ class Look {
   final Color onPieces;
   final Color hud, onHud;
 
+  /// Set for the quiet frames (2C, 2D): everything round the board is flat and
+  /// of one family, finished rounds share this colour, and only the pieces of
+  /// the board are thick and bright.
+  final Color? token;
+  bool get calm => token != null;
+
   Color cell(int round) => cells[round % cells.length];
   Color piece(int i) => pieces[i % pieces.length];
 
   /// A finished round on the stage or in the head: never the colour behind
   /// it, nor the streak's.
   Color block(int i) {
+    if (token case final one?) return one;
     final free = [
       for (final c in pieces)
         if (c != panel && c != pop && c != headBone) c,
@@ -78,9 +86,47 @@ const lookNames = {
   '1B': 'Màu in áp phích, nền tối',
   '2A': 'Màu biểu tượng, nền đậm',
   '2B': 'Khối đậm, nền nhạt',
+  '2C': 'Khung trầm, nền tối',
+  '2D': 'Khung trầm, nền sáng',
 };
 
-Look lookOf(String code, ProtoGame game) => _looks[code]![game]!;
+Look lookOf(String code, ProtoGame game) => switch (code) {
+  '2C' => _quiet(
+    _looks['2A']![game]!,
+    ground: switch (game) {
+      ProtoGame.odd => const Color(0xff17223b),
+      ProtoGame.grid => const Color(0xff132c33),
+      ProtoGame.word => const Color(0xff2e1c33),
+    },
+    onGround: const Color(0xfff5f1e8),
+    well: switch (game) {
+      ProtoGame.odd => const Color(0xff26334f),
+      ProtoGame.grid => const Color(0xff213e47),
+      ProtoGame.word => const Color(0xff432d48),
+    },
+    token: const Color(0xfff0e4c6),
+    action: const Color(0xfff5f1e8),
+    onAction: const Color(0xff17223b),
+  ),
+  '2D' => _quiet(
+    _looks['2A']![game]!,
+    ground: switch (game) {
+      ProtoGame.odd => const Color(0xffeef1f6),
+      ProtoGame.grid => const Color(0xffebf2f2),
+      ProtoGame.word => const Color(0xfff5eef2),
+    },
+    onGround: _navy,
+    well: switch (game) {
+      ProtoGame.odd => const Color(0xffd9dfe9),
+      ProtoGame.grid => const Color(0xffd2dfe0),
+      ProtoGame.word => const Color(0xffe5d8df),
+    },
+    token: const Color(0xffbcc7d8),
+    action: _navy,
+    onAction: _white,
+  ),
+  _ => _looks[code]![game]!,
+};
 
 const _looks = <String, Map<ProtoGame, Look>>{
   // Icon colours on a cool white ground.
@@ -340,6 +386,35 @@ const _looks = <String, Map<ProtoGame, Look>>{
     ),
   },
 };
+
+/// 2A's pieces, unchanged, in a quiet frame.
+Look _quiet(
+  Look base, {
+  required Color ground,
+  required Color onGround,
+  required Color well,
+  required Color token,
+  required Color action,
+  required Color onAction,
+}) => Look(
+  ground: ground,
+  onGround: onGround,
+  well: well,
+  panel: ground,
+  onPanel: onGround,
+  cells: base.cells,
+  glyph: base.glyph,
+  glyph2: base.glyph2,
+  lit: base.lit,
+  onLit: base.onLit,
+  pop: base.pop,
+  onPop: base.onPop,
+  pieces: base.pieces,
+  onPieces: base.onPieces,
+  hud: action,
+  onHud: onAction,
+  token: token,
+);
 
 /// The darker side of a thick piece.
 Color edgeOf(Color c) {
