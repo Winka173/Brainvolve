@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/cloud/cloud_account.dart';
-import '../../core/cloud/cloud_config.dart';
 import '../../core/cloud/cloud_sync.dart';
+import '../../core/storage/progress_backup.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Optional cloud account: sign in with an email code, back up progress,
@@ -23,6 +23,7 @@ class _CloudScreenState extends State<CloudScreen> {
   var _codeSent = false;
   var _busy = false;
   String? _message;
+  var _failed = false;
 
   CloudAccount get account => widget.account;
 
@@ -33,18 +34,44 @@ class _CloudScreenState extends State<CloudScreen> {
     super.dispose();
   }
 
-  Future<void> _run(Future<bool> Function() action, String failure) async {
+  /// Runs [action], which returns the message to show, or null for none.
+  Future<void> _run(Future<(String?, bool failed)> Function() action) async {
     setState(() {
       _busy = true;
       _message = null;
     });
-    final ok = await action();
+    final (message, failed) = await action();
     if (!mounted) return;
     setState(() {
       _busy = false;
-      if (!ok) _message = failure;
+      _message = message;
+      _failed = failed;
     });
   }
+
+  Future<void> _sendCode(AppLocalizations copy) => _run(() async {
+    final sent = await account.sendEmailCode(_emailController.text);
+    if (sent) {
+      _codeSent = true;
+      return (null, false);
+    }
+    final busy = CloudAccount.isRateLimit(account.takeLastError());
+    return (busy ? copy.cloudTooManyTries : copy.cloudSendFailed, true);
+  });
+
+  Future<void> _verifyCode(AppLocalizations copy) => _run(() async {
+    final signedIn = await account.verifyEmailCode(
+      _emailController.text,
+      _codeController.text,
+    );
+    if (signedIn) {
+      _codeSent = false;
+      _codeController.clear();
+      return (null, false);
+    }
+    final busy = CloudAccount.isRateLimit(account.takeLastError());
+    return (busy ? copy.cloudTooManyTries : copy.cloudCodeFailed, true);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -70,14 +97,7 @@ class _CloudScreenState extends State<CloudScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        if (!brainvolveCloudConfigured())
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(copy.cloudNotConfigured),
-            ),
-          )
-        else if (!account.signedIn) ...[
+        if (!account.signedIn) ...[
           Text(copy.cloudSignInTitle, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(copy.cloudSignInBody),
@@ -103,30 +123,18 @@ class _CloudScreenState extends State<CloudScreen> {
             ),
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: _busy
-                  ? null
-                  : () => _run(
-                      () => account.verifyEmailCode(
-                        _emailController.text,
-                        _codeController.text,
-                      ),
-                      copy.cloudCodeFailed,
-                    ),
+              onPressed: _busy ? null : () => _verifyCode(copy),
               child: Text(copy.cloudVerifyCode),
+            ),
+            const SizedBox(height: 8),
+            // For a code that expired or a corrected address.
+            TextButton(
+              onPressed: _busy ? null : () => _sendCode(copy),
+              child: Text(copy.cloudSendCode),
             ),
           ] else
             FilledButton(
-              onPressed: _busy
-                  ? null
-                  : () async {
-                      await _run(
-                        () => account.sendEmailCode(_emailController.text),
-                        copy.cloudSendFailed,
-                      );
-                      if (account.status == CloudStatus.signingIn && mounted) {
-                        setState(() => _codeSent = true);
-                      }
-                    },
+              onPressed: _busy ? null : () => _sendCode(copy),
               child: Text(copy.cloudSendCode),
             ),
         ] else ...[
@@ -149,26 +157,22 @@ class _CloudScreenState extends State<CloudScreen> {
           FilledButton.icon(
             onPressed: _busy || account.sync == null
                 ? null
-                : () async {
-                    setState(() {
-                      _busy = true;
-                      _message = null;
-                    });
+                : () => _run(() async {
                     final outcome = await account.sync!.push();
                     if (outcome is CloudSyncPushed) {
                       await account.sync!.submitRecentScores();
                     }
-                    if (!mounted) return;
-                    setState(() {
-                      _busy = false;
-                      _message = switch (outcome) {
-                        CloudSyncPushed() => copy.cloudSyncDone,
-                        CloudSyncConflict() => copy.cloudSyncConflict,
-                        CloudSyncFailed() => copy.cloudSyncFailed,
-                        _ => copy.cloudSyncFailed,
-                      };
-                    });
-                  },
+                    return switch (outcome) {
+                      CloudSyncPushed() => (copy.cloudSyncDone, false),
+                      // The card above says it.
+                      CloudSyncConflict() => (null, false),
+                      CloudSyncFailed(error: BackupTooLarge()) => (
+                        copy.backupTooLarge,
+                        true,
+                      ),
+                      _ => (copy.cloudSyncFailed, true),
+                    };
+                  }),
             icon: const Icon(Icons.cloud_upload_outlined),
             label: Text(copy.cloudBackupNow),
           ),
@@ -199,20 +203,15 @@ class _CloudScreenState extends State<CloudScreen> {
                       ),
                     );
                     if (confirmed != true || !mounted) return;
-                    setState(() {
-                      _busy = true;
-                      _message = null;
-                    });
-                    final outcome = await account.sync!.restore();
-                    if (!mounted) return;
-                    setState(() {
-                      _busy = false;
-                      _message = switch (outcome) {
-                        CloudSyncRestored(:final report) =>
+                    await _run(() async {
+                      final outcome = await account.sync!.restore();
+                      return switch (outcome) {
+                        CloudSyncRestored(:final report) => (
                           copy.cloudRestoreDone(report.added + report.updated),
-                        CloudSyncEmpty() => copy.cloudRestoreEmpty,
-                        CloudSyncFailed() => copy.cloudSyncFailed,
-                        _ => copy.cloudSyncFailed,
+                          false,
+                        ),
+                        CloudSyncEmpty() => (copy.cloudRestoreEmpty, false),
+                        _ => (copy.cloudSyncFailed, true),
                       };
                     });
                   },
@@ -253,7 +252,10 @@ class _CloudScreenState extends State<CloudScreen> {
                       ),
                     );
                     if (confirmed == true && mounted) {
-                      await _run(account.deleteAccount, copy.cloudDeleteFailed);
+                      await _run(() async {
+                        final deleted = await account.deleteAccount();
+                        return (deleted ? null : copy.cloudDeleteFailed, true);
+                      });
                     }
                   },
             icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
@@ -265,7 +267,10 @@ class _CloudScreenState extends State<CloudScreen> {
         ],
         if (_message case final message?) ...[
           const SizedBox(height: 12),
-          Text(message, style: TextStyle(color: theme.colorScheme.error)),
+          Text(
+            message,
+            style: _failed ? TextStyle(color: theme.colorScheme.error) : null,
+          ),
         ],
       ],
     );

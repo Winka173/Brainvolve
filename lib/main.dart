@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
 import 'core/cloud/cloud_account.dart';
+import 'core/cloud/cloud_config.dart';
 import 'core/design/kids_mode.dart';
 import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
@@ -22,11 +23,13 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   startRive();
   final store = MemorySqlStore.open(openProgressDatabase);
-  CloudAccount.boot(
-    backup: store,
-    history: store,
-    marks: (load: store.loadAppText, save: store.saveAppText),
-  );
+  if (brainvolveCloudConfigured) {
+    CloudAccount.boot(
+      backup: store,
+      history: store,
+      marks: (load: store.loadAppText, save: store.saveAppText),
+    ).ignore();
+  }
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;
   MomentMemory.load = store.loadAppText;
