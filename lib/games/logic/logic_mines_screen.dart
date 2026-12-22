@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'logic_mines_rules.dart';
@@ -36,7 +37,7 @@ class LogicMinesScreen extends StatelessWidget {
         return copy.logicMinesScope(tier.rounds, tier.size, tier.mines);
       },
       practice: () => GridPuzzleRun(LogicMinesDeck.practice().puzzles),
-      buildBoard: (context, run, act) => gridPuzzleBoard(
+      playRound: (context, run, act) => gridPuzzleRound(
         context,
         run,
         act,
@@ -62,9 +63,10 @@ class LogicMinesScreen extends StatelessWidget {
   }
 }
 
+/// Dark enough for the pale cells they stand on.
 const _numberColours = [
   Color(0xff1d4ed8),
-  Color(0xff15803d),
+  Color(0xff166534),
   Color(0xffb91c1c),
   Color(0xff6d28d9),
   Color(0xff92400e),
@@ -74,31 +76,27 @@ const _numberColours = [
 ];
 
 final _look = GridLook<LogicMinesPuzzle>(
-  cell: (context, p, cell, value) {
+  cell: (tone, p, cell, value) {
     if (!p.blank.contains(cell)) {
       final n = p.number(cell);
-      return Center(
-        child: Text(
-          n == 0 ? '' : '$n',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            fontSize: 18,
-            color: _numberColours[(n - 1).clamp(0, 7)],
-          ),
-        ),
+      return PlayCell.given(
+        content: n == 0
+            ? null
+            : (_) => CellText('$n', _numberColours[(n - 1).clamp(0, 7)]),
       );
     }
     return switch (value) {
-      LogicMinesPuzzle.flag => const Icon(
-        Icons.flag_rounded,
-        color: Color(0xffdc2626),
+      LogicMinesPuzzle.flag => PlayCell(
+        face: PlayTone.lit,
+        value: 1,
+        content: (ink) => CellIcon(Icons.flag_rounded, ink),
       ),
-      LogicMinesPuzzle.safe => Icon(
-        Icons.circle,
-        size: 8,
-        color: Theme.of(context).colorScheme.outline,
+      LogicMinesPuzzle.safe => PlayCell(
+        face: tone.faces[1],
+        value: 2,
+        content: (ink) => CellIcon(Icons.circle, ink, size: .24),
       ),
-      _ => const SizedBox.shrink(),
+      _ => PlayCell(face: tone.faces[1]),
     };
   },
   cellLabel: (copy, p, cell, value) => copy.gridCellLabel(
@@ -112,5 +110,4 @@ final _look = GridLook<LogicMinesPuzzle>(
             _ => copy.gridEmpty,
           },
   ),
-  maxCell: 50,
 );

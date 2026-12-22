@@ -13,6 +13,7 @@ import 'package:cognivia/core/design/skill_palette.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/framework/shake_to_undo.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,7 @@ void main() {
   final locale = Locale(code);
 
   setUpAll(loadFonts);
+  setUpAll(() => ShakeToUndo.enabled = false);
 
   for (final id in ids) {
     testWidgets('stills $id', (tester) async {

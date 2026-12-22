@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/puzzle_levels.dart';
 import 'futoshiki_screen.dart' show latinConflict, latinLabel;
 import 'grid_puzzle.dart';
@@ -48,7 +49,7 @@ class KenKenScreen extends StatelessWidget {
       },
       practice: () =>
           GridPuzzleRun(KenKenDeck.practice().puzzles, input: GridInput.pad),
-      buildBoard: (context, run, act) => gridPuzzleBoard(
+      playRound: (context, run, act) => gridPuzzleRound(
         context,
         run,
         act,
@@ -87,81 +88,45 @@ String _cageWords(AppLocalizations copy, KenKenCage cage) => switch (cage.op) {
 
 final kenKenLook = GridLook<KenKenPuzzle>(
   conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
-  cell: (context, p, cell, value) {
+  cell: (tone, p, cell, value) {
     final cage = p.cages[p.cageOf[cell]];
-    return Stack(
-      children: [
-        if (cage.cells.first == cell)
-          Positioned(
-            left: 3,
-            top: 1,
-            child: Text(
-              cageText(cage),
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800),
-            ),
-          ),
-        Center(
-          child: Text(
-            value == 0 ? '' : '$value',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-          ),
+    final first = cage.cells.first == cell;
+    return PlayCell(
+      value: value,
+      content: (ink) => LayoutBuilder(
+        builder: (context, box) => Stack(
+          children: [
+            if (first)
+              Positioned(
+                left: box.maxWidth * .08,
+                top: 0,
+                width: box.maxWidth * .8,
+                height: box.maxHeight * .36,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(
+                    child: Text(
+                      cageText(cage),
+                      textScaler: TextScaler.noScaling,
+                      style: playText(context, 15, color: ink, height: 1),
+                    ),
+                  ),
+                ),
+              ),
+            if (value != 0)
+              Positioned.fill(
+                top: box.maxHeight * .24,
+                child: CellText('$value', ink, size: .78),
+              ),
+          ],
         ),
-      ],
+      ),
     );
   },
   cellLabel: (copy, p, cell, value) {
     final cage = p.cages[p.cageOf[cell]];
     return '${latinLabel(copy, p.cols, cell, value, false)}. ${_cageWords(copy, cage)}';
   },
-  overlay: (p, cell) => _CagePainter(p, cell),
-  maxCell: 54,
+  overlay: (tone, p, pitch) =>
+      CellBorders.on(tone, group: p.cageOf, columns: p.size, pitch: pitch),
 );
-
-/// Thick lines where neighbouring cells belong to different cages.
-class _CagePainter extends CustomPainter {
-  _CagePainter(this.puzzle, this.cell);
-
-  final KenKenPuzzle puzzle;
-  final double cell;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final n = puzzle.size;
-    final paint = Paint()
-      ..color = const Color(0xff4338ca)
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..color = paint.color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
-    );
-    for (var i = 0; i < n * n; i++) {
-      final r = i ~/ n, c = i % n;
-      if (c < n - 1 && puzzle.cageOf[i] != puzzle.cageOf[i + 1]) {
-        canvas.drawLine(
-          Offset((c + 1) * cell, r * cell),
-          Offset((c + 1) * cell, (r + 1) * cell),
-          paint,
-        );
-      }
-      if (r < n - 1 && puzzle.cageOf[i] != puzzle.cageOf[i + n]) {
-        canvas.drawLine(
-          Offset(c * cell, (r + 1) * cell),
-          Offset((c + 1) * cell, (r + 1) * cell),
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CagePainter old) =>
-      old.puzzle != puzzle || old.cell != cell;
-}

@@ -993,7 +993,16 @@ class _ChoiceTrainingScreenState<
         lives: play.lives,
       ),
       ask: ask,
-      asks: play.asks,
+      asks: [
+        ...play.asks,
+        // The rule line goes once the board is judged; its room stays.
+        if (hint.isNotEmpty && play.asks.isNotEmpty)
+          PlayAsk(
+            play.asks.first.title,
+            note: play.asks.first.note,
+            line: hint,
+          ),
+      ],
       board: play.board,
       minBoard: play.minBoard,
       verdict: run.reviewing ? run.correct : null,

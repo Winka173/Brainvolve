@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/puzzle_levels.dart';
-import 'futoshiki_screen.dart' show latinConflict, latinDigit, latinLabel;
+import 'futoshiki_screen.dart' show latinConflict, latinCell, latinLabel;
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'skyscrapers_rules.dart';
@@ -51,7 +51,7 @@ class SkyscrapersScreen extends StatelessWidget {
         SkyscrapersDeck.practice().puzzles,
         input: GridInput.pad,
       ),
-      buildBoard: (context, run, act) => gridPuzzleBoard(
+      playRound: (context, run, act) => gridPuzzleRound(
         context,
         run,
         act,
@@ -78,13 +78,12 @@ String _clue(int v) => v == 0 ? '' : '$v';
 
 final skyscrapersLook = GridLook<SkyscrapersPuzzle>(
   conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
-  cell: (context, p, cell, value) =>
-      latinDigit(context, value, given: p.givens[cell] != null),
+  cell: (tone, p, cell, value) =>
+      latinCell(value, given: p.givens[cell] != null),
   cellLabel: (copy, p, cell, value) =>
       latinLabel(copy, p.cols, cell, value, p.givens[cell] != null),
   top: (p) => p.clues.top.map(_clue).toList(),
   bottom: (p) => p.clues.bottom.map(_clue).toList(),
   left: (p) => p.clues.left.map(_clue).toList(),
   right: (p) => p.clues.right.map(_clue).toList(),
-  maxCell: 50,
 );

@@ -3,17 +3,18 @@ import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/result_insights.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-HistoryEntry _entry(DateTime at, int score, [int maximum = 100]) => HistoryEntry(
-  game: GameDefinition.water,
-  id: '${at.microsecondsSinceEpoch}-$score',
-  completedAt: at,
-  score: score,
-  maximum: maximum,
-  tier: 'starter',
-  timing: HistoryTiming.selfPaced,
-  variant: HistoryVariant.regular,
-  scoreVersion: 1,
-);
+HistoryEntry _entry(DateTime at, int score, [int maximum = 100]) =>
+    HistoryEntry(
+      game: GameDefinition.water,
+      id: '${at.microsecondsSinceEpoch}-$score',
+      completedAt: at,
+      score: score,
+      maximum: maximum,
+      tier: 'starter',
+      timing: HistoryTiming.selfPaced,
+      variant: HistoryVariant.regular,
+      scoreVersion: 1,
+    );
 
 void main() {
   final now = DateTime.now();

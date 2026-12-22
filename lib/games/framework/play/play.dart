@@ -2,10 +2,12 @@
 /// Contract and adoption notes: docs/GAME_PLAY_UI.md.
 library;
 
+export 'play_cells.dart';
 export 'play_frame.dart';
 export 'play_grid.dart';
 export 'play_hud.dart';
 export 'play_motion.dart';
+export 'play_pad.dart';
 export 'play_pages.dart';
 export 'play_piece.dart';
 export 'play_shelf.dart' hide paintDot;

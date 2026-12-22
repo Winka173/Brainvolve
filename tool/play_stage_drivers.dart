@@ -1,7 +1,11 @@
+import 'package:cognivia/games/framework/buffered_round_input.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/logic/grid_puzzle.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../test/support/grid_game_checks.dart' show solveActions;
 
 /// Plays one game far enough to see every state of its board.
 class StageDriver {
@@ -79,6 +83,14 @@ class StageDriver {
   Future<void> play() async {
     await start();
     await switch (id) {
+      'LOG21' ||
+      'LOG22' ||
+      'LOG23' ||
+      'LOG24' ||
+      'LOG25' ||
+      'LOG26' ||
+      'LOG27' ||
+      'LOG28' => _grid(),
       _ => _stream(),
     };
   }
@@ -135,6 +147,60 @@ class StageDriver {
       }
     }
     await run(2500);
+    await shot('result');
+  }
+
+  /// The run behind a board that buffers its input.
+  T state<T>() =>
+      tester
+              .widget<BufferedRoundInput>(find.byType(BufferedRoundInput).first)
+              .run
+          as T;
+
+  Finder get cells => find.descendant(
+    of: find.byType(PlayCells),
+    matching: find.byType(GestureDetector),
+  );
+
+  Future<void> _grid() async {
+    await shot('play');
+    Future<void> apply(List<String> actions) async {
+      for (final action in actions) {
+        final code = action.codeUnitAt(0);
+        if (code < 112) {
+          await tap(cells, 60, code - 48);
+        } else {
+          await tap(
+            find.descendant(
+              of: find.byType(PlayPad),
+              matching: find.byType(PlayPiece),
+            ),
+            60,
+            code - 112 == 0 ? 0 : code - 113,
+          );
+        }
+      }
+    }
+
+    var actions = solveActions(state<GridPuzzleRun>());
+    final half = actions.length ~/ 2;
+    await apply(actions.take(half).toList());
+    await run(700);
+    await shot('mid');
+    await tap(find.text(copy.gridHint), 300);
+    await shot('hint');
+    await apply(actions.skip(half).toList());
+    await tap(find.text(copy.gridCheck), id == 'LOG21' ? 1500 : 900);
+    await shot('right');
+    await run(1400);
+    await next();
+    await run(500);
+    actions = solveActions(state<GridPuzzleRun>());
+    await apply(actions.take(actions.length * 2 ~/ 3).toList());
+    await tap(find.text(copy.gridCheck), 1000);
+    await shot('wrong');
+    await next();
+    await run(1500);
     await shot('result');
   }
 }

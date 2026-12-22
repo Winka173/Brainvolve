@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'takuzu_rules.dart';
@@ -32,8 +33,8 @@ class TakuzuScreen extends StatelessWidget {
         return copy.gridScope(tier.rounds, tier.size, tier.size);
       },
       practice: () => GridPuzzleRun(TakuzuDeck.practice().puzzles),
-      buildBoard: (context, run, act) =>
-          gridPuzzleBoard(context, run, act, _look, prompt: copy.takuzuPrompt),
+      playRound: (context, run, act) =>
+          gridPuzzleRound(context, run, act, _look, prompt: copy.takuzuPrompt),
       actions: (
         active: store.activeTakuzu,
         latest: store.latestTakuzu,
@@ -68,27 +69,15 @@ final _look = GridLook<TakuzuPuzzle>(
     }
     return null;
   },
-  cell: (context, p, cell, value) => value == 0
-      ? const SizedBox.shrink()
-      : Center(
-          child: Container(
-            width: 26,
-            height: 26,
-            decoration: BoxDecoration(
-              color: value == 1
-                  ? const Color(0xfffacc15)
-                  : const Color(0xff6366f1),
-              shape: BoxShape.circle,
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              value == 1 ? '0' : '1',
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                color: value == 1 ? const Color(0xff1f2937) : Colors.white,
-              ),
-            ),
-          ),
+  // Zero and one differ in colour and digit; what was there from the start
+  // lies flat.
+  cell: (tone, p, cell, value) => value == 0
+      ? const PlayCell()
+      : PlayCell(
+          face: value == 1 ? tone.faces[0] : tone.faces[1],
+          sunk: p.givens[cell] != null,
+          value: value,
+          content: (ink) => CellText(value == 1 ? '0' : '1', ink),
         ),
   cellLabel: (copy, p, cell, value) {
     final state = value == 0 ? copy.gridEmpty : (value == 1 ? '0' : '1');
@@ -98,5 +87,4 @@ final _look = GridLook<TakuzuPuzzle>(
       p.givens[cell] != null ? copy.gridGiven(state) : state,
     );
   },
-  maxCell: 50,
 );
