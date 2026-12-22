@@ -51,7 +51,7 @@ def run(executable, fixture, evidence):
         if not handle:
             raise ct.WinError(ct.get_last_error())
         app = dialog_qa.ProcessInfo(hProcess=handle, dwProcessId=process.pid)
-        hwnd = dialog_qa.dialog(app, desktop, "Cognivia")
+        hwnd = dialog_qa.dialog(app, desktop, "Brainvolve")
         if user.GetDpiForWindow(hwnd) != 96:
             raise RuntimeError("This coordinate-based QA script expects 100% Windows scaling.")
         # Keep the current Home catalog and its progress actions visible together.

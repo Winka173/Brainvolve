@@ -1,4 +1,4 @@
-package com.example.cognivia
+package com.apps.winka.brainvolve
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -17,7 +17,7 @@ class CogniviaWidgetProvider : HomeWidgetProvider() {
     ) {
         for (id in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.cognivia_widget).apply {
-                setTextViewText(R.id.widget_streak, widgetData.getString("streak", "Cognivia"))
+                setTextViewText(R.id.widget_streak, widgetData.getString("streak", "Brainvolve"))
                 setTextViewText(R.id.widget_today, widgetData.getString("today", ""))
                 setOnClickPendingIntent(
                     R.id.widget_root,

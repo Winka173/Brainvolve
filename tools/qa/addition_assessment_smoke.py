@@ -105,7 +105,7 @@ def run(build, evidence):
                 press(restored, "Progress backup")
                 with restored.expect_file_chooser() as chooser:
                     press(restored, "Open backup file")
-                chooser.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw})
+                chooser.value.set_files({"name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": raw})
                 preview = restored.get_by_role("heading", name=re.compile(r"^Backup preview.*1 arithmetic assessment attempt"))
                 expect(preview).to_be_visible()
                 press(restored, "Merge with local progress")

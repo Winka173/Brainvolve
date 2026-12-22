@@ -4,7 +4,12 @@
 import { handle } from "../functions/delete-brainvolve-account/handler.ts";
 
 const id = "00000000-0000-0000-0000-00000000000a";
-const token = "user-token-0123456789-0123456789";
+const jwt = (amr: unknown) =>
+  ["{}", JSON.stringify({ sub: id, amr }), "signature"]
+    .map((part) => btoa(part).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_"))
+    .join(".");
+const ago = (seconds: number) => Math.floor(Date.now() / 1000) - seconds;
+const token = jwt([{ method: "oauth", timestamp: ago(30) }]);
 type Seen = { path: string; method: string; headers: Headers };
 type Mock = { user?: number; userBody?: object; purge?: number; del?: number; slow?: string };
 
@@ -99,6 +104,25 @@ Deno.test("a strange user id never reaches the admin path", async () => {
 });
 Deno.test("sign-in service down: try again, not 'invalid token'", async () => {
   equal((await run({ user: 502, userBody: {} })).status, 503);
+});
+Deno.test("only a provider sign-in of the last ten minutes may delete", async () => {
+  for (
+    const amr of [
+      [{ method: "oauth", timestamp: ago(660) }],
+      [{ method: "otp", timestamp: ago(30) }],
+      [{ method: "token_refresh", timestamp: ago(30) }],
+      ["oauth"],
+      [],
+      undefined,
+    ]
+  ) {
+    const r = await run({}, { token: jwt(amr) });
+    equal([r.status, r.body, r.seen.length], [403, '{"error":"confirm"}', 1]);
+  }
+  const both = jwt([{ method: "oauth", timestamp: ago(9000) }, { method: "oauth", timestamp: ago(500) }]);
+  equal((await run({}, { token: both })).status, 200);
+  // Not a JWT at all, though the sign-in service said yes.
+  equal((await run({}, { token: "user-token-0123456789-0123456789" })).status, 403);
 });
 Deno.test("purge failure stops before the account is deleted", async () => {
   const r = await run({ purge: 500 });

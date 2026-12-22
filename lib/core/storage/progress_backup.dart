@@ -1799,7 +1799,7 @@ final class ProgressBackup {
 
   /// Most sessions a multi-file backup set can carry.
   static const maxSetSessions = 100000;
-  static const fileName = 'cognivia-progress.json';
+  static const fileName = 'brainvolve-progress.json';
   static const _expansionGames = {
     SequenceDeck.gameId,
     CardMatchDeck.gameId,
@@ -3971,7 +3971,7 @@ final class ProgressBackupSet {
   static const maxParts = 20;
 
   static String fileName(int index, int count) =>
-      'cognivia-progress-part-${index + 1}-of-$count.json';
+      'brainvolve-progress-part-${index + 1}-of-$count.json';
 
   /// The position and size of a part file, or null for any other file.
   static ({int index, int count, String set})? peek(Uint8List bytes) {

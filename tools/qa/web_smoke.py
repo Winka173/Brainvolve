@@ -123,7 +123,7 @@ def backup_round_trip(desktop, browser, url, output):
     with desktop.expect_download() as started:
         press(desktop, "Save backup file")
     download = started.value
-    assert download.suggested_filename == "cognivia-progress.json"
+    assert download.suggested_filename == "brainvolve-progress.json"
     data = download.path().read_bytes()
     decoded = json.loads(data)
     assert decoded["sha256"] == hashlib.sha256(decoded["payload"].encode()).hexdigest()
@@ -137,7 +137,7 @@ def backup_round_trip(desktop, browser, url, output):
         with restored.expect_file_chooser() as opened:
             press(restored, "Open backup file")
         opened.value.set_files({
-            "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": content,
+            "name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": content,
         })
 
     pick(data.replace(decoded["sha256"].encode(), b"0" * 64))

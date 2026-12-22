@@ -184,7 +184,7 @@ def chrome(build, evidence):
 
 
 def android_audio(serial, evidence):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-sound-memory-preview.xml"
 
     def adb(*args):

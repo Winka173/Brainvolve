@@ -28,6 +28,28 @@ function key(dictionary: string, legacy: string) {
   return Deno.env.get(legacy) ?? "";
 }
 
+/** Seconds a provider sign-in counts as proof that the owner is asking. */
+const confirmedFor = 600;
+
+/**
+ * When the session's owner last signed in with Google or Apple. Refreshing a
+ * session does not move this time. Only call it with a token the sign-in
+ * service has accepted; the signature is not checked here.
+ */
+function signedInAt(token: string) {
+  try {
+    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const amr = JSON.parse(atob(part)).amr;
+    return Math.max(
+      0,
+      ...amr.filter((m: { method?: string }) => m.method === "oauth")
+        .map((m: { timestamp?: number }) => Number(m.timestamp) || 0),
+    );
+  } catch {
+    return 0;
+  }
+}
+
 export async function handle(
   request: Request,
   timeoutMs = 8_000,
@@ -71,6 +93,10 @@ export async function handle(
     }
     if (typeof user?.id !== "string" || !/^[0-9a-f-]{36}$/i.test(user.id)) {
       return answer(401, { error: "invalid token" });
+    }
+
+    if (Date.now() / 1000 - signedInAt(token) > confirmedFor) {
+      return answer(403, { error: "confirm" });
     }
 
     const purged = await call("rest/v1/rpc/brainvolve_purge_own_data", {

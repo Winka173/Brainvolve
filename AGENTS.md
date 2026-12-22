@@ -1,4 +1,6 @@
-# Brainvolve (product name: Cognivia)
+# Brainvolve (old working title: Cognivia)
+
+Store id on both stores: `com.apps.winka.brainvolve`. Cloud account: Google sign-in, on iOS also Apple, `docs/CLOUD_BACKEND.md`. Store, privacy and review texts for it: `docs/store/ACCOUNT_AND_PRIVACY_TEXTS.md`.
 
 Offline-first Flutter brain-training app: 155 mini-games across 10 skill families, 25 free, the rest premium.
 The spec is `COGNIVIA_MASTER_PROMPT.md`. The `.txt` copy is an identical duplicate. The spec is the target, not evidence that anything is done.

@@ -811,6 +811,11 @@ final class MemorySqlStore
         'DELETE FROM ${_ReferenceScope.additionAssessment.table}',
       );
       batch.customStatement('DELETE FROM memory_sessions');
+      // Like a new device: the next cloud backup is refused until the user
+      // restores, instead of replacing the full copy with an empty one.
+      batch.customStatement(
+        "DELETE FROM app_state WHERE key GLOB 'text.cloud_*'",
+      );
     });
   });
 

@@ -51,7 +51,7 @@ def verify_measured_result(page, browser, url, evidence, elapsed_ms):
     press(restored, "Progress backup")
     with restored.expect_file_chooser() as chooser:
         press(restored, "Open backup file")
-    chooser.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw})
+    chooser.value.set_files({"name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": raw})
     press(restored, "Merge with local progress")
     expect(restored.get_by_text("Imported 1 · Updated 0", exact=True).last).to_be_visible()
     press(restored, "Back")
@@ -153,7 +153,7 @@ def chrome(build, evidence, observe_active_time=False):
 
 
 def android(serial, evidence, assessment=False, observe_active_time=False):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-addition-qa.xml"
 
     def adb(*args):

@@ -214,7 +214,7 @@ def option(page, label):
 
 
 def android(serial, evidence, guided, observe_active_time=False):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-logic-qa.xml"
 
     def adb(*args):

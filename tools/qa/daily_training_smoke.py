@@ -70,7 +70,7 @@ def transfer_progression(page, browser, handler, evidence):
             press(restored, "Progress backup")
             with restored.expect_file_chooser() as picker:
                 press(restored, "Open backup file")
-            picker.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw})
+            picker.value.set_files({"name": "brainvolve-progress.json", "mimeType": "application/json", "buffer": raw})
             preview = restored.get_by_text(re.compile("Daily plans 1.*Journey records 1")).first
             expect(preview).to_be_visible()
             capture(restored, preview, "web-progression-backup-preview-en", evidence)
@@ -187,7 +187,7 @@ def run(build, evidence):
 
 
 def android(serial, evidence):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-daily-qa.xml"
 
     def adb(*args):

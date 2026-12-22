@@ -14624,7 +14624,7 @@
   "premiumIntro": "Premium adds 160 more games across all ten skills to the 25 free ones.",
   "premiumBenefitGames": "160 more games, from Number Recall to Control Center",
   "premiumBenefitModes": "Premium games in every compatible mode",
-  "premiumBenefitOffline": "Works offline; your progress stays on this device",
+  "premiumBenefitOffline": "Works offline, no account needed",
   "premiumSubscribe": "{title} · {price}",
   "@premiumSubscribe": {
     "placeholders": {
@@ -14851,7 +14851,7 @@
       }
     }
   },
-  "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account.",
+  "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account needed.",
   "resultShare": "Share",
   "resultShareText": "I scored {points}/100 in {game} on Brainvolve (in-app score).",
   "@resultShareText": {
@@ -16624,14 +16624,13 @@
   },
   "cloudTitle": "Cloud account",
   "cloudSignInTitle": "Back up your progress",
-  "cloudSignInBody": "Sign in with a one-time email code to sync progress across devices. Optional: everything works offline without an account.",
-  "cloudEmailLabel": "Email",
-  "cloudCodeLabel": "Code from email",
-  "cloudSendCode": "Send code",
-  "cloudVerifyCode": "Sign in",
-  "cloudSendFailed": "Could not send the code. Check the address and try again.",
-  "cloudCodeFailed": "The code did not work. Try again.",
-  "cloudTooManyTries": "Too many attempts. Wait a few minutes and try again.",
+  "cloudSignInBody": "Sign in to back up your progress, restore it on another device and compare your scores with other players. Optional: everything works offline without an account.",
+  "cloudContinueGoogle": "Continue with Google",
+  "cloudContinueApple": "Continue with Apple",
+  "cloudSignInFailed": "Sign-in did not finish. Try again.",
+  "cloudConfirmBody": "To delete the account, sign in once more so we know it is you.",
+  "cloudWrongAccount": "That was a different account. Nothing was deleted, and you are signed out.",
+  "cloudPrivacy": "Privacy policy",
   "cloudSignedInAs": "Signed in",
   "cloudSyncFailed": "Sync failed. Try again later.",
   "cloudSignOut": "Sign out",

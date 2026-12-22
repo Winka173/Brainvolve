@@ -91,7 +91,7 @@ def chrome(build, evidence):
 
 
 def android(serial, evidence, *, game_id="MEM04", title="Object Recall", slug="object-recall"):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-object-recall-state.xml"
 
     def adb(*args):

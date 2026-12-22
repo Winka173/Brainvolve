@@ -38,13 +38,13 @@ void main() {
 
       files.allowSave = true;
       await press('Save JSON');
-      expect(files.filename, 'cognivia-history-part-1.json');
+      expect(files.filename, 'brainvolve-history-part-1.json');
       expect((jsonDecode(files.body!) as Map)['version'], 2);
       await press('Next part');
       expect(find.text('Part 2'), findsOneWidget);
       expect(next, findsNothing);
       await press('Save CSV');
-      expect(files.filename, 'cognivia-history-part-2.csv');
+      expect(files.filename, 'brainvolve-history-part-2.csv');
       expect(files.body!.split('\r\n').first, endsWith(',active_ms'));
       expect(files.body!.split('\r\n')[1], endsWith('500,'));
     },

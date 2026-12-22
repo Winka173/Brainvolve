@@ -161,7 +161,7 @@ def chrome(build, evidence, measure):
 
 
 def android(serial, evidence):
-    package = "com.example.cognivia"
+    package = "com.apps.winka.brainvolve"
     dump = "/data/local/tmp/cognivia-words-qa.xml"
 
     def adb(*args):

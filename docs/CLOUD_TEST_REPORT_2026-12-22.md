@@ -5,6 +5,17 @@ hosted project was created or contacted. Nothing in the repo shows that one
 exists (no project ref, no script passing the two build flags), so every test
 build so far ran without the cloud and the user tests never touched it.
 
+## Update, same day: Google and Apple instead of email codes
+The email parts below (mail templates, SMTP, code length) are history: sign-in
+is now Google, on iOS also Apple, and the templates are gone. `verify_jwt`, the
+schemas, the SQL and the client fixes are unchanged. New: `brainvolve_ping`,
+the ten-minute rule in the delete function, the redirect
+`brainvolve://auth/callback` registered on Android and iOS. Counts now:
+SQL 100 of 100 (WASM) and 104 of 104 (native), delete function 13 of 13, local
+stack 5 of 5. The local stack plays the provider's page, checks the redirect
+against `config.toml` and verifies the PKCE challenge. The real pages of Google
+and Apple, and any iOS build, are not covered.
+
 ## Result
 The design (RPC-only schema, row level security, optimistic revisions) held.
 The settings would have made sign-in impossible for real players, and several

@@ -1,13 +1,17 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider;
+import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import '../../core/cloud/cloud_account.dart';
 import '../../core/cloud/cloud_sync.dart';
 import '../../core/storage/progress_backup.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-/// Optional cloud account: sign in with an email code, back up progress,
-/// restore on another device, delete the account. Everything here is
-/// optional; the app is fully playable offline without it.
+/// Optional cloud account: sign in with Google (or Apple on Apple devices),
+/// back up progress, restore on another device, delete the account. Everything
+/// here is optional; the app is fully playable offline without it.
 class CloudScreen extends StatefulWidget {
   const CloudScreen({required this.account, super.key});
 
@@ -18,21 +22,16 @@ class CloudScreen extends StatefulWidget {
 }
 
 class _CloudScreenState extends State<CloudScreen> {
-  final _emailController = TextEditingController();
-  final _codeController = TextEditingController();
-  var _codeSent = false;
+  static final _privacyPolicy = Uri.parse(
+    'https://winka.top/en/apps/brainvolve/privacy/',
+  );
+
+  var _deleting = false;
   var _busy = false;
   String? _message;
   var _failed = false;
 
   CloudAccount get account => widget.account;
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _codeController.dispose();
-    super.dispose();
-  }
 
   /// Runs [action], which returns the message to show, or null for none.
   Future<void> _run(Future<(String?, bool failed)> Function() action) async {
@@ -49,29 +48,42 @@ class _CloudScreenState extends State<CloudScreen> {
     });
   }
 
-  Future<void> _sendCode(AppLocalizations copy) => _run(() async {
-    final sent = await account.sendEmailCode(_emailController.text);
-    if (sent) {
-      _codeSent = true;
-      return (null, false);
-    }
-    final busy = CloudAccount.isRateLimit(account.takeLastError());
-    return (busy ? copy.cloudTooManyTries : copy.cloudSendFailed, true);
-  });
+  /// The result comes back through [account] when the browser closes.
+  Future<void> _visit(AppLocalizations copy, Future<bool> Function() open) =>
+      _run(() async {
+        final opened = await open();
+        return (opened ? null : copy.cloudSignInFailed, true);
+      });
 
-  Future<void> _verifyCode(AppLocalizations copy) => _run(() async {
-    final signedIn = await account.verifyEmailCode(
-      _emailController.text,
-      _codeController.text,
+  Future<void> _delete(AppLocalizations copy) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.cloudDeleteTitle),
+        content: Text(copy.cloudDeleteConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.cloudDeleteTitle),
+          ),
+        ],
+      ),
     );
-    if (signedIn) {
-      _codeSent = false;
-      _codeController.clear();
-      return (null, false);
-    }
-    final busy = CloudAccount.isRateLimit(account.takeLastError());
-    return (busy ? copy.cloudTooManyTries : copy.cloudCodeFailed, true);
-  });
+    if (confirmed != true || !mounted) return;
+    await _run(() async {
+      final result = await account.deleteAccount();
+      if (result == CloudDeletion.done) _deleting = false;
+      // For confirmAgain the card asks for the sign-in once more.
+      return (
+        result == CloudDeletion.failed ? copy.cloudDeleteFailed : null,
+        true,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +106,13 @@ class _CloudScreenState extends State<CloudScreen> {
 
   Widget _body(AppLocalizations copy) {
     final theme = Theme.of(context);
+    final problem = switch (account.signInProblem) {
+      CloudSignInProblem.failed => copy.cloudSignInFailed,
+      CloudSignInProblem.wrongAccount => copy.cloudWrongAccount,
+      null => null,
+    };
+    final message = problem ?? _message;
+    final failed = problem != null || _failed;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -102,41 +121,18 @@ class _CloudScreenState extends State<CloudScreen> {
           const SizedBox(height: 8),
           Text(copy.cloudSignInBody),
           const SizedBox(height: 16),
-          TextField(
-            controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-            decoration: InputDecoration(
-              labelText: copy.cloudEmailLabel,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          if (_codeSent) ...[
-            TextField(
-              controller: _codeController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: copy.cloudCodeLabel,
-                border: const OutlineInputBorder(),
-              ),
+          for (final provider in CloudAccount.offeredProviders) ...[
+            _ProviderButton(
+              provider: provider,
+              label: provider == OAuthProvider.apple
+                  ? copy.cloudContinueApple
+                  : copy.cloudContinueGoogle,
+              onPressed: _busy
+                  ? null
+                  : () => _visit(copy, () => account.signInWith(provider)),
             ),
             const SizedBox(height: 12),
-            FilledButton(
-              onPressed: _busy ? null : () => _verifyCode(copy),
-              child: Text(copy.cloudVerifyCode),
-            ),
-            const SizedBox(height: 8),
-            // For a code that expired or a corrected address.
-            TextButton(
-              onPressed: _busy ? null : () => _sendCode(copy),
-              child: Text(copy.cloudSendCode),
-            ),
-          ] else
-            FilledButton(
-              onPressed: _busy ? null : () => _sendCode(copy),
-              child: Text(copy.cloudSendCode),
-            ),
+          ],
         ] else ...[
           if (account.needsRestore)
             Card(
@@ -220,59 +216,167 @@ class _CloudScreenState extends State<CloudScreen> {
           ),
           const SizedBox(height: 8),
           OutlinedButton(
-            onPressed: _busy ? null : () => account.signOut(),
+            onPressed: _busy
+                ? null
+                : () {
+                    _deleting = false;
+                    account.signOut();
+                  },
             child: Text(copy.cloudSignOut),
           ),
           const SizedBox(height: 24),
           Text(copy.cloudDeleteBody, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: _busy
-                ? null
-                : () async {
-                    final confirmed = await showDialog<bool>(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: Text(copy.cloudDeleteTitle),
-                        content: Text(copy.cloudDeleteConfirm),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context, false),
-                            child: Text(
-                              MaterialLocalizations.of(
-                                context,
-                              ).cancelButtonLabel,
-                            ),
-                          ),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(context, true),
-                            child: Text(copy.cloudDeleteTitle),
-                          ),
-                        ],
-                      ),
-                    );
-                    if (confirmed == true && mounted) {
-                      await _run(() async {
-                        final deleted = await account.deleteAccount();
-                        return (deleted ? null : copy.cloudDeleteFailed, true);
-                      });
-                    }
-                  },
-            icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
-            label: Text(
-              copy.cloudDeleteTitle,
-              style: TextStyle(color: theme.colorScheme.error),
+          if (_deleting)
+            _confirmDeletion(copy, theme)
+          else
+            TextButton.icon(
+              onPressed: _busy ? null : () => setState(() => _deleting = true),
+              icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
+              label: Text(
+                copy.cloudDeleteTitle,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+            ),
+        ],
+        if (message != null) ...[
+          const SizedBox(height: 12),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              message,
+              style: failed ? TextStyle(color: theme.colorScheme.error) : null,
             ),
           ),
         ],
-        if (_message case final message?) ...[
-          const SizedBox(height: 12),
-          Text(
-            message,
-            style: _failed ? TextStyle(color: theme.colorScheme.error) : null,
+        const SizedBox(height: 16),
+        Align(
+          child: TextButton(
+            onPressed: () => launcher
+                .launchUrl(
+                  _privacyPolicy,
+                  mode: launcher.LaunchMode.externalApplication,
+                )
+                .ignore(),
+            child: Text(copy.cloudPrivacy),
           ),
-        ],
+        ),
       ],
     );
   }
+
+  /// First the provider's sign-in again, then the final question.
+  Widget _confirmDeletion(AppLocalizations copy, ThemeData theme) {
+    final provider = account.confirmProvider;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (account.identityConfirmed)
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: theme.colorScheme.error,
+                  foregroundColor: theme.colorScheme.onError,
+                ),
+                onPressed: _busy ? null : () => _delete(copy),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(copy.cloudDeleteTitle),
+              )
+            else ...[
+              Text(copy.cloudConfirmBody),
+              const SizedBox(height: 12),
+              _ProviderButton(
+                provider: provider,
+                label: provider == OAuthProvider.apple
+                    ? copy.cloudContinueApple
+                    : copy.cloudContinueGoogle,
+                onPressed: _busy
+                    ? null
+                    : () => _visit(copy, account.confirmIdentity),
+              ),
+            ],
+            const SizedBox(height: 4),
+            TextButton(
+              onPressed: _busy ? null : () => setState(() => _deleting = false),
+              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Both providers look the same, as Apple and Google ask of each other.
+class _ProviderButton extends StatelessWidget {
+  const _ProviderButton({
+    required this.provider,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final OAuthProvider provider;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = dark ? Colors.white : Colors.black;
+    return OutlinedButton.icon(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        backgroundColor: dark ? Colors.black : Colors.white,
+        foregroundColor: ink,
+        side: BorderSide(color: ink.withValues(alpha: 0.6)),
+      ),
+      onPressed: onPressed,
+      icon: provider == OAuthProvider.apple
+          ? const Icon(Icons.apple, size: 24)
+          : const CustomPaint(size: Size.square(18), painter: _GoogleMark()),
+      label: Text(label, textAlign: TextAlign.center),
+    );
+  }
+}
+
+class _GoogleMark extends CustomPainter {
+  const _GoogleMark();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final width = size.width * 0.21;
+    final ring = (Offset.zero & size).deflate(width / 2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
+    // Clockwise from the bar at three o'clock.
+    for (final (color, from, sweep) in const [
+      (Color(0xff4285f4), 0, 48),
+      (Color(0xff34a853), 48, 102),
+      (Color(0xfffbbc05), 150, 58),
+      (Color(0xffea4335), 208, 107),
+    ]) {
+      canvas.drawArc(
+        ring,
+        from * pi / 180,
+        sweep * pi / 180,
+        false,
+        paint..color = color,
+      );
+    }
+    canvas.drawRect(
+      Rect.fromLTRB(
+        size.width * 0.5,
+        size.height * 0.5 - width / 2,
+        size.width,
+        size.height * 0.5 + width / 2,
+      ),
+      Paint()..color = const Color(0xff4285f4),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GoogleMark oldDelegate) => false;
 }
