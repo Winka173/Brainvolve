@@ -32,7 +32,9 @@ void main() {
     await tap(tester, find.text(copy.tutorial));
     await tap(
       tester,
-      find.text(copy.airTrafficPlane('B', 1, 2, copy.directionRushDown, 0)),
+      find.bySemanticsLabel(
+        copy.airTrafficPlane('B', 1, 2, copy.directionRushDown, 0),
+      ),
     );
     expect(find.text(copy.airTrafficClear), findsOneWidget);
     await tap(tester, find.text(copy.airTrafficCheck));

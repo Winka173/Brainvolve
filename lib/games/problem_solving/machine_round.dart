@@ -52,7 +52,8 @@ PlayRound machineRound(
     PlayAsk(failed, note: note),
     ...more,
     if (noteLines > 0)
-      PlayAsk(prompt, note: List.filled(noteLines, ' ').join('\n')),
+      for (final title in {prompt, solved, failed})
+        PlayAsk(title, note: List.filled(noteLines, ' ').join('\n')),
   ];
   final ask =
       asks[!run.reviewing

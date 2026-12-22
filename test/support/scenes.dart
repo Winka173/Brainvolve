@@ -4,8 +4,14 @@ import 'package:cognivia/games/attention/moving_target_rules.dart';
 import 'package:cognivia/games/attention/trail_connect_rules.dart';
 import 'package:cognivia/games/language/theme_search_rules.dart';
 import 'package:cognivia/games/language/word_grid_rules.dart';
+import 'package:cognivia/games/logic/mate_in_one_rules.dart';
+import 'package:cognivia/games/logic/river_crossing_rules.dart';
 import 'package:cognivia/games/math/arithmetic_path_rules.dart';
 import 'package:cognivia/games/math/number_tower_rules.dart';
+import 'package:cognivia/games/multitasking/air_traffic_rules.dart';
+import 'package:cognivia/games/multitasking/control_center_rules.dart';
+import 'package:cognivia/games/multitasking/kitchen_manager_rules.dart';
+import 'package:cognivia/games/multitasking/train_dispatcher_rules.dart';
 import 'package:cognivia/games/spatial/block_construction_rules.dart';
 import 'package:cognivia/games/spatial/block_editor.dart';
 import 'package:cognivia/games/spatial/isometric_builder_rules.dart';
@@ -32,6 +38,14 @@ const sceneGames = [
   'SPA15',
   'SPA11',
   'SPA16',
+  'PAT04',
+  'PAT16',
+  'MUL03',
+  'MUL04',
+  'MUL05',
+  'MUL10',
+  'LOG16',
+  'LOG29',
 ];
 
 /// Actions that solve the board of [run] from where it starts, with the
@@ -104,6 +118,23 @@ List<String> solveScene(Object run) => switch (run) {
           )
           .action,
   ],
+  AirTrafficRun() => [
+    for (final (i, hold) in run.space.plans.firstWhere(run.space.safe).indexed)
+      for (var n = 0; n < hold; n++) AirTrafficRun.holdAction(i),
+    AirTrafficRun.checkAction,
+  ],
+  KitchenManagerRun() => [
+    for (final (i, station)
+        in run.kitchen.plans.firstWhere(run.kitchen.onTime).indexed)
+      for (var n = 0; n < station; n++) KitchenManagerRun.orderAction(i),
+    KitchenManagerRun.checkAction,
+  ],
+  ControlCenterRun() => [
+    for (final pick in run.room.plan()!) ControlCenterRun.serviceAction(pick),
+  ],
+  TrainDispatcherRun() => _dispatch(run),
+  RiverCrossingRun() => _ferry(run),
+  MateInOneRun() => _mate(run),
   _ => throw ArgumentError('$run'),
 };
 
@@ -160,8 +191,80 @@ List<String> spoilScene(Object run) => switch (run) {
     ...solveScene(run).take(5),
     MazeNavigationRun.forfeitAction,
   ],
+  AirTrafficRun() || KitchenManagerRun() => const ['+'],
+  ControlCenterRun() ||
+  TrainDispatcherRun() => [...solveScene(run).take(3), '+'],
+  MateInOneRun() => _mate(run, miss: true),
   _ => throw ArgumentError('$run'),
 };
+
+/// Plays [run], a copy, to its end; with [miss] the last move is another one.
+List<String> _mate(MateInOneRun run, {bool miss = false}) {
+  final out = <String>[];
+  while (!run.reviewing) {
+    final right = run.answer;
+    final move = miss
+        ? run.position.legalMoves(true).firstWhere((m) => m != right)
+        : right;
+    for (final square in [move.from, move.to]) {
+      final action = MateInOneRun.squareAction(square);
+      run.apply(action);
+      out.add(action);
+    }
+  }
+  return out;
+}
+
+List<String> _ferry(RiverCrossingRun run) {
+  final puzzle = run.puzzle, count = puzzle.tier.passengers;
+  final seen = {run.position};
+  var frontier = [(run.position, <String>[])];
+  while (true) {
+    final reached = <(RiverState, List<String>)>[];
+    for (final (at, path) in frontier) {
+      if (puzzle.won(at)) return path;
+      for (var cargo = 0; cargo < 1 << count; cargo++) {
+        final next = puzzle.cross(at, cargo);
+        if (next == null || !seen.add(next)) continue;
+        reached.add((
+          next,
+          [
+            ...path,
+            for (var i = 0; i < count; i++)
+              if (puzzle.has(cargo, i)) RiverCrossingRun.toggle(i),
+            RiverCrossingRun.crossAction,
+          ],
+        ));
+      }
+    }
+    frontier = reached;
+  }
+}
+
+/// The cheapest platforms for every train, set and sent one by one.
+List<String> _dispatch(TrainDispatcherRun run) {
+  final yard = run.yard;
+  List<String>? go(int train, List<bool> on, Set<int> used, int left) {
+    if (left < 0) return null;
+    if (train == yard.trains.length) return const [];
+    for (var p = 0; p < yard.platforms.length; p++) {
+      if (yard.platforms[p] != yard.trains[train] || used.contains(p)) continue;
+      final next = [...on], flips = <String>[];
+      for (final MapEntry(key: s, value: state) in yard.path(p).entries) {
+        if (next[s] == state) continue;
+        next[s] = state;
+        flips.add(TrainDispatcherRun.flipAction(s));
+      }
+      final rest = go(train + 1, next, {...used, p}, left - flips.length);
+      if (rest != null) {
+        return [...flips, TrainDispatcherRun.dispatchAction, ...rest];
+      }
+    }
+    return null;
+  }
+
+  return go(0, List.filled(yard.switches, false), {}, yard.budget)!;
+}
 
 List<String> _blocks(List<int> heights) => [
   for (var layer = 1; heights.any((height) => height >= layer); layer++) ...[

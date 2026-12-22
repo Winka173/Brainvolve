@@ -28,8 +28,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    await tap(tester, find.text(copy.controlCenterService('A')));
-    await tap(tester, find.text(copy.controlCenterService('B')));
+    await tap(
+      tester,
+      find.bySemanticsLabel(RegExp('${copy.controlCenterService('A')}\$')),
+    );
+    await tap(
+      tester,
+      find.bySemanticsLabel(RegExp('${copy.controlCenterService('B')}\$')),
+    );
     expect(find.text(copy.controlCenterCorrect), findsOneWidget);
     expect(await store.activeControlCenter(), isNull);
     expect(tester.takeException(), isNull);

@@ -14,6 +14,9 @@ import 'package:cognivia/games/logic/truth_lies_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
 import 'package:cognivia/games/logic/mini_sudoku_rules.dart';
 import 'package:cognivia/games/memory/sequence_recall_rules.dart';
+import 'package:cognivia/games/patterns/beat_pad.dart';
+import 'package:cognivia/games/patterns/drum_beat_rules.dart';
+import 'package:cognivia/games/patterns/rhythm_pattern_rules.dart';
 import 'package:cognivia/games/problem_solving/bridge_builder_rules.dart';
 import 'package:cognivia/games/problem_solving/chain_reaction_rules.dart';
 import 'package:cognivia/games/problem_solving/circuit_puzzle_rules.dart';
@@ -157,6 +160,13 @@ class OwnDriver {
         await _rounds();
       case _ when machineGames.contains(id):
         await _machine();
+      case 'PAT16':
+        await _drumming();
+      case 'PAT04':
+        await _pick(() async {
+          final RhythmPatternRun run = await _run() as RhythmPatternRun;
+          return (run.puzzle.answerIndex, run.puzzle.choices.length);
+        });
       case 'SPA16':
         await _stack();
       case _ when sceneGames.contains(id):
@@ -501,6 +511,35 @@ class OwnDriver {
     await shot('result');
   }
 
+  /// On the beat, but the second rhythm mostly missed.
+  Future<void> _drumming() async {
+    for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
+      final DrumBeatRun run = await _run() as DrumBeatRun;
+      final pattern = run.pattern;
+      await shot('play');
+      await main(0);
+      await tester.pump();
+      var at = 0;
+      for (final (i, note) in pattern.notes.indexed) {
+        final due = (2 + note) * pattern.stepMs + (i == 1 ? 40 : 0);
+        while (at < due) {
+          final step = (due - at).clamp(1, 10);
+          await tester.pump(Duration(milliseconds: step));
+          at += step;
+        }
+        if (round == 1 && i > 0) continue;
+        await tester.tap(find.byType(BeatPad));
+        await tester.pump();
+        if (i == 2) await shot('answer');
+      }
+      await wait(1500);
+      expect(frame.verdict, round != 1, reason: '$id round $round');
+      await shot(frame.verdict! ? 'right' : 'wrong');
+      await next();
+    }
+    await shot('result');
+  }
+
   /// One tower, dropped on the block below until it stands.
   Future<void> _stack() async {
     await shot('play');
@@ -531,7 +570,8 @@ class OwnDriver {
   Future<void> _scene() async {
     for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
       final Object run = await _run() as Object;
-      final wrong = round == 1;
+      // Everyone gets across in the end; there is no other way out.
+      final wrong = round == 1 && id != 'LOG16';
       await shot(wrong ? 'play2' : 'play');
       final actions = wrong ? spoilScene(run) : solveScene(run);
       for (final (i, action) in actions.indexed) {
@@ -576,7 +616,10 @@ class OwnDriver {
     if (action == MazeNavigationRun.forfeitAction && id == 'SPA11') {
       return press(find.text(copy.mazeNavigationForfeit), 300);
     }
-    if (on.evaluate().isEmpty && '+.!?~>'.contains(action)) {
+    if (action == '+' && (id == 'MUL04' || id == 'MUL10')) {
+      return press(find.text(copy.sokobanGiveUp), 300);
+    }
+    if (on.evaluate().isEmpty && '+.!?~>d'.contains(action)) {
       return main(300);
     }
     await press(on, 80);
