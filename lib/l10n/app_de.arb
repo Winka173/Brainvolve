@@ -718,6 +718,14 @@
   "backupRestored": "Importiert {added} · Aktualisiert {updated}",
   "backupLocalKept": "Die offene Einheit auf diesem Gerät blieb erhalten.",
   "backupExported": "Sicherung exportiert.",
+  "backupUnreadable": "Nicht lesbar und deshalb ausgelassen: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Die Datei ist beschädigt oder hat ein nicht unterstütztes Sicherungsformat.",
   "backupTooLarge": "Die Sicherung überschreitet die zulässige Größe.",
   "backupConflict": "Für dieselbe Einheit sind unterschiedliche Antworten gespeichert. Prüfe die Sicherung, bevor du deinen lokalen Fortschritt ersetzt.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} warten",
   "controlCenterHelp": "Jede Wartung führt einen Zeitschritt aus.",
   "languageContentPrompt": "Wähle die Sprache der Inhalte",
-  "languageContentReview": "Die Wortinhalte wurden noch nicht muttersprachlich geprüft.",
   "synonymMatchTitle": "Synonymsuche",
   "synonymMatchPlay": "Wähle das Wort mit derselben Bedeutung",
   "synonymMatchIntro": "Jede Runde zeigt ein Wort. Wähle das Wort, das im Alltag dasselbe bedeutet. Die anderen Wörter haben eine andere Bedeutung.",

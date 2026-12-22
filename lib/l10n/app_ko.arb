@@ -718,6 +718,14 @@
   "backupRestored": "가져오기 {added}건 · 업데이트 {updated}건",
   "backupLocalKept": "이 기기에 저장된 미완료 세션을 유지했어요.",
   "backupExported": "백업 파일을 내보냈어요.",
+  "backupUnreadable": "읽을 수 없어 제외한 항목: {count}개.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "파일이 손상됐거나 지원하지 않는 백업 형식이에요.",
   "backupTooLarge": "백업 파일이 지원되는 최대 크기를 초과했어요.",
   "backupConflict": "같은 세션에 저장된 답변이 서로 달라요. 이 기기의 진행 상황을 덮어쓰기 전에 백업 내용을 확인해 주세요.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} 서비스",
   "controlCenterHelp": "각 서비스는 하나의 틱을 실행합니다.",
   "languageContentPrompt": "문제 언어 선택",
-  "languageContentReview": "이 단어 콘텐츠는 아직 원어민 검토를 거치지 않았어요.",
   "synonymMatchTitle": "유의어 짝 맞추기",
   "synonymMatchPlay": "단어 의미 일치 선택",
   "synonymMatchIntro": "각 라운드에는 단어가 보입니다. 일상에서 동의어가 되는 하나를 선택하세요. 다른 선택지는 다른 의미를 가집니다.",

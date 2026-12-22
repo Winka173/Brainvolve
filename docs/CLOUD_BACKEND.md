@@ -183,6 +183,14 @@ without a commit in a public repository.
 - A refused push is resolved without the user in two cases only: the server's
   copy is this device's own upload whose answer never arrived (fingerprint in
   `cloud_unconfirmed.<user>`), or the server has no copy at all.
+- A restore, from the cloud or a file, leaves out entries it cannot read and
+  says how many; before 2026-12-23 one bad entry blocked the whole backup. Its
+  reason for failing is in the device log ("Cloud restore failed: ...").
+  Open: BRAIN38-01, one restore that failed three times on an emulator. Saved
+  sessions of all 185 games, a finished daily exercise, the garden and the
+  settings pass the client, this SQL and a restore (`backup_all_games_test`),
+  so its cause is not known. If it comes back, read that line and the
+  project's API log for `brainvolve_sync_pull` first.
 - Score events: account id + game + tier + share + time only. Sent after each
   backup, oldest first, from a watermark that moves only past accepted batches.
   One session counts once (account, game, time); the newest 2,000 are kept.

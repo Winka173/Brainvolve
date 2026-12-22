@@ -718,6 +718,14 @@
   "backupRestored": "Na-import: {added} · Na-update: {updated}",
   "backupLocalKept": "Nanatili ang session na hindi pa tapos sa device na ito.",
   "backupExported": "Na-export na ang backup.",
+  "backupUnreadable": "Nilaktawan dahil hindi mabasa: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Sira ang file na ito o hindi suportado ang format ng backup nito.",
   "backupTooLarge": "Lampas sa limitasyon ang laki ng backup.",
   "backupConflict": "Magkaiba ang mga na-save na sagot para sa iisang session. Suriin ang backup bago palitan ang progreso sa device.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Asikasuhin ang {name}",
   "controlCenterHelp": "Sa bawat pag-asikaso, uusad nang isang hakbang.",
   "languageContentPrompt": "Piliin ang wika ng nilalaman",
-  "languageContentReview": "Susuriin pa ng isang katutubong tagapagsalita ang mga salitang ito.",
   "synonymMatchTitle": "Magkasingkahulugan",
   "synonymMatchPlay": "Piliin ang salitang kapareho ang kahulugan",
   "synonymMatchIntro": "May salitang ipapakita sa bawat round. Piliin ang salitang kapareho nito ang kahulugan sa pang-araw-araw na gamit. Iba ang kahulugan ng mga natitirang pagpipilian.",

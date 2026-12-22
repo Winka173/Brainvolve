@@ -67,9 +67,9 @@ final class AnagramDeck {
   final WordLanguage language;
   final List<AnagramPuzzle> puzzles;
 
-  static final _pools = {
-    for (final language in WordLanguage.values) language: _groupWords(language),
-  };
+  /// Grouped per language on first use: all of them together hold the screen
+  /// for seconds, in the game and when a backup with a session is restored.
+  static final _pools = <WordLanguage, Map<AnagramTier, List<Set<String>>>>{};
 
   static Map<AnagramTier, List<Set<String>>> _groupWords(
     WordLanguage language,
@@ -115,7 +115,7 @@ final class AnagramDeck {
   ) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
     final random = SeededRandom(seed);
-    final eligible = [..._pools[language]![tier]!];
+    final eligible = [...(_pools[language] ??= _groupWords(language))[tier]!];
     random.shuffle(eligible);
     if (tier == AnagramTier.standard) {
       final multiple = eligible.indexWhere((words) => words.length > 1);

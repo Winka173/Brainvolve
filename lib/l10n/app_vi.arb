@@ -718,6 +718,14 @@
   "backupRestored": "Đã nhập {added} · Đã cập nhật {updated}",
   "backupLocalKept": "Đã giữ lại lượt chơi chưa hoàn thành trên thiết bị.",
   "backupExported": "Đã xuất bản sao lưu.",
+  "backupUnreadable": "Số mục không đọc được nên đã bỏ qua: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Tệp bị hỏng hoặc dùng định dạng sao lưu chưa được hỗ trợ.",
   "backupTooLarge": "Bản sao lưu vượt quá dung lượng được hỗ trợ.",
   "backupConflict": "Cùng một lượt chơi nhưng các câu trả lời đã lưu khác nhau. Hãy kiểm tra bản sao lưu trước khi thay thế tiến độ trên thiết bị.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Bảo trì {name}",
   "controlCenterHelp": "Mỗi lần bảo trì chạy một nhịp.",
   "languageContentPrompt": "Chọn ngôn ngữ nội dung",
-  "languageContentReview": "Nội dung này đang chờ người bản ngữ duyệt.",
   "synonymMatchTitle": "Ghép từ đồng nghĩa",
   "synonymMatchPlay": "Chọn từ có cùng nghĩa",
   "synonymMatchIntro": "Mỗi lượt hiện một từ. Hãy chọn phương án có cùng nghĩa trong cách dùng hằng ngày. Các phương án khác mang nghĩa khác.",

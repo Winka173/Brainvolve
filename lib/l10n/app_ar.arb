@@ -718,6 +718,14 @@
   "backupRestored": "استُوردت عناصر: {added} · حُدّثت عناصر: {updated}",
   "backupLocalKept": "بقيت الجلسة غير المكتملة محفوظة على هذا الجهاز.",
   "backupExported": "اكتمل تصدير النسخة الاحتياطية.",
+  "backupUnreadable": "عناصر تعذّرت قراءتها وتم تخطيها: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "هذا الملف تالف أو بتنسيق نسخ احتياطي غير مدعوم.",
   "backupTooLarge": "يتجاوز حجم النسخة الاحتياطية الحد المسموح به.",
   "backupConflict": "تختلف الإجابات المحفوظة للجلسة نفسها. راجع النسخة الاحتياطية قبل استبدال تقدمك المحلي.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "صيانة {name}",
   "controlCenterHelp": "تتقدّم المحاكاة خطوة مع كل عملية صيانة.",
   "languageContentPrompt": "اختر لغة المحتوى",
-  "languageContentReview": "لا يزال المحتوى اللغوي بانتظار مراجعة متحدثين أصليين.",
   "synonymMatchTitle": "مطابقة المرادفات",
   "synonymMatchPlay": "اختر الكلمة التي تحمل المعنى نفسه",
   "synonymMatchIntro": "تظهر كلمة في كل جولة. اختر الكلمة التي تعني الشيء نفسه في الاستعمال اليومي. لكل خيار آخر معنى مختلف.",

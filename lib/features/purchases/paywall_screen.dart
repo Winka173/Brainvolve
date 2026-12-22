@@ -195,7 +195,13 @@ class PaywallScreen extends StatelessWidget {
   String _status(AppLocalizations copy) {
     if (access.entitled) return copy.premiumActive;
     if (access.needsReconnect) return copy.premiumReconnect;
-    if (!access.storeAvailable) return copy.premiumUnavailable;
+    if (!access.storeAvailable) {
+      // On a phone the store is only out of reach just now; the other text is
+      // for the editions that are not sold in one.
+      return _manageUrl == null
+          ? copy.premiumUnavailable
+          : copy.premiumNoProducts;
+    }
     return switch (access.flow) {
       PremiumFlow.pending => copy.premiumPending,
       PremiumFlow.failed => copy.premiumFailed,

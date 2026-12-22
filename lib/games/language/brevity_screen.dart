@@ -4,7 +4,6 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'brevity_rules.dart';
-import 'word_answer_round.dart';
 import 'brevity_session.dart';
 import 'language_choice.dart';
 
@@ -35,7 +34,6 @@ class BrevityScreen extends StatelessWidget {
       tierDescription: (index) =>
           copy.brevityScope(BrevityTier.values[index].rounds),
       practice: () => BrevityRun(BrevityDeck.practice(language)),
-      setupExtra: contentReviewNote,
       playRound: _play,
       actions: (
         active: store.activeBrevity,

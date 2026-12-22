@@ -718,6 +718,14 @@
   "backupRestored": "{added} içe aktarıldı · {updated} güncellendi",
   "backupLocalKept": "Bu cihazdaki yarım kalmış oturum korundu.",
   "backupExported": "Yedek dışa aktarıldı.",
+  "backupUnreadable": "Okunamadığı için atlanan öğeler: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Dosya bozuk veya yedek biçimi desteklenmiyor.",
   "backupTooLarge": "Yedek, dosya boyutu sınırını aşıyor.",
   "backupConflict": "Aynı oturum için farklı yanıtlar kaydedilmiş. Cihazdaki ilerlemeyi değiştirmeden önce yedeği incele.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Bakım yap: {name}",
   "controlCenterHelp": "Her bakımda bir adım ilerlersin.",
   "languageContentPrompt": "İçerik dilini seç",
-  "languageContentReview": "Bu oyunun kelime içeriği, o dili ana dili olarak konuşan birinin incelemesini bekliyor.",
   "synonymMatchTitle": "Eş Anlamlı Kelimeler",
   "synonymMatchPlay": "Aynı anlama gelen kelimeyi seç",
   "synonymMatchIntro": "Her turda bir kelime görürsün. Günlük kullanımda aynı anlama gelen seçeneği seç. Diğer seçeneklerin anlamları farklıdır.",

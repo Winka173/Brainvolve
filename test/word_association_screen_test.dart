@@ -31,7 +31,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    expect(find.text(copy.languageContentReview), findsOneWidget);
     await tap(tester, find.text(copy.vietnamese));
     expect(spoken('cún con'), findsWidgets);
     await tap(tester, spoken('1. chó'));

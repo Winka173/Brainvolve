@@ -30,7 +30,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text(copy.languageContentReview), findsOneWidget);
     await tap(tester, find.text(copy.tutorial));
     for (final group in fourGroupsVietnamese.first.take(2)) {
       for (final word in group.words) {

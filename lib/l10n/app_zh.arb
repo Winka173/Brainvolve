@@ -718,6 +718,14 @@
   "backupRestored": "已匯入 {added} 項 · 已更新 {updated} 項",
   "backupLocalKept": "已保留這部裝置上的未完成場次。",
   "backupExported": "已匯出備份。",
+  "backupUnreadable": "无法读取、已跳过的条目：{count}。",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "檔案已損毀，或備份格式不受支援。",
   "backupTooLarge": "備份超過檔案大小上限。",
   "backupConflict": "同一場遊戲在裝置和備份中儲存了不同的答案。取代裝置上的進度前，請先檢查備份。",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "維護{name}",
   "controlCenterHelp": "每次維護都會前進一個節拍。",
   "languageContentPrompt": "選擇題目語言",
-  "languageContentReview": "這些語言題目尚待母語人士審閱。",
   "synonymMatchTitle": "近義詞配對",
   "synonymMatchPlay": "選出意思相同的單字",
   "synonymMatchIntro": "每回合會顯示一個單字。選出日常用法中意思相同的選項，其餘選項意思各不相同。",

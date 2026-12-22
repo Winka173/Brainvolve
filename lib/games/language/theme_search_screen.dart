@@ -90,7 +90,6 @@ PlayRound _play(
     prompt: theme,
     solved: theme,
     failed: theme,
-    note: copy.languageContentReview,
     help: switch (run.lastFind) {
       null => run.anchor == null ? copy.themeSearchHint : copy.themeSearchEnd,
       true => copy.wordGridAccepted,

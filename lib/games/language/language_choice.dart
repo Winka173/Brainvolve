@@ -157,7 +157,6 @@ class ContentLanguagePicker extends StatelessWidget {
                     child: Text(name(copy, language)),
                   ),
           ),
-        Text(copy.languageContentReview),
       ],
     );
   }

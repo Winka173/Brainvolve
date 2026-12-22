@@ -718,6 +718,14 @@
   "backupRestored": "Importados: {added} · Actualizados: {updated}",
   "backupLocalKept": "Se conservó la sesión sin terminar de este dispositivo.",
   "backupExported": "Se exportó la copia de seguridad.",
+  "backupUnreadable": "Omitidos porque no se pudieron leer: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "El archivo está dañado o el formato de la copia de seguridad no es compatible.",
   "backupTooLarge": "La copia de seguridad supera el tamaño máximo permitido.",
   "backupConflict": "La misma sesión tiene respuestas guardadas distintas. Revisa la copia de seguridad antes de reemplazar tu progreso local.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Servicio {name}",
   "controlCenterHelp": "Cada servicio lleva un paso.",
   "languageContentPrompt": "Elige el idioma del contenido",
-  "languageContentReview": "El contenido lingüístico está pendiente de revisión por hablantes nativos.",
   "synonymMatchTitle": "Parejas de sinónimos",
   "synonymMatchPlay": "Elige la palabra con el mismo significado",
   "synonymMatchIntro": "Cada ronda muestra una palabra. Selecciona la opción que significa lo mismo en el uso diario. Las otras opciones vienen de diferentes significados.",

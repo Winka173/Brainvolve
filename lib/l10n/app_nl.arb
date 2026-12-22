@@ -718,6 +718,14 @@
   "backupRestored": "{added} geïmporteerd · {updated} bijgewerkt",
   "backupLocalKept": "De onvoltooide sessie op dit apparaat is behouden.",
   "backupExported": "Back-up geëxporteerd.",
+  "backupUnreadable": "Niet leesbaar en daarom overgeslagen: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Dit bestand is beschadigd of heeft een back-upindeling die de app niet ondersteunt.",
   "backupTooLarge": "De back-up is te groot.",
   "backupConflict": "De opgeslagen antwoorden voor dezelfde sessie komen niet overeen. Bekijk de back-up voordat je je lokale voortgang vervangt.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Onderhoud {name}",
   "controlCenterHelp": "Elke service loopt één tick.",
   "languageContentPrompt": "Kies de taal van de oefeningen",
-  "languageContentReview": "Moedertaalsprekers moeten deze taaloefeningen nog nakijken.",
   "synonymMatchTitle": "Synoniemen",
   "synonymMatchPlay": "Kies het woord met dezelfde betekenis",
   "synonymMatchIntro": "Je krijgt elke ronde een woord. Kies het woord dat in dagelijks gebruik hetzelfde betekent. De andere opties hebben een andere betekenis.",

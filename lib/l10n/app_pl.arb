@@ -718,6 +718,14 @@
   "backupRestored": "Zaimportowano: {added} · Zaktualizowano: {updated}",
   "backupLocalKept": "Zachowano nieukończoną sesję na tym urządzeniu.",
   "backupExported": "Kopia zapasowa została wyeksportowana.",
+  "backupUnreadable": "Pominięte, bo nie dało się ich odczytać: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Plik jest uszkodzony lub ma nieobsługiwany format kopii zapasowej.",
   "backupTooLarge": "Kopia zapasowa jest za duża.",
   "backupConflict": "Ta sama sesja zawiera różne zapisane odpowiedzi. Sprawdź kopię zapasową, zanim zastąpisz postępy na urządzeniu.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Obsłuż {name}",
   "controlCenterHelp": "Każda obsługa trwa jeden krok.",
   "languageContentPrompt": "Wybierz język treści",
-  "languageContentReview": "Materiał językowy czeka jeszcze na sprawdzenie przez osoby, dla których jest to język ojczysty.",
   "synonymMatchTitle": "Znaczenie",
   "synonymMatchPlay": "Wybierz słowo o tym samym znaczeniu",
   "synonymMatchIntro": "W każdym rundzie pokazuje się słowo. Wybierz jedno, które ma to samo znaczenie w codziennym użyciu. Pozostałe są od innych znaczeń.",

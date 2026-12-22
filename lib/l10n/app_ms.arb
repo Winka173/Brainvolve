@@ -718,6 +718,14 @@
   "backupRestored": "{added} diimport · {updated} dikemas kini",
   "backupLocalKept": "Sesi yang belum selesai pada peranti ini dikekalkan.",
   "backupExported": "Sandaran berjaya dieksport.",
+  "backupUnreadable": "Dilangkau kerana tidak dapat dibaca: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Fail ini rosak atau menggunakan format sandaran yang tidak disokong.",
   "backupTooLarge": "Saiz sandaran melebihi had.",
   "backupConflict": "Sesi yang sama mempunyai jawapan tersimpan yang berbeza. Semak sandaran sebelum menggantikan kemajuan pada peranti ini.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Selenggara {name}",
   "controlCenterHelp": "Setiap penyelenggaraan memajukan simulasi satu langkah.",
   "languageContentPrompt": "Pilih bahasa kandungan",
-  "languageContentReview": "Kandungan kosa kata ini masih belum disemak oleh penutur asli.",
   "synonymMatchTitle": "Padanan Sinonim",
   "synonymMatchPlay": "Pilih perkataan yang sama makna",
   "synonymMatchIntro": "Setiap pusingan memaparkan satu perkataan. Pilih perkataan yang sama makna dalam penggunaan seharian. Pilihan lain mempunyai makna yang berbeza.",

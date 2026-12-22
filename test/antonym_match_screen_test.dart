@@ -31,7 +31,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    expect(find.text(copy.languageContentReview), findsOneWidget);
     await tap(tester, find.text(copy.vietnamese));
     expect(find.bySemanticsLabel(copy.languageWord('nóng')), findsOneWidget);
     await tap(tester, spoken('1. lạnh'));

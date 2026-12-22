@@ -718,6 +718,14 @@
   "backupRestored": "追加{added}件 · 更新{updated}件",
   "backupLocalKept": "この端末の未完了のセッションはそのまま残りました。",
   "backupExported": "バックアップのエクスポートが完了しました。",
+  "backupUnreadable": "読み取れなかったため除外した項目：{count}件。",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "ファイルが破損しているか、対応していないバックアップ形式です。",
   "backupTooLarge": "バックアップファイルのサイズが上限を超えています。",
   "backupConflict": "同じセッションで保存されている回答が異なります。端末の進捗を上書きする前に、バックアップの内容を確認してください。",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "サービス {name}",
   "controlCenterHelp": "各サービスは一ターンを実行します。",
   "languageContentPrompt": "出題言語を選択",
-  "languageContentReview": "この単語問題は、ネイティブスピーカーによる確認がまだ済んでいません。",
   "synonymMatchTitle": "類義語マッチ",
   "synonymMatchPlay": "意味の同じ言葉を選ぶ",
   "synonymMatchIntro": "各ラウンドには単語が表示されます。日常使いで意味が同じものを選んでください。他の選択肢は異なる意味を持ちます。",

@@ -25,7 +25,7 @@ PlayRound contentLanguageRound(
   );
   final order = [suggested, ...languages.where((l) => l != suggested)];
   return PlayRound(
-    ask: PlayAsk(copy.languageContentPrompt, note: copy.languageContentReview),
+    ask: PlayAsk(copy.languageContentPrompt),
     minBoard: PlayGrid.least(order.length),
     board: PlayGrid(
       count: order.length,
@@ -139,10 +139,3 @@ PlayRound wordAnswerRound<Q extends ChoiceQuestion>(
     ),
   );
 }
-
-/// Said once before the game instead of over every board.
-Widget contentReviewNote(BuildContext context, bool locked) => Text(
-  AppLocalizations.of(context).languageContentReview,
-  textAlign: TextAlign.center,
-  style: Theme.of(context).textTheme.bodySmall,
-);

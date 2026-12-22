@@ -718,6 +718,14 @@
   "backupRestored": "{added} شامل ہوئے · {updated} اپ ڈیٹ ہوئے",
   "backupLocalKept": "اس ڈیوائس کا ادھورا سیشن محفوظ رہا۔",
   "backupExported": "بیک اپ ایکسپورٹ ہو گیا۔",
+  "backupUnreadable": "وہ اندراجات جو پڑھے نہ جا سکے اور چھوڑ دیے گئے: {count}۔",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "یہ فائل خراب ہے یا اس کا بیک اپ فارمیٹ اس ایپ میں نہیں چلتا۔",
   "backupTooLarge": "بیک اپ کا سائز مقررہ حد سے زیادہ ہے۔",
   "backupConflict": "ایک ہی سیشن کے محفوظ جوابات مختلف ہیں۔ آلے کی پیش رفت بدلنے سے پہلے بیک اپ کا جائزہ لیں۔",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} کی دیکھ بھال کریں",
   "controlCenterHelp": "دیکھ بھال کے ہر عمل سے ایک مرحلہ آگے بڑھتا ہے۔",
   "languageContentPrompt": "مواد کی زبان چنیں",
-  "languageContentReview": "اس زبان کے کسی مادری بولنے والے نے ابھی ان الفاظ کا جائزہ نہیں لیا۔",
   "synonymMatchTitle": "ہم معنی الفاظ",
   "synonymMatchPlay": "اسی معنی والا لفظ چنیں",
   "synonymMatchIntro": "ہر راؤنڈ میں ایک لفظ دکھایا جاتا ہے۔ وہ لفظ چنیں جس کا روزمرہ استعمال میں وہی معنی ہو۔ باقی لفظوں کے معنی الگ ہیں۔",

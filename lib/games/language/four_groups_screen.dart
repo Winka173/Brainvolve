@@ -8,7 +8,6 @@ import '../framework/buffered_round_input.dart';
 import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'four_groups_rules.dart';
-import 'word_answer_round.dart';
 import 'four_groups_session.dart';
 import 'language_choice.dart';
 
@@ -45,7 +44,6 @@ class FourGroupsScreen extends StatelessWidget {
         return copy.fourGroupsScope(tier.rounds, tier.groups, tier.mistakes);
       },
       practice: () => FourGroupsRun(FourGroupsDeck.practice(language), 4),
-      setupExtra: contentReviewNote,
       playRound: _play,
       actions: (
         active: store.activeFourGroups,
@@ -98,8 +96,12 @@ PlayRound _play(
     note: copy.fourGroupsMistakes(lives),
     brief: PlayAsk.tight(context),
   );
+  // With the last mistake gone there is nothing left to try.
+  final lost = review && lives == 0;
   return PlayRound(
-    ask: ask(say),
+    ask: lost
+        ? PlayAsk(copy.fourGroupsMistakes(0), brief: PlayAsk.tight(context))
+        : ask(say),
     asks: [
       for (final title in [
         copy.fourGroupsPick,
@@ -109,7 +111,11 @@ PlayRound _play(
       ])
         ask(title),
     ],
-    said: review ? say : null,
+    said: !review
+        ? null
+        : lost
+        ? copy.fourGroupsMistakes(0)
+        : say,
     lives: (lives, run.mistakesAllowed),
     // The groups are there to read.
     auto: false,

@@ -718,6 +718,14 @@
   "backupRestored": "Diimpor {added} · Diperbarui {updated}",
   "backupLocalKept": "Sesi yang belum selesai di perangkat ini tetap tersimpan.",
   "backupExported": "Ekspor cadangan selesai.",
+  "backupUnreadable": "Dilewati karena tidak dapat dibaca: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "File ini rusak atau format cadangannya tidak didukung.",
   "backupTooLarge": "Ukuran cadangan melebihi batas.",
   "backupConflict": "Sesi yang sama memiliki jawaban tersimpan yang berbeda. Tinjau cadangan sebelum mengganti progres lokal.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Tangani {name}",
   "controlCenterHelp": "Setiap penanganan menjalankan satu langkah.",
   "languageContentPrompt": "Pilih bahasa konten",
-  "languageContentReview": "Materi kosakata ini masih menunggu pemeriksaan oleh penutur asli.",
   "synonymMatchTitle": "Cari Sinonim",
   "synonymMatchPlay": "Pilih kata yang maknanya sama",
   "synonymMatchIntro": "Setiap ronde menampilkan satu kata. Pilih kata yang maknanya sama dalam penggunaan sehari-hari. Pilihan lain punya makna berbeda.",

@@ -67,6 +67,41 @@ void main() {
     },
   );
 
+  for (final (platform, sold) in const [
+    (TargetPlatform.iOS, true),
+    (TargetPlatform.android, true),
+    (TargetPlatform.windows, false),
+  ]) {
+    testWidgets(
+      'a store out of reach on ${platform.name} is said plainly',
+      (tester) async {
+        final access = PremiumAccess(
+          gateway: const UnavailablePurchaseGateway(),
+          cache: _MemoryCache(),
+        );
+        addTearDown(access.dispose);
+        await tester.binding.setSurfaceSize(const Size(400, 2400));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PaywallScreen(access: access),
+          ),
+        );
+        await tester.pumpAndSettle();
+        // A phone is not told that Premium is sold in the phone apps.
+        final other = find.textContaining('Android and iOS apps');
+        expect(other, sold ? findsNothing : findsOneWidget);
+        expect(
+          find.textContaining('not available from the store'),
+          sold ? findsOneWidget : findsNothing,
+        );
+      },
+      variant: TargetPlatformVariant.only(platform),
+    );
+  }
+
   test('unknown products, errors and cancels never grant premium', () async {
     final gateway = _FakeGateway(products: [monthly]);
     final access = PremiumAccess(gateway: gateway, cache: _MemoryCache());

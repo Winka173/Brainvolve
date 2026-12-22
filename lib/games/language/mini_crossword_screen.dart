@@ -8,7 +8,6 @@ import '../framework/buffered_round_input.dart';
 import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'mini_crossword_rules.dart';
-import 'word_answer_round.dart';
 import 'mini_crossword_session.dart';
 import 'language_choice.dart';
 
@@ -45,7 +44,6 @@ class MiniCrosswordScreen extends StatelessWidget {
         return copy.miniCrosswordScope(tier.rounds, tier.words);
       },
       practice: () => MiniCrosswordRun(MiniCrosswordDeck.practice(language)),
-      setupExtra: contentReviewNote,
       playRound: _play,
       actions: (
         active: store.activeMiniCrossword,

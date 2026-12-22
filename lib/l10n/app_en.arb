@@ -2959,6 +2959,14 @@
   },
   "backupLocalKept": "The unfinished session on this device was kept.",
   "backupExported": "Backup export complete.",
+  "backupUnreadable": "Left out because they could not be read: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "This file is damaged or uses an unsupported backup format.",
   "backupTooLarge": "The backup exceeds the supported size.",
   "backupConflict": "The same session has different saved answers. Review the backup before replacing your local progress.",
@@ -13734,7 +13742,6 @@
   },
   "controlCenterHelp": "Each service runs one tick.",
   "languageContentPrompt": "Choose the content language",
-  "languageContentReview": "This word content is still awaiting native-speaker review.",
   "synonymMatchTitle": "Synonym Match",
   "synonymMatchPlay": "Pick the word with the same meaning",
   "synonymMatchIntro": "Each round shows a word. Pick the one choice that means the same in everyday use. The other choices come from different meanings.",
