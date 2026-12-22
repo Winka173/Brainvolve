@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'flash_memory_rules.dart';
 import 'flash_memory_session.dart';
 import 'object_recall_art.dart';
@@ -37,7 +37,7 @@ class FlashMemoryScreen extends StatelessWidget {
         return copy.flashMemoryScope(tier.rounds, tier.count);
       },
       practice: () => FlashMemoryRun(const FlashMemoryDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeFlashMemory,
         latest: store.latestFlashMemory,
@@ -54,71 +54,82 @@ class FlashMemoryScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   FlashMemoryRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
-  final focus = copy.objectRecallFamily(puzzle.focus.object.family.name);
+  final attribute = puzzle.attribute;
+  final study = PlayAsk(copy.flashMemoryStudy, note: copy.flashMemoryStudyHint);
+  final question = PlayAsk(
+    copy.flashMemoryPrompt(
+      attribute.name,
+      copy.objectRecallFamily(puzzle.focus.object.family.name),
+    ),
+  );
   if (run.showing) {
-    final hide = act == null ? null : () => act(FlashMemoryRun.hideAction);
-    return [
-      TimedExposure(
-        key: ValueKey(run.round),
+    final scene = puzzle.scene;
+    return PlayRound(
+      ask: study,
+      asks: [question],
+      minBoard: PlayGrid.least(scene.length),
+      board: PlayExposure(
+        id: run.round,
         duration: run.deck.exposure,
-        hide: hide,
-        visible: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.flashMemoryStudy),
-            const SizedBox(height: 8),
-            Text(copy.flashMemoryStudyHint),
-            const SizedBox(height: 12),
-            _Scene(items: puzzle.scene),
-          ],
-        ),
-        concealed: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.flashMemoryConcealed),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: hide,
-              child: Text(copy.flashMemoryContinue),
-            ),
-          ],
+        hide: act == null ? null : () => act(FlashMemoryRun.hideAction),
+        builder: (context, shown) => RecallGrid(
+          run: run,
+          count: scene.length,
+          instant: true,
+          maxAspect: 1.1,
+          minAspect: .8,
+          face: PlayTone.plain,
+          look: (_) => PieceLook.idle,
+          content: (index, look, ink) =>
+              shown ? _SceneArt(scene[index], ink) : null,
+          label: (index) => shown ? _observed(copy, scene[index]) : null,
         ),
       ),
-    ];
+    );
   }
-  return [
-    ChoiceHeading(copy.flashMemoryPrompt(puzzle.attribute.name, focus)),
-    const SizedBox(height: 12),
-    for (final (index, option) in puzzle.options.indexed)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: OutlinedButton(
-          onPressed: act == null ? null : () => act('$index'),
-          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
-          child: Text(_option(copy, puzzle.attribute, option)),
-        ),
-      ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 10),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          copy.flashMemoryCorrect(
-            _option(copy, puzzle.attribute, puzzle.options[puzzle.answerIndex]),
+  final right = copy.flashMemoryCorrect(
+    _option(copy, attribute, puzzle.options[puzzle.answerIndex]),
+  );
+  final board = PlayPick(
+    run: run,
+    send: act,
+    count: puzzle.options.length,
+    answer: puzzle.answerIndex,
+    selected: run.selected,
+    label: (index) => _option(copy, attribute, puzzle.options[index]),
+    text: (index) => _option(copy, attribute, puzzle.options[index]),
+    stimulus: PlayStimulus(
+      aspect: 1.1,
+      bare: true,
+      label: run.reviewing ? _observed(copy, puzzle.focus) : null,
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 1.1,
+          child: PlayGap(
+            radius: 20,
+            face: PlayTone.plain,
+            child: run.reviewing
+                ? _SceneArt(puzzle.focus, PlayTone.onFace)
+                : null,
           ),
         ),
       ),
-      const SizedBox(height: 10),
-      _Scene(items: [puzzle.focus]),
-    ],
-  ];
+    ),
+  );
+  return PlayRound(
+    ask: run.reviewing ? PlayAsk(right) : question,
+    asks: [study, question],
+    said: run.reviewing ? saidVerdict(context, run.correct, right) : null,
+    board: board,
+    minBoard: board.least(context),
+  );
 }
 
 String _option(AppLocalizations copy, SceneAttribute attribute, int value) =>
@@ -132,109 +143,77 @@ String _option(AppLocalizations copy, SceneAttribute attribute, int value) =>
       ),
     };
 
-class _Scene extends StatelessWidget {
-  const _Scene({required this.items});
-
-  final List<SceneObject> items;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, limits) {
-        const gap = 8.0;
-        final columns = limits.maxWidth >= 475 ? 3 : 2;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final item in items)
-              SizedBox(
-                width: (limits.maxWidth - (columns - 1) * gap) / columns - .1,
-                child: _SceneTile(item: item),
-              ),
-          ],
-        );
-      },
+String _observed(AppLocalizations copy, SceneObject item) =>
+    copy.flashMemoryObserved(
+      copy.objectRecallFamily(item.object.family.name),
+      item.quantity.index + 1,
+      copy.objectRecallMark(item.object.mark.name),
+      copy.flashMemorySetting(item.setting.name),
     );
-  }
-}
 
-class _SceneTile extends StatelessWidget {
-  const _SceneTile({required this.item});
+/// One or more things on the ground, on a tray or on a shelf, with where
+/// they are in words.
+class _SceneArt extends StatelessWidget {
+  const _SceneArt(this.item, this.ink);
 
   final SceneObject item;
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final family = copy.objectRecallFamily(item.object.family.name);
     final setting = copy.flashMemorySetting(item.setting.name);
-    final quantity = item.quantity.index + 1;
-    return Semantics(
-      container: true,
-      label: copy.flashMemoryObserved(
-        family,
-        quantity,
-        copy.objectRecallMark(item.object.mark.name),
-        setting,
-      ),
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(6, 7, 6, 10),
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerLow,
-          border: Border.all(color: colors.outlineVariant),
-          borderRadius: BorderRadius.circular(13),
-        ),
-        child: Column(
-          children: [
-            SizedBox(
-              width: 130,
-              child: Container(
-                padding: const EdgeInsets.only(bottom: 4),
-                decoration: switch (item.setting) {
-                  SceneSetting.plain => null,
-                  SceneSetting.tray => BoxDecoration(
-                    color: colors.tertiaryContainer,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  SceneSetting.shelf => BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: colors.primary, width: 4),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+      child: Column(
+        children: [
+          Expanded(
+            flex: 7,
+            child: DecoratedBox(
+              decoration: switch (item.setting) {
+                SceneSetting.plain => const BoxDecoration(),
+                SceneSetting.tray => BoxDecoration(
+                  color: PlayTone.lit.withValues(alpha: .45),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                SceneSetting.shelf => BoxDecoration(
+                  border: Border(bottom: BorderSide(color: ink, width: 6)),
+                ),
+              },
+              // Three things stand in two rows, so they stay large.
+              child: Column(
+                children: [
+                  if (item.quantity.index == 2) Expanded(child: _things(1)),
+                  Expanded(
+                    child: _things(
+                      item.quantity.index == 2 ? 2 : item.quantity.index + 1,
                     ),
                   ),
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (var index = 0; index < quantity; index++)
-                      Flexible(
-                        child: SizedBox(
-                          width: 53,
-                          height: 46,
-                          child: RecallObjectArt(item.object),
-                        ),
-                      ),
-                  ],
-                ),
+                ],
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              family,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleSmall,
+          ),
+          Expanded(
+            flex: 3,
+            child: PieceText(
+              '$family · $setting',
+              color: ink,
+              size: 20,
+              pad: const EdgeInsets.symmetric(horizontal: 2),
             ),
-            Text(
-              setting,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelMedium,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+
+  Widget _things(int count) => Row(
+    children: [
+      for (var i = 0; i < count; i++)
+        Expanded(
+          child: ArtOnPiece(ink, pad: .03, child: RecallObjectArt(item.object)),
+        ),
+    ],
+  );
 }

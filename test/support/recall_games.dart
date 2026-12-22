@@ -4,6 +4,9 @@ import 'package:cognivia/games/memory/number_recall_rules.dart';
 import 'package:cognivia/games/memory/symbol_recall_rules.dart';
 import 'package:cognivia/games/memory/dual_memory_rules.dart';
 import 'package:cognivia/games/memory/face_name_rules.dart';
+import 'package:cognivia/games/memory/flash_memory_rules.dart';
+import 'package:cognivia/games/memory/memory_matrix_rules.dart';
+import 'package:cognivia/games/memory/memory_path_rules.dart';
 import 'package:cognivia/games/memory/hidden_objects_rules.dart';
 import 'package:cognivia/games/memory/location_recall_rules.dart';
 import 'package:cognivia/games/memory/object_recall_rules.dart';
@@ -22,7 +25,7 @@ const recallGames = [
 
 /// Games that show for a set time and then ask by themselves.
 const cueGames = [
-  'MEM05', 'MEM06', 'MEM08', 'MEM12', 'MEM13', //
+  'MEM05', 'MEM06', 'MEM08', 'MEM09', 'MEM11', 'MEM12', 'MEM13', 'MEM19', //
 ];
 
 /// Presses [button] and looks again before a hidden interval is over; the
@@ -196,6 +199,72 @@ Future<void> recall(
         );
       }
       await pressMain(tester);
+    case MemoryPathRun(:final puzzle):
+      final route = [...puzzle.route.skip(1)];
+      if (!right) {
+        // Another way for the first step that has one.
+        await tapRecall(tester, route.first);
+        await midway?.call();
+        for (var t = 1; t < route.length; t++) {
+          final dynamic now = await savedRun(tester);
+          final open = [
+            for (var c = 0; c < puzzle.side * puzzle.side; c++)
+              if (now.canApply(c.toRadixString(36)) as bool) c,
+          ];
+          final other = open.where((c) => !route.contains(c));
+          await tapRecall(
+            tester,
+            other.isNotEmpty
+                ? other.first
+                : open.contains(route[t])
+                ? route[t]
+                : open.first,
+          );
+        }
+      } else {
+        for (final (i, cell) in route.indexed) {
+          if (i == 2) await midway?.call();
+          await tapRecall(tester, cell);
+        }
+      }
+      await pressMain(tester);
+    case FlashMemoryRun(:final puzzle):
+      await midway?.call();
+      await tapPiece(
+        tester,
+        (puzzle.answerIndex + off) % puzzle.options.length,
+      );
+    case MemoryMatrixRun(:final board):
+      final cells = [...board.tiles.keys];
+      if (!right) {
+        cells.last = [
+          for (var i = 0; i < board.side * board.side; i++) i,
+        ].firstWhere((cell) => !board.tiles.containsKey(cell));
+      }
+      for (final cell in cells) {
+        await tapRecall(tester, cell);
+      }
+      await pressMain(tester);
+      for (final shapes in const [true, false]) {
+        for (var i = 0; i < board.attributes; i++) {
+          final key = find.descendant(
+            of: find.byType(PlayPad),
+            matching: find.byType(PlayPiece),
+          );
+          await tester.ensureVisible(key.at(i));
+          await tester.tap(key.at(i));
+          await settle(tester, 200);
+          for (final cell in cells) {
+            final tile = board.tiles[cell];
+            final value = tile == null
+                ? 0
+                : (shapes ? tile.shape.index : tile.texture.index);
+            if (value == i) await tapRecall(tester, cell);
+          }
+          if (i == 1 && shapes) await midway?.call();
+        }
+        await pressMain(tester);
+      }
     default:
       fail('no driver');
   }

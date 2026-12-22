@@ -1,113 +1,18 @@
-import 'dart:math' as math;
-
-import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'memory_matrix_rules.dart';
 
-class MemoryMatrixGrid extends StatelessWidget {
-  const MemoryMatrixGrid({
+class MemoryMatrixToken extends StatelessWidget {
+  const MemoryMatrixToken({
     super.key,
-    required this.side,
-    required this.marked,
-    required this.shapes,
-    required this.textures,
-    this.canChoose,
-    this.onChoose,
+    required this.shape,
+    this.ink,
+    this.texture,
   });
 
-  final int side;
-  final Set<int> marked;
-  final Map<int, MatrixShape> shapes;
-  final Map<int, MatrixTexture> textures;
-  final bool Function(int cell)? canChoose;
-  final ValueChanged<int>? onChoose;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, limits) => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: SizedBox.square(
-          dimension: math.min(limits.maxWidth, 405.0),
-          child: GridView.count(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: side,
-            crossAxisSpacing: 4,
-            mainAxisSpacing: 4,
-            children: [
-              for (var cell = 0; cell < side * side; cell++)
-                _cell(context, cell),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _cell(BuildContext context, int cell) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final position = matrixCoordinate(copy, side, cell);
-    final occupied = marked.contains(cell);
-    final shape = shapes[cell];
-    final texture = textures[cell];
-    final choose = onChoose;
-    final onTap = choose != null && (canChoose?.call(cell) ?? true)
-        ? () => choose(cell)
-        : null;
-    final label = switch ((shape, texture, occupied)) {
-      (final MatrixShape s, final MatrixTexture t, _) => copy.memoryMatrixTile(
-        position,
-        matrixShapeName(copy, s),
-        matrixTextureName(copy, t),
-      ),
-      (final MatrixShape s, null, _) => copy.memoryMatrixShaped(
-        position,
-        matrixShapeName(copy, s),
-      ),
-      (null, _, true) => copy.memoryMatrixMarked(position),
-      _ => position,
-    };
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: label,
-      button: choose == null ? null : true,
-      enabled: choose == null ? null : onTap != null,
-      onTap: onTap,
-      child: Material(
-        color: occupied ? colors.primaryContainer : colors.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-          side: BorderSide(
-            color: occupied ? colors.primary : colors.outlineVariant,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Center(
-            child: shape != null
-                ? MemoryMatrixToken(shape: shape, texture: texture)
-                : occupied
-                ? Icon(
-                    CandyIcons.check,
-                    color: colors.onPrimaryContainer,
-                    size: 20,
-                  )
-                : null,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class MemoryMatrixToken extends StatelessWidget {
-  const MemoryMatrixToken({super.key, required this.shape, this.texture});
+  /// The theme's own ink unless given.
+  final Color? ink;
 
   final MatrixShape shape;
   final MatrixTexture? texture;
@@ -118,7 +23,7 @@ class MemoryMatrixToken extends StatelessWidget {
     painter: _Token(
       shape,
       texture ?? MatrixTexture.outline,
-      Theme.of(context).colorScheme.onSurface,
+      ink ?? Theme.of(context).colorScheme.onSurface,
     ),
   );
 }
