@@ -459,7 +459,7 @@ class MarkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (progress <= 0) return;
+    if (progress <= 0 || size.isEmpty) return;
     final s = size.shortestSide;
     final o = size.center(Offset(-s / 2, -s / 2));
     final paint = Paint()
