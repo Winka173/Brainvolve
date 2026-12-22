@@ -44,7 +44,12 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, find.bySemanticsLabel(wrong));
-      expect(find.text(copy.symbolSequenceSelected(wrong)), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          RegExp(RegExp.escape(copy.symbolSequenceSelected(wrong))),
+        ),
+        findsOneWidget,
+      );
       expect(find.text(copy.symbolSequenceExpected(expected)), findsOneWidget);
       expect(
         find.text(copy.symbolSequenceApplied(copy.symbolSequenceTurnRight)),

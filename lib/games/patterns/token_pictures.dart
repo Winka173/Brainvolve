@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../speed/color_rush_rules.dart';
 import '../speed/color_rush_screen.dart';
+import '../speed/flash_compare_rules.dart';
 
 /// One colour-and-shape token as large as its place allows.
 class TokenPicture extends StatelessWidget {
@@ -58,6 +58,27 @@ class TokenPatch extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// One to three equal tokens side by side.
+class CardPicture extends StatelessWidget {
+  const CardPicture(this.card, {super.key});
+
+  final FlashCard card;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    child: SizedBox(
+      width: const [130.0, 200.0, 290.0][card.count - 1],
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < card.count; i++)
+            RushToken(card.shape, size: 96, color: rushColors[card.colour]),
         ],
       ),
     ),

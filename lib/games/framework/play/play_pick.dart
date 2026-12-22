@@ -39,6 +39,7 @@ class PlayPick extends StatelessWidget {
     this.content,
     this.text,
     this.textDirection,
+    this.stacked = false,
     this.stimulus,
     this.share = .4,
     this.maxAspect = 1.2,
@@ -64,6 +65,9 @@ class PlayPick extends StatelessWidget {
 
   /// Reading direction of [text] where it is not the app's language.
   final TextDirection? textDirection;
+
+  /// Wide pictures: one under another over the full width.
+  final bool stacked;
   final PlayStimulus? stimulus;
 
   /// The most of the board's height the stimulus may take.
@@ -88,7 +92,9 @@ class PlayPick extends StatelessWidget {
     final width = beside
         ? MediaQuery.sizeOf(context).width * 6 / 11 - 24
         : math.min(780.0, MediaQuery.sizeOf(context).width - 32);
-    final answers = text == null
+    final answers = stacked
+        ? _TextPieces.stack(count).height
+        : text == null
         ? (count <= 4 ? 92 : PlayGrid.least(count) + 16)
         : _TextPieces.plan(context, width, [
             for (var i = 0; i < count; i++) text!(i),
@@ -171,12 +177,13 @@ class PlayPick extends StatelessWidget {
                 painted: painted,
                 pad: pad,
                 small: small,
+                stacked: stacked,
                 builder: (ink) => content!(index, ink),
               ),
       );
     }
 
-    return text == null
+    return text == null && !stacked
         ? PlayGrid(
             count: count,
             maxAspect: maxAspect,
@@ -186,9 +193,10 @@ class PlayPick extends StatelessWidget {
             ),
           )
         : _TextPieces(
-            texts: [for (var i = 0; i < count; i++) text!(i)],
+            count: count,
+            texts: stacked ? null : [for (var i = 0; i < count; i++) text!(i)],
             direction: textDirection,
-            builder: piece,
+            builder: (index) => piece(index, small: stacked),
           );
   }
 }
@@ -200,6 +208,7 @@ class _Picture extends StatelessWidget {
     required this.painted,
     required this.pad,
     required this.small,
+    required this.stacked,
     required this.builder,
   });
 
@@ -207,7 +216,7 @@ class _Picture extends StatelessWidget {
   final Color ink;
   final bool painted;
   final double pad;
-  final bool small;
+  final bool small, stacked;
   final Widget Function(Color ink) builder;
 
   @override
@@ -218,20 +227,21 @@ class _Picture extends StatelessWidget {
       final verdict = graded || look == PieceLook.answer;
       final color = painted ? PlayTone.onFace : ink;
       Widget child = Padding(
-        padding: EdgeInsets.all(side * pad),
+        padding: EdgeInsets.symmetric(
+          vertical: side * pad,
+          horizontal: stacked ? 28 : side * pad,
+        ),
         child: PlayInk(color, child: builder(color)),
       );
       if (painted && graded) {
-        child = Center(
-          child: SizedBox.square(
-            dimension: side * .92,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: PlayTone.letter(3),
-                borderRadius: BorderRadius.circular(side * .14),
-              ),
-              child: child,
+        child = Padding(
+          padding: EdgeInsets.all(side * (small ? .1 : .05)),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: PlayTone.letter(3),
+              borderRadius: BorderRadius.circular(side * .14),
             ),
+            child: child,
           ),
         );
       } else if (painted && look == PieceLook.rest) {
@@ -246,7 +256,26 @@ class _Picture extends StatelessWidget {
           PositionedDirectional(
             top: 5,
             end: 5,
-            child: VerdictSeal(look != PieceLook.wrong, 1, 20),
+            child: Container(
+              width: 22,
+              height: 22,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: look == PieceLook.wrong
+                    ? PlayTone.wrong
+                    : PlayTone.right,
+                border: Border.all(color: PlayTone.onVerdict, width: 1.5),
+                borderRadius: BorderRadius.circular(
+                  look == PieceLook.wrong ? 6 : 11,
+                ),
+              ),
+              child: VerdictMark(
+                look != PieceLook.wrong,
+                1,
+                PlayTone.onVerdict,
+                10,
+              ),
+            ),
           ),
         ],
       );
@@ -280,12 +309,16 @@ class _Words extends StatelessWidget {
 /// grow with the text size.
 class _TextPieces extends StatelessWidget {
   const _TextPieces({
+    required this.count,
     required this.texts,
     required this.builder,
     this.direction,
   });
 
-  final List<String> texts;
+  final int count;
+
+  /// Null for pictures, which need no measuring.
+  final List<String>? texts;
   final TextDirection? direction;
   final Widget Function(int index) builder;
 
@@ -293,6 +326,9 @@ class _TextPieces extends StatelessWidget {
 
   static TextStyle style(BuildContext context, [Color? ink]) =>
       playText(context, 21, color: ink, height: 1.2);
+
+  static ({int columns, double row, double height}) stack(int count) =>
+      (columns: 1, row: 54, height: count * 54 + (count - 1) * _gap + 4);
 
   /// Columns, and the height of the tallest piece and of all of them.
   static ({int columns, double row, double height}) plan(
@@ -343,15 +379,20 @@ class _TextPieces extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final plan = _TextPieces.plan(context, box.maxWidth, texts, direction);
-      final rows = (texts.length / plan.columns).ceil();
+      final plan = texts == null
+          ? stack(count)
+          : _TextPieces.plan(context, box.maxWidth, texts!, direction);
+      final rows = (count / plan.columns).ceil();
       final width = math.min(box.maxWidth, _wide);
       final piece = (width - _gap * (plan.columns - 1)) / plan.columns;
       // Taller where there is room, but still a word and not a wall.
       final height = math.max(
         plan.row,
         math.min(
-          math.max(plan.row * 1.3, plan.columns == 2 ? 116.0 : 0.0),
+          // Picture strips stay under the size at which PlayPiece adds a seal.
+          texts == null
+              ? 71.0
+              : math.max(plan.row * 1.3, plan.columns == 2 ? 116.0 : 0.0),
           (box.maxHeight - 4 - _gap * (rows - 1)) / rows,
         ),
       );
@@ -362,7 +403,7 @@ class _TextPieces extends StatelessWidget {
       Widget board = Stack(
         clipBehavior: Clip.none,
         children: [
-          for (var i = 0; i < texts.length; i++)
+          for (var i = 0; i < count; i++)
             Positioned(
               key: ValueKey(i),
               left:

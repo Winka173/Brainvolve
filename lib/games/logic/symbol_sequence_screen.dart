@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/board_kit.dart';
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/memory_matrix_grid.dart';
 import '../memory/memory_matrix_rules.dart';
@@ -38,7 +38,7 @@ class SymbolSequenceScreen extends StatelessWidget {
         return copy.symbolSequenceScope(tier.rounds, tier.period);
       },
       practice: () => SymbolSequenceRun(const SymbolSequenceDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSymbolSequence,
         latest: store.latestSymbolSequence,
@@ -55,154 +55,77 @@ class SymbolSequenceScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SymbolSequenceRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
   final puzzle = run.puzzle;
-  return [
-    ChoiceHeading(copy.symbolSequencePrompt),
-    const SizedBox(height: 8),
-    Text(copy.symbolSequencePattern(puzzle.pattern.length)),
-    const SizedBox(height: 8),
-    Text(copy.symbolSequenceCycle),
-    const SizedBox(height: 12),
-    _SymbolRow(
-      tileWidth: 58,
-      children: [
-        for (final (index, tile) in puzzle.shown.indexed)
-          Semantics(
-            container: true,
-            label: copy.symbolSequenceShown(index + 1, _describe(copy, tile)),
-            excludeSemantics: true,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _SymbolCard(tile: tile),
-                const SizedBox(height: 3),
-                Text(
-                  '${index + 1}',
-                  style: Theme.of(context).textTheme.labelMedium,
-                ),
-              ],
-            ),
-          ),
-        Semantics(
-          container: true,
-          label: copy.symbolSequenceMissing,
-          excludeSemantics: true,
-          child: Container(
-            width: 58,
-            height: 54,
-            decoration: BoxDecoration(
-              color: colors.primaryContainer,
-              border: Border.all(color: colors.primary),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: BlankPulse(
-              child: Icon(
-                Icons.question_mark_rounded,
-                color: colors.onPrimaryContainer,
-              ),
-            ),
-          ),
-        ),
-      ],
+
+  final shown = puzzle.shown;
+  final answer = puzzle.options[puzzle.answerIndex];
+  final expected = copy.symbolSequenceExpected(_describe(copy, answer));
+  final applied = copy.symbolSequenceApplied(
+    _operation(copy, puzzle.nextTransform),
+  );
+  return pickRound(
+    context,
+    ask: PlayAsk(
+      copy.symbolSequencePrompt,
+      note: copy.symbolSequencePattern(puzzle.pattern.length),
+      line: copy.symbolSequenceCycle,
     ),
-    const SizedBox(height: 20),
-    if (!run.reviewing)
-      _SymbolRow(
-        tileWidth: 62,
-        children: [
-          for (final (index, tile) in puzzle.options.indexed)
-            ChoiceMark(
-              reviewing: run.reviewing,
-              answer: index == puzzle.answerIndex,
-              chosen: index == run.selected,
-              child: OutlinedButton(
-                onPressed: act == null ? null : () => act('$index'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(62, 58),
-                  padding: const EdgeInsets.all(2),
-                ),
-                child: Semantics(
-                  label: _describe(copy, tile),
-                  excludeSemantics: true,
-                  child: _SymbolCard(tile: tile, decorated: false),
-                ),
-              ),
-            ),
-        ],
-      ),
-    if (run.reviewing) ...[
-      ChoiceHeading(
-        run.correct ? copy.symbolSequenceRight : copy.symbolSequenceWrong,
-      ),
-      const SizedBox(height: 8),
-      if (!run.correct)
-        Text(
-          copy.symbolSequenceSelected(
-            _describe(copy, puzzle.options[run.selected!]),
-          ),
+    right: PlayAsk(copy.symbolSequenceRight, note: applied),
+    wrong: PlayAsk(copy.symbolSequenceWrong, note: expected, line: applied),
+    said: [
+      if (!run.correct && run.reviewing)
+        copy.symbolSequenceSelected(
+          _describe(copy, puzzle.options[run.selected!]),
         ),
-      Text(
-        copy.symbolSequenceExpected(
-          _describe(copy, puzzle.options[puzzle.answerIndex]),
-        ),
-      ),
-      const SizedBox(height: 12),
+      expected,
       for (final (index, operation) in puzzle.pattern.indexed)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Text(
-            copy.symbolSequenceOperation(
-              index + 1,
-              _operation(copy, operation),
-            ),
-          ),
+        copy.symbolSequenceOperation(index + 1, _operation(copy, operation)),
+      applied,
+    ].join('. '),
+    board: PlayPick(
+      run: run,
+      buffered: false,
+      send: act,
+      count: puzzle.options.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      label: (index) => _describe(copy, puzzle.options[index]),
+      pad: .04,
+      content: (index, ink) => _SymbolCard(puzzle.options[index]),
+      stimulus: PlayStimulus(
+        aspect: 2,
+        child: PlayCells(
+          count: shown.length + 1,
+          label: (index) => index < shown.length
+              ? copy.symbolSequenceShown(
+                  index + 1,
+                  _describe(copy, shown[index]),
+                )
+              : copy.symbolSequenceMissing,
+          gap: shown.length,
+          known: run.reviewing,
+          pad: .02,
+          builder: (index) =>
+              _SymbolCard(index < shown.length ? shown[index] : answer),
         ),
-      const SizedBox(height: 4),
-      Text(copy.symbolSequenceApplied(_operation(copy, puzzle.nextTransform))),
-    ],
-  ];
-}
-
-class _SymbolRow extends StatelessWidget {
-  const _SymbolRow({required this.tileWidth, required this.children});
-
-  final double tileWidth;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, limits) {
-      const gap = 8.0;
-      final capacity = ((limits.maxWidth + gap) / (tileWidth + gap))
-          .floor()
-          .clamp(1, children.length);
-      final rows = (children.length / capacity).ceil();
-      final columns = (children.length / rows).ceil();
-      return Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: SizedBox(
-          width: columns * (tileWidth + gap) - gap,
-          child: Wrap(spacing: gap, runSpacing: gap, children: children),
-        ),
-      );
-    },
+      ),
+    ),
   );
 }
 
+/// A shape with a pointer on the side it is turned to.
 class _SymbolCard extends StatelessWidget {
-  const _SymbolCard({required this.tile, this.decorated = true});
+  const _SymbolCard(this.tile);
 
   final SymbolForm tile;
-  final bool decorated;
 
-  static const alignments = [
+  static const _sides = [
     Alignment.topCenter,
     Alignment.centerRight,
     Alignment.bottomCenter,
@@ -210,18 +133,9 @@ class _SymbolCard extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      width: 58,
-      height: 54,
-      decoration: decorated
-          ? BoxDecoration(
-              color: colors.surfaceContainerLow,
-              border: Border.all(color: colors.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
-            )
-          : null,
+  Widget build(BuildContext context) => FittedBox(
+    child: SizedBox.square(
+      dimension: 56,
       child: Stack(
         children: [
           Center(
@@ -233,20 +147,16 @@ class _SymbolCard extends StatelessWidget {
             ),
           ),
           Align(
-            alignment: alignments[tile.turns],
+            alignment: _sides[tile.turns],
             child: RotatedBox(
               quarterTurns: tile.turns,
-              child: Icon(
-                Icons.navigation_rounded,
-                size: 12,
-                color: colors.primary,
-              ),
+              child: const Icon(Icons.navigation_rounded, size: 15),
             ),
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 MatrixShape _shape(SequenceSymbol shape) => switch (shape) {

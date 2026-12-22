@@ -17,7 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// Games whose board is "pick one", by id. Every one of them goes through
 /// the checks in play_pick_games_test.dart.
 const pickGames = [
-  'PAT02', 'PAT03', 'PAT05', 'PAT06', 'PAT08', 'PAT09', //
+  'PAT02', 'PAT03', 'PAT05', 'PAT06', 'PAT08', 'PAT09', 'PAT10', //
+  'PAT11', 'PAT12', 'PAT14', 'PAT15', 'LOG03', //
 ];
 
 GameDefinition gameOf(String id) =>

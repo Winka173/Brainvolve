@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
+import 'token_pictures.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/flash_compare_screen.dart';
 import 'hidden_rule_rules.dart';
@@ -41,14 +42,7 @@ class HiddenRuleScreen extends StatelessWidget {
         };
       },
       practice: () => HiddenRuleRun(HiddenRuleDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _RuleBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeHiddenRule,
         latest: store.latestHiddenRule,
@@ -65,138 +59,107 @@ class HiddenRuleScreen extends StatelessWidget {
   }
 }
 
-class _SmallCard extends StatelessWidget {
-  const _SmallCard(this.card);
+PlayRound _play(
+  BuildContext context,
+  HiddenRuleRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
 
-  final FlashCard card;
+  String list(List<FlashCard> cards) =>
+      cards.map((card) => cardName(copy, card)).join('; ');
+  return pickRound(
+    context,
+    ask: PlayAsk(copy.hiddenRulePrompt),
+    right: PlayAsk(copy.colorPatternCorrect),
+    wrong: PlayAsk(copy.colorPatternIncorrect),
+    said: copy.shapeTransformationAnswer(puzzle.answerIndex + 1),
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.optionCount,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      action: HiddenRuleRun.answerAction,
+      painted: true,
+      label: (index) =>
+          '${copy.shapeTransformationOption(index + 1)}. '
+          '${cardName(copy, puzzle.choices[index])}',
 
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 62,
-    height: 66,
-    child: FittedBox(child: FlashCardView(card)),
+      content: (index, ink) => CardPicture(puzzle.choices[index]),
+      share: .46,
+      stimulus: PlayStimulus(
+        aspect: 1.35,
+        least: 180,
+        label: copy.hiddenRuleEvidence(
+          list(puzzle.follow),
+          list(puzzle.breaks),
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: _Evidence(
+                copy.hiddenRuleFollowTitle,
+                puzzle.follow,
+                follows: true,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Expanded(
+              child: _Evidence(
+                copy.hiddenRuleBreakTitle,
+                puzzle.breaks,
+                follows: false,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }
 
-class _RuleBoard extends StatelessWidget {
-  const _RuleBoard(this.run, this.submit);
+/// Cards that keep the rule, or break it, under a line that says which.
+class _Evidence extends StatelessWidget {
+  const _Evidence(this.title, this.cards, {required this.follows});
 
-  final HiddenRuleRun run;
-  final ValueChanged<String> submit;
+  final String title;
+  final List<FlashCard> cards;
+  final bool follows;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final puzzle = run.puzzle;
-    String list(List<FlashCard> cards) =>
-        cards.map((card) => cardName(copy, card)).join('; ');
-    Widget row(String title, List<FlashCard> cards) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [for (final card in cards) _SmallCard(card)],
-        ),
-      ],
-    );
+    final ink = PlayTheme.of(context).ink;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.hiddenRulePrompt
-              : run.correct
-              ? copy.colorPatternCorrect
-              : copy.colorPatternIncorrect,
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          container: true,
-          label: copy.hiddenRuleEvidence(
-            list(puzzle.follow),
-            list(puzzle.breaks),
-          ),
-          excludeSemantics: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              row(copy.hiddenRuleFollowTitle, puzzle.follow),
-              const SizedBox(height: 8),
-              row(copy.hiddenRuleBreakTitle, puzzle.breaks),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            for (final (index, card) in puzzle.choices.indexed)
-              ChoiceMark(
-                reviewing: run.reviewing,
-                answer: index == puzzle.answerIndex,
-                chosen: index == run.selected,
-                child: _Choice(
-                  run: run,
-                  index: index,
-                  card: card,
-                  submit: submit,
+            VerdictMark(follows, 1, ink, 15),
+            const SizedBox(width: 6),
+            Flexible(
+              child: FittedBox(
+                child: Text(
+                  title,
+                  textScaler: TextScaler.noScaling,
+                  style: playText(context, 17),
                 ),
               ),
+            ),
           ],
         ),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          Text(copy.shapeTransformationAnswer(puzzle.answerIndex + 1)),
-        ],
-      ],
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.run,
-    required this.index,
-    required this.card,
-    required this.submit,
-  });
-
-  final HiddenRuleRun run;
-  final int index;
-  final FlashCard card;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final action = HiddenRuleRun.answerAction(index);
-    final isAnswer = run.reviewing && index == run.puzzle.answerIndex;
-    final isWrong = run.reviewing && index == run.selected && !isAnswer;
-    final title = copy.shapeTransformationOption(index + 1);
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        backgroundColor: isAnswer
-            ? colors.primaryContainer
-            : isWrong
-            ? colors.errorContainer
-            : null,
-      ),
-      onPressed: run.canApply(action) ? () => submit(action) : null,
-      child: Semantics(
-        excludeSemantics: true,
-        label: '$title. ${cardName(copy, card)}',
-        child: Column(
-          children: [Text(title), const SizedBox(height: 4), _SmallCard(card)],
+        const SizedBox(height: 5),
+        Expanded(
+          child: PlayCells(
+            count: cards.length,
+            square: false,
+            maxCell: 96,
+            pad: .06,
+            builder: (index) => CardPicture(cards[index]),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

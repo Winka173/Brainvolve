@@ -165,6 +165,7 @@ class PlayCells extends StatelessWidget {
     super.key,
     required this.count,
     required this.builder,
+    this.label,
     this.gap,
     this.known = false,
     this.columns,
@@ -176,6 +177,10 @@ class PlayCells extends StatelessWidget {
 
   final int count;
   final Widget? Function(int index) builder;
+
+  /// Read by screen readers cell by cell, where the stimulus as a whole has
+  /// no label.
+  final String Function(int index)? label;
   final int? gap;
 
   /// Whether the asked cell shows its answer.
@@ -214,12 +219,90 @@ class PlayCells extends StatelessWidget {
                         padding: EdgeInsets.all(side * pad),
                         child: builder(i),
                       );
-                return i == gap
+                final cell = i == gap
                     ? PlayGap(radius: radius, child: content)
                     : PlayCell(radius: radius, child: content!);
+                return label == null
+                    ? cell
+                    : Semantics(
+                        container: true,
+                        label: label!(i),
+                        excludeSemantics: true,
+                        child: cell,
+                      );
               }(),
             ),
         ],
+      );
+    },
+  );
+}
+
+/// "This becomes that", once or several times, as large as fits. An unknown
+/// second half is asked about.
+class PlayPairs extends StatelessWidget {
+  const PlayPairs(this.pairs, {super.key, this.answer});
+
+  final List<(Widget, Widget?)> pairs;
+
+  /// Lands in the unknown place once it is known.
+  final Widget? answer;
+
+  static const double _arrow = 30, _gap = 14, _line = 8;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      var side = 0.0;
+      for (var n = 1; n <= pairs.length; n++) {
+        final rows = (pairs.length / n).ceil();
+        final fit = math.min(
+          (box.maxHeight - _line * (rows - 1)) / rows,
+          ((box.maxWidth - _gap * (n - 1)) / n - _arrow) / 2,
+        );
+        side = math.max(side, fit);
+      }
+      side = side.clamp(0, 150);
+      Widget cell(Widget child) => PlayCell(
+        radius: side * .16,
+        child: Padding(padding: EdgeInsets.all(side * .08), child: child),
+      );
+      return Center(
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: _gap,
+          runSpacing: _line,
+          children: [
+            for (final (from, to) in pairs)
+              SizedBox(
+                width: side * 2 + _arrow - .01,
+                height: side - .01,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: cell(from)),
+                    const SizedBox(
+                      width: _arrow,
+                      child: Icon(Icons.arrow_forward_rounded, size: 24),
+                    ),
+                    Expanded(
+                      child: to != null
+                          ? cell(to)
+                          : PlayGap(
+                              radius: side * .16,
+                              child: answer == null
+                                  ? null
+                                  : Padding(
+                                      padding: EdgeInsets.all(side * .04),
+                                      child: answer,
+                                    ),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       );
     },
   );

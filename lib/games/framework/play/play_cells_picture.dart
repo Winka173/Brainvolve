@@ -15,6 +15,26 @@ class CellsPicture extends StatelessWidget {
     this.mirror,
   });
 
+  /// A shape of its own size in the middle of a [frame] by [frame] floor.
+  factory CellsPicture.shape(
+    int rows,
+    int columns,
+    bool Function(int row, int column) filled, {
+    Key? key,
+    required Color ink,
+    required int frame,
+  }) {
+    final top = (frame - rows) ~/ 2, left = (frame - columns) ~/ 2;
+    return CellsPicture(
+      key: key,
+      rows: frame,
+      columns: frame,
+      ink: ink,
+      floor: .13,
+      shade: (r, c) => filled(r - top, c - left) ? 1 : 0,
+    );
+  }
+
   final int rows, columns;
 
   /// How dark a cell is, 0 to 1; 0 leaves the floor.

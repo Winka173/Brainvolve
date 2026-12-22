@@ -96,13 +96,11 @@ PlayRound _play(
           RaisedGlyphs(puzzle.options[index], ink, usesFill: puzzle.showFill),
       stimulus: PlayStimulus(
         aspect: 1.9,
-        label: [
-          for (final (index, tile) in shown.indexed)
-            copy.shapeSequenceShown(index + 1, describe(tile)),
-          copy.shapeSequenceMissing,
-        ].join('; '),
         child: PlayCells(
           count: shown.length + 1,
+          label: (index) => index < shown.length
+              ? copy.shapeSequenceShown(index + 1, describe(shown[index]))
+              : copy.shapeSequenceMissing,
           gap: shown.length,
           known: run.reviewing,
           pad: 0,
