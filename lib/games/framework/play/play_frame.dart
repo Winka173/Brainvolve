@@ -281,10 +281,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     final size = MediaQuery.sizeOf(context);
     final scale = MediaQuery.textScalerOf(context).scale(1);
     // Little room: the quieter buttons scroll with the board.
-    final below =
-        widget.extras != null &&
-        widget.verdict == null &&
-        (size.height < 700 || scale > 1.3);
+    final below = widget.extras != null && (size.height < 700 || scale > 1.3);
     final shelf =
         widget.total > 1 &&
         widget.total <= PlayShelf.most &&
@@ -317,7 +314,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
                         ),
                       ),
                     ),
-                    if (below) _narrow(widget.extras!),
+                    if (below) _narrow(_extras()),
                   ],
                 ),
               ),
@@ -348,45 +345,52 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     );
   }
 
-  Widget _beside(BuildContext context) => Row(
-    children: [
-      Expanded(
-        flex: 5,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: widget.hud,
-            ),
-            Expanded(
-              child: _skippable(
-                Center(
-                  child: SingleChildScrollView(
-                    controller: _scroll,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _question(context),
+  Widget _beside(BuildContext context) {
+    final below =
+        widget.extras != null &&
+        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    return Row(
+      children: [
+        Expanded(
+          flex: 5,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: widget.hud,
+              ),
+              Expanded(
+                child: _skippable(
+                  Center(
+                    child: SingleChildScrollView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Column(
+                        children: [_question(context), if (below) _extras()],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-              child: _actions(context),
-            ),
-          ],
-        ),
-      ),
-      Expanded(
-        flex: 6,
-        child: _skippable(
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: RepaintBoundary(child: widget.board),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                child: _actions(context, extras: !below),
+              ),
+            ],
           ),
         ),
-      ),
-    ],
-  );
+        Expanded(
+          flex: 6,
+          child: _skippable(
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: RepaintBoundary(child: widget.board),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   /// A tap during a right answer's verdict goes straight on.
   Widget _skippable(Widget child) => Listener(
@@ -441,6 +445,15 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     );
   }
 
+  /// The quieter buttons; once a board is judged only their room is left.
+  Widget _extras() => Visibility(
+    visible: widget.verdict == null,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: SizedBox(width: double.infinity, child: widget.extras),
+  );
+
   Widget _actions(BuildContext context, {bool extras = true}) {
     final next = widget.next;
     final waits = widget.verdict != null && next != null && !_auto;
@@ -480,9 +493,11 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
                 )
               else
                 ?widget.action,
-              if (!waits && extras)
-                if (widget.extras case final quiet?)
-                  Padding(padding: const EdgeInsets.only(top: 4), child: quiet),
+              if (widget.extras != null && extras)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: _extras(),
+                ),
             ],
           ),
         ],

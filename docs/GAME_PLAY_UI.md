@@ -32,9 +32,9 @@ A person with two free minutes and one thumb, on a phone; sometimes a tablet or 
 ## Layout
 
 - Phone: HUD, question, board, action row, shelf. The board takes all the space left. Question, HUD and controls at most 620 wide.
-- Large text or a small window: the question and board scroll together; the action row stays pinned; the shelf goes first (the HUD figure says the same).
+- Large text or a small window: the question and board scroll together and the main button stays pinned. Quieter buttons join the scroll, and the shelf goes first (the HUD figure says the same).
 - Phone on its side (under 500 high): question and controls on the left, board on the right.
-- Tablet and desktop: the same column, centred; pieces stop growing at 230.
+- Tablet and desktop: the same column, centred; pieces stop growing at 230. On intro, pause and result the buttons follow the content instead of sticking to the bottom edge.
 - Targets at least 48, 56 where the board allows it. A letter already placed in a slot may be smaller, because Clear does the same.
 - Right to left: HUD, shelf and boards mirror. Letter slots follow the direction of the language of the word, not of the app.
 
@@ -44,11 +44,25 @@ Loading (quiet, no spinner over a board), storage failed / changed (a line with 
 
 ## Platforms
 
-Android back and Esc or P open the pause screen, where Leave is; iOS has the same button because the edge swipe is off during a round. Pieces take Tab focus with a ring, Enter and Space; the mouse gets a pointer and a small lift. System bars take the ground's brightness.
+Android back behaves as before: it leaves and keeps the session, or asks first where the game always asked. Leave is also on the pause screen, which iOS needs because the edge swipe is off during a round. In choice games Esc and P pause. Pieces take Tab focus with a ring, Enter and Space; the mouse gets a pointer and a small lift. System bars take the ground's brightness.
 
 ## Rejected
 
 Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a button after each answer, stars and sparks over the answered piece, dots plus bar plus counter for the same rounds, Dot in three places, result card with ring, stars, aurora, confetti and artwork together.
+
+## Parts
+
+| File | What it holds |
+| --- | --- |
+| `play_tone.dart` | `PlayTone` (colours per skill, light, dark, high contrast), `PlayTheme` (dresses ordinary buttons, chips and switches), `playText` |
+| `play_piece.dart` | `PlayPiece` and its `PieceLook` states, ticks, crosses and seals |
+| `play_grid.dart` | `PlayGrid` (largest equal pieces that fit), `PlayWell`, `PlayMover` (arc flight between places) |
+| `play_frame.dart` | `PlayFrame`: layout, verdict timeline, moving on, streak tile |
+| `play_hud.dart` | `PlayHud`: pause, line, figure, clock, score, lives |
+| `play_shelf.dart` | `PlayShelf` and Dot |
+| `play_pages.dart` | `PlayPage`, `PlayRule`, `PlayPause`, `PlayResult`, `confirmPlay` |
+
+Time, score and lives in the HUD are built and tested, but none of the first three games uses them. Checks: `test/play_frame_test.dart`; pictures and films with `tool/play_films_test.dart`; frame times with `integration_test/game_perf_test.dart` (not run on a device yet).
 
 ## Adopting a game
 

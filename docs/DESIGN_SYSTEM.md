@@ -15,6 +15,8 @@ The app uses the "Geometric Playground" direction approved by the owner in Decem
 
 Individual games retain mechanic-specific visual cues and report accessible names that describe the board. The shared contrast tests cover seven role pairs in each brightness mode. Further release work includes reviewed goldens, per-game contrast and art reviews, a fuller motion token system, and physical contrast, focus and input validation. [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [Asset manifest](../assets/manifest.json) · [Release checklist](RELEASE_CHECKLIST.md)
 
+In-game screens are moving to a quiet frame round thick, bright pieces: see [GAME_PLAY_UI.md](GAME_PLAY_UI.md). Odd One Out, Grid Memory and Word Builder use it; the notes below still describe the other games.
+
 ## Interaction and motion (December 2026)
 
 - **Answer feedback** (shared choice games): right answers bounce slightly and spark in the skill colour, wrong answers shake briefly, a new round slides in, and three or more right in a row show a ×N badge that is never scored. All of it is off with reduced motion. [Source](../lib/games/framework/answer_feedback.dart)

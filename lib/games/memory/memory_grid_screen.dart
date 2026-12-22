@@ -483,6 +483,9 @@ class _MemoryGridScreenState
     final note = _practice ? copy.practiceNote : null;
     PlayAsk withNote(PlayAsk ask) =>
         note == null ? ask : PlayAsk(ask.title, note: ask.note, line: note);
+    // What tick, diamond and cross stand for, when there is a miss to read.
+    PlayAsk review(String found) =>
+        PlayAsk(copy.review, note: found, line: copy.reviewHelp);
     final done = !_practice && _run!.isComplete;
     return PlayFrame(
       round: (_session?.id, _practice, round),
@@ -494,17 +497,16 @@ class _MemoryGridScreenState
             ? null
             : copy.roundLabel(round, MemoryRun.roundCount),
       ),
-      ask: withNote(switch (_phase) {
-        _Phase.preview => asks[0],
-        _Phase.recall => asks[1],
-        _ => PlayAsk(
-          feedback!.points == 100 ? copy.perfect : copy.review,
-          note: found,
-        ),
-      }),
+      ask: feedback != null && feedback.points < 100
+          ? review(found!)
+          : withNote(switch (_phase) {
+              _Phase.preview => asks[0],
+              _Phase.recall => asks[1],
+              _ => PlayAsk(copy.perfect, note: found),
+            }),
       asks: [
         for (final ask in asks) withNote(ask),
-        withNote(PlayAsk(copy.review, note: copy.roundPerformance(9, 9, 9))),
+        review(copy.roundPerformance(9, 9, 9)),
       ],
       minBoard: PlayGrid.least(_board!.size, columns: _board!.tier.side),
       board: MemoryBoardView(

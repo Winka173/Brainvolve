@@ -364,7 +364,10 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
           children: [
             // Makes room for the seal, and for the ring round an answer.
             Transform.scale(
-              scale: 1 - .14 * seg(marked, -60, 120, Curves.easeOut),
+              scale:
+                  1 -
+                  (shown == PieceLook.answer ? .22 : .14) *
+                      seg(marked, -60, 120, Curves.easeOut),
               child: inside,
             ),
             PositionedDirectional(

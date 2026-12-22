@@ -284,6 +284,9 @@ class PlayTheme extends StatelessWidget {
         : BorderSide(color: tone.outline!, width: 2);
     ButtonStyle button(Color face, Color ink, {double height = 58}) =>
         ButtonStyle(
+          // Face and label change together; fading one before the other hides
+          // the label for a moment.
+          animationDuration: Duration.zero,
           elevation: const WidgetStatePropertyAll(0),
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.disabled)
@@ -371,6 +374,15 @@ class PlayTheme extends StatelessWidget {
               (states) => states.contains(WidgetState.focused)
                   ? tone.focus
                   : tone.ink.withValues(alpha: .55),
+            ),
+          ),
+          listTileTheme: ListTileThemeData(
+            titleTextStyle: playText(context, 17, color: tone.ink),
+            subtitleTextStyle: playText(
+              context,
+              15,
+              color: tone.ink,
+              weight: FontWeight.w600,
             ),
           ),
           progressIndicatorTheme: ProgressIndicatorThemeData(
