@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'detective_logic_content.dart';
 import 'detective_logic_rules.dart';
 import 'detective_logic_session.dart';
@@ -36,7 +37,7 @@ class DetectiveLogicScreen extends StatelessWidget {
         return copy.detectiveLogicScope(tier.rounds, tier.suspects);
       },
       practice: () => DetectiveLogicRun(DetectiveLogicDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeDetectiveLogic,
         latest: store.latestDetectiveLogic,
@@ -53,7 +54,7 @@ class DetectiveLogicScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   DetectiveLogicRun run,
   ValueChanged<String>? act,
@@ -61,97 +62,148 @@ List<Widget> _board(
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
   final text = caseTextIn(Localizations.localeOf(context).languageCode);
-  final cited = run.proof;
-  final verdict = run.suspect;
-  return [
-    ChoiceHeading(text(puzzle.file.title)),
-    const SizedBox(height: 7),
-    Text(text(puzzle.file.brief)),
-    const SizedBox(height: 14),
-    if (run.reviewing) ...[
-      ChoiceHeading(
-        copy.detectiveLogicVerdict(
-          puzzle.person(puzzle.solution),
-          run.roundPoints,
-        ),
+  final people = puzzle.suspects.length;
+  final brief = text(puzzle.file.brief);
+  // More people need the room; the case is then told behind the book.
+  final told = people < 4;
+  final ask = PlayAsk(
+    text(puzzle.file.title),
+    note: copy.detectiveLogicCitePrompt(run.proof.length),
+    brief: true,
+  );
+  final proof = copy.detectiveLogicExampleProof(
+    puzzle.minimumProof.length,
+    puzzle.minimumProof
+        .map((clue) => text(puzzle.evidence(clue).source))
+        .join(', '),
+  );
+  PlayAsk? review;
+  if (run.reviewing) {
+    review = PlayAsk(
+      copy.detectiveLogicVerdict(
+        puzzle.person(puzzle.solution),
+        run.roundPoints,
       ),
-      const SizedBox(height: 4),
-      Text(copy.detectiveLogicYourVerdict(puzzle.person(verdict!))),
-      Text(
-        run.supported
-            ? copy.detectiveLogicProofSupported
-            : copy.detectiveLogicProofWeak(
-                puzzle.candidates(cited).map(puzzle.person).join(', '),
+      note: run.supported
+          ? copy.detectiveLogicProofSupported
+          : copy.detectiveLogicProofWeak(
+              puzzle.candidates(run.proof).map(puzzle.person).join(', '),
+            ),
+      line: proof,
+      brief: true,
+    );
+  }
+  final rows = people * (people < 5 ? 82.0 : 66.0);
+  return PlayRound(
+    ask: review ?? ask,
+    asks: [ask, ?review],
+    said: review == null
+        ? null
+        : saidVerdict(
+            context,
+            run.correct,
+            '${review.title}. '
+            '${copy.detectiveLogicYourVerdict(puzzle.person(run.suspect!))} '
+            '${review.note} $proof',
+          ),
+    minBoard:
+        rows +
+        (told ? 150 : 100) *
+            MediaQuery.textScalerOf(context).scale(1).clamp(1, 2),
+    // Who it was, and the shortest proof, are the point of the round.
+    auto: false,
+    board: BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, queue) => ReadAndAnswer(
+        answerHeight: rows,
+        read: PlayClues(
+          key: ValueKey(run.round),
+          [
+            for (var clue = 0; clue < puzzle.clues.length; clue++)
+              '${text(puzzle.evidence(clue).source)}: '
+                  '${text(puzzle.evidence(clue).report)}',
+          ],
+          said: [
+            for (var clue = 0; clue < puzzle.clues.length; clue++)
+              '${copy.detectiveLogicEvidenceName(clue + 1, text(puzzle.evidence(clue).source))}. '
+                  '${text(puzzle.evidence(clue).report)} '
+                  '${_requires(copy, puzzle, clue, text)}',
+          ],
+          largest: 19,
+          head: told ? brief : null,
+          picked: run.proof,
+          onPick: act == null || run.reviewing
+              ? null
+              : (clue) => queue(DetectiveLogicRun.cite(clue)),
+        ),
+        answer: Column(
+          spacing: 8,
+          children: [
+            for (var i = 0; i < people; i++)
+              Expanded(
+                child: _Person(
+                  run: run,
+                  index: i,
+                  text: text,
+                  choose: act == null || run.reviewing
+                      ? null
+                      : () => queue(DetectiveLogicRun.choose(i)),
+                ),
               ),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        copy.detectiveLogicExampleProof(
-          puzzle.minimumProof.length,
-          puzzle.minimumProof
-              .map((clue) => text(puzzle.evidence(clue).source))
-              .join(', '),
+          ],
         ),
       ),
-      const SizedBox(height: 12),
-    ],
-    ChoiceHeading(copy.detectiveLogicEvidence),
-    const SizedBox(height: 5),
-    if (!run.reviewing) Text(copy.detectiveLogicCitePrompt(cited.length)),
-    const SizedBox(height: 6),
-    for (var index = 0; index < puzzle.clues.length; index++)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: _evidenceCard(
-          context,
-          run,
-          index,
-          text,
-          act == null ? null : () => act(DetectiveLogicRun.cite(index)),
+    ),
+    action: Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: FilledButton(
+            onPressed:
+                act != null && run.canApply(DetectiveLogicRun.gradeAction)
+                ? () => act(DetectiveLogicRun.gradeAction)
+                : null,
+            child: Text(copy.detectiveLogicCheck, textAlign: TextAlign.center),
+          ),
         ),
-      ),
-    const SizedBox(height: 8),
-    ChoiceHeading(copy.detectiveLogicDossiers),
-    const SizedBox(height: 5),
-    for (var index = 0; index < puzzle.suspects.length; index++)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: _personCard(
-          context,
-          run,
-          index,
-          text,
-          act == null ? null : () => act(DetectiveLogicRun.choose(index)),
+        Builder(
+          builder: (context) => IconButton(
+            tooltip: copy.detectiveLogicEvidence,
+            constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+            iconSize: 28,
+            color: PlayTheme.of(context).action,
+            onPressed: () => showPlayNotes(
+              context,
+              title: text(puzzle.file.title),
+              lines: [
+                brief,
+                puzzle.file.ledger
+                    .map((field) => text(field.label))
+                    .join(' · '),
+                for (var clue = 0; clue < puzzle.clues.length; clue++)
+                  '${text(puzzle.evidence(clue).source)}. '
+                      '${_requires(copy, puzzle, clue, text)}',
+              ],
+            ),
+            icon: const Icon(Icons.menu_book_rounded),
+          ),
         ),
-      ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 7),
-      FilledButton(
-        onPressed: act != null && run.canApply(DetectiveLogicRun.gradeAction)
-            ? () => act(DetectiveLogicRun.gradeAction)
-            : null,
-        child: Text(copy.detectiveLogicCheck),
-      ),
-    ],
-  ];
+      ],
+    ),
+  );
 }
 
-Widget _evidenceCard(
-  BuildContext context,
-  DetectiveLogicRun run,
-  int index,
+/// What a piece of evidence asks for, field by field.
+String _requires(
+  AppLocalizations copy,
+  DetectivePuzzle puzzle,
+  int clue,
   String Function(CaseText) text,
-  VoidCallback? choose,
 ) {
-  final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
-  final puzzle = run.puzzle;
-  final info = puzzle.evidence(index);
-  final cited = run.proof.contains(index);
-  final title = copy.detectiveLogicEvidenceName(index + 1, text(info.source));
-  final report = text(info.report);
-  final description = info.checks
+  final info = puzzle.evidence(clue);
+  final facts = info.checks
       .map((check) {
         final field = puzzle.file.ledger[check.field];
         return copy.detectiveLogicFact(
@@ -160,150 +212,106 @@ Widget _evidenceCard(
         );
       })
       .join(' · ');
-  final rule = info.checks.length == 1
-      ? copy.detectiveLogicOneRule(description)
+  return info.checks.length == 1
+      ? copy.detectiveLogicOneRule(facts)
       : info.any
-      ? copy.detectiveLogicAnyRule(description)
-      : copy.detectiveLogicAllRule(description);
-  final caption = '$title. $report $rule';
-  final content = Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(title, style: theme.textTheme.titleSmall),
-      const SizedBox(height: 4),
-      Text(report, style: theme.textTheme.bodyMedium),
-      const SizedBox(height: 4),
-      Text(rule, style: theme.textTheme.bodySmall),
-      if (cited) ...[
-        const SizedBox(height: 4),
-        Text(copy.detectiveLogicCited, style: theme.textTheme.labelLarge),
-      ],
-    ],
-  );
-  if (run.reviewing) {
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: cited ? '$caption. ${copy.detectiveLogicCited}' : caption,
-      child: _ReadOnlyCard(content: content, fill: colors.surfaceContainerLow),
-    );
-  }
-  return MergeSemantics(
-    child: Semantics(
-      checked: cited,
-      child: OutlinedButton(
-        onPressed: choose,
-        style: OutlinedButton.styleFrom(
-          alignment: AlignmentDirectional.centerStart,
-          foregroundColor: colors.onSurface,
-          padding: const EdgeInsets.all(11),
-          backgroundColor: cited ? colors.primaryContainer : null,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        child: Semantics(
-          label: caption,
-          excludeSemantics: true,
-          child: content,
-        ),
-      ),
-    ),
-  );
+      ? copy.detectiveLogicAnyRule(facts)
+      : copy.detectiveLogicAllRule(facts);
 }
 
-Widget _personCard(
-  BuildContext context,
-  DetectiveLogicRun run,
-  int index,
-  String Function(CaseText) text,
-  VoidCallback? choose,
-) {
-  final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
-  final puzzle = run.puzzle;
-  final selected = run.suspect == index;
-  final label = copy.detectiveLogicDossier(puzzle.person(index));
-  final notes = puzzle.file.ledger
-      .map((field) {
-        final item = field.values[field.notes[puzzle.suspects[index]]];
-        return copy.detectiveLogicFact(text(field.label), text(item));
-      })
-      .join(' · ');
-  final matches = index == puzzle.solution;
-  final excludedBy = [
-    for (var clue = 0; clue < puzzle.clues.length; clue++)
-      if (!puzzle.fits(index, clue)) text(puzzle.evidence(clue).source),
-  ];
-  final outcome = matches
-      ? copy.detectiveLogicMatches
-      : copy.detectiveLogicExcluded(excludedBy.join(', '));
-  final content = Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(label, style: theme.textTheme.titleSmall),
-      const SizedBox(height: 5),
-      Text(notes, style: theme.textTheme.bodyMedium),
-      if (run.reviewing) ...[const SizedBox(height: 5), Text(outcome)],
-    ],
-  );
-  final caption = '$label · $notes';
-  if (run.reviewing) {
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: '$caption. $outcome',
-      child: _ReadOnlyCard(
-        content: content,
-        fill: matches ? colors.primaryContainer : colors.surfaceContainerLow,
-      ),
-    );
-  }
-  return MergeSemantics(
-    child: Semantics(
-      checked: selected,
-      inMutuallyExclusiveGroup: true,
-      child: OutlinedButton(
-        onPressed: choose,
-        style: OutlinedButton.styleFrom(
-          alignment: AlignmentDirectional.centerStart,
-          foregroundColor: colors.onSurface,
-          padding: const EdgeInsets.all(11),
-          backgroundColor: selected ? colors.primaryContainer : null,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        child: Semantics(
-          label: caption,
-          excludeSemantics: true,
-          child: Row(
-            children: [
-              Expanded(child: content),
-              if (selected) const Icon(CandyIcons.check, size: 17),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-}
+/// One of the people: the name and what is known about them. After the check
+/// it says which evidence rules them out.
+class _Person extends StatelessWidget {
+  const _Person({
+    required this.run,
+    required this.index,
+    required this.text,
+    required this.choose,
+  });
 
-class _ReadOnlyCard extends StatelessWidget {
-  const _ReadOnlyCard({required this.content, required this.fill});
-
-  final Widget content;
-  final Color fill;
+  final DetectiveLogicRun run;
+  final int index;
+  final String Function(CaseText) text;
+  final VoidCallback? choose;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: fill,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Padding(padding: const EdgeInsets.all(11), child: content),
-  );
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final puzzle = run.puzzle;
+    final notes = puzzle.file.ledger
+        .map(
+          (field) => copy.detectiveLogicFact(
+            text(field.label),
+            text(field.values[field.notes[puzzle.suspects[index]]]),
+          ),
+        )
+        .join(' · ');
+    // With so many facts the values alone are readable; the book and the
+    // spoken label say what each belongs to.
+    final facts = puzzle.file.ledger.length > 4
+        ? puzzle.file.ledger
+              .map(
+                (field) =>
+                    text(field.values[field.notes[puzzle.suspects[index]]]),
+              )
+              .join(' · ')
+        : notes;
+    final guilty = index == puzzle.solution;
+    final outcome = guilty
+        ? copy.detectiveLogicMatches
+        : copy.detectiveLogicExcluded(
+            [
+              for (var clue = 0; clue < puzzle.clues.length; clue++)
+                if (!puzzle.fits(index, clue))
+                  text(puzzle.evidence(clue).source),
+            ].join(', '),
+          );
+    final caption =
+        '${copy.detectiveLogicDossier(puzzle.person(index))} · $notes';
+    final chosen = run.suspect == index;
+    return PlayPiece(
+      quick: true,
+      face: PlayTheme.of(context).faces.first,
+      selected: chosen,
+      steady: true,
+      look: !run.reviewing
+          ? (chosen ? PieceLook.lit : PieceLook.idle)
+          : guilty
+          ? (chosen ? PieceLook.right : PieceLook.answer)
+          : chosen
+          ? PieceLook.wrong
+          : PieceLook.rest,
+      label: run.reviewing ? '$caption. $outcome' : caption,
+      onTap: choose,
+      content: (look, ink) => PieceSeal(
+        look: look == PieceLook.lit ? PieceLook.idle : look,
+        shrink: false,
+        child: Row(
+          children: [
+            SizedBox(
+              width: 84,
+              child: PieceText(
+                puzzle.person(index),
+                color: ink,
+                size: 21,
+                pad: const EdgeInsetsDirectional.only(
+                  start: 12,
+                ).resolve(Directionality.of(context)),
+                align: TextAlign.start,
+              ),
+            ),
+            Expanded(
+              child: PieceText(
+                run.reviewing ? outcome : facts,
+                color: ink,
+                size: 17,
+                pad: EdgeInsets.fromLTRB(8, 3, run.reviewing ? 28 : 10, 3),
+                align: TextAlign.start,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

@@ -35,7 +35,7 @@ void main() {
       expect(find.text('Khớp Họa tiết · Sọc'), findsOneWidget);
       expect(find.text(copy.focusShiftChanged), findsOneWidget);
       await _tap(tester, find.bySemanticsLabel(RegExp(r'^Thẻ 3 · Hình vuông')));
-      expect(find.text('Đáp án · Thẻ 1'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Đáp án · Thẻ 1')), findsOneWidget);
       expect(
         find.text('Thẻ đã chọn khớp tiêu chí trước · Hình dạng = Hình vuông.'),
         findsOneWidget,

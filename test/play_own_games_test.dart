@@ -13,7 +13,7 @@ void main() {
 
   for (final id in ids) {
     testWidgets('$id plays through without scrolling', (tester) async {
-      for (final tier in const [0, 2]) {
+      for (final tier in const [0, 1, 2]) {
         final game = StageGame(tester);
         await game.open(id);
         await OwnDriver(

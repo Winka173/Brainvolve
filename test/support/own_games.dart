@@ -2,6 +2,12 @@ import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/logic/deduction_cards_rules.dart';
+import 'package:cognivia/games/logic/detective_logic_content.dart';
+import 'package:cognivia/games/logic/detective_logic_rules.dart';
+import 'package:cognivia/games/logic/logic_gates_rules.dart';
+import 'package:cognivia/games/logic/rule_discovery_rules.dart';
+import 'package:cognivia/games/math/estimation_rules.dart';
+import 'package:cognivia/games/math/number_balance_rules.dart';
 import 'package:cognivia/games/logic/set_theory_rules.dart';
 import 'package:cognivia/games/logic/truth_lies_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
@@ -19,6 +25,7 @@ const ownGames = [
   'MEM02', 'MEM03', 'SPD01', 'MAT01', 'ATT02', 'SPA01', 'PAT01', //
   'MUL01', 'LOG01', 'LOG06', 'PRB02', //
   'LOG05', 'LOG11', 'LOG14', //
+  'LOG09', 'LOG13', 'LOG19', 'LOG20', 'MAT05', 'MAT11', 'ATT07', //
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -115,10 +122,25 @@ class OwnDriver {
         await _sudoku();
       case 'PRB02':
         await _water();
-      case 'LOG05' || 'LOG11' || 'LOG14':
+      case 'LOG05' || 'LOG11' || 'LOG14' || 'MAT05':
+        await _rounds();
+      case 'LOG13' || 'LOG19' || 'LOG20':
         await _rounds();
       case 'MUL01':
         await _dual();
+      case 'LOG09' || 'ATT07' || 'MAT11':
+        await _pick(() async {
+          final dynamic run = await _run();
+          final dynamic asked = run is EstimationRun
+              ? run.question
+              : run.puzzle;
+          return (
+            asked.answerIndex as int,
+            run is EstimationRun
+                ? run.question.options.length
+                : asked.optionCount as int,
+          );
+        });
       case 'SPA01':
         await _pick(() async {
           final run = (await store.activeRotation())!.replay();
@@ -443,6 +465,87 @@ class OwnDriver {
               200,
             );
           }
+        case NumberBalanceRun():
+          final tiles = run.puzzle.tiles;
+          final (:left, :right) = run.puzzle.solution;
+          Future<void> put(int tile) => press(
+            find.bySemanticsLabel(copy.numberBalanceTile(tiles[tile])),
+            200,
+          );
+          if (wrong) {
+            await put(right);
+            await put(left);
+          } else {
+            await put(left);
+            await put(right);
+          }
+        case LogicGatesRun():
+          final gates = wrong
+              ? <(LogicGateKind, int, int?)>[(LogicGateKind.and, 0, 1)]
+              : solveGates(run.puzzle);
+          final inputs = run.puzzle.tier.inputs;
+          Finder signal(int at) => find.descendant(
+            of: find.byType(PlayPad),
+            matching: find.text(
+              at < inputs
+                  ? String.fromCharCode(65 + at)
+                  : 'G${at - inputs + 1}',
+            ),
+          );
+          for (final (i, (kind, a, b)) in gates.indexed) {
+            await press(
+              find.bySemanticsLabel(
+                copy.logicGatesAdd(switch (kind) {
+                  LogicGateKind.not => copy.booleanChallengeNot,
+                  LogicGateKind.and => copy.booleanChallengeAnd,
+                  LogicGateKind.or => copy.booleanChallengeOr,
+                  LogicGateKind.xor => copy.booleanChallengeXor,
+                }),
+              ),
+              200,
+            );
+            await press(signal(a), 200);
+            if (b != null) {
+              if (i == gates.length - 1) await shot('wiring');
+              await press(signal(b), 200);
+            }
+          }
+          await press(find.text(copy.logicGatesChooseOutput), 200);
+          await press(signal(inputs + gates.length - 1), 200);
+        case RuleDiscoveryRun():
+          for (final (i, profile) in run.puzzle.profiles.indexed) {
+            await press(
+              find.bySemanticsLabel(
+                copy.ruleDiscoveryClassifyItem(
+                  i + 1,
+                  run.puzzle.answer.fits(profile) != (wrong && i == 1)
+                      ? copy.ruleDiscoveryFits
+                      : copy.ruleDiscoveryDoesNotFit,
+                ),
+              ),
+              200,
+            );
+          }
+        case DetectiveLogicRun():
+          final puzzle = run.puzzle;
+          final text = caseTextIn(copy.localeName);
+          for (final clue in puzzle.minimumProof) {
+            await press(
+              find.textContaining('${text(puzzle.evidence(clue).source)}: '),
+              200,
+            );
+          }
+          final who = wrong
+              ? (puzzle.solution + 1) % puzzle.suspects.length
+              : puzzle.solution;
+          await press(
+            find.bySemanticsLabel(
+              RegExp(
+                '^${RegExp.escape(copy.detectiveLogicDossier(puzzle.person(who)))} ',
+              ),
+            ),
+            200,
+          );
         case SetTheoryRun():
           final members = run.puzzle.members(run.puzzle.target);
           for (final i in wrong ? members.skip(1) : members) {
@@ -458,6 +561,7 @@ class OwnDriver {
             );
           }
       }
+      await wait(200);
       await shot('answer');
       await main();
       expect(frame.verdict, !wrong);
@@ -466,4 +570,44 @@ class OwnDriver {
     }
     await shot('result');
   }
+}
+
+/// A circuit within the budget that gives the wanted table.
+List<(LogicGateKind, int, int?)> solveGates(LogicCircuitPuzzle puzzle) {
+  final all = (1 << puzzle.rowCount) - 1;
+  List<(LogicGateKind, int, int?)>? search(List<int> signals, int left) {
+    final last = signals.length - 1;
+    if (last >= puzzle.tier.inputs && signals[last] == puzzle.targetMask) {
+      return [];
+    }
+    if (left == 0) return null;
+    for (final kind in puzzle.tier.palette) {
+      for (var a = 0; a <= last; a++) {
+        for (var b = a + 1; b <= (kind.arity == 1 ? a + 1 : last); b++) {
+          final value =
+              all &
+              switch (kind) {
+                LogicGateKind.not => ~signals[a],
+                LogicGateKind.and => signals[a] & signals[b],
+                LogicGateKind.or => signals[a] | signals[b],
+                LogicGateKind.xor => signals[a] ^ signals[b],
+              };
+          if (signals.contains(value)) continue;
+          final rest = search([...signals, value], left - 1);
+          if (rest != null) {
+            return [(kind, a, kind.arity == 1 ? null : b), ...rest];
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  return search([
+    for (var input = 0; input < puzzle.tier.inputs; input++)
+      [
+        for (var row = 0; row < puzzle.rowCount; row++)
+          if (LogicCircuitPuzzle.input(row, input)) 1 << row,
+      ].fold(0, (mask, bit) => mask | bit),
+  ], puzzle.tier.budget)!;
 }

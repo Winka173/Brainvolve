@@ -1,9 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
-import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'logic_gates_rules.dart';
 import 'logic_gates_session.dart';
 
@@ -38,7 +40,7 @@ class LogicGatesScreen extends StatelessWidget {
         return copy.logicGatesScope(tier.rounds, tier.inputs, tier.budget);
       },
       practice: () => LogicGatesRun(const LogicGatesDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeLogicGates,
         latest: store.latestLogicGates,
@@ -55,120 +57,172 @@ class LogicGatesScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   LogicGatesRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
   final tier = run.puzzle.tier;
-  final gates = run.gates;
-  final pending = run.pendingGate;
-  final first = run.first;
-  final output = run.output;
-  final progress = run.reviewing
-      ? copy.logicGatesMatches(run.rowMatches, run.puzzle.rowCount)
-      : null;
-  VoidCallback? whenAllowed(String action) =>
-      act == null || !run.canApply(action) ? null : () => act(action);
-
-  return [
-    ChoiceHeading(copy.logicGatesTruthTable),
-    if (progress != null) ...[const SizedBox(height: 6), Text(progress)],
-    const SizedBox(height: 8),
-    _TruthTable(run),
-    const SizedBox(height: 18),
-    ChoiceHeading(copy.logicGatesCircuit),
-    const SizedBox(height: 5),
-    Text(copy.logicGatesBudget(gates.length, tier.budget)),
-    for (final (index, gate) in gates.indexed)
-      Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: _GateChip(
-          index: index,
-          label: copy.logicGatesEquation(
-            _signal(tier, tier.inputs + index),
-            _kind(copy, gate.kind),
-            [
-              _signal(tier, gate.first),
-              if (gate.second case final second?) _signal(tier, second),
-            ].join(', '),
-          ),
+  final placed = PlayAsk(
+    copy.logicGatesBudget(run.gates.length, tier.budget),
+    note: switch (run.output) {
+      // The first boards have room to say what to do.
+      null when run.gates.isEmpty && run.puzzle.rowCount == 4 =>
+        copy.logicGatesIntro,
+      null => null,
+      final output => copy.logicGatesOutputFrom(_signal(tier, output)),
+    },
+    brief: true,
+  );
+  PlayAsk brief(String text) => PlayAsk(text, brief: true);
+  final ask = switch ((run.pendingGate, run.first)) {
+    _ when run.reviewing => brief(
+      copy.logicGatesMatches(run.rowMatches, run.puzzle.rowCount),
+    ),
+    (null, _) when run.selectingOutput => brief(copy.logicGatesPickOutput),
+    (null, _) => placed,
+    (final kind?, null) => brief(copy.logicGatesPickFirst(_kind(copy, kind))),
+    (final kind?, final signal?) => brief(
+      copy.logicGatesPickSecond(_kind(copy, kind), _signal(tier, signal)),
+    ),
+  };
+  return PlayRound(
+    ask: ask,
+    asks: [
+      placed,
+      if (run.puzzle.rowCount == 4)
+        PlayAsk(placed.title, note: copy.logicGatesIntro, brief: true),
+      brief(copy.logicGatesPickOutput),
+      for (final kind in tier.palette)
+        brief(
+          kind.arity == 1
+              ? copy.logicGatesPickFirst(_kind(copy, kind))
+              : copy.logicGatesPickSecond(_kind(copy, kind), 'G2'),
         ),
-      ),
-    if (output != null)
-      Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: Text(
-          copy.logicGatesOutputFrom(_signal(tier, output)),
-          style: theme.textTheme.titleSmall,
-        ),
-      ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 10),
-      if (run.selectingSignal) ...[
-        Text(switch ((pending, first)) {
-          (null, _) => copy.logicGatesPickOutput,
-          (final kind?, null) => copy.logicGatesPickFirst(_kind(copy, kind)),
-          (final kind?, final signal?) => copy.logicGatesPickSecond(
-            _kind(copy, kind),
-            _signal(tier, signal),
-          ),
-        }, style: theme.textTheme.titleSmall),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (var signal = 0; signal < run.signalCount; signal++)
-              OutlinedButton(
-                onPressed: whenAllowed(LogicGatesRun.signalAction(signal)),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(48, 48),
-                ),
-                child: Text(_signal(tier, signal)),
-              ),
-            TextButton(
-              onPressed: whenAllowed(LogicGatesRun.cancelAction),
-              child: Text(copy.logicGatesCancelWire),
-            ),
-          ],
-        ),
-      ] else ...[
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final kind in tier.palette)
-              OutlinedButton(
-                onPressed: whenAllowed(kind.action),
-                child: Text(copy.logicGatesAdd(_kind(copy, kind))),
-              ),
-          ],
-        ),
-        Wrap(
-          spacing: 8,
-          children: [
-            OutlinedButton(
-              onPressed: whenAllowed(LogicGatesRun.outputAction),
-              child: Text(copy.logicGatesChooseOutput),
-            ),
-            TextButton(
-              onPressed: whenAllowed(LogicGatesRun.undoAction),
-              child: Text(copy.logicGatesUndo),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        FilledButton(
-          onPressed: whenAllowed(LogicGatesRun.gradeAction),
-          child: Text(copy.logicGatesCheck),
-        ),
-      ],
     ],
-  ];
+    said: run.reviewing ? saidVerdict(context, run.correct, ask.title) : null,
+    minBoard: 176 + math.max(run.puzzle.rowCount * 24 + 40, 190),
+    hold: 1500,
+    board: BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, queue) =>
+          _Bench(run: run, send: act == null ? null : queue),
+    ),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(LogicGatesRun.gradeAction)
+          ? () => act(LogicGatesRun.gradeAction)
+          : null,
+      child: Text(copy.logicGatesCheck, textAlign: TextAlign.center),
+    ),
+  );
 }
 
+/// The table to match, the circuit so far and the keys that build it.
+class _Bench extends StatelessWidget {
+  const _Bench({required this.run, required this.send});
+
+  final LogicGatesRun run;
+  final ValueChanged<String>? send;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final tier = run.puzzle.tier;
+    VoidCallback? click(String action) =>
+        send == null || !run.canApply(action) ? null : () => send!(action);
+    final picking = run.selectingSignal;
+    // Every row is as wide as the board, whatever it holds.
+    final keys = Column(
+      spacing: 8,
+      children: [
+        for (final row in <List<PadKey>>[
+          [
+            for (final kind in tier.palette)
+              PadKey(
+                text: _kind(copy, kind),
+                label: copy.logicGatesAdd(_kind(copy, kind)),
+                look: run.pendingGate == kind ? PieceLook.lit : PieceLook.idle,
+                onTap: click(kind.action),
+              ),
+          ],
+          [
+            for (var s = 0; s < tier.inputs + tier.budget; s++)
+              PadKey(
+                text: _signal(tier, s),
+                face: PlayTone.letter(s < tier.inputs ? 1 : 4),
+                look: run.first == s ? PieceLook.lit : PieceLook.idle,
+                onTap: picking && s < run.signalCount
+                    ? click(LogicGatesRun.signalAction(s))
+                    : null,
+              ),
+          ],
+          [
+            PadKey(
+              text: copy.logicGatesChooseOutput,
+              flex: 2,
+              face: PlayTone.plain,
+              look: run.selectingOutput ? PieceLook.lit : PieceLook.idle,
+              onTap: click(LogicGatesRun.outputAction),
+            ),
+            picking
+                ? PadKey(
+                    icon: Icons.close_rounded,
+                    label: copy.logicGatesCancelWire,
+                    face: PlayTone.plain,
+                    onTap: click(LogicGatesRun.cancelAction),
+                  )
+                : PadKey(
+                    icon: Icons.undo_rounded,
+                    label: copy.logicGatesUndo,
+                    face: PlayTone.plain,
+                    onTap: click(LogicGatesRun.undoAction),
+                  ),
+          ],
+        ])
+          Expanded(child: PlayPad(size: 21, rows: [row])),
+      ],
+    );
+    final facts = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        Expanded(flex: run.puzzle.tier.inputs + 4, child: _TruthTable(run)),
+        Expanded(flex: 7, child: _Circuit(run)),
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, box) => PlayFrame.sideways(context)
+          ? Row(
+              spacing: 12,
+              children: [
+                Expanded(flex: 6, child: facts),
+                Expanded(flex: 5, child: keys),
+              ],
+            )
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 14,
+              children: [
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: math.max(run.puzzle.rowCount * 44.0 + 60, 250),
+                    ),
+                    child: facts,
+                  ),
+                ),
+                SizedBox(height: 176, child: keys),
+              ],
+            ),
+    );
+  }
+}
+
+/// Every combination of the inputs with the output that is wanted and, once
+/// checked, the one the circuit gives.
 class _TruthTable extends StatelessWidget {
   const _TruthTable(this.run);
 
@@ -177,100 +231,250 @@ class _TruthTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final tone = PlayTheme.of(context);
     final puzzle = run.puzzle;
     final inputs = puzzle.tier.inputs;
+    Widget line(List<Widget> cells) => Expanded(
+      child: Row(
+        textDirection: TextDirection.ltr,
+        spacing: 3,
+        children: [
+          for (final (i, cell) in cells.indexed)
+            Expanded(flex: i < inputs ? 2 : 3, child: cell),
+        ],
+      ),
+    );
+    return PlayWell(
+      radius: 16,
+      child: Padding(
+        padding: const EdgeInsets.all(7),
+        child: Column(
+          spacing: 3,
+          children: [
+            ExcludeSemantics(
+              child: SizedBox(
+                height: 26,
+                child: Column(
+                  children: [
+                    line([
+                      for (var i = 0; i < inputs; i++)
+                        CellText(_signal(puzzle.tier, i), tone.ink, size: .8),
+                      Icon(Icons.flag_rounded, color: tone.ink, size: 21),
+                      if (run.reviewing)
+                        Icon(Icons.bolt_rounded, color: tone.ink, size: 21),
+                    ]),
+                  ],
+                ),
+              ),
+            ),
+            for (var row = 0; row < puzzle.rowCount; row++)
+              () {
+                final bits = [
+                  for (var i = 0; i < inputs; i++)
+                    LogicCircuitPuzzle.input(row, i),
+                ];
+                final target = puzzle.target(row);
+                final actual = run.reviewing ? run.outputAt(row) : null;
+                final given = bits.indexed
+                    .map(
+                      (bit) =>
+                          '${_signal(puzzle.tier, bit.$1)} ${_bit(bit.$2)}',
+                    )
+                    .join(', ');
+                return Expanded(
+                  child: Semantics(
+                    container: true,
+                    excludeSemantics: true,
+                    label: actual == null
+                        ? copy.logicGatesTargetRow(given, _bit(target))
+                        : copy.logicGatesGradedRow(
+                            given,
+                            _bit(target),
+                            _bit(actual),
+                            target == actual
+                                ? copy.logicGatesMatched
+                                : copy.logicGatesMissed,
+                          ),
+                    child: Column(
+                      children: [
+                        line([
+                          for (final bit in bits)
+                            CellText(_bit(bit), tone.ink, size: .72),
+                          _Lamp(target),
+                          if (actual != null)
+                            _Lamp(actual, right: target == actual),
+                        ]),
+                      ],
+                    ),
+                  ),
+                );
+              }(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A 1 is a full lamp and a 0 an empty one.
+class _Lamp extends StatelessWidget {
+  const _Lamp(this.on, {this.right});
+
+  final bool on;
+  final bool? right;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = PlayTheme.of(context);
+    final fill = right == null
+        ? (on ? tone.ink : tone.ground)
+        : right!
+        ? PlayTone.right
+        : PlayTone.wrong;
+    final ink = right != null
+        ? PlayTone.onVerdict
+        : on
+        ? tone.ground
+        : tone.ink;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
+        color: fill,
+        border: Border.all(
+          color: right == null ? tone.ink : PlayTone.onVerdict,
+          width: 2,
+        ),
+        borderRadius: BorderRadius.circular(9),
       ),
-      child: Column(
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          _line(
-            [
-              for (var input = 0; input < inputs; input++)
-                _signal(puzzle.tier, input),
-              copy.logicGatesTarget,
-              if (run.reviewing) copy.logicGatesActual,
-            ],
-            theme.textTheme.labelLarge,
-            trailingIcon: run.reviewing ? const SizedBox.shrink() : null,
-          ),
-          Divider(height: 1, color: colors.outlineVariant),
-          for (var row = 0; row < puzzle.rowCount; row++) ...[
-            if (row > 0) Divider(height: 1, color: colors.outlineVariant),
-            _row(context, row),
-          ],
+          if (right case final right?)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 3,
+              children: [
+                Flexible(child: CellText(_bit(on), ink, size: .72)),
+                VerdictMark(right, 1, ink, 11),
+              ],
+            )
+          else
+            CellText(_bit(on), ink, size: .72),
         ],
       ),
     );
   }
+}
 
-  Widget _row(BuildContext context, int row) {
+/// The gates in the order they were placed, each a sentence of signals, with
+/// free places for those still to come.
+class _Circuit extends StatelessWidget {
+  const _Circuit(this.run);
+
+  final LogicGatesRun run;
+
+  @override
+  Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final puzzle = run.puzzle;
-    final bits = [
-      for (var signal = 0; signal < puzzle.tier.inputs; signal++)
-        _bit(LogicCircuitPuzzle.input(row, signal)),
-    ];
-    final target = _bit(puzzle.target(row));
-    final actual = run.reviewing ? _bit(run.outputAt(row)!) : null;
-    final matches = target == actual;
-    final assignment = bits.indexed
-        .map((item) => '${_signal(puzzle.tier, item.$1)} ${item.$2}')
-        .join(', ');
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: actual == null
-          ? copy.logicGatesTargetRow(assignment, target)
-          : copy.logicGatesGradedRow(
-              assignment,
-              target,
-              actual,
-              matches ? copy.logicGatesMatched : copy.logicGatesMissed,
-            ),
-      child: ColoredBox(
-        color: actual != null && !matches
-            ? colors.errorContainer
-            : Colors.transparent,
-        child: _line(
-          [...bits, target, ?actual],
-          actual == null || matches
-              ? theme.textTheme.bodyMedium
-              : theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.onErrorContainer,
+    final tone = PlayTheme.of(context);
+    final tier = run.puzzle.tier;
+    final gates = run.gates;
+    String words(LogicGateKind kind, int? first, int? second) {
+      final a = first == null ? '?' : _signal(tier, first);
+      final b = second == null ? '?' : _signal(tier, second);
+      return kind.arity == 1
+          ? '${_kind(copy, kind)} $a'
+          : '$a ${_kind(copy, kind)} $b';
+    }
+
+    return Column(
+      spacing: 6,
+      children: [
+        for (var i = 0; i < tier.budget; i++)
+          Expanded(
+            child: () {
+              final signal = tier.inputs + i;
+              final gate = i < gates.length ? gates[i] : null;
+              final pending = i == gates.length ? run.pendingGate : null;
+              if (gate == null && pending == null) {
+                return PlayWell(
+                  radius: 14,
+                  child: CellText(
+                    _signal(tier, signal),
+                    tone.ink.withValues(alpha: .55),
+                    size: .36,
+                  ),
+                );
+              }
+              final output = run.output == signal;
+              return Semantics(
+                container: true,
+                excludeSemantics: true,
+                label: gate == null
+                    ? words(pending!, run.first, null)
+                    : [
+                        copy.logicGatesEquation(
+                          _signal(tier, signal),
+                          _kind(copy, gate.kind),
+                          [
+                            _signal(tier, gate.first),
+                            if (gate.second case final second?)
+                              _signal(tier, second),
+                          ].join(', '),
+                        ),
+                        if (output)
+                          copy.logicGatesOutputFrom(_signal(tier, signal)),
+                      ].join('. '),
+                child: CellPiece(
+                  radius: 14,
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 40,
+                        child: Padding(
+                          padding: const EdgeInsets.all(5),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: PlayTone.letter(4),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Center(
+                              child: FigureText(
+                                _signal(tier, signal),
+                                PlayTone.onFace,
+                                size: 19,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: PieceText(
+                          gate == null
+                              ? words(pending!, run.first, null)
+                              : words(gate.kind, gate.first, gate.second),
+                          color: PlayTone.onFace,
+                          size: 21,
+                          pad: const EdgeInsets.symmetric(horizontal: 4),
+                        ),
+                      ),
+                      if (output)
+                        const Padding(
+                          padding: EdgeInsetsDirectional.only(end: 6),
+                          child: Icon(
+                            Icons.bolt_rounded,
+                            color: PlayTone.onFace,
+                            size: 24,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-          trailingIcon: actual == null
-              ? null
-              : Icon(
-                  matches ? CandyIcons.check : CandyIcons.cross,
-                  size: 16,
-                  color: matches ? colors.primary : colors.onErrorContainer,
-                ),
-        ),
-      ),
+              );
+            }(),
+          ),
+      ],
     );
   }
-
-  Widget _line(List<String> cells, TextStyle? style, {Widget? trailingIcon}) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 5),
-        child: Row(
-          children: [
-            for (final cell in cells)
-              Expanded(
-                child: Text(cell, style: style, textAlign: TextAlign.center),
-              ),
-            if (trailingIcon != null) SizedBox(width: 22, child: trailingIcon),
-          ],
-        ),
-      );
 }
 
 String _bit(bool value) => value ? '1' : '0';
@@ -285,103 +489,3 @@ String _kind(AppLocalizations copy, LogicGateKind kind) => switch (kind) {
   LogicGateKind.or => copy.booleanChallengeOr,
   LogicGateKind.xor => copy.booleanChallengeXor,
 };
-
-/// A gate as a circuit-board chip: a lit LED, the equation in light text
-/// and a pulse of current that runs once along the trace beneath it.
-class _GateChip extends StatelessWidget {
-  const _GateChip({required this.index, required this.label});
-
-  final int index;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final still = Motion.still(context);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        gradient: const LinearGradient(
-          colors: [Color(0xff0f3d2e), Color(0xff14532d)],
-        ),
-        border: Border.all(color: const Color(0xff22c55e), width: 1),
-      ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xff4ade80),
-                  boxShadow: [
-                    BoxShadow(color: Color(0xaa4ade80), blurRadius: 8),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    color: Color(0xffdcfce7),
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: -8,
-            height: 6,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: still ? 1 : 0, end: 1),
-              duration: Duration(milliseconds: 650 + 120 * index),
-              builder: (context, t, _) => CustomPaint(
-                painter: _Trace(
-                  ((t * (650 + 120 * index) - 120 * index) / 650).clamp(0, 1),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Trace extends CustomPainter {
-  const _Trace(this.t);
-
-  final double t;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final y = size.height / 2;
-    canvas.drawLine(
-      Offset(0, y),
-      Offset(size.width, y),
-      Paint()
-        ..color = const Color(0x6622c55e)
-        ..strokeWidth = 2,
-    );
-    if (t <= 0 || t >= 1) return;
-    final x = size.width * t;
-    canvas.drawCircle(
-      Offset(x, y),
-      6,
-      Paint()
-        ..color = const Color(0x8886efac)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-    );
-    canvas.drawCircle(Offset(x, y), 2.5, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(_Trace old) => old.t != t;
-}

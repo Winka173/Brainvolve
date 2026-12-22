@@ -20,6 +20,10 @@ class PlayClues extends StatefulWidget {
     this.direction,
     this.ticks = true,
     this.largest = 21,
+    this.picked,
+    this.onPick,
+    this.head,
+    this.said,
   });
 
   final List<String> lines;
@@ -37,6 +41,17 @@ class PlayClues extends StatefulWidget {
   final bool ticks;
   final double largest;
 
+  /// Lines the game itself has the player choose, instead of notes to
+  /// oneself; [onPick] is null once they no longer count.
+  final Set<int>? picked;
+  final ValueChanged<int>? onPick;
+
+  /// A few words before the clues, such as what happened.
+  final String? head;
+
+  /// The lines in full for screen readers, where they say more.
+  final List<String>? said;
+
   @override
   State<PlayClues> createState() => _PlayCluesState();
 }
@@ -48,7 +63,8 @@ class _PlayCluesState extends State<PlayClues> {
   static const _sizes = [26.0, 23.0, 21.0, 19.0, 18.0, 17.0];
   static const _side = 14.0, _lead = 34.0;
 
-  bool get _boxes => widget.ticks || widget.marks != null;
+  bool get _boxes =>
+      widget.ticks || widget.marks != null || widget.picked != null;
   double get _least => _boxes && widget.ticks ? 48 : 30;
 
   @override
@@ -74,6 +90,12 @@ class _PlayCluesState extends State<PlayClues> {
           maxWidth: math.max(1, width - _side * 2 - (_boxes ? _lead : 0)),
         );
       sum += math.max(_least, painter.height + 12);
+    }
+    if (widget.head case final head?) {
+      painter
+        ..text = TextSpan(text: head, style: base.merge(_style(context, size)))
+        ..layout(maxWidth: math.max(1, width - _side * 2));
+      sum += painter.height + 16;
     }
     painter.dispose();
     return sum;
@@ -105,6 +127,11 @@ class _PlayCluesState extends State<PlayClues> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (widget.head case final head?)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(_side, 8, _side, 8),
+                        child: Text(head, style: _style(context, size)),
+                      ),
                     for (final (index, line) in widget.lines.indexed)
                       _row(context, index, line, size),
                   ],
@@ -120,8 +147,11 @@ class _PlayCluesState extends State<PlayClues> {
   Widget _row(BuildContext context, int index, String line, double size) {
     final tone = PlayTheme.of(context);
     final mark = widget.marks?[index];
-    final done = mark == null && _done.contains(index);
-    final can = widget.ticks && mark == null;
+    final picks = widget.picked;
+    final done = mark == null && (picks ?? _done).contains(index);
+    final can = picks == null
+        ? widget.ticks && mark == null
+        : widget.onPick != null;
     void toggle() => setState(
       () => _done.contains(index) ? _done.remove(index) : _done.add(index),
     );
@@ -171,11 +201,12 @@ class _PlayCluesState extends State<PlayClues> {
               textDirection: widget.direction,
               semanticsLabel: mark == false && widget.markLabel != null
                   ? '$line ${widget.markLabel}'
-                  : null,
-              style: _style(
-                context,
-                size,
-              ).copyWith(color: tone.ink.withValues(alpha: done ? .72 : 1)),
+                  : widget.said?[index],
+              style: _style(context, size).copyWith(
+                color: tone.ink.withValues(
+                  alpha: done && picks == null ? .72 : 1,
+                ),
+              ),
             ),
           ),
         ],
@@ -191,7 +222,7 @@ class _PlayCluesState extends State<PlayClues> {
                   type: MaterialType.transparency,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(14),
-                    onTap: toggle,
+                    onTap: picks == null ? toggle : () => widget.onPick!(index),
                     child: row,
                   ),
                 ),

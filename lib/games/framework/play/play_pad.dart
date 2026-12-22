@@ -115,7 +115,16 @@ class PlayPad extends StatelessWidget {
                             height: box.maxHeight,
                             child: FocusTraversalOrder(
                               order: NumericFocusOrder(r * 100.0 + c),
-                              child: _key(context, key, face, tone),
+                              child: _key(
+                                context,
+                                key,
+                                face,
+                                tone,
+                                // A word has to make room for its verdict.
+                                crowded:
+                                    unit * key.flex < 110 &&
+                                    (key.text?.length ?? 0) > 3,
+                              ),
                             ),
                           ),
                       ],
@@ -129,7 +138,13 @@ class PlayPad extends StatelessWidget {
     );
   }
 
-  Widget _key(BuildContext context, PadKey key, Color face, PlayTone tone) {
+  Widget _key(
+    BuildContext context,
+    PadKey key,
+    Color face,
+    PlayTone tone, {
+    required bool crowded,
+  }) {
     Widget content(Color ink) => key.child != null
         ? key.child!(ink)
         : key.icon != null
@@ -172,7 +187,10 @@ class PlayPad extends StatelessWidget {
         PieceLook.right || PieceLook.wrong || PieceLook.answer => PieceSeal(
           look: look,
           shrink: false,
-          child: content(ink),
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(end: crowded ? 25 : 0),
+            child: content(ink),
+          ),
         ),
         _ => content(ink),
       },

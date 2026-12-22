@@ -74,6 +74,7 @@ Skill-coloured full screens, prompt cards, the slide-up verdict sheet with a but
 | `play_recall.dart` | Look, hide, answer: `RecallGrid` (one grid through all steps, its pieces turn over), `PlayWait`, `PlayExposure` (a timed look, counted from its first frame, with an optional gap before the game is told), `ArtOnPiece`, `RecallReview` (several answers judged together) |
 | `play_sequence.dart` | Things in an order: `SequenceStage` (places above, the item or its pad below), `SequenceRow`, `SequenceCue`, `SequencePad`, `SequenceReview` (right order and yours, a mark under each piece), `NamedFace` |
 | `play_clues.dart` | `PlayClues`: clues on a tray, as large as they all fit, to tick off and later to judge; `ReadAndAnswer`: a text that may scroll over answers that never do |
+| `play_scale.dart` | `PlayScale`: two pans over one beam that tips; `ScaleBlocks`: letters and weights standing on a pan |
 | `play_own.dart` | Games with stages of their own: `PlayStages` (colours, back, Esc and P), `PlaySetup` (the page before the game), `playNotice`, `showPlayNotes` (rules over a board), `PlayTurn` (a `RoundRun` for runs that are not one) |
 | `play_text.dart` | `PieceText`: words as large as fit, never broken |
 | `play_pages.dart` | `PlayPage`, `PlayRule`, `PlayPause`, `PlayResult`, `confirmPlay` |

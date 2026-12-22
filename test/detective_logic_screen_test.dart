@@ -60,6 +60,7 @@ void main() {
 Future<void> _tap(WidgetTester tester, Finder control) async {
   if (control.evaluate().isEmpty) await tester.scrollUntilVisible(control, 235);
   await tester.ensureVisible(control);
-  await tester.tap(control);
+  // A long clue is taller than its tray, so not its middle.
+  await tester.tapAt(tester.getTopLeft(control) + const Offset(30, 24));
   await tester.pumpAndSettle();
 }

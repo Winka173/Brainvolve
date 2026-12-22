@@ -4,6 +4,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/play/play.dart';
 import '../memory/memory_matrix_grid.dart';
+import '../memory/trait_emblem.dart';
 import '../memory/memory_matrix_rules.dart';
 import 'deduction_cards_rules.dart';
 import 'deduction_cards_session.dart';
@@ -115,7 +116,7 @@ PlayRound _play(
         target: out(available[index]),
         graded: run.reviewing,
       ),
-      content: (index, look, ink) => _Emblem(cards[available[index]], ink),
+      content: (index, look, ink) => _emblem(cards[available[index]], ink),
       label: (index) {
         final card = available[index];
         final name = copy.deductionCardsCard(
@@ -144,42 +145,13 @@ PlayRound _play(
   );
 }
 
-/// The shapes of a card in its single or double frame.
-class _Emblem extends StatelessWidget {
-  const _Emblem(this.card, this.ink);
-
-  final DeductionCard card;
-  final Color ink;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget frame(double radius, Widget child) => DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border.all(color: ink, width: 2.5),
-        borderRadius: BorderRadius.circular(radius),
-      ),
-      child: Padding(padding: const EdgeInsets.all(5), child: child),
-    );
-    final shapes = FittedBox(
-      child: Row(
-        children: [
-          for (var item = 0; item < card.quantity; item++)
-            MemoryMatrixToken(
-              shape: MatrixShape.values[card.shape],
-              texture: _texture(card.mark),
-              ink: ink,
-            ),
-        ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.all(9),
-      child: SizedBox.expand(
-        child: frame(12, card.border == 0 ? shapes : frame(7, shapes)),
-      ),
-    );
-  }
-}
+Widget _emblem(DeductionCard card, Color ink) => TraitEmblem(
+  shape: MatrixShape.values[card.shape],
+  texture: _texture(card.mark),
+  quantity: card.quantity,
+  frames: card.border == 0 ? 1 : 2,
+  ink: ink,
+);
 
 MatrixTexture _texture(int mark) => switch (mark) {
   0 => MatrixTexture.outline,

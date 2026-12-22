@@ -41,16 +41,17 @@ void main() {
         ),
         findsOneWidget,
       );
-      await _tap(
-        tester,
-        find.widgetWithText(OutlinedButton, copy.balanceLogicUnits(4)),
-      );
+      await _tap(tester, find.bySemanticsLabel(copy.balanceLogicUnits(4)));
       expect(
         find.text(copy.balanceLogicExpected('B', copy.balanceLogicUnits(5))),
         findsOneWidget,
       );
       expect(
-        find.text(copy.balanceLogicVerified(copy.balanceLogicUnits(5))),
+        find.bySemanticsLabel(
+          RegExp(
+            RegExp.escape(copy.balanceLogicVerified(copy.balanceLogicUnits(5))),
+          ),
+        ),
         findsOneWidget,
       );
       await _tap(tester, find.text(copy.practiceDone));

@@ -56,6 +56,7 @@ class PlayFrame extends StatefulWidget {
     required this.board,
     this.asks = const [],
     this.minBoard = 200,
+    this.boardPad = 16,
     this.verdict,
     this.said,
     this.marks = const [],
@@ -80,6 +81,9 @@ class PlayFrame extends StatefulWidget {
 
   /// Below this height the question and the board scroll together.
   final double minBoard;
+
+  /// Room beside the board on a phone; less for grids of many small cells.
+  final double boardPad;
 
   /// Null while playing.
   final bool? verdict;
@@ -330,7 +334,9 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 780),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: widget.boardPad,
+                          ),
                           child: RepaintBoundary(child: widget.board),
                         ),
                       ),

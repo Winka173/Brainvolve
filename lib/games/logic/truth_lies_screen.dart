@@ -64,9 +64,10 @@ PlayRound _play(
     if (kinds.contains(TruthClauseKind.either)) copy.truthLiesOrHelp,
     if (kinds.contains(TruthClauseKind.implication)) copy.truthLiesIfHelp,
   ];
-  final ask = PlayAsk(copy.truthLiesPrompt);
+  final ask = PlayAsk(copy.truthLiesPrompt, brief: count > 4);
   final grade = PlayAsk(
     copy.truthLiesGrade(run.reviewing ? run.roundHits : count, count),
+    brief: count > 4,
   );
   return PlayRound(
     ask: run.reviewing ? grade : ask,
@@ -82,7 +83,7 @@ PlayRound _play(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: 620, maxHeight: count * 150),
             child: Column(
-              spacing: count > 4 ? 6 : 12,
+              spacing: count > 4 ? 5 : 12,
               children: [
                 for (final (index, clause) in puzzle.clauses.indexed)
                   Expanded(
@@ -177,7 +178,7 @@ class _Speaker extends StatelessWidget {
         ),
         Expanded(
           child: Column(
-            spacing: 4,
+            spacing: 2,
             children: [
               Expanded(
                 child: Semantics(
@@ -200,7 +201,7 @@ class _Speaker extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: 50,
+                height: 48,
                 child: PlayPad(
                   size: 20,
                   direction: Directionality.of(context),

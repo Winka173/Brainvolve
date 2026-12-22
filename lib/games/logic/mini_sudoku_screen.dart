@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -350,6 +352,7 @@ class _MiniSudokuScreenState
       ask: done ? PlayAsk(copy.gridSolved) : ask,
       asks: [ask, PlayAsk(copy.gridSolved)],
       minBoard: PlayCells.least(size.side) + rows * 64 + 10,
+      boardPad: size.side > 6 ? 4 : 16,
       board: BufferedRoundInput(
         run: PlayTurn(round: 0, can: _can),
         send: locked ? null : _enter,
@@ -562,25 +565,31 @@ class _SudokuBoard extends StatelessWidget {
           return true;
         },
       ),
-      pad: (beside) => PlayPad(
-        most: side > 6 ? 460 : 440,
-        gap: 6,
-        face: tone.faces.first,
-        rows: side > 6 ? [keys.sublist(0, 5), keys.sublist(5)] : [keys],
+      pad: (beside) => Padding(
+        padding: EdgeInsets.symmetric(horizontal: side > 6 ? 12 : 0),
+        child: PlayPad(
+          most: side > 6 ? 460 : 440,
+          gap: 6,
+          face: tone.faces.first,
+          rows: side > 6 ? [keys.sublist(0, 5), keys.sublist(5)] : [keys],
+        ),
       ),
     );
   }
 
   static PlayCell _cell(SudokuRun run, int i) {
     final value = run.valueAt(i);
+    final size = run.puzzle.size.side > 6 ? .74 : .62;
     if (run.isFixed(i)) {
-      return PlayCell.given(content: (ink) => CellText('$value', ink));
+      return PlayCell.given(
+        content: (ink) => CellText('$value', ink, size: size),
+      );
     }
     final notes = run.notesAt(i);
     return PlayCell(
       value: value == 0 && notes.isNotEmpty ? notes.join() : value,
       content: value != 0
-          ? (ink) => CellText('$value', ink)
+          ? (ink) => CellText('$value', ink, size: size)
           : notes.isEmpty
           ? null
           : (ink) => _Notes(notes, run.puzzle.size, ink),
@@ -600,7 +609,8 @@ class _SudokuBoard extends StatelessWidget {
   }
 }
 
-/// Small digits, each always in its own corner of the cell.
+/// Small digits on a little grid of their own: each has its place, and the
+/// places still free show as dots while the cell has room for them.
 class _Notes extends StatelessWidget {
   const _Notes(this.notes, this.size, this.ink);
 
@@ -611,35 +621,73 @@ class _Notes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final across = size.side > 4 ? 3 : 2;
-    return Padding(
-      padding: const EdgeInsets.all(1),
-      child: Column(
-        children: [
-          for (var row = 0; row < (size.side / across).ceil(); row++)
-            Expanded(
-              child: Row(
-                children: [
-                  for (var column = 0; column < across; column++)
-                    Expanded(
-                      child: notes.contains(row * across + column + 1)
-                          ? FittedBox(
-                              child: Text(
-                                '${row * across + column + 1}',
-                                textScaler: TextScaler.noScaling,
-                                style: playText(
-                                  context,
-                                  20,
-                                  color: ink,
-                                  height: 1,
-                                ),
-                              ),
-                            )
-                          : const SizedBox(),
-                    ),
-                ],
-              ),
-            ),
-        ],
+    final down = (size.side / across).ceil();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final step = math.min(
+          box.maxWidth / across,
+          box.maxHeight / math.max(down, across),
+        );
+        final digit = math.min(24.0, step * (across > 2 ? .98 : .72));
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var row = 0; row < down; row++)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  textDirection: TextDirection.ltr,
+                  children: [
+                    for (var column = 0; column < across; column++)
+                      SizedBox.square(
+                        dimension: step,
+                        child: _note(
+                          context,
+                          row * across + column + 1,
+                          digit,
+                          dots: step >= 16,
+                        ),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget? _note(
+    BuildContext context,
+    int digit,
+    double height, {
+    required bool dots,
+  }) {
+    if (notes.contains(digit)) {
+      return Center(
+        child: Text(
+          '$digit',
+          textScaler: TextScaler.noScaling,
+          style: playText(
+            context,
+            height,
+            display: true,
+            color: ink,
+            height: 1,
+          ),
+        ),
+      );
+    }
+    if (!dots || digit > size.side) return null;
+    return Center(
+      child: SizedBox.square(
+        dimension: 4,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ink.withValues(alpha: .3),
+            shape: BoxShape.circle,
+          ),
+        ),
       ),
     );
   }
