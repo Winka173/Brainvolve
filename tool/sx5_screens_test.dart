@@ -229,11 +229,9 @@ void main() {
       await tester.pumpAndSettle();
       final run = PatternRun(seed: 15, tier: PatternTier.starter);
       final correctIdx = run.puzzle.answerIndex;
-      await tester.ensureVisible(
-        find.byKey(ValueKey('pattern-option-$correctIdx')),
-      );
+      await tester.ensureVisible(find.byKey(ValueKey('pick-$correctIdx')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(ValueKey('pattern-option-$correctIdx')));
+      await tester.tap(find.byKey(ValueKey('pick-$correctIdx')));
       await tester.pumpAndSettle();
       await _shot(tester, rootKey, '$lang-8-review');
 

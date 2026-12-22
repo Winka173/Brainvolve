@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import 'pattern_matrix_rules.dart';
 
 class PatternBoard extends StatelessWidget {
@@ -13,90 +13,59 @@ class PatternBoard extends StatelessWidget {
   final bool reveal;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        children: [
-          for (var row = 0; row < 3; row++) ...[
-            if (row > 0) const SizedBox(height: 6),
-            Row(
+  Widget build(BuildContext context) => Directionality(
+    // Rows are read the same way in every language.
+    textDirection: TextDirection.ltr,
+    child: Column(
+      spacing: 6,
+      children: [
+        for (var row = 0; row < 3; row++)
+          Expanded(
+            child: Row(
+              spacing: 6,
               children: [
-                for (var column = 0; column < 3; column++) ...[
-                  if (column > 0) const SizedBox(width: 6),
-                  Expanded(child: _cell(copy, colors, row, column)),
-                ],
+                for (var column = 0; column < 3; column++)
+                  Expanded(child: _cell(context, row, column)),
               ],
             ),
-          ],
-        ],
-      ),
-    );
-  }
+          ),
+      ],
+    ),
+  );
 
-  Widget _cell(AppLocalizations copy, ColorScheme colors, int row, int column) {
+  Widget _cell(BuildContext context, int row, int column) {
+    final copy = AppLocalizations.of(context);
     final index = row * 3 + column;
     final missing = index == 8;
-    final tile = missing
-        ? reveal
-              ? puzzle.options[puzzle.answerIndex]
-              : null
-        : puzzle.clues[index];
-    final description = tile == null
-        ? copy.patternMissing
-        : describePatternTile(copy, tile, puzzle.usesMark);
-    final foreground = missing ? colors.onPrimaryContainer : colors.onSurface;
+    final tile = !missing
+        ? puzzle.clues[index]
+        : reveal
+        ? puzzle.options[puzzle.answerIndex]
+        : null;
+    final glyphs = tile == null
+        ? null
+        : Padding(
+            padding: const EdgeInsets.all(4),
+            child: PatternGlyphs(
+              tile: tile,
+              color: PlayTone.onFace,
+              usesMark: puzzle.usesMark,
+              fill: true,
+            ),
+          );
     return Semantics(
       container: true,
-      label: copy.patternClue(row + 1, column + 1, description),
-      child: ExcludeSemantics(
-        child: AspectRatio(
-          aspectRatio: 1.25,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: missing ? colors.primaryContainer : colors.surface,
-              border: missing
-                  ? Border.all(color: colors.primary, width: reveal ? 2.5 : 1)
-                  : null,
-              boxShadow: missing && reveal
-                  ? [
-                      BoxShadow(
-                        color: colors.primary.withValues(alpha: .4),
-                        blurRadius: 12,
-                      ),
-                    ]
-                  : null,
-              borderRadius: BorderRadius.circular(13),
-            ),
-            // The blank beats a few times; on reveal the answer drops into
-            // it with a pop.
-            child: tile == null
-                ? BlankPulse(
-                    child: Icon(Icons.question_mark_rounded, color: foreground),
-                  )
-                : missing
-                ? PopIn(
-                    key: const ValueKey('revealed-answer'),
-                    child: PatternGlyphs(
-                      tile: tile,
-                      color: foreground,
-                      usesMark: puzzle.usesMark,
-                    ),
-                  )
-                : PatternGlyphs(
-                    tile: tile,
-                    color: foreground,
-                    usesMark: puzzle.usesMark,
-                  ),
-          ),
-        ),
+      label: copy.patternClue(
+        row + 1,
+        column + 1,
+        tile == null
+            ? copy.patternMissing
+            : describePatternTile(copy, tile, puzzle.usesMark),
       ),
+      excludeSemantics: true,
+      child: missing
+          ? PlayGap(face: playCellFace(PlayTheme.of(context)), child: glyphs)
+          : CellPiece(child: glyphs!),
     );
   }
 }

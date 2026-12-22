@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/memory/sequence_recall_rules.dart';
 import 'package:cognivia/games/speed/reaction_tap_rules.dart';
@@ -7,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Games that run their own stages inside the play frame.
-const ownGames = ['MEM02', 'MEM03', 'SPD01', 'MAT01'];
+const ownGames = [
+  'MEM02', 'MEM03', 'SPD01', 'MAT01', 'ATT02', 'SPA01', 'PAT01', //
+];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
 /// and calls [shot] at each.
@@ -69,7 +72,16 @@ class OwnDriver {
       find.text([copy.starter, copy.standard, copy.advanced][tier]),
       200,
     );
-    await press(find.text(copy.start));
+    if (id == 'ATT02') await press(find.text(copy.colorTimed));
+    await press(
+      find.text(
+        [
+          copy.start,
+          copy.colorStart,
+          copy.patternStart,
+        ].firstWhere((text) => find.text(text).evaluate().isNotEmpty),
+      ),
+    );
     switch (id) {
       case 'MEM02':
         await _sequence();
@@ -79,6 +91,18 @@ class OwnDriver {
         await _reaction();
       case 'MAT01':
         await _addition();
+      case 'ATT02':
+        await _colors();
+      case 'SPA01':
+        await _pick(() async {
+          final run = (await store.activeRotation())!.replay();
+          return (run.puzzle.answerIndex, run.puzzle.options.length);
+        });
+      case 'PAT01':
+        await _pick(() async {
+          final run = (await store.activePattern())!.replay();
+          return (run.puzzle.answerIndex, run.puzzle.options.length);
+        });
     }
   }
 
@@ -182,6 +206,48 @@ class OwnDriver {
             ? 'skipped'
             : 'right',
       );
+      await next();
+    }
+    await shot('result');
+  }
+
+  /// One picture of several; the second round goes wrong.
+  Future<void> _pick(Future<(int, int)> Function() question) async {
+    for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
+      final (answer, count) = await question();
+      await shot('play');
+      final wrong = round == 1;
+      await press(
+        find.byKey(ValueKey('pick-${wrong ? (answer + 1) % count : answer}')),
+      );
+      expect(frame.verdict, !wrong);
+      await shot(wrong ? 'wrong' : 'right');
+      await next();
+    }
+    await shot('result');
+  }
+
+  Future<void> _colors() async {
+    final deck = (await store.activeColor())!.replay().deck;
+    Finder option(ColorInk color) =>
+        find.byKey(ValueKey('color-answer-${color.name}'));
+    for (final (i, prompt) in deck.prompts.indexed) {
+      await shot(i == 1 ? 'play2' : 'play');
+      if (i == 2) {
+        await wait(deck.tier.deadlineMs + 200);
+        await shot('late');
+      } else {
+        await press(
+          option(
+            i == 1
+                ? deck.palette.firstWhere((ink) => ink != prompt.correct)
+                : prompt.correct,
+          ),
+          400,
+        );
+        await shot(i == 1 ? 'wrong' : 'right');
+      }
+      expect(frame.verdict, i != 1 && i != 2);
       await next();
     }
     await shot('result');

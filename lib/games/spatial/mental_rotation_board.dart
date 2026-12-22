@@ -20,35 +20,41 @@ class RotationDiagram extends StatelessWidget {
   const RotationDiagram({
     super.key,
     required this.shape,
-    required this.units,
+    required this.columns,
+    required this.rows,
     required this.color,
   });
 
   final RotationShape shape;
-  final int units;
+
+  /// The room to draw in, in cells: the same for all shapes of a board, so
+  /// their cells are the same size.
+  final int columns, rows;
   final Color color;
 
   @override
   Widget build(BuildContext context) => Center(
-    child: RepaintBoundary(
-      child: CustomPaint(
-        size: const Size.square(92),
-        painter: _RotationPainter(shape, units, color),
+    child: AspectRatio(
+      aspectRatio: columns / rows,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: _RotationPainter(shape, columns, rows, color),
+        ),
       ),
     ),
   );
 }
 
 class _RotationPainter extends CustomPainter {
-  const _RotationPainter(this.shape, this.units, this.color);
+  const _RotationPainter(this.shape, this.columns, this.rows, this.color);
 
   final RotationShape shape;
-  final int units;
+  final int columns, rows;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final unit = math.min(size.width, size.height) / units;
+    final unit = math.min(size.width / columns, size.height / rows);
     final left = (size.width - shape.width * unit) / 2;
     final top = (size.height - shape.height * unit) / 2;
     final gap = math.min(1.5, unit * 0.12);
@@ -68,6 +74,7 @@ class _RotationPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RotationPainter oldDelegate) =>
       shape != oldDelegate.shape ||
-      units != oldDelegate.units ||
+      columns != oldDelegate.columns ||
+      rows != oldDelegate.rows ||
       color != oldDelegate.color;
 }

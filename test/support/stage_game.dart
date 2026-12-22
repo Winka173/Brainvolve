@@ -4,7 +4,10 @@ import 'package:cognivia/core/design/skill_palette.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/attention/color_conflict_screen.dart';
 import 'package:cognivia/games/attention/focus_target_screen.dart';
+import 'package:cognivia/games/patterns/pattern_matrix_screen.dart';
+import 'package:cognivia/games/spatial/mental_rotation_screen.dart';
 import 'package:cognivia/games/attention/visual_search_screen.dart';
 import 'package:cognivia/games/language/anagram_screen.dart';
 import 'package:cognivia/games/math/multiplication_rush_screen.dart';
@@ -19,6 +22,13 @@ import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// The clock of the test, which runs with its frames.
+Duration testNow() => Duration(
+  microseconds: TestWidgetsFlutterBinding.instance.clock
+      .now()
+      .microsecondsSinceEpoch,
+);
 
 /// The screen of any game on a shared stage, free or premium.
 Widget stageScreen(
@@ -35,17 +45,11 @@ Widget stageScreen(
   'MAT03' => MultiplicationRushScreen(initialSeed: seed, store: store),
   'MEM02' => SequenceRecallScreen(initialSeed: seed, store: store),
   'MEM03' => CardMatchScreen(initialSeed: seed, store: store),
-  'SPD01' => ReactionTapScreen(
-    initialSeed: seed,
-    store: store,
-    // The clock of the test, which runs with its frames.
-    now: () => Duration(
-      microseconds: TestWidgetsFlutterBinding.instance.clock
-          .now()
-          .microsecondsSinceEpoch,
-    ),
-  ),
+  'SPD01' => ReactionTapScreen(initialSeed: seed, store: store, now: testNow),
   'MAT01' => QuickAdditionScreen(initialSeed: seed, store: store),
+  'ATT02' => ColorConflictScreen(initialSeed: seed, store: store, now: testNow),
+  'SPA01' => MentalRotationScreen(initialSeed: seed, store: store),
+  'PAT01' => PatternMatrixScreen(initialSeed: seed, store: store),
   _ => premiumGameScreen(game, seed: seed, store: store),
 };
 
@@ -127,7 +131,15 @@ class StageGame {
 
   /// To the first board that takes answers, in a practice round.
   Future<void> practise() async {
-    await press(find.text(copy.tutorial));
+    await press(
+      find.text(
+        [
+          copy.tutorial,
+          copy.colorExamples,
+          copy.practice,
+        ].firstWhere((text) => find.text(text).evaluate().isNotEmpty),
+      ),
+    );
     await pressAny([
       copy.timedChoiceStart,
       copy.attentionSwitchShow,
@@ -135,6 +147,12 @@ class StageGame {
       // The language of the words comes first.
       copy.english,
     ]);
+    // Notes over the first board.
+    final notes = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(FilledButton),
+    );
+    if (notes.evaluate().isNotEmpty) await press(notes);
   }
 
   PlayFrame get frame => tester.widget<PlayFrame>(find.byType(PlayFrame));

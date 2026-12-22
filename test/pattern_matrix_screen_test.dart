@@ -39,7 +39,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder option(int index) => find.byKey(ValueKey('pattern-option-$index'));
+  Finder option(int index) => find.byKey(ValueKey('pick-$index'));
 
   testWidgets(
     'practice does not save and the scored run explains a wrong answer',
@@ -50,6 +50,7 @@ void main() {
       await click(tester, find.text(copy.practice));
       elapsed += 4000;
       expect(find.text(copy.patternSymbolCycle), findsOneWidget);
+      await click(tester, find.text('Close'));
       await click(tester, option(0));
       await click(tester, find.text(copy.practiceDone));
       expect(await store.activePattern(), isNull);
@@ -72,18 +73,17 @@ void main() {
         await click(tester, option(selection));
         if (first) {
           expect(
-            find.text(copy.patternAnswer(String.fromCharCode(65 + answer))),
+            find.bySemanticsLabel(
+              RegExp(copy.patternAnswer(String.fromCharCode(65 + answer))),
+            ),
             findsOneWidget,
           );
         }
         run.submit(selection);
-        elapsed += 4000;
-        await click(
-          tester,
-          find.text(run.complete ? copy.viewResults : copy.next),
-        );
+        if (first) elapsed += 4000;
+        if (first) await click(tester, find.text(copy.next));
       }
-      expect(find.text('83 / 100'), findsOneWidget);
+      expect(find.text('5/6'), findsOneWidget);
       expect((await store.latestPatternResult())!.activeMs, 2750);
     },
   );

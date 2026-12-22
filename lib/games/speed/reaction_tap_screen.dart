@@ -522,7 +522,7 @@ class _ReactionTapScreenState
                       ReactionOutcome.missed => Icons.timer_off_outlined,
                     },
                     text: hit
-                        ? copy.reactionHit(grade.elapsed!.inMilliseconds)
+                        ? '${grade.elapsed!.inMilliseconds}\u00a0ms'
                         : message!,
                     ink: ink,
                   ),
@@ -569,7 +569,11 @@ class _ReactionTapScreenState
         final tone = PlayTheme.of(context);
         final aspect = box.maxWidth / box.maxHeight;
         return CustomPaint(
-          foregroundPainter: _focused && _stage == _Stage.trial
+          foregroundPainter:
+              _focused &&
+                  _stage == _Stage.trial &&
+                  FocusManager.instance.highlightMode ==
+                      FocusHighlightMode.traditional
               ? _FocusLine(tone.focus)
               : null,
           child: go

@@ -84,6 +84,7 @@ class PlaySetup extends StatelessWidget {
     this.onLastResult,
     this.temporary = false,
     this.startLabel,
+    this.tutorialLabel,
     this.notice,
     this.children = const [],
   });
@@ -97,7 +98,7 @@ class PlaySetup extends StatelessWidget {
 
   /// Nothing can be saved, and the start button says so.
   final bool temporary;
-  final String? startLabel;
+  final String? startLabel, tutorialLabel;
   final Widget? notice;
   final List<Widget> children;
 
@@ -118,7 +119,10 @@ class PlaySetup extends StatelessWidget {
           ),
         ),
         if (onTutorial != null)
-          OutlinedButton(onPressed: onTutorial, child: label(copy.tutorial)),
+          OutlinedButton(
+            onPressed: onTutorial,
+            child: label(tutorialLabel ?? copy.tutorial),
+          ),
         if (onLastResult != null)
           TextButton(
             onPressed: locked ? null : onLastResult,
@@ -128,6 +132,73 @@ class PlaySetup extends StatelessWidget {
       children: [?notice, PlayRule(rule), ...children],
     );
   }
+}
+
+/// Rules or notes over a board, to read and put away. A clock that runs on
+/// the board goes on running.
+Future<void> showPlayNotes(
+  BuildContext context, {
+  required String title,
+  required List<String> lines,
+}) {
+  final tone = PlayTheme.of(context);
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: tone.ground,
+    isScrollControlled: true,
+    constraints: BoxConstraints(
+      maxWidth: 620,
+      maxHeight: MediaQuery.sizeOf(context).height * .86,
+    ),
+    builder: (sheet) => InheritedTheme.captureAll(
+      context,
+      SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: playText(context, 24, display: true, color: tone.ink),
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 10,
+                    children: [
+                      for (final line in lines)
+                        Text(
+                          line,
+                          style: playText(
+                            context,
+                            18,
+                            color: tone.ink,
+                            weight: FontWeight.w700,
+                            height: 1.35,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              FilledButton(
+                autofocus: true,
+                onPressed: () => Navigator.pop(sheet),
+                child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Storage trouble as the frame and the pages show it, or null.
