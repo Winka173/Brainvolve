@@ -48,6 +48,9 @@ Future<void> loadFonts() async {
   await load('Noto Sans JP', ['$at/NotoSansJP-Subset.ttf']);
   await load('Noto Sans KR', ['$at/NotoSansKR-Subset.ttf']);
   await load('Noto Sans TC', ['$at/NotoSansTC-Subset.ttf']);
+  await load('Brainvolve Math Symbols', [
+    '$at/BrainvolveMathSymbols-Regular.ttf',
+  ]);
   await load('MaterialIcons', [
     '$root/bin/cache/artifacts/material_fonts/materialicons-regular.otf',
   ]);

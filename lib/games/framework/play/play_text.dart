@@ -14,6 +14,7 @@ class PieceText extends StatelessWidget {
     this.least = 9,
     this.pad = const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     this.direction,
+    this.align = TextAlign.center,
   });
 
   final String text;
@@ -26,6 +27,9 @@ class PieceText extends StatelessWidget {
 
   /// For formulas and codes that read left to right in every language.
   final TextDirection? direction;
+
+  /// Centred on a piece, or at the start for a line beside something.
+  final TextAlign align;
 
   /// A no-break space keeps a formula in one piece.
   static final _space = RegExp(r'[ \n\t]+');
@@ -73,11 +77,14 @@ class PieceText extends StatelessWidget {
       }
       return Padding(
         padding: pad,
-        child: Center(
+        child: Align(
+          alignment: align == TextAlign.center
+              ? Alignment.center
+              : AlignmentDirectional.centerStart,
           child: MediaQuery.withNoTextScaling(
             child: Text(
               text,
-              textAlign: TextAlign.center,
+              textAlign: align,
               textDirection: direction,
               style: style(top),
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../memory/memory_matrix_grid.dart';
 import '../memory/memory_matrix_rules.dart';
 import 'deduction_cards_rules.dart';
@@ -40,7 +41,10 @@ class DeductionCardsScreen extends StatelessWidget {
         );
       },
       practice: () => DeductionCardsRun(const DeductionCardsDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
+      showRoundProgress: false,
+      progress: (run) => run.clueMarks.length / run.clueCount,
+      itemMarks: (run) => run.clueMarks,
       advanceLabel: (copy, run) => run.clueIndex + 1 < run.puzzle.clues.length
           ? copy.deductionCardsNext
           : copy.sequenceNextRound,
@@ -60,196 +64,119 @@ class DeductionCardsScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   DeductionCardsRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final last = run.clueIndex + 1 == run.puzzle.clues.length;
-  final selected = run.selected;
-  return [
-    ChoiceHeading(
-      copy.deductionCardsClueTitle(run.clueIndex + 1, run.puzzle.clues.length),
-    ),
-    const SizedBox(height: 8),
-    Text(
-      _clueText(copy, run.clue),
-      style: Theme.of(context).textTheme.titleMedium,
-    ),
-    const SizedBox(height: 8),
-    Text(
-      run.reviewing
-          ? copy.deductionCardsGrade(run.clueHits, run.available.length)
-          : copy.deductionCardsProgress(selected.length, run.available.length),
-    ),
-    const SizedBox(height: 12),
-    LayoutBuilder(
-      builder: (context, limits) {
-        const spacing = 8.0;
-        final columns = limits.maxWidth >= 510 ? 3 : 2;
-        final width = (limits.maxWidth - spacing * (columns - 1)) / columns;
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: [
-            for (final index in run.available)
-              SizedBox(
-                width: width,
-                child: _Candidate(
-                  index: index,
-                  card: run.puzzle.cards[index],
-                  selected: selected.contains(index),
-                  kept: run.reviewing
-                      ? run.clue.accepts(run.puzzle.cards[index])
-                      : null,
-                  toggle: act == null
-                      ? null
-                      : () => act(DeductionCardsRun.select(index)),
-                ),
-              ),
-          ],
-        );
-      },
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 12),
-      Text(
-        last
-            ? copy.deductionCardsTarget(_description(copy, run.puzzle.target))
-            : copy.deductionCardsContinueHelp,
-      ),
-    ] else ...[
-      const SizedBox(height: 14),
-      FilledButton(
-        onPressed: act != null && run.canApply(DeductionCardsRun.gradeAction)
-            ? () => act(DeductionCardsRun.gradeAction)
-            : null,
-        child: Text(copy.deductionCardsCheck),
-      ),
+  final cards = run.puzzle.cards;
+  final available = run.available;
+  final clues = run.puzzle.clues.length;
+  final clue = _clueText(copy, run.clue);
+  final step = copy.deductionCardsClueTitle(run.clueIndex + 1, clues);
+  final grade = copy.deductionCardsGrade(run.clueHits, available.length);
+  final after = run.clueIndex + 1 == clues
+      ? copy.deductionCardsTarget(_description(copy, run.puzzle.target))
+      : copy.deductionCardsContinueHelp;
+  final ask = PlayAsk(
+    clue,
+    note: step,
+    line: copy.deductionCardsProgress(run.selected.length, available.length),
+  );
+  bool out(int card) => !run.clue.accepts(cards[card]);
+  return PlayRound(
+    ask: run.reviewing ? PlayAsk(grade, note: clue, line: after) : ask,
+    asks: [
+      ask,
+      PlayAsk(grade, note: clue, line: after),
     ],
-  ];
+    said: run.reviewing
+        ? saidVerdict(context, run.correct, '$grade. $after')
+        : null,
+    // The target card is worth a look before the next puzzle.
+    auto: run.clueIndex + 1 < clues,
+    hold: 1500,
+    figure: '${run.round + 1}/${run.roundCount}',
+    figureLabel: copy.sequenceRound(run.round + 1, run.roundCount),
+    minBoard: PlayGrid.least(available.length),
+    board: RecallGrid(
+      key: ValueKey((run.round, run.clueIndex)),
+      run: run,
+      send: act,
+      count: available.length,
+      toggles: true,
+      instant: true,
+      maxAspect: 1,
+      minAspect: .55,
+      face: PlayTheme.of(context).face(run.round),
+      look: (index) => markLook(
+        marked: run.selected.contains(available[index]),
+        target: out(available[index]),
+        graded: run.reviewing,
+      ),
+      content: (index, look, ink) => _Emblem(cards[available[index]], ink),
+      label: (index) {
+        final card = available[index];
+        final name = copy.deductionCardsCard(
+          card + 1,
+          _description(copy, cards[card]),
+        );
+        if (!run.reviewing) return name;
+        final verdict = switch ((!out(card), run.selected.contains(card))) {
+          (true, false) => copy.deductionCardsKept,
+          (true, true) => copy.deductionCardsShouldKeep,
+          (false, true) => copy.deductionCardsEliminated,
+          (false, false) => copy.deductionCardsShouldEliminate,
+        };
+        return '$name. $verdict';
+      },
+      action: (index) => act == null || run.reviewing
+          ? null
+          : DeductionCardsRun.select(available[index]),
+    ),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(DeductionCardsRun.gradeAction)
+          ? () => act(DeductionCardsRun.gradeAction)
+          : null,
+      child: Text(copy.deductionCardsCheck, textAlign: TextAlign.center),
+    ),
+  );
 }
 
-class _Candidate extends StatelessWidget {
-  const _Candidate({
-    required this.index,
-    required this.card,
-    required this.selected,
-    required this.kept,
-    required this.toggle,
-  });
+/// The shapes of a card in its single or double frame.
+class _Emblem extends StatelessWidget {
+  const _Emblem(this.card, this.ink);
 
-  final int index;
   final DeductionCard card;
-  final bool selected;
-  final bool? kept;
-  final VoidCallback? toggle;
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final name = _description(copy, card);
-    final survival = kept;
-    final verdict = survival == null
-        ? null
-        : switch ((survival, selected)) {
-            (true, false) => copy.deductionCardsKept,
-            (true, true) => copy.deductionCardsShouldKeep,
-            (false, true) => copy.deductionCardsEliminated,
-            (false, false) => copy.deductionCardsShouldEliminate,
-          };
-    final contents = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    Widget frame(double radius, Widget child) => DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: ink, width: 2.5),
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      child: Padding(padding: const EdgeInsets.all(5), child: child),
+    );
+    final shapes = FittedBox(
+      child: Row(
         children: [
-          _Emblem(card),
-          const SizedBox(height: 7),
-          Text(
-            name,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall,
-          ),
-          if (verdict != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              verdict,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelLarge,
+          for (var item = 0; item < card.quantity; item++)
+            MemoryMatrixToken(
+              shape: MatrixShape.values[card.shape],
+              texture: _texture(card.mark),
+              ink: ink,
             ),
-          ],
         ],
       ),
     );
-    if (survival != null) {
-      return Card(
-        margin: EdgeInsets.zero,
-        color: selected == survival
-            ? colors.errorContainer
-            : colors.surfaceContainerLow,
-        child: contents,
-      );
-    }
-    return Semantics(
-      selected: selected,
-      child: OutlinedButton(
-        onPressed: toggle,
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 48),
-          padding: EdgeInsets.zero,
-          backgroundColor: selected
-              ? colors.primaryContainer
-              : colors.surfaceContainerLow,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-        child: Semantics(
-          label: copy.deductionCardsCard(index + 1, name),
-          excludeSemantics: true,
-          child: contents,
-        ),
+    return Padding(
+      padding: const EdgeInsets.all(9),
+      child: SizedBox.expand(
+        child: frame(12, card.border == 0 ? shapes : frame(7, shapes)),
       ),
-    );
-  }
-}
-
-class _Emblem extends StatelessWidget {
-  const _Emblem(this.card);
-
-  final DeductionCard card;
-
-  @override
-  Widget build(BuildContext context) {
-    final line = Theme.of(context).colorScheme.outline;
-    final icons = Wrap(
-      alignment: WrapAlignment.center,
-      children: [
-        for (var item = 0; item < card.quantity; item++)
-          MemoryMatrixToken(
-            shape: MatrixShape.values[card.shape],
-            texture: _texture(card.mark),
-          ),
-      ],
-    );
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: line),
-        borderRadius: BorderRadius.circular(7),
-      ),
-      padding: const EdgeInsets.all(2),
-      child: card.border == 0
-          ? icons
-          : DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: line),
-                borderRadius: BorderRadius.circular(5),
-              ),
-              child: icons,
-            ),
     );
   }
 }

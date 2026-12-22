@@ -173,6 +173,12 @@ final class DeductionCardsRun implements RoundRun {
   var _clue = 0;
   var _hits = 0;
   var _reviewing = false;
+  final _marks = <bool>[];
+
+  /// Whether every card was judged rightly, clue by clue, oldest first.
+  List<bool> get clueMarks => List.unmodifiable(_marks);
+  int get clueCount =>
+      deck.puzzles.fold(0, (sum, puzzle) => sum + puzzle.clues.length);
 
   @override
   int get round => _round;
@@ -237,6 +243,7 @@ final class DeductionCardsRun implements RoundRun {
       case gradeAction:
         _hits += clueHits;
         _reviewing = true;
+        _marks.add(correct);
       case advanceAction:
         _reviewing = false;
         _selected.clear();

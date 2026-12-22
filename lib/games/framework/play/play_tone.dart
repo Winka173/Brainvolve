@@ -396,6 +396,7 @@ const _fallback = [
   'Noto Sans JP',
   'Noto Sans KR',
   'Noto Sans TC',
+  'Brainvolve Math Symbols',
 ];
 
 /// Text on the play screens. [display] is the chunky heading face; both

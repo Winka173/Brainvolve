@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'play_grid.dart';
+import 'play_pick.dart';
 import 'play_piece.dart';
 import 'play_text.dart';
 import 'play_tone.dart';
@@ -166,7 +167,15 @@ class PlayPad extends StatelessWidget {
       tapKey: key.tapKey,
       onTap: key.onTap,
       steady: key.text != null,
-      content: (look, ink) => content(ink),
+      // Keys are often too small for the large verdict of a piece.
+      content: (look, ink) => switch (look) {
+        PieceLook.right || PieceLook.wrong || PieceLook.answer => PieceSeal(
+          look: look,
+          shrink: false,
+          child: content(ink),
+        ),
+        _ => content(ink),
+      },
     );
   }
 }

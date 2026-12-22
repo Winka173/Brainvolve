@@ -586,11 +586,16 @@ class _LogicGridScreenState
           value == null ? copy.logicChoose : name(house, value),
         ),
         onTap: can ? () => _select(row, house) : null,
-        content: (look, ink) => PieceText(
-          value == null ? '?' : name(house, value),
-          color: ink,
-          size: 21,
-        ),
+        content: (look, ink) {
+          final text = PieceText(
+            value == null ? '?' : name(house, value),
+            color: ink,
+            size: 21,
+          );
+          return look == PieceLook.right
+              ? PieceSeal(look: look, shrink: false, child: text)
+              : text;
+        },
       );
     }
 

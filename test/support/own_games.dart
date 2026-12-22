@@ -1,6 +1,9 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/logic/deduction_cards_rules.dart';
+import 'package:cognivia/games/logic/set_theory_rules.dart';
+import 'package:cognivia/games/logic/truth_lies_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
 import 'package:cognivia/games/logic/mini_sudoku_rules.dart';
 import 'package:cognivia/games/memory/sequence_recall_rules.dart';
@@ -9,10 +12,13 @@ import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'play_games.dart' show choiceScreen;
+
 /// Games that run their own stages inside the play frame.
 const ownGames = [
   'MEM02', 'MEM03', 'SPD01', 'MAT01', 'ATT02', 'SPA01', 'PAT01', //
   'MUL01', 'LOG01', 'LOG06', 'PRB02', //
+  'LOG05', 'LOG11', 'LOG14', //
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -109,6 +115,8 @@ class OwnDriver {
         await _sudoku();
       case 'PRB02':
         await _water();
+      case 'LOG05' || 'LOG11' || 'LOG14':
+        await _rounds();
       case 'MUL01':
         await _dual();
       case 'SPA01':
@@ -388,6 +396,74 @@ class OwnDriver {
     expect(frame.verdict, isTrue);
     await shot('right');
     await next();
+    await shot('result');
+  }
+
+  Future<dynamic> _run() async {
+    final dynamic actions = choiceScreen(tester).actions;
+    final dynamic session = await actions.active() ?? await actions.latest();
+    return session.replay();
+  }
+
+  /// Games on the shared screen: right, then wrong, then right to the end.
+  Future<void> _rounds() async {
+    for (var round = 0; find.byType(PlayFrame).evaluate().isNotEmpty; round++) {
+      final dynamic run = await _run();
+      final wrong = round == 1;
+      await shot('play');
+      switch (run) {
+        case TruthLiesRun():
+          for (var i = 0; i < run.puzzle.speakerCount; i++) {
+            final honest = TruthPuzzle.isTruthful(run.puzzle.solution, i);
+            await press(
+              find.bySemanticsLabel(
+                copy.truthLiesRoleFor(
+                  String.fromCharCode(65 + i),
+                  honest != (wrong && i == 1)
+                      ? copy.truthLiesHonest
+                      : copy.truthLiesLiar,
+                ),
+              ),
+              200,
+            );
+          }
+        case DeductionCardsRun():
+          final out = [
+            for (final (i, card) in run.available.indexed)
+              if (!run.clue.accepts(run.puzzle.cards[card])) i,
+          ];
+          for (final i in wrong ? out.skip(1) : out) {
+            await piece(i, 200);
+          }
+          if (wrong) {
+            await piece(
+              [
+                for (var i = 0; i < run.available.length; i++) i,
+              ].firstWhere((i) => !out.contains(i)),
+              200,
+            );
+          }
+        case SetTheoryRun():
+          final members = run.puzzle.members(run.puzzle.target);
+          for (final i in wrong ? members.skip(1) : members) {
+            await piece(i - 1, 200);
+          }
+          if (wrong) {
+            await piece(
+              [
+                    for (var i = 1; i <= run.puzzle.elements; i++) i,
+                  ].firstWhere((i) => !members.contains(i)) -
+                  1,
+              200,
+            );
+          }
+      }
+      await shot('answer');
+      await main();
+      expect(frame.verdict, !wrong);
+      await shot(wrong ? 'wrong' : 'right');
+      await next();
+    }
     await shot('result');
   }
 }

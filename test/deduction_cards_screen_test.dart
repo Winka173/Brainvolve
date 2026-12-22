@@ -51,7 +51,10 @@ void main() {
       );
       await _tap(tester, check);
       expect(find.text(copy.deductionCardsGrade(2, 4)), findsOneWidget);
-      expect(find.text(copy.deductionCardsShouldKeep), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(copy.deductionCardsShouldKeep)),
+        findsOneWidget,
+      );
       await _tap(tester, find.text(copy.deductionCardsNext));
       expect(
         find.bySemanticsLabel(copy.deductionCardsCard(3, target)),

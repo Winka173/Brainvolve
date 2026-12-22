@@ -30,8 +30,8 @@ void main() {
     await tester.pumpAndSettle();
     await _tap(tester, find.text(copy.tutorial));
     expect(find.text('(A ∩ B)'), findsOneWidget);
-    await _tap(tester, find.widgetWithText(OutlinedButton, '3'));
-    await _tap(tester, find.widgetWithText(OutlinedButton, '5'));
+    await _tap(tester, find.byKey(const ValueKey('recall-2')));
+    await _tap(tester, find.byKey(const ValueKey('recall-4')));
     expect(find.text('Đã chọn 2 phần tử'), findsOneWidget);
     await _tap(tester, find.text('Kiểm tra tập hợp'));
     expect(find.text('Tập đúng · {3, 7}'), findsOneWidget);
