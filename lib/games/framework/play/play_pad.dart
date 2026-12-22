@@ -13,6 +13,7 @@ class PadKey {
   const PadKey({
     this.text,
     this.icon,
+    this.child,
     this.label,
     required this.onTap,
     this.flex = 1,
@@ -24,6 +25,9 @@ class PadKey {
 
   final String? text;
   final IconData? icon;
+
+  /// Any other drawing, in the piece's ink.
+  final Widget Function(Color ink)? child;
 
   /// For screen readers; [text] when null.
   final String? label;
@@ -125,7 +129,9 @@ class PlayPad extends StatelessWidget {
   }
 
   Widget _key(BuildContext context, PadKey key, Color face, PlayTone tone) {
-    Widget content(Color ink) => key.icon != null
+    Widget content(Color ink) => key.child != null
+        ? key.child!(ink)
+        : key.icon != null
         ? LayoutBuilder(
             builder: (context, box) => Icon(
               key.icon,

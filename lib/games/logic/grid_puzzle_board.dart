@@ -103,7 +103,11 @@ PlayRound gridPuzzleRound<P extends GridPuzzle>(
         ? asks[1]
         : asks[2],
     asks: asks,
-    minBoard: run.input == GridInput.pad ? 380 : 320,
+    minBoard:
+        (run.input == GridInput.pad ? 110 : 56) +
+        (look.top == null ? 0 : 40) +
+        (large ? 40 : 0) +
+        PlayCells.least(run.puzzle.rows),
     hold: 1500,
     auto: solved == null,
     action: FilledButton(

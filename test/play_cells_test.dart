@@ -8,6 +8,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/grid_game_checks.dart';
 import 'support/stage_game.dart';
 
+const _others = [
+  'LOG17',
+  'SPA13',
+  'MAT16',
+  'MAT17',
+  'MAT21',
+  'PRB15',
+  'PRB16',
+  'PAT07',
+];
 const _puzzles = [
   'LOG21',
   'LOG22',
@@ -20,7 +30,8 @@ const _puzzles = [
 ];
 
 void main() {
-  stageChecks(_puzzles);
+  stageChecks([..._puzzles, ..._others]);
+  stageTargets(_others);
   // At 320 px the nonogram's clues leave 44 for a cell, the most that fits.
   stageTargets([..._puzzles]..remove('LOG21'));
 

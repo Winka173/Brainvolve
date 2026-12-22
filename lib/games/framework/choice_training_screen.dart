@@ -962,6 +962,7 @@ class _ChoiceTrainingScreenState<
     final hint = _kidsHint
         ? copy.kidsTryAgain
         : [
+            if (_levelMode && !_practice) copy.puzzleLevel(_level),
             ?widget.ruleLine?.call(copy),
             if (widget.par?.call(run) case final par?) copy.parOnly(par),
           ].join(' · ');

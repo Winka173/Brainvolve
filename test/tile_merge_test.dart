@@ -134,7 +134,7 @@ void main() {
         'r': copy.tileMergeRight,
         'd': copy.tileMergeDown,
       }[move]!;
-      await tester.tap(find.byTooltip(tip));
+      await tester.tap(find.bySemanticsLabel(tip));
       await tester.pumpAndSettle();
       run.apply(move);
       expect(

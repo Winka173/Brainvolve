@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/audio/haptics.dart';
 import '../../../core/design/motion.dart';
+import 'play_frame.dart';
 import 'play_grid.dart';
 import 'play_motion.dart';
 import 'play_piece.dart';
@@ -19,7 +20,7 @@ class PlayCell {
     this.ink = PlayTone.onFace,
     this.content,
     this.value,
-  });
+  }) : bare = false;
 
   /// Part of the puzzle: flat, a shade darker, not to be changed.
   const PlayCell.given({
@@ -27,7 +28,16 @@ class PlayCell {
     this.ink = PlayTone.onFace,
     this.content,
     this.value,
-  }) : sunk = true;
+  }) : sunk = true,
+       bare = false;
+
+  /// Nothing here: only the ground of the tray. [content] gets its ink.
+  const PlayCell.bare({this.content})
+    : face = fixed,
+      ink = PlayTone.onFace,
+      sunk = true,
+      bare = true,
+      value = null;
 
   static const fixed = Color(0xffddd0b1);
 
@@ -35,11 +45,14 @@ class PlayCell {
 
   /// Pressed down to the ground instead of raised.
   final bool sunk;
+  final bool bare;
   final Widget Function(Color ink)? content;
 
   /// A new value pops in; null never does.
   final Object? value;
 }
+
+enum CellSide { top, bottom, left, right }
 
 /// A tight grid of small pieces, for boards with up to a hundred cells. The
 /// cells are as large as fit beside the clues and never mirror, because their
@@ -70,7 +83,13 @@ class PlayCells extends StatefulWidget {
     this.cellKey,
     this.onKey,
     this.tray = true,
+    this.autofocus = false,
+    this.clueLabel,
   });
+
+  /// Height for [rows] rows: cells of 48 while there are few of them, less
+  /// before a large grid pushes its keys off a small phone.
+  static double least(int rows) => 14 + rows * (rows <= 5 ? 48.5 : 39);
 
   final int rows, columns;
   final PlayCell Function(int index) cell;
@@ -109,11 +128,16 @@ class PlayCells extends StatefulWidget {
   final bool Function(int index)? enabled;
   final Key Function(int index)? cellKey;
 
-  /// Keys besides the arrows, Enter and Space, such as the digits.
+  /// Keys the game wants for itself, such as the digits; asked before the
+  /// arrows, Enter and Space.
   final bool Function(LogicalKeyboardKey key)? onKey;
 
   /// The well under the cells.
   final bool tray;
+  final bool autofocus;
+
+  /// What a screen reader hears for a clue; its text when null.
+  final String Function(CellSide side, int index)? clueLabel;
 
   @override
   State<PlayCells> createState() => _PlayCellsState();
@@ -228,6 +252,7 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     if (event is KeyUpEvent) return KeyEventResult.ignored;
     final key = event.logicalKey;
+    if (widget.onKey?.call(key) ?? false) return KeyEventResult.handled;
     final columns = widget.columns;
     final row = _cursor ~/ columns, column = _cursor % columns;
     final to = switch (key) {
@@ -248,13 +273,12 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
       _tap(_cursor);
       return KeyEventResult.handled;
     }
-    return widget.onKey?.call(key) ?? false
-        ? KeyEventResult.handled
-        : KeyEventResult.ignored;
+    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(BuildContext context) => Focus(
+    autofocus: widget.autofocus,
     includeSemantics: false,
     onFocusChange: (on) => setState(
       () => _focus =
@@ -311,28 +335,35 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
     final y0 = (size.height - topH - h - bottomH) / 2 + topH;
     final leaving = PlayScope.maybeOf(context)?.leaving;
 
-    Widget clue(String text, bool done, Rect at, Alignment align) =>
-        Positioned.fromRect(
-          rect: at,
-          child: AnimatedOpacity(
-            opacity: done ? .38 : 1,
-            duration: Motion.of(context, MotionToken.fastEffects),
-            child: Align(
-              alignment: align,
-              child: MediaQuery.withNoTextScaling(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    text,
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.ltr,
-                    style: style,
-                  ),
-                ),
+    Widget clue(
+      CellSide side,
+      int index,
+      String text,
+      bool done,
+      Rect at,
+      Alignment align,
+    ) => Positioned.fromRect(
+      rect: at,
+      child: AnimatedOpacity(
+        opacity: done ? .38 : 1,
+        duration: Motion.of(context, MotionToken.fastEffects),
+        child: Align(
+          alignment: align,
+          child: MediaQuery.withNoTextScaling(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text,
+                semanticsLabel: widget.clueLabel?.call(side, index),
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: style,
               ),
             ),
           ),
-        );
+        ),
+      ),
+    );
 
     final board = Stack(
       clipBehavior: Clip.none,
@@ -345,14 +376,23 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
         if (widget.top case final clues?)
           for (final (c, text) in clues.indexed)
             clue(
+              CellSide.top,
+              c,
               text,
               _done.contains(widget.rows + c),
-              Rect.fromLTWH(x0 + c * pitch, y0 - pad - topH, pitch, topH - 3),
+              Rect.fromLTWH(
+                x0 + c * pitch + pitch * .06,
+                y0 - pad - topH,
+                pitch * .88,
+                topH - 3,
+              ),
               Alignment.bottomCenter,
             ),
         if (widget.bottom case final clues?)
           for (final (c, text) in clues.indexed)
             clue(
+              CellSide.bottom,
+              c,
               text,
               _done.contains(widget.rows + c),
               Rect.fromLTWH(
@@ -366,6 +406,8 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
         if (widget.left case final clues?)
           for (final (r, text) in clues.indexed)
             clue(
+              CellSide.left,
+              r,
               text,
               _done.contains(r),
               Rect.fromLTWH(x0 - pad - leftW, y0 + r * pitch, leftW - 5, pitch),
@@ -374,6 +416,8 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
         if (widget.right case final clues?)
           for (final (r, text) in clues.indexed)
             clue(
+              CellSide.right,
+              r,
               text,
               _done.contains(r),
               Rect.fromLTWH(
@@ -433,6 +477,22 @@ class _PlayCellsState extends State<PlayCells> with TickerProviderStateMixin {
     PlayTone tone,
   ) {
     final cell = widget.cell(i);
+    if (cell.bare) {
+      return Semantics(
+        label: widget.label(i),
+        excludeSemantics: true,
+        child: Padding(
+          padding: EdgeInsets.all(gap / 2),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tone.ground.withValues(alpha: .55),
+              borderRadius: BorderRadius.circular((pitch - gap) * .2),
+            ),
+            child: cell.content?.call(tone.ink.withValues(alpha: .5)),
+          ),
+        ),
+      );
+    }
     final right = widget.verdict?.call(i);
     final selected = widget.selected == i;
     final hinted = widget.hinted.contains(i);
@@ -716,4 +776,76 @@ class BoardNote extends StatelessWidget {
             ),
     );
   }
+}
+
+/// Clues or steps to read beside a board, in a well of their own.
+class PlayLines extends StatelessWidget {
+  const PlayLines(this.lines, {super.key});
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) => PlayWell(
+    radius: 18,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 4,
+        children: [
+          for (final line in lines)
+            Text(line, style: playText(context, 16, height: 1.25)),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A grid with its keys: under it, or beside it where the board is wide and
+/// low.
+class BoardAndPad extends StatelessWidget {
+  const BoardAndPad({
+    super.key,
+    required this.board,
+    required this.pad,
+    required this.padHeight,
+    this.between,
+  });
+
+  final Widget board;
+
+  /// Given whether it stands beside the board.
+  final Widget Function(bool beside) pad;
+  final double padHeight;
+
+  /// Notes between the two.
+  final Widget? between;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => PlayFrame.sideways(context)
+        ? Row(
+            spacing: 14,
+            children: [
+              Expanded(flex: 6, child: board),
+              Expanded(
+                flex: 5,
+                child: Column(
+                  children: [
+                    ?between,
+                    Expanded(child: pad(true)),
+                  ],
+                ),
+              ),
+            ],
+          )
+        : Column(
+            children: [
+              Expanded(child: board),
+              between ?? const SizedBox(height: 12),
+              SizedBox(height: padHeight, child: pad(false)),
+            ],
+          ),
+  );
 }

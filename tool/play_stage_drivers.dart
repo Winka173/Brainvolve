@@ -1,6 +1,13 @@
 import 'package:cognivia/games/framework/buffered_round_input.dart';
 import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/logic/grid_puzzle.dart';
+import 'package:cognivia/games/logic/knights_tour_rules.dart';
+import 'package:cognivia/games/math/math_matrix_rules.dart';
+import 'package:cognivia/games/math/prime_hunter_rules.dart';
+import 'package:cognivia/games/patterns/mosaic_match_rules.dart';
+import 'package:cognivia/games/problem_solving/lights_out_rules.dart';
+import 'package:cognivia/games/problem_solving/limited_moves_rules.dart';
+import 'package:cognivia/games/spatial/spatial_grid_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,6 +98,13 @@ class StageDriver {
       'LOG26' ||
       'LOG27' ||
       'LOG28' => _grid(),
+      'LOG17' => _knight(),
+      'SPA13' => _spatial(),
+      'MAT16' => _primes(),
+      'MAT17' => _matrix(),
+      'MAT21' => _merge(),
+      'PRB15' || 'PRB16' => _lights(),
+      'PAT07' => _mosaic(),
       _ => _stream(),
     };
   }
@@ -202,5 +216,203 @@ class StageDriver {
     await next();
     await run(1500);
     await shot('result');
+  }
+
+  Finder get pad => find.descendant(
+    of: find.byType(PlayPad),
+    matching: find.byType(PlayPiece),
+  );
+
+  Future<void> _end() async {
+    await run(2500);
+    await shot('result');
+  }
+
+  Future<void> _knight() async {
+    await shot('play');
+    final path = state<KnightsTourRun>().puzzle.witness;
+    for (final (i, cell) in path.skip(1).indexed) {
+      await tap(cells, 60, _cellAt(cell, state<KnightsTourRun>().puzzle));
+      if (i == 5) {
+        await run(400);
+        await shot('mid');
+      }
+    }
+    await run(700);
+    await shot('right');
+  }
+
+  /// Bare cells have no detector.
+  int _cellAt(int cell, KnightsTourPuzzle puzzle) => [
+    for (var i = 0; i < cell; i++)
+      if (puzzle.open.contains(i)) i,
+  ].length;
+
+  Future<void> _spatial() async {
+    await shot('play');
+    Future<void> solve(List<int> places) async {
+      for (final (object, cell) in places.indexed) {
+        await tap(pad, 80, object);
+        await tap(cells, 80, cell);
+      }
+    }
+
+    await solve(state<SpatialGridRun>().puzzle.solution);
+    await shot('mid');
+    await tap(find.text(copy.spatialGridCheck), 900);
+    await shot('right');
+    await run(1600);
+    final solution = state<SpatialGridRun>().puzzle.solution;
+    await solve([...solution.skip(1), solution.first]);
+    await tap(find.text(copy.spatialGridCheck), 900);
+    await shot('wrong');
+  }
+
+  Future<void> _primes() async {
+    await shot('play');
+    Finder card(int i) => find
+        .descendant(of: find.byType(PlayGrid), matching: find.byType(PlayPiece))
+        .at(i);
+    for (final (round, name) in ['right', 'wrong'].indexed) {
+      final panel = state<PrimeHunterRun>().panel;
+      for (final i in panel.primes.skip(round)) {
+        await tap(card(i), 80);
+      }
+      if (round == 1) {
+        await tap(
+          card(
+            [
+              for (var i = 0; i < panel.values.length; i++)
+                if (!panel.primes.contains(i)) i,
+            ].first,
+          ),
+          80,
+        );
+      }
+      final factor = [
+        for (var i = 0; i < panel.factors.length; i++)
+          if (panel.proves(panel.factors[i]) == (round == 0)) i,
+      ].first;
+      await tap(pad, 300, factor);
+      if (round == 0) await shot('mid');
+      await tap(find.text(copy.primeHunterCheck), 1000);
+      await shot(name);
+      await next();
+      await run(500);
+    }
+  }
+
+  Future<void> _matrix() async {
+    await shot('play');
+    for (final name in ['right', 'wrong']) {
+      final panel = state<MathMatrixRun>().panel;
+      for (final (i, cell) in panel.holes.indexed) {
+        await tap(cells, 80, cell);
+        final value =
+            panel.solution[cell] + (name == 'wrong' && i == 0 ? 1 : 0);
+        for (final digit in '$value'.split('')) {
+          if (digit == '-') {
+            await tap(find.text('±'), 80);
+          } else {
+            await tap(
+              find.descendant(
+                of: find.byType(PlayPad),
+                matching: find.text(digit),
+              ),
+              80,
+            );
+          }
+        }
+        if (i == 1 && name == 'right') await shot('mid');
+      }
+      await tap(find.text(copy.mathMatrixCheck), 1000);
+      await shot(name);
+      await run(1500);
+      await next();
+    }
+  }
+
+  Future<void> _merge() async {
+    await shot('play');
+    for (var i = 0; i < 400 && frame?.verdict == null; i++) {
+      final before = tester.widgetList(pad).length;
+      if (before == 0) break;
+      await tap(pad, 40, i % 7 == 6 ? before - 1 : i % 2 % before);
+      if (i == 60) {
+        await run(200);
+        await shot('mid');
+      }
+    }
+    await run(900);
+    await shot(frame?.verdict == true ? 'right' : 'wrong');
+    await next();
+    await _end();
+  }
+
+  Future<void> _lights() async {
+    await shot('play');
+    List<int> answer() {
+      final run = id == 'PRB15' ? null : state<LightsOutRun>().board;
+      final board = id == 'PRB15' ? state<LimitedMovesRun>().board : null;
+      final n = run?.size ?? board!.size;
+      final start = run?.lights ?? board!.lit;
+      for (var bits = 0; bits < 1 << (n * n); bits++) {
+        final lit = [...start];
+        for (var i = 0; i < n * n; i++) {
+          if (bits >> i & 1 == 0) continue;
+          for (final (dr, dc) in [(0, 0), (0, 1), (1, 0), (0, -1), (-1, 0)]) {
+            final r = i ~/ n + dr, c = i % n + dc;
+            if (r < 0 || c < 0 || r >= n || c >= n) continue;
+            lit[r * n + c] = !lit[r * n + c];
+          }
+        }
+        if (!lit.contains(true)) {
+          return [
+            for (var i = 0; i < n * n; i++)
+              if (bits >> i & 1 == 1) i,
+          ];
+        }
+      }
+      return const [];
+    }
+
+    final presses = answer();
+    for (final (i, cell) in presses.indexed) {
+      await tap(cells, 80, cell);
+      if (i == 0) {
+        await run(300);
+        await shot('mid');
+      }
+    }
+    await run(500);
+    await shot('right');
+    await run(1500);
+    if (id == 'PRB15') {
+      await tap(find.text(copy.sokobanGiveUp), 900);
+    } else {
+      for (var i = 0; i < 60 && frame?.verdict == null; i++) {
+        await tap(cells, 40, 0);
+      }
+      await run(700);
+    }
+    await shot('wrong');
+  }
+
+  Future<void> _mosaic() async {
+    await shot('play');
+    for (final name in ['right', 'wrong']) {
+      final puzzle = state<MosaicMatchRun>().puzzle;
+      final n = puzzle.size * puzzle.size;
+      for (var i = 0; i < n; i++) {
+        while (state<MosaicMatchRun>().tiles[i] != puzzle.goal[i]) {
+          await tap(cells, 60, n + i);
+        }
+        if (i == n ~/ 2) await shot('mid');
+      }
+      if (name == 'wrong') await tap(cells, 60, n + 4);
+      await tap(find.text(copy.mosaicMatchCheck), 1000);
+      await shot(name);
+      await run(1500);
+    }
   }
 }

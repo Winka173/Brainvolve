@@ -604,13 +604,42 @@ class _AskText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final roomy = MediaQuery.sizeOf(context).shortestSide >= 600;
-    final size =
+    var size =
         (ask.brief || ask.title.length > 60
             ? 21.0
             : ask.title.length > 27
             ? 25.0
             : 30.0) +
         (roomy ? 4 : 0);
+    // A long word gets smaller rather than broken.
+    final width = MediaQuery.sizeOf(context).width;
+    final room =
+        (PlayFrame.sideways(context)
+            ? width * 5 / 11
+            : math.min(width, 620.0)) -
+        36;
+    final scaled = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: ask.brief ? 1.25 : 1.5);
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: scaled,
+    );
+    var widest = 0.0;
+    for (final word in ask.title.split(' ')) {
+      if (word.length < 9) continue;
+      painter
+        ..text = TextSpan(
+          text: word,
+          style: DefaultTextStyle.of(
+            context,
+          ).style.merge(playText(context, size, display: true)),
+        )
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    if (widest > room) size *= room / widest;
     final small = playText(
       context,
       roomy ? 18 : 16,
