@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/design/motion.dart';
 import '../choice_run.dart';
 import 'play_grid.dart';
 import 'play_piece.dart';
@@ -29,6 +30,7 @@ class SequenceRow extends StatelessWidget {
     required this.length,
     this.direction,
     this.next = false,
+    this.least = _least,
   });
 
   final List<SequenceItem?> items;
@@ -40,25 +42,52 @@ class SequenceRow extends StatelessWidget {
   /// Rings the place that is filled next.
   final bool next;
 
-  static const _most = 58.0, _gap = 8.0, _verdict = 24.0;
+  /// Pieces are at least this wide while more rows can make it so.
+  final double least;
+
+  static const _least = 46.0, _gap = 8.0, _verdict = 24.0;
+
+  double get _most => math.max(58, least * 1.15);
+
+  /// The same row with larger pieces, in more rows if need be.
+  SequenceRow larger(double least) => SequenceRow(
+    items: items,
+    length: length,
+    direction: direction,
+    next: next,
+    least: least,
+  );
 
   bool get _judged => items.any(
     (item) => item?.look == PieceLook.right || item?.look == PieceLook.wrong,
   );
 
-  double height(double width) => heightOf(length, width, judged: _judged);
+  double height(double width) =>
+      _heightOf(length, width, judged: _judged, least: least, most: _most);
 
-  static int _rows(int length, double width) =>
-      (length / math.max(1, ((width + _gap) / (46 + _gap)).floor())).ceil();
+  /// Room for a tick under a piece that is too small to carry its own.
+  static double _under(double side) => side < 72 ? _verdict : 0;
 
-  static double _sideAt(int length, double width) =>
-      (width + _gap) / (length / _rows(length, width)).ceil() - _gap;
+  static int _rows(int length, double width, double least) =>
+      (length / math.max(1, ((width + _gap) / (least + _gap)).floor())).ceil();
+
+  static double _sideAt(int length, double width, double least) =>
+      (width + _gap) / (length / _rows(length, width, least)).ceil() - _gap;
 
   /// The height [length] places take at [width].
-  static double heightOf(int length, double width, {bool judged = false}) {
-    final side = math.min(_most, _sideAt(length, width));
-    final rows = _rows(length, width);
-    return rows * (side + _gap + (judged ? _verdict : 0));
+  static double heightOf(int length, double width) =>
+      _heightOf(length, width, judged: false, least: _least, most: 58);
+
+  static double _heightOf(
+    int length,
+    double width, {
+    required bool judged,
+    required double least,
+    required double most,
+  }) {
+    final side = math.min(most, _sideAt(length, width, least));
+    final rows = _rows(length, width, least);
+    return rows * (side + _gap + (judged ? _under(side) : 0));
   }
 
   @override
@@ -66,9 +95,8 @@ class SequenceRow extends StatelessWidget {
     builder: (context, box) {
       final tone = PlayTheme.of(context);
       final own = Directionality.of(context);
-      // A tick or a cross stands under each piece: on it there is no room.
-      final below = _judged ? _verdict : 0.0;
-      final side = math.min(_most, _sideAt(length, box.maxWidth));
+      final side = math.min(_most, _sideAt(length, box.maxWidth, least));
+      final below = _judged ? _under(side) : 0.0;
       final rects = packPieces(
         length,
         box.biggest,
@@ -191,7 +219,25 @@ class SequenceCue extends StatelessWidget {
   );
 }
 
-/// The keys of a [SequenceStage]; an action is the index of its key.
+/// Lets a cue settle into place, so two equal ones in a row read as two.
+class CueArrival extends StatelessWidget {
+  const CueArrival({super.key, required this.id, required this.child});
+
+  final Object id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    key: ValueKey(id),
+    tween: Tween(begin: Motion.still(context) ? 1 : 1.06, end: 1),
+    duration: const Duration(milliseconds: 160),
+    builder: (context, scale, child) =>
+        Transform.scale(scale: scale, child: child),
+    child: child,
+  );
+}
+
+/// The keys of a [SequenceStage]; an action is the number of its key.
 class SequencePad extends StatelessWidget {
   const SequencePad({
     super.key,
@@ -203,11 +249,15 @@ class SequencePad extends StatelessWidget {
     required this.content,
     this.faceOf,
     this.before,
+    this.first = 0,
   });
 
   final RoundRun run;
   final ValueChanged<String>? send;
   final int count;
+
+  /// The action of the first key; the others count on from it.
+  final int first;
   final bool enabled;
   final String Function(int index) label;
   final Widget Function(int index, Color ink) content;
@@ -229,7 +279,7 @@ class SequencePad extends StatelessWidget {
     look: (_) => enabled ? PieceLook.idle : PieceLook.rest,
     content: (index, look, ink) => content(index, ink),
     label: label,
-    action: (index) => enabled ? '$index' : null,
+    action: (index) => enabled ? '${first + index}' : null,
   );
 }
 
@@ -243,6 +293,19 @@ class SequenceReview extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final width = math.min(box.maxWidth, 560.0);
+      final line = MediaQuery.textScalerOf(context).scale(22) * 1.25;
+      // As large as all rows fit, with room for names of two lines.
+      double all(double least) => rows.fold(
+        -14,
+        (sum, row) =>
+            sum + 46 + line * 1.6 + row.$2.larger(least).height(width - 24),
+      );
+      final least = const [
+        84.0,
+        72.0,
+        62.0,
+        54.0,
+      ].firstWhere((least) => all(least) <= box.maxHeight, orElse: () => 46);
       return Center(
         child: SizedBox(
           width: width,
@@ -250,7 +313,9 @@ class SequenceReview extends StatelessWidget {
             child: Column(
               spacing: 14,
               children: [
-                for (final (title, row) in rows)
+                for (final (title, row) in [
+                  for (final (title, row) in rows) (title, row.larger(least)),
+                ])
                   PlayWell(
                     radius: 22,
                     child: Padding(
@@ -261,7 +326,7 @@ class SequenceReview extends StatelessWidget {
                           Text(
                             title,
                             textAlign: TextAlign.center,
-                            style: playText(context, 20, height: 1.25),
+                            style: playText(context, 22, height: 1.25),
                           ),
                           SizedBox(
                             height: row.height(width - 24),

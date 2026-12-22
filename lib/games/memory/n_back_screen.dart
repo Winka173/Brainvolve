@@ -124,7 +124,7 @@ class _Stage extends StatelessWidget {
             builder: (context, box) {
               final row = ((box.maxHeight * .5) / channels.length).clamp(
                 84.0,
-                144.0,
+                168.0,
               );
               return Column(
                 spacing: 12,
@@ -261,8 +261,8 @@ class _Stage extends StatelessWidget {
                 ),
               )
             : shown
-            ? CuePiece(child: art)
-            : const CuePiece.empty(),
+            ? CuePiece(most: 340, child: art)
+            : const CuePiece.empty(most: 340),
       ),
     );
   }
@@ -277,51 +277,36 @@ class _Scores extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 14,
-            children: [
-              for (final channel in run.deck.channels)
-                () {
-                  final score = run.score(channel);
-                  return PlayWell(
-                    radius: 22,
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 6,
-                        children: [
-                          Text(
-                            _channel(copy, channel),
-                            style: playText(context, 26, display: true),
-                          ),
-                          for (final line in [
-                            copy.nBackMatches(score.matched, score.matches),
-                            copy.nBackNonMatches(
-                              score.rejected,
-                              score.nonMatches,
-                            ),
-                            copy.nBackMissed(score.missed),
-                          ])
-                            Text(
-                              line,
-                              style: playText(context, 20, height: 1.3),
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                }(),
-            ],
+    final channels = run.deck.channels;
+    return RecallReview([
+      for (final channel in channels)
+        for (final (index, (right, line)) in _lines(copy, channel).indexed)
+          (
+            right: right,
+            lead: null,
+            title: channels.length > 1 && index == 0
+                ? _channel(copy, channel)
+                : null,
+            chosen: null,
+            answer: line,
+            reason: null,
           ),
-        ),
+    ], largest: 28);
+  }
+
+  List<(bool, String)> _lines(AppLocalizations copy, NBackChannel channel) {
+    final score = run.score(channel);
+    return [
+      (
+        score.matched == score.matches,
+        copy.nBackMatches(score.matched, score.matches),
       ),
-    );
+      (
+        score.rejected == score.nonMatches,
+        copy.nBackNonMatches(score.rejected, score.nonMatches),
+      ),
+      (score.missed == 0, copy.nBackMissed(score.missed)),
+    ];
   }
 }
 

@@ -324,14 +324,22 @@ typedef RecallLine = ({
 /// Several answers of one board, judged together: a tick or a cross, what
 /// was chosen and what was right. Scrolls by itself when it has to.
 class RecallReview extends StatelessWidget {
-  const RecallReview(this.lines, {super.key, this.direction});
+  const RecallReview(
+    this.lines, {
+    super.key,
+    this.direction,
+    this.largest = 24,
+  });
+
+  /// The largest text, for boards with only a few short lines.
+  final double largest;
 
   final List<RecallLine> lines;
 
   /// Reading direction of the texts where it is not the app's language.
   final TextDirection? direction;
 
-  static const _sizes = [24.0, 22.0, 20.0, 18.0];
+  static const _sizes = [32.0, 28.0, 24.0, 22.0, 20.0, 18.0];
 
   List<(String, TextStyle, TextDirection?)> _texts(
     BuildContext context,
@@ -394,7 +402,8 @@ class RecallReview extends StatelessWidget {
       final width = math.min(620.0, box.maxWidth);
       // As large as all rows fit.
       final size = _sizes.firstWhere(
-        (size) => _natural(context, width, size) <= box.maxHeight,
+        (size) =>
+            size <= largest && _natural(context, width, size) <= box.maxHeight,
         orElse: () => _sizes.last,
       );
       return Center(

@@ -155,6 +155,11 @@ final class ReactionRun {
 
   int get answered => _results.length;
   bool get complete => answered == plan.tier.rounds;
+
+  /// Whether each recorded trial was on time, oldest first.
+  List<bool> get marks => [
+    for (final result in _results) result.kind == ReactionOutcome.hit,
+  ];
   int get hits => _count(ReactionOutcome.hit);
   int get early => _count(ReactionOutcome.early);
   int get missed => _count(ReactionOutcome.missed);

@@ -44,7 +44,7 @@ void main() {
       await tap(tester, 'Start session');
       await tap(tester, 'Begin trial');
       await tap(tester, 'Wait for the signal');
-      expect(find.text('False start'), findsOneWidget);
+      expect(find.text('False start'), findsWidgets);
       await tap(tester, 'Next round');
       await tap(tester, 'Begin trial');
       final delay = ReactionPlan(
@@ -57,9 +57,10 @@ void main() {
       now += const Duration(milliseconds: 285);
       await tester.pump(const Duration(milliseconds: 285));
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await tester.pumpAndSettle();
-      expect(find.text('Response in 285 ms'), findsOneWidget);
-      expect(find.text('Round 2 of 8'), findsOneWidget);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Response in 285 ms'), findsWidgets);
+      expect(find.text('2/8'), findsOneWidget);
     },
   );
 
@@ -89,7 +90,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tap(tester, 'Resume');
       expect(find.text('Start this trial again'), findsOneWidget);
-      expect(find.text('Round 1 of 8'), findsOneWidget);
+      expect(find.text('1/8'), findsOneWidget);
       await tap(tester, 'Begin trial');
       delay = plan.delay(0, attempt: 1);
       now += delay;
@@ -97,7 +98,7 @@ void main() {
       now += plan.tier.window;
       await tester.pump(plan.tier.window);
       await tester.pumpAndSettle();
-      expect(find.text('Response window ended'), findsOneWidget);
+      expect(find.text('Response window ended'), findsWidgets);
       final expired = (await store.activeReaction())!;
       expect(expired.revision, 1);
       expect(expired.replay().median, isNull);
@@ -133,7 +134,7 @@ void main() {
       expect(find.text(copy.reactionGo), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
       await tap(tester, copy.reactionGo);
-      expect(find.text(copy.reactionHit(12000)), findsOneWidget);
+      expect(find.text(copy.reactionHit(12000)), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );

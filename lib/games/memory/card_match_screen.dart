@@ -1,14 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/tier_picker.dart';
 import 'card_match_rules.dart';
 import 'card_match_session.dart';
 
@@ -31,7 +32,7 @@ class CardMatchScreen extends StatefulWidget {
 class _CardMatchScreenState
     extends SessionStorageState<CardMatchScreen, CardMatchConflict> {
   final _clock = ActiveTrainingClock();
-  final _scroll = ScrollController();
+  Timer? _onward;
   late final AppLifecycleListener _lifecycle;
   late int _seed = widget.initialSeed;
   var _tier = CardMatchTier.starter;
@@ -54,7 +55,7 @@ class _CardMatchScreenState
   @override
   void dispose() {
     _clock.stop();
-    _scroll.dispose();
+    _onward?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -95,7 +96,6 @@ class _CardMatchScreenState
       _clock.restore(session.activeMs);
       _stage = fresh && _foreground ? _CardStage.board : _CardStage.paused;
     });
-    _top();
     _startClock();
   });
 
@@ -106,11 +106,6 @@ class _CardMatchScreenState
       _run = CardMatchRun(const CardMatchDeck.practice());
       _stage = _CardStage.board;
     });
-    _top();
-  }
-
-  void _top() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _startClock() {
@@ -155,13 +150,31 @@ class _CardMatchScreenState
     if (_foreground && _stage == _CardStage.board && _run!.reviewing) {
       FeedbackAudio.outcome(context, correct: _run!.matchedLast);
     }
+    _goOn();
+  }
+
+  /// A found pair needs no reading, so the board opens again by itself.
+  void _goOn() {
+    _onward?.cancel();
+    final run = _run!;
+    if (!run.reviewing ||
+        !run.matchedLast ||
+        run.complete ||
+        MediaQuery.accessibleNavigationOf(context)) {
+      return;
+    }
+    final attempts = run.attempts;
+    _onward = Timer(const Duration(milliseconds: 650), () {
+      if (mounted && _run?.attempts == attempts && _run!.reviewing) {
+        _act(CardMatchRun.advanceAction);
+      }
+    });
   }
 
   Future<void> _pause() async {
     if (_stage != _CardStage.board || _run!.complete) return;
     final elapsed = _clock.stop();
     setState(() => _stage = _CardStage.paused);
-    _top();
     final active = _active;
     if (active == null ||
         elapsed == null ||
@@ -178,8 +191,8 @@ class _CardMatchScreenState
   void _resume() {
     if (!_foreground) return;
     setState(() => _stage = _CardStage.board);
-    _top();
     _startClock();
+    _goOn();
   }
 
   Future<void> _leave() async {
@@ -195,7 +208,6 @@ class _CardMatchScreenState
       _clock.restore(null);
       _stage = _CardStage.setup;
     });
-    _top();
   }
 
   Future<void> _discard(AppLocalizations copy) async {
@@ -204,24 +216,14 @@ class _CardMatchScreenState
       return;
     }
     final active = _active!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await _write(() async {
       await widget.store.discardCardMatch(active);
       if (!mounted) return;
@@ -234,285 +236,186 @@ class _CardMatchScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.memory,
       canPop: !locked && (_stage != _CardStage.board || _active == null),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.cardMatchTitle),
-          actions: [
-            if (_stage == _CardStage.board && !_run!.complete)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: locked ? null : _pause,
-                icon: const Icon(Icons.pause_circle_outline),
-              ),
-          ],
-        ),
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      const ExcludeSemantics(
-                        child: LinearProgressIndicator(minHeight: 2),
-                      )
-                    else
-                      const SizedBox(height: 2),
-                    if (saveStatus case final status?)
-                      SessionStorageNotice(
-                        status: status,
-                        reload: _load,
-                        retry: retryStoredSession,
-                      ),
-                    const SizedBox(height: 12),
-                    ...switch (_stage) {
-                      _CardStage.setup => _options(copy, locked),
-                      _CardStage.board => [
-                        BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: _board(copy, locked),
-                          ),
-                        ),
-                      ],
-                      _CardStage.paused => _paused(copy, locked),
-                      _CardStage.result => _results(copy),
-                    },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _heading(String text) => Semantics(
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.headlineSmall),
-  );
-
-  String _tierLabel(AppLocalizations copy, CardMatchTier tier) =>
-      switch (tier) {
-        CardMatchTier.starter => copy.starter,
-        CardMatchTier.standard => copy.standard,
-        CardMatchTier.advanced => copy.advanced,
-      };
-
-  List<Widget> _options(AppLocalizations copy, bool locked) => [
-    Text(copy.cardMatchIntro, style: Theme.of(context).textTheme.titleLarge),
-    const SizedBox(height: 18),
-    _heading(copy.difficulty),
-    const SizedBox(height: 8),
-    Wrap(
-      spacing: 8,
-      runSpacing: 4,
-      children: [
-        for (final tier in CardMatchTier.values)
-          ChoiceChip(
-            label: Text(_tierLabel(copy, tier)),
-            selected: _tier == tier,
-            onSelected: locked ? null : (_) => setState(() => _tier = tier),
-          ),
-      ],
-    ),
-    const SizedBox(height: 8),
-    Text(copy.cardMatchSize(_tier.pairs, _tier.columns)),
-    const SizedBox(height: 18),
-    FilledButton(onPressed: locked ? null : _start, child: Text(copy.start)),
-    OutlinedButton(
-      onPressed: !locked || saveStatus == SessionSaveStatus.unavailable
-          ? _startPractice
+      onLeave: _leave,
+      onPause: _stage == _CardStage.board && !_run!.complete && !locked
+          ? _pause
           : null,
-      child: Text(copy.tutorial),
-    ),
-    if (_latest != null)
-      TextButton(
-        onPressed: locked
-            ? null
-            : () {
-                setState(() {
+      child: switch (_stage) {
+        _CardStage.setup => PlaySetup(
+          title: copy.cardMatchTitle,
+          rule: copy.cardMatchIntro,
+          notice: _notice(),
+          locked: locked,
+          onStart: _start,
+          onTutorial: !locked || saveStatus == SessionSaveStatus.unavailable
+              ? _startPractice
+              : null,
+          onLastResult: _latest == null
+              ? null
+              : () => setState(() {
                   _run = _latest!.replay();
                   _stage = _CardStage.result;
-                });
-                _top();
-              },
-        child: Text(copy.lastResult),
-      ),
-  ];
-
-  List<Widget> _paused(AppLocalizations copy, bool locked) => [
-    _heading(copy.paused),
-    const SizedBox(height: 8),
-    Text(copy.cardMatchFound(_run!.pairsMatched, _run!.deck.pairs)),
-    const SizedBox(height: 16),
-    FilledButton(onPressed: locked ? null : _resume, child: Text(copy.resume)),
-    TextButton(
-      onPressed: locked ? null : () => _discard(copy),
-      child: Text(_practice ? copy.practiceDone : copy.discardSession),
-    ),
-  ];
-
-  List<Widget> _board(AppLocalizations copy, bool locked) {
-    final run = _run!;
-    final message = run.reviewing
-        ? (run.matchedLast ? copy.cardMatchHit : copy.cardMatchMiss)
-        : (run.first == null ? copy.cardMatchFirst : copy.cardMatchSecond);
-    return [
-      if (_practice) Text(copy.practice),
-      _heading(copy.cardMatchFound(run.pairsMatched, run.deck.pairs)),
-      const SizedBox(height: 4),
-      Text(copy.cardMatchAttempts(run.attempts)),
-      const SizedBox(height: 12),
-      Semantics(liveRegion: true, child: Text(message)),
-      const SizedBox(height: 12),
-      LayoutBuilder(
-        builder: (context, constraints) {
-          const gap = 8.0;
-          final columns = run.deck.columns;
-          final width = ((constraints.maxWidth - gap * (columns - 1)) / columns)
-              .floorToDouble();
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (var index = 0; index < run.deck.cards.length; index++)
-                SizedBox(
-                  width: width,
-                  height: 68,
-                  child: _tile(copy, run, index, locked),
-                ),
-            ],
-          );
-        },
-      ),
-      const SizedBox(height: 12),
-      FilledButton(
-        autofocus: run.reviewing,
-        onPressed: locked || !run.reviewing
-            ? null
-            : () {
-                if (run.complete) {
-                  if (_practice) {
-                    _setup();
-                  } else {
-                    setState(() => _stage = _CardStage.result);
-                    _top();
-                    FeedbackAudio.play(context, FeedbackCue.complete);
-                  }
-                } else {
-                  _act(CardMatchRun.advanceAction);
-                }
-              },
-        child: Text(
-          run.complete
-              ? (_practice ? copy.practiceDone : copy.viewResults)
-              : copy.cardMatchContinue,
+                }),
+          children: [
+            TierPicker(
+              values: CardMatchTier.values,
+              selected: _tier,
+              locked: locked,
+              onSelected: (tier) => setState(() => _tier = tier),
+            ),
+            const SizedBox(height: 8),
+            PlayText(copy.cardMatchSize(_tier.pairs, _tier.columns)),
+          ],
         ),
-      ),
-    ];
+        _CardStage.board => _board(copy, locked),
+        _CardStage.paused => PlayPause(
+          title: copy.cardMatchTitle,
+          message: copy.cardMatchFound(_run!.pairsMatched, _run!.deck.pairs),
+          notice: _notice(),
+          onResume: locked ? null : _resume,
+          onLeave: locked ? null : () => Navigator.maybePop(context),
+          onDiscard: locked ? null : () => _discard(copy),
+          discardLabel: _practice ? copy.practiceDone : null,
+          rules: [copy.cardMatchIntro],
+        ),
+        _CardStage.result => _results(copy),
+      },
+    );
   }
 
-  Widget _tile(
-    AppLocalizations copy,
-    CardMatchRun run,
-    int index,
-    bool locked,
-  ) {
-    final colors = Theme.of(context).colorScheme;
-    final face = run.deck.cards[index];
-    final matched = run.isMatched(index);
-    final revealed = run.isRevealed(index);
-    final label = copy.cardMatchSlot(
-      index + 1,
-      revealed ? copy.cardMatchSymbol(face.name) : '',
-      matched
-          ? 'matched'
-          : revealed
-          ? 'revealed'
-          : 'hidden',
-    );
-    final canTap = !locked && run.canFlip(index);
-    void reveal() {
-      if (_stage == _CardStage.board && _run!.canFlip(index)) {
-        _act(index.toRadixString(20));
-      }
-    }
+  Widget? _notice() =>
+      playNotice(status: saveStatus, reload: _load, retry: retryStoredSession);
 
-    return Semantics(
-      button: true,
-      enabled: canTap,
-      label: label,
-      onTap: canTap ? reveal : null,
-      excludeSemantics: true,
-      child: OutlinedButton(
-        onPressed: canTap ? reveal : null,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          disabledBackgroundColor: matched
-              ? colors.primaryContainer
-              : revealed
-              ? colors.secondaryContainer
-              : colors.surfaceContainer,
-          disabledForegroundColor: matched
-              ? colors.onPrimaryContainer
-              : revealed
-              ? colors.onSecondaryContainer
-              : colors.onSurfaceVariant,
-          backgroundColor: colors.surfaceContainerLow,
-          foregroundColor: colors.onSurfaceVariant,
-          side: BorderSide(color: colors.outlineVariant),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-        child: AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 280),
-          layoutBuilder: (current, _) => current ?? const SizedBox.shrink(),
-          // The new face turns in from edge-on, like a card being flipped.
-          transitionBuilder: (child, animation) => AnimatedBuilder(
-            animation: animation,
-            child: child,
-            builder: (context, child) {
-              final t = Curves.easeOutBack.transform(animation.value);
-              return Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.identity()
-                  ..setEntry(3, 2, .002)
-                  ..rotateY((1 - t) * 1.5708),
-                child: child,
-              );
+  void _finish() {
+    if (_practice) {
+      _setup();
+    } else {
+      setState(() => _stage = _CardStage.result);
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
+  }
+
+  Widget _board(AppLocalizations copy, bool locked) {
+    final run = _run!;
+    final pairs = run.deck.pairs;
+    final found = run.pairsMatched == pairs;
+    PlayAsk ask(String title) =>
+        PlayAsk(title, note: copy.cardMatchAttempts(run.attempts));
+    final pair = run.reviewing
+        ? (run.matchedLast ? copy.cardMatchHit : copy.cardMatchMiss)
+        : null;
+    // Cards from before this pair rest; the pair itself is judged.
+    PieceLook look(int card) => card == run.first || card == run.second
+        ? run.reviewing
+              ? placeLook(run.matchedLast)
+              : PieceLook.lit
+        : run.isMatched(card)
+        ? PieceLook.rest
+        : PieceLook.idle;
+    return PlayFrame(
+      round: (_active?.seed ?? _seed, _practice),
+      hud: PlayHud(
+        onPause: locked || run.complete ? null : _pause,
+        progress: run.pairsMatched / pairs,
+        figure: '${run.pairsMatched}/$pairs',
+        figureLabel: copy.cardMatchFound(run.pairsMatched, pairs),
+      ),
+      ask: ask(
+        run.complete && !found
+            ? copy.cardMatchLimit
+            : pair ??
+                  (run.first == null
+                      ? copy.cardMatchFirst
+                      : copy.cardMatchSecond),
+      ),
+      asks: [
+        for (final title in [
+          copy.cardMatchFirst,
+          copy.cardMatchSecond,
+          copy.cardMatchHit,
+          copy.cardMatchMiss,
+        ])
+          ask(title),
+      ],
+      minBoard: PlayGrid.least(
+        run.deck.cards.length,
+        columns: run.deck.columns,
+      ),
+      board: Semantics(
+        // The pair is announced; the frame speaks for the last one.
+        liveRegion: pair != null && !run.complete,
+        label: run.complete ? null : pair,
+        container: true,
+        explicitChildNodes: true,
+        child: RecallGrid(
+          run: PlayTurn(
+            round: 0,
+            can: (action) => switch (int.tryParse(action, radix: 20)) {
+              final card? => run.canFlip(card),
+              null => false,
             },
           ),
-          child: Row(
-            key: ValueKey((revealed, matched)),
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(revealed ? _iconFor(face) : Icons.question_mark, size: 25),
-              if (matched)
-                const Padding(
-                  padding: EdgeInsets.only(left: 4),
-                  child: Icon(CandyIcons.check, size: 15),
-                ),
-            ],
+          send: locked ? null : _act,
+          count: run.deck.cards.length,
+          columns: run.deck.columns,
+          look: look,
+          content: (card, look, ink) => run.isRevealed(card)
+              ? FractionallySizedBox(
+                  widthFactor: .62,
+                  heightFactor: .62,
+                  child: FittedBox(
+                    child: Icon(_iconFor(run.deck.cards[card]), color: ink),
+                  ),
+                )
+              : null,
+          label: (card) => copy.cardMatchSlot(
+            card + 1,
+            run.isRevealed(card)
+                ? copy.cardMatchSymbol(run.deck.cards[card].name)
+                : '',
+            run.isMatched(card)
+                ? 'matched'
+                : run.isRevealed(card)
+                ? 'revealed'
+                : 'hidden',
           ),
+          // The next card may be tapped while a pair still lies open.
+          before: (_) {
+            if (run.reviewing && !storageLocked) {
+              _onward?.cancel();
+              _act(CardMatchRun.advanceAction);
+            }
+          },
+          action: (card) => run.complete || run.isRevealed(card)
+              ? null
+              : card.toRadixString(20),
         ),
       ),
+      verdict: run.complete ? found : null,
+      said: run.complete
+          ? saidVerdict(
+              context,
+              found,
+              '${copy.cardMatchFound(run.pairsMatched, pairs)}. '
+              '${copy.cardMatchAttempts(run.attempts)}',
+            )
+          : null,
+      hold: 1400,
+      action: FilledButton(
+        onPressed: !locked && run.reviewing && !run.complete
+            ? () => _act(CardMatchRun.advanceAction)
+            : null,
+        child: Text(copy.cardMatchContinue, textAlign: TextAlign.center),
+      ),
+      next: PlayNext(
+        label: _practice ? copy.practiceDone : copy.viewResults,
+        auto: !_practice,
+        go: locked ? null : _finish,
+      ),
+      notice: _notice(),
     );
   }
 
@@ -535,26 +438,29 @@ class _CardMatchScreenState
     CardSymbol.umbrella => Icons.umbrella_outlined,
   };
 
-  List<Widget> _results(AppLocalizations copy) {
+  Widget _results(AppLocalizations copy) {
     final run = _run!;
-    return [
-      _heading(copy.cardMatchResult),
-      const SizedBox(height: 12),
-      Text(
-        copy.colorInAppScore(run.points),
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      Text(copy.cardMatchFound(run.pairsMatched, run.deck.pairs)),
-      Text(copy.cardMatchAttempts(run.attempts)),
-      if (run.pairsMatched < run.deck.pairs) Text(copy.cardMatchLimit),
-      const SizedBox(height: 18),
-      FilledButton(
-        onPressed: () {
-          _seed = _seed % CardMatchDeck.maxSeed + 1;
-          _setup();
-        },
-        child: Text(copy.sequenceNew),
-      ),
-    ];
+    final pairs = run.deck.pairs;
+    return PlayResult(
+      title: copy.cardMatchResult,
+      onBack: () => Navigator.maybePop(context),
+      figure: copy.scoreCount(run.points, 100),
+      marks: [for (var i = 0; i < pairs; i++) i < run.pairsMatched],
+      total: pairs,
+      lines: [
+        copy.cardMatchFound(run.pairsMatched, pairs),
+        copy.cardMatchAttempts(run.attempts),
+        if (run.pairsMatched < pairs) copy.cardMatchLimit,
+      ],
+      buttons: [
+        FilledButton(
+          onPressed: () {
+            _seed = _seed % CardMatchDeck.maxSeed + 1;
+            _setup();
+          },
+          child: Text(copy.sequenceNew, textAlign: TextAlign.center),
+        ),
+      ],
+    );
   }
 }

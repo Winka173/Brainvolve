@@ -93,6 +93,7 @@ class PlayPiece extends StatefulWidget {
     this.instant = false,
     this.quick = false,
     this.settles = false,
+    this.steady = false,
     this.tapKey,
   });
 
@@ -135,6 +136,10 @@ class PlayPiece extends StatefulWidget {
 
   /// Key of the tappable area, for tests and tools.
   final Key? tapKey;
+
+  /// The content leaves room for the seal itself and keeps its size, as
+  /// words do.
+  final bool steady;
 
   @override
   State<PlayPiece> createState() => _PlayPieceState();
@@ -392,10 +397,11 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
           children: [
             // Makes room for the seal, and for the ring round an answer.
             Transform.scale(
-              scale:
-                  1 -
-                  (shown == PieceLook.answer ? .22 : .14) *
-                      seg(marked, -60, 120, Curves.easeOut),
+              scale: widget.steady
+                  ? 1
+                  : 1 -
+                        (shown == PieceLook.answer ? .22 : .14) *
+                            seg(marked, -60, 120, Curves.easeOut),
               child: inside,
             ),
             PositionedDirectional(

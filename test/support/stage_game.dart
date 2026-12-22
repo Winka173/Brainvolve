@@ -8,6 +8,10 @@ import 'package:cognivia/games/attention/focus_target_screen.dart';
 import 'package:cognivia/games/attention/visual_search_screen.dart';
 import 'package:cognivia/games/language/anagram_screen.dart';
 import 'package:cognivia/games/math/multiplication_rush_screen.dart';
+import 'package:cognivia/games/math/quick_addition_screen.dart';
+import 'package:cognivia/games/memory/card_match_screen.dart';
+import 'package:cognivia/games/memory/sequence_recall_screen.dart';
+import 'package:cognivia/games/speed/reaction_tap_screen.dart';
 import 'package:cognivia/games/math/quick_subtraction_screen.dart';
 import 'package:cognivia/games/multitasking/task_switching_screen.dart';
 import 'package:cognivia/games/speed/quick_match_screen.dart';
@@ -29,6 +33,19 @@ Widget stageScreen(
   'LAN02' => AnagramScreen(initialSeed: seed, store: store),
   'MAT02' => QuickSubtractionScreen(initialSeed: seed, store: store),
   'MAT03' => MultiplicationRushScreen(initialSeed: seed, store: store),
+  'MEM02' => SequenceRecallScreen(initialSeed: seed, store: store),
+  'MEM03' => CardMatchScreen(initialSeed: seed, store: store),
+  'SPD01' => ReactionTapScreen(
+    initialSeed: seed,
+    store: store,
+    // The clock of the test, which runs with its frames.
+    now: () => Duration(
+      microseconds: TestWidgetsFlutterBinding.instance.clock
+          .now()
+          .microsecondsSinceEpoch,
+    ),
+  ),
+  'MAT01' => QuickAdditionScreen(initialSeed: seed, store: store),
   _ => premiumGameScreen(game, seed: seed, store: store),
 };
 
@@ -40,6 +57,9 @@ class StageGame {
 
   final WidgetTester tester;
   final MemorySqlStore store;
+
+  /// Round the whole app, for pictures.
+  final root = GlobalKey();
   var copy = lookupAppLocalizations(const Locale('en'));
 
   Future<void> open(
@@ -60,24 +80,28 @@ class StageGame {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(
-        key: UniqueKey(),
-        locale: locale,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        theme: cogniviaTheme(brightness, highContrast: highContrast),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(text),
-            highContrast: highContrast,
-            disableAnimations: still,
+      RepaintBoundary(
+        key: root,
+        child: MaterialApp(
+          key: UniqueKey(),
+          locale: locale,
+          debugShowCheckedModeBanner: false,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          theme: cogniviaTheme(brightness, highContrast: highContrast),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(text),
+              highContrast: highContrast,
+              disableAnimations: still,
+            ),
+            child: child!,
           ),
-          child: child!,
-        ),
-        home: GameSkillScope(
-          skill: game.primary,
-          game: game,
-          child: stageScreen(game, seed: seed, store: store),
+          home: GameSkillScope(
+            skill: game.primary,
+            game: game,
+            child: stageScreen(game, seed: seed, store: store),
+          ),
         ),
       ),
     );

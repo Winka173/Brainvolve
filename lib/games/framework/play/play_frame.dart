@@ -60,6 +60,7 @@ class PlayFrame extends StatefulWidget {
     this.said,
     this.marks = const [],
     this.total = 0,
+    this.quiet = false,
     this.action,
     this.extras,
     this.next,
@@ -89,6 +90,9 @@ class PlayFrame extends StatefulWidget {
   /// Finished rounds, the one being judged included, and how many there are.
   final List<bool> marks;
   final int total;
+
+  /// Hides the shelf but keeps its room, while a reaction is measured.
+  final bool quiet;
 
   /// The board's own main button, and quieter ones under it.
   final Widget? action, extras;
@@ -341,20 +345,23 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
         const SizedBox(height: 14),
         _narrow(_actions(context, extras: !below)),
         if (shelf)
-          _narrow(
-            RepaintBoundary(
-              child: PlayShelf(
-                key: _shelf,
-                marks: widget.marks,
-                total: widget.total,
-                verdict: widget.verdict,
-                sinceVerdict: _sinceVerdict,
-                sinceEnter: _sinceEnter,
-                clock: Listenable.merge([_verdict, _enter]),
-                from: _shelfStart,
+          Visibility.maintain(
+            visible: !widget.quiet,
+            child: _narrow(
+              RepaintBoundary(
+                child: PlayShelf(
+                  key: _shelf,
+                  marks: widget.marks,
+                  total: widget.total,
+                  verdict: widget.verdict,
+                  sinceVerdict: _sinceVerdict,
+                  sinceEnter: _sinceEnter,
+                  clock: Listenable.merge([_verdict, _enter]),
+                  from: _shelfStart,
+                ),
               ),
+              pad: 0,
             ),
-            pad: 0,
           )
         else
           const SizedBox(height: 12),

@@ -111,6 +111,7 @@ PlayRound _play(
             from: at == 0 ? null : _way(route[at - 1], cell, side),
             to: at + 1 == route.length ? null : _way(route[at + 1], cell, side),
             ink: ink,
+            sealed: look == PieceLook.right,
           );
         }
         if (puzzle.blocked.contains(cell)) {
@@ -206,8 +207,11 @@ class _Step extends StatelessWidget {
     required this.from,
     required this.to,
     required this.ink,
+    this.sealed = false,
   });
 
+  /// A tick takes the corner, so the number makes room for it.
+  final bool sealed;
   final int at;
   final Offset? from, to;
   final Color ink;
@@ -216,8 +220,11 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(
     painter: _Arms([?from, ?to], ink),
     child: FractionallySizedBox(
-      widthFactor: .52,
-      heightFactor: .52,
+      alignment: sealed
+          ? AlignmentDirectional(-.45, .5).resolve(Directionality.of(context))
+          : Alignment.center,
+      widthFactor: sealed ? .46 : .52,
+      heightFactor: sealed ? .46 : .52,
       child: at == 0
           ? FittedBox(child: Icon(Icons.flag_rounded, color: ink))
           : FigureText('${at + 1}', ink, size: 26),

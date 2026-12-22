@@ -1,6 +1,4 @@
 import 'dart:async';
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
@@ -11,13 +9,10 @@ import '../../core/audio/feedback_cue.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_score_card.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
@@ -355,27 +350,16 @@ class _ReactionTapScreenState
       if (saveStatus == null) Navigator.pop(context);
       return;
     }
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: copy.quitBody,
+      stay: copy.keepPlaying,
+      go: copy.quit,
     );
     if (!mounted) return;
     _confirming = false;
-    if (confirmed == true) {
+    if (confirmed) {
       Navigator.pop(context);
     } else if (!alreadyPaused &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -386,24 +370,14 @@ class _ReactionTapScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardReaction(session);
       if (!mounted) return;
@@ -415,392 +389,268 @@ class _ReactionTapScreenState
     });
   }
 
-  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
-    outcome: switch (_feedback?.kind) {
-      ReactionOutcome.hit => RoundOutcome.right,
-      ReactionOutcome.early => RoundOutcome.wrong,
-      ReactionOutcome.missed => RoundOutcome.timeUp,
-      null => null,
-    },
-    title: switch (_feedback?.kind) {
-      ReactionOutcome.hit => copy.praise1,
-      ReactionOutcome.early => copy.miss1,
-      ReactionOutcome.missed => copy.timeUp,
-      null => null,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: _next,
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : _run!.complete
-            ? copy.viewResults
-            : copy.next,
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.speed,
       canPop:
           !storageLocked &&
           (!_inProgress ||
               (_session != null &&
                   (_stage != _Stage.trial || _session!.activeMs == null))),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave(copy);
+      onLeave: () => _leave(copy),
+      onPause: _inProgress && _stage != _Stage.paused ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy),
+        _Stage.paused => PlayPause(
+          title: copy.reactionTitle,
+          message: _restored
+              ? copy.reactionRestored(_run!.answered)
+              : copy.pauseHelp,
+          notice: _notice(copy),
+          onResume: storageLocked ? null : _resume,
+          onLeave: storageLocked ? null : () => Navigator.maybePop(context),
+          onDiscard:
+              _session != null &&
+                  _session!.completedMs == null &&
+                  !storageLocked
+              ? () => _discard(copy)
+              : null,
+          rules: [copy.reactionIntro, copy.reactionControls],
+        ),
+        _Stage.result => _result(copy),
+        _ => _board(copy),
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.reactionTitle),
-          actions: [
-            if (_inProgress && _stage != _Stage.paused)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        bottomNavigationBar: _stage == _Stage.feedback
-            ? _reviewAction(copy)
-            : null,
-        body: SafeArea(
-          top: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 552),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (saveStatus case final status?) _notice(copy, status),
-                    if (storageBusy &&
-                        (_stage == _Stage.setup || _stage == _Stage.saving))
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: _stage == _Stage.saving
-                              ? copy.savingSession
-                              : copy.loadingSession,
-                        ),
-                      )
-                    else
-                      switch (_stage) {
-                        _Stage.setup => _setup(copy),
-                        _Stage.ready => _ready(copy),
-                        _Stage.trial => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _target(copy),
-                        ),
-                        _Stage.saving => const SizedBox.shrink(),
-                        _Stage.feedback => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _response(copy),
-                        ),
-                        _Stage.paused => _paused(copy),
-                        _Stage.result => _result(copy),
-                      },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: SessionStorageNotice(
-      status: status,
-      busy: storageBusy,
-      reload: _load,
-      retry: _pending != null
-          ? _commit
-          : _stage == _Stage.paused
-          ? retryStoredSession
-          : null,
-      retryLabel: _pending != null ? copy.retrySaveAnswer : null,
-    ),
+  Widget? _notice(AppLocalizations copy) => playNotice(
+    status: saveStatus,
+    busy: storageBusy,
+    reload: _load,
+    retry: _pending != null
+        ? _commit
+        : _stage == _Stage.paused
+        ? retryStoredSession
+        : null,
+    retryLabel: _pending != null ? copy.retrySaveAnswer : null,
   );
 
-  Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
-            borderRadius: BorderRadius.circular(23),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ExcludeSemantics(
-                child: Icon(Icons.bolt_outlined, size: 38),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                copy.reactionIntro,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        TierPicker(
-          values: ReactionTier.values,
-          selected: _tier,
-          locked: storageLocked,
-          onSelected: (tier) => setState(() => _tier = tier),
-        ),
-        const SizedBox(height: 6),
-        Text(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),
-        const SizedBox(height: 12),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
-          onStart: _start,
-          onTemporary: () {
-            _temporary = true;
-            clearStorageNotice();
-            _start();
-          },
-          onTutorial: () => _start(practice: true),
-          onLastResult: switch (_lastResult) {
-            final result? => () => setState(() {
-              _apply(result);
-              _stage = _Stage.result;
-            }),
-            null => null,
-          },
-        ),
-      ],
-    );
-  }
-
-  String _roundLabel(AppLocalizations copy, {bool graded = false}) => _practice
-      ? copy.practice
-      : copy.roundLabel(_run!.answered + (graded ? 0 : 1), _tier.rounds);
-
-  Widget _ready(AppLocalizations copy) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _setup(AppLocalizations copy) => PlaySetup(
+    title: copy.reactionTitle,
+    rule: copy.reactionIntro,
+    notice: _notice(copy),
+    locked: storageLocked,
+    temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+    onStart: () {
+      if (saveStatus == SessionSaveStatus.unavailable || _temporary) {
+        _temporary = true;
+        clearStorageNotice();
+      }
+      _start();
+    },
+    onTutorial: storageLocked ? null : () => _start(practice: true),
+    onLastResult: switch (_lastResult) {
+      final result? => () => setState(() {
+        _apply(result);
+        _stage = _Stage.result;
+      }),
+      null => null,
+    },
     children: [
-      Text(_roundLabel(copy), style: Theme.of(context).textTheme.labelLarge),
-      const SizedBox(height: 12),
-      Text(
-        _attempt > 0 ? copy.reactionRestarted : copy.reactionReady,
-        style: Theme.of(context).textTheme.headlineMedium,
+      TierPicker(
+        values: ReactionTier.values,
+        selected: _tier,
+        locked: storageLocked,
+        onSelected: (tier) => setState(() => _tier = tier),
       ),
       const SizedBox(height: 8),
-      Text(copy.reactionControls),
-      if (_practice) ...[
-        const SizedBox(height: 6),
-        Text(copy.reactionPracticeHelp),
-      ],
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: storageLocked ? null : _arm,
-        child: Text(copy.reactionBegin),
-      ),
+      PlayText(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),
     ],
   );
 
-  Widget _target(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final phase = _trial!.phase;
-    final go =
-        phase == ReactionPhase.preparingSignal ||
-        phase == ReactionPhase.signalVisible;
-    final title = go ? copy.reactionGo : copy.reactionWait;
-    final foreground = go ? colors.onPrimary : colors.onSecondaryContainer;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(_roundLabel(copy), style: theme.textTheme.labelLarge),
-        const SizedBox(height: 9),
-        Focus(
-          focusNode: _targetFocus,
-          onFocusChange: (focused) {
-            if (mounted && _stage == _Stage.trial) {
-              setState(() => _focused = focused);
-            }
-          },
-          onKeyEvent: (_, event) {
-            if (event.logicalKey != LogicalKeyboardKey.space &&
-                event.logicalKey != LogicalKeyboardKey.enter) {
-              return KeyEventResult.ignored;
-            }
-            if (event is KeyDownEvent) _respond();
-            return KeyEventResult.handled;
-          },
-          child: Semantics(
-            button: true,
-            label: title,
-            liveRegion: true,
-            onTap: _respond,
-            child: Listener(
-              behavior: HitTestBehavior.opaque,
-              onPointerDown: (event) {
-                if ((event.buttons & kPrimaryButton) != 0) _respond();
-              },
-              child: ExcludeSemantics(
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 240),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: go ? colors.primary : colors.secondaryContainer,
-                    gradient: RadialGradient(
-                      radius: 1.1,
-                      colors: go
-                          ? [
-                              Color.lerp(colors.primary, Colors.white, .25)!,
-                              colors.primary,
-                            ]
-                          : [
-                              colors.secondaryContainer,
-                              Color.lerp(
-                                colors.secondaryContainer,
-                                colors.secondary,
-                                .18,
-                              )!,
-                            ],
-                    ),
-                    boxShadow: go
-                        ? [
-                            BoxShadow(
-                              color: colors.primary.withValues(alpha: .5),
-                              blurRadius: 26,
-                              spreadRadius: 2,
-                            ),
-                          ]
-                        : null,
-                    border: Border.all(
-                      color: _focused
-                          ? colors.onSurface
-                          : colors.outlineVariant,
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        go
-                            ? Icons.play_arrow_rounded
-                            : Icons.hourglass_empty_rounded,
-                        size: 58,
-                        color: foreground,
-                      ),
-                      const SizedBox(height: 9),
-                      Text(
-                        title,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          color: foreground,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _response(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final grade = _feedback!;
-    final message = switch (grade.kind) {
-      ReactionOutcome.hit => copy.reactionHit(grade.elapsed!.inMilliseconds),
+  /// The HUD, one large signal and nothing that moves beside it: the shelf
+  /// waits until the trial is over.
+  Widget _board(AppLocalizations copy) {
+    final grade = _stage == _Stage.feedback ? _feedback : null;
+    final measured = _stage == _Stage.trial || _stage == _Stage.saving;
+    final rounds = _practice ? 1 : _run!.plan.tier.rounds;
+    final round = _practice ? 1 : _run!.answered + (grade == null ? 1 : 0);
+    final hit = grade?.kind == ReactionOutcome.hit;
+    final message = switch (grade?.kind) {
+      ReactionOutcome.hit => copy.reactionHit(grade!.elapsed!.inMilliseconds),
       ReactionOutcome.early => copy.reactionEarly,
       ReactionOutcome.missed => copy.reactionMissed,
+      null => null,
     };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          _roundLabel(copy, graded: true),
-          style: theme.textTheme.labelLarge,
-        ),
-        const SizedBox(height: 12),
-        if (grade.kind == ReactionOutcome.hit)
-          Center(child: _SpeedBadge(ms: grade.elapsed!.inMilliseconds)),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(message, style: theme.textTheme.headlineMedium),
-        ),
-        if (grade.kind != ReactionOutcome.hit) ...[
-          const SizedBox(height: 8),
-          Text(copy.reactionTryAgain),
-        ],
+    final ready = PlayAsk(
+      _attempt > 0 ? copy.reactionRestarted : copy.reactionReady,
+      note: copy.reactionControls,
+      line: _practice ? copy.reactionPracticeHelp : null,
+    );
+    return PlayFrame(
+      round: (_seed, _practice, round),
+      hud: PlayHud(
+        onPause: _pause,
+        progress: _practice ? 0 : _run!.answered / rounds,
+        figure: _practice ? copy.practice : '$round/$rounds',
+        figureLabel: _practice ? null : copy.roundLabel(round, rounds),
+      ),
+      ask: message == null
+          ? ready
+          : PlayAsk(message, note: hit ? null : copy.reactionTryAgain),
+      asks: [
+        ready,
+        PlayAsk(copy.reactionMissed, note: copy.reactionTryAgain),
       ],
+      minBoard: 220,
+      board: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560, maxHeight: 520),
+          child: grade == null
+              ? _signal(copy)
+              : PlayPiece(
+                  key: const ValueKey('graded'),
+                  quick: true,
+                  settles: true,
+                  look: hit ? PieceLook.right : PieceLook.wrong,
+                  content: (look, ink) => _SignalFace(
+                    icon: switch (grade.kind) {
+                      ReactionOutcome.hit => Icons.bolt_rounded,
+                      ReactionOutcome.early => Icons.fast_forward_rounded,
+                      ReactionOutcome.missed => Icons.timer_off_outlined,
+                    },
+                    text: hit
+                        ? copy.reactionHit(grade.elapsed!.inMilliseconds)
+                        : message!,
+                    ink: ink,
+                  ),
+                ),
+        ),
+      ),
+      verdict: grade == null ? null : hit,
+      said: message == null ? null : saidVerdict(context, hit, message),
+      marks: _practice ? const [] : _run!.marks,
+      total: _practice ? 0 : rounds,
+      quiet: measured,
+      hold: 1500,
+      action: Visibility.maintain(
+        visible: _stage == _Stage.ready,
+        child: FilledButton(
+          onPressed: _stage == _Stage.ready && !storageLocked ? _arm : null,
+          child: Text(copy.reactionBegin, textAlign: TextAlign.center),
+        ),
+      ),
+      next: PlayNext(
+        label: _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+        auto: !_practice,
+        go: _next,
+      ),
+      notice: _notice(copy),
     );
   }
 
-  Widget _paused(AppLocalizations copy) => SessionPausePanel(
-    message: _restored ? copy.reactionRestored(_run!.answered) : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null && _session!.completedMs == null
-        ? () => _discard(copy)
-        : null,
-  );
+  Widget _signal(AppLocalizations copy) {
+    final phase = _stage == _Stage.trial ? _trial!.phase : null;
+    // While a tap is being saved the signal stays as the player left it.
+    final go =
+        phase == ReactionPhase.preparingSignal ||
+        phase == ReactionPhase.signalVisible ||
+        _stage == _Stage.saving &&
+            _pending != null &&
+            _pending!.result.kind != ReactionOutcome.early;
+    final panel = LayoutBuilder(
+      builder: (context, box) {
+        final tone = PlayTheme.of(context);
+        final aspect = box.maxWidth / box.maxHeight;
+        return CustomPaint(
+          foregroundPainter: _focused && _stage == _Stage.trial
+              ? _FocusLine(tone.focus)
+              : null,
+          child: go
+              ? CuePiece(
+                  aspect: aspect,
+                  most: double.infinity,
+                  face: PlayTone.lit,
+                  child: _SignalFace(
+                    icon: Icons.play_arrow_rounded,
+                    text: copy.reactionGo,
+                    ink: PlayTone.onFace,
+                  ),
+                )
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CuePiece.empty(aspect: aspect, most: double.infinity),
+                    if (_stage == _Stage.trial)
+                      _SignalFace(
+                        icon: Icons.hourglass_empty_rounded,
+                        text: copy.reactionWait,
+                        ink: tone.ink,
+                      ),
+                  ],
+                ),
+        );
+      },
+    );
+    if (_stage != _Stage.trial) return ExcludeSemantics(child: panel);
+    return Focus(
+      focusNode: _targetFocus,
+      onFocusChange: (focused) {
+        if (mounted && _stage == _Stage.trial) {
+          setState(() => _focused = focused);
+        }
+      },
+      onKeyEvent: (_, event) {
+        if (event.logicalKey != LogicalKeyboardKey.space &&
+            event.logicalKey != LogicalKeyboardKey.enter) {
+          return KeyEventResult.ignored;
+        }
+        if (event is KeyDownEvent) _respond();
+        return KeyEventResult.handled;
+      },
+      child: Semantics(
+        button: true,
+        label: go ? copy.reactionGo : copy.reactionWait,
+        liveRegion: true,
+        onTap: _respond,
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (event) {
+            if ((event.buttons & kPrimaryButton) != 0) _respond();
+          },
+          child: ExcludeSemantics(child: panel),
+        ),
+      ),
+    );
+  }
 
   Widget _result(AppLocalizations copy) {
-    final theme = Theme.of(context);
     final run = _run!;
     final median = run.median;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.summary, style: theme.textTheme.headlineMedium),
-        ),
-        const SizedBox(height: 12),
-        SessionScoreCard(
-          points: run.points,
-          tone: ScoreCardTone.tertiary,
-          details: [
-            Text(copy.reactionBreakdown(run.hits, run.early, run.missed)),
-            Text(
-              median == null
-                  ? copy.reactionNoTime
-                  : copy.reactionMedian(median.inMilliseconds),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        if (_temporary) ...[
-          Text(copy.sessionOnlyResult),
-          const SizedBox(height: 14),
-        ],
+    return PlayResult(
+      title: copy.summary,
+      onBack: () => Navigator.maybePop(context),
+      figure: copy.scoreCount(run.points, 100),
+      marks: run.marks,
+      total: run.plan.tier.rounds,
+      lines: [
+        copy.reactionBreakdown(run.hits, run.early, run.missed),
+        median == null
+            ? copy.reactionNoTime
+            : copy.reactionMedian(median.inMilliseconds),
+        if (_temporary) copy.sessionOnlyResult,
+      ],
+      buttons: [
         FilledButton(
           onPressed: storageLocked ? null : () => _start(freshSeed: true),
-          child: Text(copy.playAnotherSession),
+          child: Text(copy.playAnotherSession, textAlign: TextAlign.center),
         ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked
               ? null
@@ -808,67 +658,57 @@ class _ReactionTapScreenState
                   _session = null;
                   _stage = _Stage.setup;
                 }),
-          child: Text(copy.changeDifficulty),
+          child: Text(copy.changeDifficulty, textAlign: TextAlign.center),
         ),
       ],
     );
   }
 }
 
-/// The reaction time as a big badge: green when quick, amber when average,
-/// red when slow; it pops in and the bolt flashes once.
-class _SpeedBadge extends StatelessWidget {
-  const _SpeedBadge({required this.ms});
+/// A large icon over a few words, on the signal and on its verdict.
+class _SignalFace extends StatelessWidget {
+  const _SignalFace({
+    required this.icon,
+    required this.text,
+    required this.ink,
+  });
 
-  final int ms;
+  final IconData icon;
+  final String text;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final colour = ms < 280
-        ? const Color(0xff16a34a)
-        : ms < 420
-        ? const Color(0xfff59e0b)
-        : const Color(0xffdc2626);
-    return ExcludeSemantics(
-      child: PopIn(
-        key: ValueKey(ms),
-        // Large text shrinks the badge instead of overflowing.
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(40),
-              gradient: LinearGradient(
-                colors: [Color.lerp(colour, Colors.white, .25)!, colour],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: colour.withValues(alpha: .45),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.bolt_rounded, color: Colors.white, size: 32),
-                const SizedBox(width: 4),
-                Text(
-                  '$ms ms',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.w900,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, size: box.maxHeight * .34, color: ink),
+        SizedBox(
+          height: box.maxHeight * .3,
+          child: PieceText(text, color: ink, size: 40),
         ),
-      ),
-    );
-  }
+      ],
+    ),
+  );
+}
+
+class _FocusLine extends CustomPainter {
+  const _FocusLine(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawRRect(
+    RRect.fromRectAndRadius(
+      (Offset.zero & size).inflate(4),
+      const Radius.circular(34),
+    ),
+    Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3,
+  );
+
+  @override
+  bool shouldRepaint(_FocusLine old) => old.color != color;
 }

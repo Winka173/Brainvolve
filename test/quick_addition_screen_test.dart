@@ -1,10 +1,11 @@
-import 'package:cognivia/games/framework/candy_mark.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/math/quick_addition_rules.dart';
 import 'package:cognivia/games/math/quick_addition_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -35,14 +36,28 @@ void main() {
   }
 
   Future<void> press(WidgetTester tester, String label) async {
-    final text = find.text(label);
+    final text = find.text(label).last;
     await tester.ensureVisible(text);
     await tester.pump();
     await tester.tap(text);
     await tester.pumpAndSettle();
   }
 
-  final input = find.byKey(const ValueKey('addition-answer'));
+  Finder key(String digit) =>
+      find.descendant(of: find.byType(PlayPad), matching: find.text(digit));
+  Future<void> type(WidgetTester tester, Object answer) async {
+    for (final digit in '$answer'.split('')) {
+      await tester.ensureVisible(key(digit));
+      await tester.pump();
+      await tester.tap(key(digit));
+      await tester.pumpAndSettle();
+    }
+  }
+
+  PlayFrame frame(WidgetTester tester) =>
+      tester.widget<PlayFrame>(find.byType(PlayFrame));
+  TypeSlot slot(WidgetTester tester) =>
+      tester.widget<NumberStage>(find.byType(NumberStage)).slots.single;
 
   testWidgets('system Back offers Stay or Leave and checkpoints visible time', (
     tester,
@@ -79,10 +94,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Leave this game?'), findsOneWidget);
     ticks += 30000;
-    expect(find.widgetWithText(FilledButton, 'Stay'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Stay'), findsOneWidget);
     await press(tester, 'Stay');
-    expect(find.text('Round 1 of 12'), findsOneWidget);
-    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    expect(find.text('1/12'), findsOneWidget);
     ticks += 300;
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -92,50 +106,36 @@ void main() {
     expect((await store.activeAddition())!.revision, 0);
   });
 
-  testWidgets('each round focuses input and gives distinct answer feedback', (
+  testWidgets('a keyboard types, and right and wrong answers are told apart', (
     tester,
   ) async {
     await open(tester, const Locale('vi'));
     final copy = lookupAppLocalizations(const Locale('vi'));
     await press(tester, copy.start);
     final deck = (await store.activeAddition())!.replay().deck;
-    final theme = Theme.of(tester.element(input));
 
-    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
-    expect(tester.testTextInput.isVisible, isTrue);
-    tester.testTextInput.enterText('0');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+    await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+    await tester.sendKeyEvent(LogicalKeyboardKey.numpad0);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    final wrong = find.text(copy.addIncorrect(deck.questions[0].answer));
-    expect(wrong, findsOneWidget);
-    expect(tester.widget<Text>(wrong).style!.color, theme.colorScheme.error);
-    // The mark sits on the feedback line itself (the sheet has its own).
-    expect(
-      find.descendant(
-        of: find.ancestor(of: wrong, matching: find.byType(Row)).first,
-        matching: find.byIcon(CandyIcons.cross),
-      ),
-      findsOneWidget,
-    );
-    expect(tester.testTextInput.isVisible, isFalse);
+    expect(find.text(copy.addIncorrect(deck.questions[0].answer)), findsOne);
+    expect(frame(tester).verdict, isFalse);
+    expect(frame(tester).said, copy.addIncorrect(deck.questions[0].answer));
+    expect(slot(tester).right, isFalse);
+    expect(slot(tester).answer, '${deck.questions[0].answer}');
 
     await press(tester, copy.next);
-    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
-    expect(tester.testTextInput.isVisible, isTrue);
     final sum = deck.questions[1].answer;
-    tester.testTextInput.enterText('$sum');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await type(tester, sum);
+    await tester.tap(find.text(copy.check));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text(copy.addCorrect(sum)), findsOneWidget);
+    expect(slot(tester).right, isTrue);
+    // A right answer goes on by itself.
     await tester.pumpAndSettle();
-    final right = find.text(copy.addCorrect(sum));
-    expect(right, findsOneWidget);
-    expect(tester.widget<Text>(right).style!.color, theme.colorScheme.primary);
-    expect(
-      find.descendant(
-        of: find.ancestor(of: right, matching: find.byType(Row)).first,
-        matching: find.byIcon(CandyIcons.check),
-      ),
-      findsOneWidget,
-    );
+    expect(frame(tester).verdict, isNull);
+    expect(find.text('3/12'), findsOneWidget);
   });
 
   testWidgets('a rotation blip keeps the answer field and never pauses', (
@@ -143,30 +143,14 @@ void main() {
   ) async {
     await open(tester, const Locale('en'));
     await press(tester, 'Start session');
-    await tester.enterText(input, '1');
-    final field = tester.state(find.byType(EditableText));
+    await type(tester, 1);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump(const Duration(milliseconds: 100));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Resume'), findsNothing);
-    expect(tester.state(find.byType(EditableText)), same(field));
+    expect(slot(tester).text, '1');
     expect(find.text('Check answer'), findsOneWidget);
-  });
-
-  testWidgets('the answer field keeps its state when the layout turns inline', (
-    tester,
-  ) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(800, 360);
-    addTearDown(tester.view.reset);
-    await open(tester, const Locale('en'));
-    await press(tester, 'Start session');
-    final field = tester.state(find.byType(EditableText));
-    tester.view.viewInsets = const FakeViewPadding(bottom: 200);
-    addTearDown(tester.view.resetViewInsets);
-    await tester.pumpAndSettle();
-    expect(tester.state(find.byType(EditableText)), same(field));
   });
 
   testWidgets('a real inactive spell pauses and Resume works at once', (
@@ -196,10 +180,8 @@ void main() {
     await press(tester, 'Resume');
     ticks += 800;
     final answer = (await store.activeAddition())!.replay().question.answer;
-    await tester.enterText(input, '$answer');
+    await type(tester, answer);
     await press(tester, 'Check answer');
-    ticks += 45000;
-    await press(tester, 'Next round');
     ticks += 400;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
@@ -247,7 +229,7 @@ void main() {
       final active = (await assessmentStore.activeAddition())!;
       expect(active.seed, isNot(completed.seed));
       final answer = active.replay().question.answer;
-      await tester.enterText(input, '$answer');
+      await type(tester, answer);
       await press(tester, copy.addAssessmentSubmit);
       expect(find.text(copy.addAssessmentRecorded), findsOneWidget);
       expect(find.text(copy.addCorrect(answer)), findsNothing);
@@ -263,27 +245,31 @@ void main() {
     },
   );
 
-  testWidgets('practice explains a carry and malformed input never commits', (
+  testWidgets('practice explains a carry and an empty answer never commits', (
     tester,
   ) async {
     await open(tester, const Locale('en'));
     await press(tester, 'Try a practice round');
-    await tester.enterText(input, '4.5');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Enter a whole number with 1 to 4 digits.'),
-      findsOneWidget,
-    );
-    expect(find.text('28 + 17'), findsOneWidget);
-    await tester.enterText(input, '45');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
+    await press(tester, 'Check answer');
+    expect(frame(tester).verdict, isNull);
+    expect(find.text('28\u00a0+\u00a017'), findsOneWidget);
+    await type(tester, 45678);
+    expect(slot(tester).text, '4567');
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(PlayPad),
+          matching: find.byIcon(Icons.backspace_rounded),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+    await press(tester, 'Check answer');
     expect(find.text('Correct. The sum is 45.'), findsOneWidget);
     expect(find.textContaining('Split 17 into 10 and 7'), findsOneWidget);
     await press(tester, 'Done with practice');
     await press(tester, 'Start session');
-    expect(find.text('Round 1 of 12'), findsOneWidget);
+    expect(find.text('1/12'), findsOneWidget);
   });
 
   testWidgets(
@@ -295,28 +281,26 @@ void main() {
         seed: 85,
         tier: AdditionTier.starter,
       ).questions;
-      await tester.enterText(input, '${questions.first.answer}');
+      await type(tester, questions.first.answer);
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
-      expect(input, findsNothing);
+      expect(find.byType(NumberStage), findsNothing);
       await press(tester, 'Resume');
-      expect(
-        tester.widget<TextField>(input).controller!.text,
-        '${questions.first.answer}',
-      );
+      expect(slot(tester).text, '${questions.first.answer}');
       for (final (index, question) in questions.indexed) {
         if (index == 2) {
           await press(tester, 'Skip this question');
         } else {
-          await tester.enterText(input, '${question.answer}');
+          // The first answer was typed before the pause.
+          if (index > 0) await type(tester, question.answer);
           await press(tester, 'Check answer');
         }
-        await press(tester, index == 11 ? 'See results' : 'Next round');
+        if (index == 2) await press(tester, 'Next round');
       }
       expect(find.text('92 / 100'), findsOneWidget);
       expect(find.text('11 of 12 correct · 1 skipped'), findsOneWidget);
       await press(tester, 'Play another session');
-      expect(find.text('Round 1 of 12'), findsOneWidget);
+      expect(find.text('1/12'), findsOneWidget);
     },
   );
 
@@ -336,47 +320,12 @@ void main() {
         tier: AdditionTier.advanced,
       ).questions.first;
       expect(
-        find.text('${question.first} + ${question.second}'),
+        find.text('${question.first}\u00a0+\u00a0${question.second}'),
         findsOneWidget,
       );
-      await tester.enterText(input, '${question.answer}');
+      await type(tester, question.answer);
       await press(tester, copy.check);
-      expect(find.text(copy.addCorrect(question.answer)), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'landscape phone with the keypad up still shows the whole equation',
-    (tester) async {
-      tester.view.physicalSize = const Size(800, 360);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await open(tester, const Locale('en'));
-      await press(tester, lookupAppLocalizations(const Locale('en')).start);
-      // A phone's status bar and a tall keypad, as on a device: the body is
-      // left with under a hundred points.
-      tester.view.padding = const FakeViewPadding(top: 24);
-      addTearDown(tester.view.resetPadding);
-      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
-      addTearDown(tester.view.resetViewInsets);
-      await tester.pumpAndSettle();
-      final card = find.byWidgetPredicate(
-        (w) => w is Text && RegExp(r'^\d+ \+ \d+$').hasMatch(w.data ?? ''),
-      );
-      expect(card, findsOneWidget);
-      final box = tester.getRect(card);
-      // Above the keypad (bottom 190 px of 360) and inside the body.
-      expect(box.top, greaterThanOrEqualTo(0));
-      expect(box.bottom, lessThanOrEqualTo(360 - 200));
-      // Check and Skip stay above the keypad too, and Check is one line.
-      final en = lookupAppLocalizations(const Locale('en'));
-      for (final label in [en.check, en.addSkip]) {
-        final r = tester.getRect(find.text(label));
-        expect(r.top, greaterThanOrEqualTo(0), reason: label);
-        expect(r.bottom, lessThanOrEqualTo(360 - 200), reason: label);
-      }
-      expect(tester.getSize(find.text(en.check)).height, lessThan(24));
+      expect(frame(tester).marks, [true]);
       expect(tester.takeException(), isNull);
     },
   );

@@ -10,6 +10,7 @@ export 'play_hud.dart';
 export 'play_marks.dart';
 export 'play_motion.dart';
 export 'play_order.dart';
+export 'play_own.dart';
 export 'play_pad.dart';
 export 'play_pages.dart';
 export 'play_pick.dart';

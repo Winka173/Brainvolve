@@ -254,6 +254,7 @@ class PlayPick extends StatelessWidget {
         onTap: submit != null && selected == null && run.canApply(act)
             ? () => submit(act)
             : null,
+        steady: text != null,
         content: text != null
             ? (look, ink) => _Words(text!(index), look, ink, textDirection)
             : (look, ink) => _Picture(
@@ -445,14 +446,19 @@ class _Words extends StatelessWidget {
   final TextDirection? direction;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-    child: Center(
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        textDirection: direction,
-        style: _TextPieces.style(context, ink),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: _TextPieces.side(box.maxWidth) - 3,
+        vertical: 2,
+      ),
+      child: Center(
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          textDirection: direction,
+          style: _TextPieces.style(context, ink),
+        ),
       ),
     ),
   );
@@ -484,6 +490,10 @@ class _TextPieces extends StatelessWidget {
   static TextStyle style(BuildContext context, [Color? ink]) =>
       playText(context, _roomy(context) ? 27 : 21, color: ink, height: 1.2);
 
+  /// Room beside the words. A wide piece holds sentences, whose first line
+  /// would run under the seal.
+  static double side(double width) => width > 250 ? 34 : 19;
+
   static ({int columns, double row, double height}) stack(int count) =>
       (columns: 1, row: 54, height: count * 54 + (count - 1) * _gap + 4);
 
@@ -505,7 +515,7 @@ class _TextPieces extends StatelessWidget {
       for (final text in texts) {
         painter
           ..text = TextSpan(text: text, style: ink)
-          ..layout(maxWidth: math.max(1, width - 38));
+          ..layout(maxWidth: math.max(1, width - side(width) * 2));
         most = math.max(most, painter.height);
       }
       return most;

@@ -1,17 +1,16 @@
 import 'dart:async';
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/tier_picker.dart';
 import 'sequence_recall_rules.dart';
 import 'sequence_recall_session.dart';
 
@@ -34,7 +33,6 @@ class SequenceRecallScreen extends StatefulWidget {
 class _SequenceRecallScreenState
     extends SessionStorageState<SequenceRecallScreen, SequenceSessionConflict> {
   final _time = ActiveTrainingClock();
-  final _scroll = ScrollController();
   late final AppLifecycleListener _lifecycle;
   late int _seed = widget.initialSeed;
   var _stage = _Stage.setup;
@@ -62,7 +60,6 @@ class _SequenceRecallScreenState
     _lifecycle.dispose();
     _cueTimer?.cancel();
     _time.stop();
-    _scroll.dispose();
     super.dispose();
   }
 
@@ -86,7 +83,6 @@ class _SequenceRecallScreenState
         _seed = active.seed;
       }
     });
-    _top();
   }, opening: true);
 
   Future<void> _start() => _write(() async {
@@ -111,7 +107,6 @@ class _SequenceRecallScreenState
       _time.restore(session.activeMs);
       _stage = fresh && _foreground ? _Stage.playing : _Stage.paused;
     });
-    _top();
     _continuePlay();
   });
 
@@ -122,11 +117,6 @@ class _SequenceRecallScreenState
       _run = SequenceRun(const SequenceDeck.practice());
       _stage = _Stage.playing;
     });
-    _top();
-  }
-
-  void _top() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _continuePlay() {
@@ -191,7 +181,6 @@ class _SequenceRecallScreenState
     _cueTimer?.cancel();
     final elapsed = _time.stop();
     setState(() => _stage = _Stage.paused);
-    _top();
     final active = _active;
     if (active == null ||
         elapsed == null ||
@@ -208,7 +197,6 @@ class _SequenceRecallScreenState
   void _resume() {
     if (!_foreground) return;
     setState(() => _stage = _Stage.playing);
-    _top();
     _continuePlay();
   }
 
@@ -224,27 +212,16 @@ class _SequenceRecallScreenState
       setState(() => _leaving = false);
       return;
     }
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(_practice ? copy.leaveRoundBody : copy.leaveSavedBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-          FilledButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.leaveGameStay),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: _practice ? copy.leaveRoundBody : copy.leaveSavedBody,
+      stay: copy.leaveGameStay,
+      go: copy.quit,
     );
     if (!mounted) return;
     setState(() => _leaving = false);
-    if (confirmed == true) {
+    if (confirmed) {
       Navigator.pop(context);
     } else {
       _resume();
@@ -258,7 +235,6 @@ class _SequenceRecallScreenState
       _time.restore(null);
       _stage = _Stage.setup;
     });
-    _top();
   }
 
   Future<void> _discard(AppLocalizations copy) async {
@@ -267,24 +243,14 @@ class _SequenceRecallScreenState
       _setupAgain();
       return;
     }
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirm = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (confirm != true || !mounted) return;
+    if (!confirm || !mounted) return;
     await _write(() async {
       await widget.store.discardSequence(active);
       if (!mounted) return;
@@ -293,113 +259,51 @@ class _SequenceRecallScreenState
     });
   }
 
-  Widget _reviewAction(AppLocalizations copy, bool locked) => RoundReviewAction(
-    outcome: _run == null
-        ? null
-        : _run!.lastCorrect == _run!.sequence.length
-        ? RoundOutcome.right
-        : RoundOutcome.wrong,
-    title: _run == null
-        ? null
-        : _run!.lastCorrect == _run!.sequence.length
-        ? copy.praise1
-        : copy.miss1,
-    button: FilledButton(
-      autofocus: true,
-      onPressed: locked
-          ? null
-          : () {
-              if (_practice) {
-                _setupAgain();
-              } else if (_run!.phase == SequencePhase.complete) {
-                setState(() => _stage = _Stage.result);
-                _top();
-                FeedbackAudio.play(context, FeedbackCue.complete);
-              } else {
-                _act(SequenceRun.nextRound);
-              }
-            },
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : _run!.phase == SequencePhase.complete
-            ? copy.viewResults
-            : copy.sequenceNextRound,
-      ),
-    ),
-  );
+  void _next() {
+    if (_practice) {
+      _setupAgain();
+    } else if (_run!.phase == SequencePhase.complete) {
+      setState(() => _stage = _Stage.result);
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    } else {
+      _act(SequenceRun.nextRound);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.memory,
       canPop: !locked && !_leaving && !_roundInProgress,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_leave(copy));
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.sequenceTitle),
-          actions: [
-            if (_stage == _Stage.playing &&
-                _run!.phase != SequencePhase.complete)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: locked ? null : _pause,
-                icon: const Icon(Icons.pause_circle_outline),
-              ),
-          ],
-        ),
-        bottomNavigationBar:
-            _stage == _Stage.playing &&
-                (_run?.phase == SequencePhase.review ||
-                    _run?.phase == SequencePhase.complete)
-            ? _reviewAction(copy, locked)
-            : null,
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      ExcludeSemantics(
-                        child: const LinearProgressIndicator(minHeight: 2),
-                      )
-                    else
-                      const SizedBox(height: 2),
-                    if (saveStatus case final status?)
-                      SessionStorageNotice(
-                        status: status,
-                        reload: _load,
-                        retry: retryStoredSession,
-                      ),
-                    const SizedBox(height: 12),
-                    switch (_stage) {
-                      _Stage.setup => _setup(copy, locked),
-                      _Stage.playing => BoardSkin(
-                        feel: true,
-                        skill: GameSkillScope.maybeOf(context),
-                        child: _board(copy, locked),
-                      ),
-                      _Stage.paused => _paused(copy, locked),
-                      _Stage.result => _result(copy),
-                    },
-                  ],
+      onLeave: () => _leave(copy),
+      onPause: _roundInProgress && !locked ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy, locked),
+        _Stage.playing => _board(copy, locked),
+        _Stage.paused => PlayPause(
+          title: copy.sequenceTitle,
+          message: _practice
+              ? copy.practice
+              : copy.sequenceRound(
+                  _run!.round + 1,
+                  _run!.deck.sequences.length,
                 ),
-              ),
-            ),
-          ),
+          notice: _notice(),
+          onResume: locked ? null : _resume,
+          onLeave: locked ? null : () => Navigator.maybePop(context),
+          onDiscard: locked ? null : () => _discard(copy),
+          discardLabel: _practice ? copy.practiceDone : null,
+          rules: [copy.sequenceIntro],
         ),
-      ),
+        _Stage.result => _result(copy),
+      },
     );
   }
+
+  Widget? _notice() =>
+      playNotice(status: saveStatus, reload: _load, retry: retryStoredSession);
 
   String _tierLabel(AppLocalizations copy, SequenceTier tier) => switch (tier) {
     SequenceTier.starter => copy.starter,
@@ -407,115 +311,71 @@ class _SequenceRecallScreenState
     SequenceTier.advanced => copy.advanced,
   };
 
-  Widget _heading(String label) => Semantics(
-    header: true,
-    child: Text(label, style: Theme.of(context).textTheme.headlineSmall),
-  );
-
-  Widget _panel(List<Widget> children) {
-    final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
-        ),
-      ),
-    );
-  }
-
   Widget _setup(AppLocalizations copy, bool locked) {
     final previous = _latest;
     final suggested = previous == null || previous.pace != _pace
         ? null
         : _suggestTier(previous);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return PlaySetup(
+      title: copy.sequenceTitle,
+      rule: copy.sequenceIntro,
+      notice: _notice(),
+      locked: locked,
+      onStart: _start,
+      onTutorial: !locked || saveStatus == SessionSaveStatus.unavailable
+          ? _startPractice
+          : null,
+      onLastResult: previous == null
+          ? null
+          : () => setState(() {
+              _run = previous.replay();
+              _stage = _Stage.result;
+            }),
       children: [
-        Text(copy.sequenceIntro, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 16),
-        _panel([
-          _heading(copy.difficulty),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final tier in SequenceTier.values)
-                ChoiceChip(
-                  selected: _tier == tier,
-                  label: Text(_tierLabel(copy, tier)),
-                  onSelected: locked
-                      ? null
-                      : (_) => setState(() => _tier = tier),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(copy.sequenceTier(_tier.rounds, _tier.alphabet)),
-          if (suggested != null && suggested != _tier)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                onPressed: locked
-                    ? null
-                    : () => setState(() => _tier = suggested),
-                child: Text(
-                  copy.sequenceSuggested(_tierLabel(copy, suggested)),
-                ),
+        TierPicker(
+          values: SequenceTier.values,
+          selected: _tier,
+          locked: locked,
+          onSelected: (tier) => setState(() => _tier = tier),
+        ),
+        const SizedBox(height: 8),
+        PlayText(copy.sequenceTier(_tier.rounds, _tier.alphabet)),
+        if (suggested != null && suggested != _tier)
+          Center(
+            child: TextButton(
+              onPressed: locked
+                  ? null
+                  : () => setState(() => _tier = suggested),
+              child: Text(
+                copy.sequenceSuggested(_tierLabel(copy, suggested)),
+                textAlign: TextAlign.center,
               ),
             ),
-          const SizedBox(height: 18),
-          _heading(copy.sequencePace),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final pace in SequencePace.values)
-                ChoiceChip(
-                  selected: _pace == pace,
-                  label: Text(
-                    pace == SequencePace.manual
-                        ? copy.sequenceManual
-                        : copy.sequenceAutomatic,
-                  ),
-                  onSelected: locked
-                      ? null
-                      : (_) => setState(() => _pace = pace),
-                ),
-            ],
           ),
-        ]),
         const SizedBox(height: 16),
-        FilledButton(
-          onPressed: locked ? null : _start,
-          child: Text(copy.start),
+        Text(
+          copy.sequencePace,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
-        OutlinedButton(
-          onPressed: !locked || saveStatus == SessionSaveStatus.unavailable
-              ? _startPractice
-              : null,
-          child: Text(copy.tutorial),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final pace in SequencePace.values)
+              ChoiceChip(
+                selected: _pace == pace,
+                label: Text(
+                  pace == SequencePace.manual
+                      ? copy.sequenceManual
+                      : copy.sequenceAutomatic,
+                ),
+                onSelected: locked ? null : (_) => setState(() => _pace = pace),
+              ),
+          ],
         ),
-        if (previous != null)
-          TextButton(
-            onPressed: locked
-                ? null
-                : () {
-                    setState(() {
-                      _run = previous.replay();
-                      _stage = _Stage.result;
-                    });
-                    _top();
-                  },
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }
@@ -530,218 +390,203 @@ class _SequenceRecallScreenState
     return null;
   }
 
-  Widget _paused(AppLocalizations copy, bool locked) => _panel([
-    _heading(copy.paused),
-    const SizedBox(height: 8),
-    Text(copy.sequenceRound(_run!.round + 1, _run!.deck.sequences.length)),
-    const SizedBox(height: 16),
-    FilledButton(onPressed: locked ? null : _resume, child: Text(copy.resume)),
-    TextButton(
-      onPressed: locked ? null : () => _discard(copy),
-      child: Text(_practice ? copy.practiceDone : copy.discardSession),
-    ),
-  ]);
+  bool _can(String action) => switch (_run!.phase) {
+    SequencePhase.recall => switch (action) {
+      SequenceRun.undo =>
+        _run!.answer.isNotEmpty && (_active?.allowsUndo ?? true),
+      SequenceRun.submit => _run!.answer.length == _run!.sequence.length,
+      _ => _run!.answer.length < _run!.sequence.length,
+    },
+    SequencePhase.observe => action == SequenceRun.nextCue,
+    _ => action == SequenceRun.nextRound,
+  };
 
   Widget _board(AppLocalizations copy, bool locked) {
     final run = _run!;
-    return _panel([
-      Text(
-        _practice
-            ? copy.practice
-            : copy.sequenceRound(run.round + 1, run.deck.sequences.length),
-      ),
-      const SizedBox(height: 8),
-      if (run.phase == SequencePhase.observe) ..._observe(copy, run, locked),
-      if (run.phase == SequencePhase.recall) ..._recall(copy, run, locked),
-      if (run.phase == SequencePhase.review ||
-          run.phase == SequencePhase.complete)
-        ..._review(copy, run),
-    ]);
-  }
-
-  List<Widget> _observe(AppLocalizations copy, SequenceRun run, bool locked) {
+    final total = run.sequence.length;
+    final rounds = run.deck.sequences.length;
+    final observing = run.phase == SequencePhase.observe;
+    final recalling = run.phase == SequencePhase.recall;
+    final judged = !observing && !recalling;
     final manual = _practice || _pace == SequencePace.manual;
-    final theme = Theme.of(context);
-    return [
-      _heading(copy.sequenceObserve),
-      const SizedBox(height: 8),
-      Text(copy.sequenceCuePosition(run.cueIndex + 1, run.sequence.length)),
-      const SizedBox(height: 14),
-      Semantics(
-        liveRegion: true,
-        label: copy.sequenceCue(
-          run.currentCue,
-          run.cueIndex + 1,
-          run.sequence.length,
-        ),
-        excludeSemantics: true,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(16),
+    SequenceRow row(List<int> digits, {bool marked = false}) => SequenceRow(
+      length: total,
+      direction: TextDirection.ltr,
+      next: recalling,
+      items: [
+        for (final (i, digit) in digits.indexed)
+          (
+            content: (ink) => PieceText('$digit', color: ink, size: 40),
+            label: copy.sequenceCue(digit, i + 1, total),
+            face: null,
+            look: marked ? placeLook(digit == run.sequence[i]) : PieceLook.idle,
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Center(
-              child: AnimatedSwitcher(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 120),
-                layoutBuilder: (current, _) =>
-                    current ?? const SizedBox.shrink(),
-                transitionBuilder: (child, animation) => ScaleTransition(
-                  scale: CurvedAnimation(
-                    parent: animation,
-                    curve: Curves.easeOutBack,
-                  ),
-                  child: FadeTransition(opacity: animation, child: child),
-                ),
-                child: Text(
-                  run.currentCue.toString(),
-                  key: ValueKey(run.cueIndex),
-                  style: theme.textTheme.displayMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                    fontWeight: FontWeight.w900,
-                    shadows: [
-                      Shadow(
-                        color: theme.colorScheme.primary.withValues(alpha: .5),
-                        blurRadius: 16,
+      ],
+    );
+    PlayAsk watch(int index) => PlayAsk(
+      copy.sequenceObserve,
+      note: copy.sequenceCuePosition(index + 1, total),
+    );
+    PlayAsk enter(int count) => PlayAsk(
+      copy.sequenceRecall,
+      note: copy.sequenceRecallHelp(total),
+      line: copy.sequenceEntered(count, total),
+    );
+    final grade = copy.sequenceCorrect(run.lastCorrect, total);
+    final send = locked ? null : _act;
+    return PlayFrame(
+      round: (_active?.seed ?? _seed, _practice, run.round),
+      hud: PlayHud(
+        onPause: locked || run.phase == SequencePhase.complete ? null : _pause,
+        progress: run.marks.length / rounds,
+        figure: _practice ? copy.practice : '${run.round + 1}/$rounds',
+        figureLabel: _practice
+            ? null
+            : copy.sequenceRound(run.round + 1, rounds),
+      ),
+      ask: observing
+          ? watch(run.cueIndex)
+          : recalling
+          ? enter(run.answer.length)
+          : PlayAsk(grade),
+      asks: [watch(0), enter(0)],
+      minBoard: SequenceStage.least,
+      board: judged
+          ? SequenceReview([
+              (copy.sequenceExpected, row(run.sequence)),
+              (copy.addAnswer, row(run.answer, marked: true)),
+            ])
+          : SequenceStage(
+              places: observing
+                  ? SequenceRow(
+                      length: total,
+                      direction: TextDirection.ltr,
+                      next: true,
+                      items: List.filled(run.cueIndex, null),
+                    )
+                  : row(run.answer),
+              child: observing
+                  ? CueArrival(
+                      id: (run.round, run.cueIndex),
+                      child: SequenceCue(
+                        shown: true,
+                        label: copy.sequenceCue(
+                          run.currentCue,
+                          run.cueIndex + 1,
+                          total,
+                        ),
+                        child: PieceText(
+                          '${run.currentCue}',
+                          color: PlayTone.onFace,
+                          size: 130,
+                        ),
                       ),
-                    ],
-                  ),
+                    )
+                  : _pad(run, send),
+            ),
+      verdict: judged ? run.lastCorrect == total : null,
+      said: judged
+          ? saidVerdict(context, run.lastCorrect == total, grade)
+          : null,
+      marks: _practice ? const [] : run.marks,
+      total: _practice ? 0 : rounds,
+      hold: 1500,
+      action: observing
+          ? Visibility.maintain(
+              visible: manual,
+              child: FilledButton(
+                autofocus: true,
+                onPressed: locked || !manual
+                    ? null
+                    : () => _act(SequenceRun.nextCue),
+                child: Text(
+                  run.cueIndex + 1 == total
+                      ? copy.sequenceRecall
+                      : copy.sequenceNextCue,
+                  textAlign: TextAlign.center,
                 ),
               ),
+            )
+          : FilledButton(
+              onPressed: !locked && _can(SequenceRun.submit)
+                  ? () => _act(SequenceRun.submit)
+                  : null,
+              child: Text(copy.check),
             ),
-          ),
+      extras: Visibility.maintain(
+        visible: recalling,
+        child: TextButton(
+          onPressed: !locked && _can(SequenceRun.undo)
+              ? () => _act(SequenceRun.undo)
+              : null,
+          child: Text(copy.sequenceUndo),
         ),
       ),
-      if (manual) ...[
-        const SizedBox(height: 16),
-        FilledButton(
-          autofocus: true,
-          onPressed: locked ? null : () => _act(SequenceRun.nextCue),
-          child: Text(
-            run.cueIndex + 1 == run.sequence.length
-                ? copy.sequenceRecall
-                : copy.sequenceNextCue,
-          ),
-        ),
-      ],
-    ];
+      next: PlayNext(
+        label: _practice
+            ? copy.practiceDone
+            : run.phase == SequencePhase.complete
+            ? copy.viewResults
+            : copy.sequenceNextRound,
+        auto: !_practice,
+        go: locked ? null : _next,
+      ),
+      notice: _notice(),
+    );
   }
 
-  List<Widget> _recall(AppLocalizations copy, SequenceRun run, bool locked) {
-    final answer = run.answer;
-    final complete = answer.length == run.sequence.length;
-    final undo = answer.isNotEmpty && (_active?.allowsUndo ?? true);
-    return [
-      _heading(copy.sequenceRecall),
-      const SizedBox(height: 8),
-      Text(copy.sequenceRecallHelp(run.sequence.length)),
-      const SizedBox(height: 10),
-      Semantics(
-        liveRegion: true,
-        child: Text(copy.sequenceEntered(answer.length, run.sequence.length)),
+  Widget _pad(SequenceRun run, ValueChanged<String>? send) => CallbackShortcuts(
+    bindings: {
+      if (send != null && _can('1'))
+        for (var digit = 1; digit <= run.deck.alphabet; digit++)
+          for (final key in [
+            LogicalKeyboardKey.digit0,
+            LogicalKeyboardKey.numpad0,
+          ])
+            SingleActivator(LogicalKeyboardKey(key.keyId + digit)): () =>
+                send('$digit'),
+      if (send != null && _can(SequenceRun.undo))
+        const SingleActivator(LogicalKeyboardKey.backspace): () =>
+            send(SequenceRun.undo),
+    },
+    child: Focus(
+      autofocus: true,
+      child: SequencePad(
+        run: PlayTurn(round: run.round, can: _can),
+        send: send,
+        count: run.deck.alphabet,
+        enabled: run.answer.length < run.sequence.length,
+        first: 1,
+        label: (index) => '${index + 1}',
+        content: (index, ink) =>
+            PieceText('${index + 1}', color: ink, size: 44),
       ),
-      const SizedBox(height: 8),
-      _tokens(
-        List.generate(
-          run.sequence.length,
-          (i) => i < answer.length ? answer[i] : null,
-        ),
-      ),
-      const SizedBox(height: 16),
-      CallbackShortcuts(
-        bindings: {
-          if (!locked && !complete)
-            for (var digit = 1; digit <= run.deck.alphabet; digit++) ...{
-              SingleActivator(
-                LogicalKeyboardKey(LogicalKeyboardKey.digit0.keyId + digit),
-              ): () =>
-                  _act(digit.toString()),
-              SingleActivator(
-                LogicalKeyboardKey(LogicalKeyboardKey.numpad0.keyId + digit),
-              ): () =>
-                  _act(digit.toString()),
-            },
-        },
-        child: Focus(
-          autofocus: true,
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (var digit = 1; digit <= run.deck.alphabet; digit++)
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(52, 52),
-                  ),
-                  onPressed: locked || complete
-                      ? null
-                      : () => _act(digit.toString()),
-                  child: Text(digit.toString()),
-                ),
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 12),
-      OutlinedButton(
-        onPressed: locked || !undo ? null : () => _act(SequenceRun.undo),
-        child: Text(copy.sequenceUndo),
-      ),
-      FilledButton(
-        onPressed: locked || !complete ? null : () => _act(SequenceRun.submit),
-        child: Text(copy.check),
-      ),
-    ];
-  }
-
-  Widget _tokens(List<int?> values) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
-    children: [
-      for (var index = 0; index < values.length; index++)
-        Chip(label: Text(values[index]?.toString() ?? '–')),
-    ],
+    ),
   );
-
-  List<Widget> _review(AppLocalizations copy, SequenceRun run) {
-    return [
-      _heading(copy.review),
-      const SizedBox(height: 8),
-      Semantics(
-        liveRegion: true,
-        child: Text(copy.sequenceCorrect(run.lastCorrect, run.sequence.length)),
-      ),
-      const SizedBox(height: 16),
-      Text(copy.addAnswer),
-      _tokens(run.answer),
-      const SizedBox(height: 8),
-      Text(copy.sequenceExpected),
-      _tokens(run.sequence),
-    ];
-  }
 
   Widget _result(AppLocalizations copy) {
     final run = _run!;
-    return _panel([
-      _heading(copy.sequenceResult),
-      const SizedBox(height: 12),
-      Text(
+    final rounds = run.deck.sequences.length;
+    return PlayResult(
+      title: copy.sequenceResult,
+      onBack: () => Navigator.maybePop(context),
+      figure: '${run.perfectRounds}/$rounds',
+      figureLabel: '',
+      marks: run.marks,
+      total: rounds,
+      lines: [
+        copy.sequencePerfect(run.perfectRounds, rounds),
         copy.colorInAppScore(run.points),
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      const SizedBox(height: 8),
-      Text(copy.sequencePerfect(run.perfectRounds, run.deck.sequences.length)),
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: () {
-          _seed = _seed % SequenceDeck.maxSeed + 1;
-          _setupAgain();
-        },
-        child: Text(copy.sequenceNew),
-      ),
-    ]);
+      ],
+      buttons: [
+        FilledButton(
+          onPressed: () {
+            _seed = _seed % SequenceDeck.maxSeed + 1;
+            _setupAgain();
+          },
+          child: Text(copy.sequenceNew, textAlign: TextAlign.center),
+        ),
+      ],
+    );
   }
 }
