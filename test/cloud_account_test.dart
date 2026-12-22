@@ -455,7 +455,8 @@ void main() {
       ).allMatches(external),
       hasLength(2),
     );
-    expect(config, contains('verify_jwt = true'));
+    // The platform's check accepts only the legacy secret, not ES256 sessions.
+    expect(config, contains('verify_jwt = false'));
     expect(config, contains('schemas = ["public"]'));
 
     final manifest = read('android/app/src/main/AndroidManifest.xml');
