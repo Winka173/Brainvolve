@@ -10,12 +10,15 @@ import 'package:cognivia/games/patterns/pattern_matrix_screen.dart';
 import 'package:cognivia/games/spatial/mental_rotation_screen.dart';
 import 'package:cognivia/games/attention/visual_search_screen.dart';
 import 'package:cognivia/games/language/anagram_screen.dart';
+import 'package:cognivia/games/logic/logic_grid_screen.dart';
+import 'package:cognivia/games/logic/mini_sudoku_screen.dart';
 import 'package:cognivia/games/math/multiplication_rush_screen.dart';
 import 'package:cognivia/games/math/quick_addition_screen.dart';
 import 'package:cognivia/games/memory/card_match_screen.dart';
 import 'package:cognivia/games/memory/sequence_recall_screen.dart';
 import 'package:cognivia/games/speed/reaction_tap_screen.dart';
 import 'package:cognivia/games/math/quick_subtraction_screen.dart';
+import 'package:cognivia/games/multitasking/dual_task_screen.dart';
 import 'package:cognivia/games/multitasking/task_switching_screen.dart';
 import 'package:cognivia/games/speed/quick_match_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -50,6 +53,13 @@ Widget stageScreen(
   'ATT02' => ColorConflictScreen(initialSeed: seed, store: store, now: testNow),
   'SPA01' => MentalRotationScreen(initialSeed: seed, store: store),
   'PAT01' => PatternMatrixScreen(initialSeed: seed, store: store),
+  'MUL01' => DualTaskScreen(
+    initialSeed: seed,
+    store: store,
+    nowMs: () => testNow().inMilliseconds,
+  ),
+  'LOG01' => LogicGridScreen(initialSeed: seed, store: store),
+  'LOG06' => MiniSudokuScreen(initialSeed: seed, store: store),
   _ => premiumGameScreen(game, seed: seed, store: store),
 };
 
@@ -137,6 +147,7 @@ class StageGame {
           copy.tutorial,
           copy.colorExamples,
           copy.practice,
+          copy.logicPracticeStart,
         ].firstWhere((text) => find.text(text).evaluate().isNotEmpty),
       ),
     );

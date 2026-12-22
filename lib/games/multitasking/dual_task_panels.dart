@@ -1,8 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import 'dual_task_rules.dart';
 
+/// Two questions at once, each on a tray of its own: what it asks, its cue
+/// and two answers. One under the other on a phone, side by side elsewhere.
 class DualPanels extends StatelessWidget {
   const DualPanels({
     super.key,
@@ -17,265 +22,307 @@ class DualPanels extends StatelessWidget {
   final DualGrade? review;
   final void Function(DualChannel, int) onAnswer;
 
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final spatial = _panel(context, copy, DualChannel.spatial);
-    final number = _panel(context, copy, DualChannel.number);
-    return LayoutBuilder(
-      builder: (context, constraints) => constraints.maxWidth >= 620
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: spatial),
-                const SizedBox(width: 16),
-                Expanded(child: number),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [spatial, const SizedBox(height: 12), number],
-            ),
-    );
-  }
+  static double least(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= 660 ? 230 : 440;
 
-  Widget _panel(
-    BuildContext context,
-    AppLocalizations copy,
-    DualChannel channel,
-  ) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  static int _right(DualCue cue, DualChannel channel) => switch (channel) {
+    DualChannel.spatial => cue.target == cue.signal ? 1 : 0,
+    DualChannel.number => cue.number.isOdd ? 1 : 0,
+  };
+
+  static List<String> _choices(AppLocalizations copy, DualChannel channel) =>
+      channel == DualChannel.spatial
+      ? [copy.dualDifferent, copy.dualMatch]
+      : [copy.dualEven, copy.dualOdd];
+
+  /// What was right in each half, for screen readers.
+  static List<String> answers(AppLocalizations copy, DualCue cue) => [
+    for (final channel in DualChannel.values)
+      '${channel == DualChannel.spatial ? copy.dualSpatial : copy.dualNumber}. '
+          '${copy.dualReviewCorrect(_choices(copy, channel)[_right(cue, channel)])}',
+  ];
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final panels = [
+        for (final channel in DualChannel.values)
+          Expanded(child: _panel(context, channel)),
+      ];
+      return box.maxWidth >= 620 || PlayFrame.sideways(context)
+          ? Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 420),
+                child: Row(spacing: 14, children: panels),
+              ),
+            )
+          : Column(spacing: 12, children: panels);
+    },
+  );
+
+  Widget _panel(BuildContext context, DualChannel channel) {
+    final copy = AppLocalizations.of(context);
+    final tone = PlayTheme.of(context);
     final spatial = channel == DualChannel.spatial;
-    final isVisible = visible.contains(channel);
+    final shown = visible.contains(channel);
     final attempt = trial.attempt(channel);
-    final correct = trial.cue.target == trial.cue.signal ? 1 : 0;
-    final choices = spatial
-        ? [copy.dualDifferent, copy.dualMatch]
-        : [copy.dualEven, copy.dualOdd];
     final grade = review;
+    final right = grade == null
+        ? null
+        : spatial
+        ? grade.spatial
+        : grade.number;
     final status = attempt == null
-        ? isVisible
-              ? null
-              : copy.dualWaiting
+        ? (shown ? null : copy.dualWaiting)
         : attempt.choice == null
         ? copy.dualMissed
-        : grade == null
+        : right == null
         ? copy.dualAnswered
-        : (spatial ? grade.spatial : grade.number)
+        : right
         ? copy.dualRight
         : copy.dualWrong;
-    // Each channel has its own colour so the two halves never blur
-    // together; the half showing a signal glows.
-    final hue = spatial ? const Color(0xff14b8a6) : const Color(0xff8b5cf6);
-    final live = isVisible && attempt == null;
-    return AnimatedContainer(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 220),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(colors.surfaceContainerLow, hue, .10)!,
-            Color.lerp(colors.surfaceContainerLow, hue, .22)!,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: live ? hue : hue.withValues(alpha: .35),
-          width: live ? 2.5 : 1.5,
-        ),
-        boxShadow: live
-            ? [BoxShadow(color: hue.withValues(alpha: .35), blurRadius: 14)]
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              spatial ? copy.dualSpatial : copy.dualNumber,
-              style: theme.textTheme.titleLarge,
-            ),
-          ),
-          const SizedBox(height: 7),
-          if (spatial)
-            Row(
-              children: [
-                Expanded(
-                  child: _cueGrid(
-                    context,
-                    copy,
-                    trial.cue.target,
-                    signal: false,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: _cueGrid(
-                    context,
-                    copy,
-                    isVisible ? trial.cue.signal : null,
-                    signal: true,
-                  ),
-                ),
-              ],
-            )
-          else
-            Semantics(
-              label: isVisible ? copy.dualShownNumber(trial.cue.number) : null,
-              excludeSemantics: true,
-              child: Container(
-                alignment: Alignment.center,
-                constraints: const BoxConstraints(minHeight: 112),
-                decoration: BoxDecoration(
-                  color: colors.secondaryContainer,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  isVisible ? trial.cue.number.toString() : '—',
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    color: colors.onSecondaryContainer,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ),
-            ),
-          const SizedBox(height: 8),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final width = (constraints.maxWidth - 8) / 2;
-              final compact = MediaQuery.textScalerOf(context).scale(14) >= 25;
-              return Wrap(
-                spacing: 8,
-                runSpacing: 6,
+    PieceLook look(int choice) {
+      if (right != null) {
+        return choice == _right(trial.cue, channel)
+            ? (right ? PieceLook.right : PieceLook.answer)
+            : choice == attempt?.choice
+            ? PieceLook.wrong
+            : PieceLook.rest;
+      }
+      return attempt?.choice == choice
+          ? PieceLook.lit
+          : shown && attempt == null
+          ? PieceLook.idle
+          : PieceLook.rest;
+    }
+
+    return PlayWell(
+      radius: 24,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          spacing: 8,
+          children: [
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Row(
+                spacing: 10,
                 children: [
-                  for (final (index, choice) in choices.indexed)
-                    SizedBox(
-                      width: compact ? constraints.maxWidth : width,
-                      child: OutlinedButton(
-                        onPressed: isVisible && attempt == null
-                            ? () => onAnswer(channel, index)
-                            : null,
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(48, 52),
-                          foregroundColor: colors.onSurface,
-                          animationDuration: Duration.zero,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-                        ),
-                        child: Text(choice, textAlign: TextAlign.center),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        spatial ? copy.dualSpatial : copy.dualNumber,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: playText(context, 20, display: true),
                       ),
                     ),
+                  ),
+                  if (status != null) ...[
+                    if (right != null)
+                      ExcludeSemantics(
+                        child: VerdictMark(right, 1, tone.ink, 16),
+                      ),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 170),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          status,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                          style: playText(context, 16),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
-              );
-            },
-          ),
-          if (status != null) Semantics(liveRegion: true, child: Text(status)),
-          if (grade != null)
-            Text(
-              copy.dualReviewCorrect(
-                choices[spatial ? correct : (trial.cue.number.isOdd ? 1 : 0)],
               ),
             ),
-        ],
+            Expanded(
+              flex: 5,
+              child: spatial
+                  ? Row(
+                      spacing: 12,
+                      children: [
+                        for (final signal in [false, true])
+                          Expanded(child: _grid(context, shown, signal)),
+                      ],
+                    )
+                  : Semantics(
+                      container: true,
+                      liveRegion: true,
+                      label: shown
+                          ? copy.dualShownNumber(trial.cue.number)
+                          : null,
+                      excludeSemantics: true,
+                      child: shown
+                          ? CuePiece(
+                              aspect: 1.7,
+                              child: PieceText(
+                                '${trial.cue.number}',
+                                color: PlayTone.onFace,
+                                size: 72,
+                              ),
+                            )
+                          : const _Empty(),
+                    ),
+            ),
+            Expanded(
+              flex: 3,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 60),
+                child: PlayPad(
+                  size: 24,
+                  direction: Directionality.of(context),
+                  rows: [
+                    [
+                      for (final (index, choice) in _choices(
+                        copy,
+                        channel,
+                      ).indexed)
+                        PadKey(
+                          text: choice,
+                          look: look(index),
+                          selected: attempt?.choice == index,
+                          onTap: shown && attempt == null
+                              ? () => onAnswer(channel, index)
+                              : null,
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _cueGrid(
-    BuildContext context,
-    AppLocalizations copy,
-    int? position, {
-    required bool signal,
-  }) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final label = signal ? copy.dualSignal : copy.dualTarget;
+  /// Nine places with the target or, once it is there, the signal in one.
+  Widget _grid(BuildContext context, bool shown, bool signal) {
+    final copy = AppLocalizations.of(context);
+    final tone = PlayTheme.of(context);
+    final at = signal ? (shown ? trial.cue.signal : null) : trial.cue.target;
+    final name = signal ? copy.dualSignal : copy.dualTarget;
     return Semantics(
       container: true,
-      label: position == null
-          ? label
+      label: at == null
+          ? name
           : signal
-          ? copy.dualSignalPosition(position ~/ 3 + 1, position % 3 + 1)
-          : copy.dualTargetPosition(position ~/ 3 + 1, position % 3 + 1),
-      child: ExcludeSemantics(
-        child: Column(
-          children: [
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelLarge,
-            ),
-            const SizedBox(height: 4),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 89),
+          ? copy.dualSignalPosition(at ~/ 3 + 1, at % 3 + 1)
+          : copy.dualTargetPosition(at ~/ 3 + 1, at % 3 + 1),
+      excludeSemantics: true,
+      child: Column(
+        spacing: 4,
+        children: [
+          Expanded(
+            child: Center(
               child: AspectRatio(
                 aspectRatio: 1,
                 child: CustomPaint(
-                  painter: _PositionPainter(position, signal, colors),
+                  painter: _Places(
+                    at,
+                    signal,
+                    playCellFace(tone),
+                    tone.outline,
+                  ),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: playText(context, 16),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _PositionPainter extends CustomPainter {
-  const _PositionPainter(this.position, this.signal, this.colors);
+/// The room of a card that is still to come, on a tray.
+class _Empty extends StatelessWidget {
+  const _Empty();
 
-  final int? position;
-  final bool signal;
-  final ColorScheme colors;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final height = math.min(box.maxHeight, box.maxWidth / 1.7);
+      return Center(
+        child: SizedBox(
+          width: height * 1.7,
+          height: height,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: PlayTheme.of(context).ground,
+              borderRadius: BorderRadius.circular(height * .16),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _Places extends CustomPainter {
+  const _Places(this.at, this.solid, this.face, this.outline);
+
+  final int? at;
+  final bool solid;
+  final Color face;
+  final Color? outline;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final stride = size.width / 3;
-    final gap = stride * .10;
-    final fill = Paint()..color = colors.surfaceContainerHighest;
-    final ink = Paint()..color = colors.primary;
-    for (var index = 0; index < 9; index++) {
-      final rect = Rect.fromLTWH(
-        (index % 3) * stride + gap / 2,
-        (index ~/ 3) * stride + gap / 2,
-        stride - gap,
-        stride - gap,
+    final pitch = size.width / 3, gap = pitch * .09;
+    for (var i = 0; i < 9; i++) {
+      final box = RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          i % 3 * pitch,
+          i ~/ 3 * pitch,
+          pitch,
+          pitch,
+        ).deflate(gap / 2),
+        Radius.circular(pitch * .2),
       );
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect, Radius.circular(stride * .13)),
-        fill,
-      );
-      if (position == index) {
-        ink
-          ..style = signal ? PaintingStyle.fill : PaintingStyle.stroke
-          ..strokeWidth = stride * .092;
-        final center = rect.center;
-        final radius = stride * .26;
-        canvas.drawPath(
-          Path()
-            ..moveTo(center.dx, center.dy - radius)
-            ..lineTo(center.dx + radius, center.dy)
-            ..lineTo(center.dx, center.dy + radius)
-            ..lineTo(center.dx - radius, center.dy)
-            ..close(),
-          ink,
+      canvas.drawRRect(box, Paint()..color = face);
+      if (outline case final line?) {
+        canvas.drawRRect(
+          box,
+          Paint()
+            ..color = line
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5,
         );
       }
+      if (i != at) continue;
+      final center = box.outerRect.center, reach = pitch * .33;
+      canvas.drawPath(
+        Path()..addPolygon([
+          center - Offset(0, reach),
+          center + Offset(reach, 0),
+          center + Offset(0, reach),
+          center - Offset(reach, 0),
+        ], true),
+        Paint()
+          ..color = PlayTone.onFace
+          ..style = solid ? PaintingStyle.fill : PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = pitch * .1,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_PositionPainter oldDelegate) =>
-      position != oldDelegate.position ||
-      signal != oldDelegate.signal ||
-      colors != oldDelegate.colors;
+  bool shouldRepaint(_Places old) =>
+      old.at != at || old.face != face || old.outline != outline;
 }

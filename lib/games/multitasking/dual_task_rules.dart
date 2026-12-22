@@ -122,6 +122,13 @@ final class DualRun {
   int get answered => _results.length;
   bool get complete => answered == tier.rounds;
   DualCue get cue => trials[answered];
+
+  /// Whether both answers of each finished pair were right, oldest first.
+  List<bool> get marks => [
+    for (final (index, result) in _results.indexed)
+      if (grade(trials[index], result) case final outcome)
+        outcome.spatial && outcome.number,
+  ];
   int get points =>
       (100 *
               (stats(DualChannel.spatial).correct +

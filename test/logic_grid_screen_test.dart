@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -32,7 +33,9 @@ void main() {
   }
 
   Future<void> press(WidgetTester tester, String caption) async {
-    final label = find.text(caption);
+    final all = find.text(caption);
+    final shown = all.hitTestable();
+    final label = shown.evaluate().isEmpty ? all.first : shown.first;
     await tester.ensureVisible(label);
     await tester.pump();
     await tester.tap(label);
@@ -45,9 +48,13 @@ void main() {
     int row,
     int value,
   ) async {
-    final dropdown = find.byKey(ValueKey('logic-$field-$row'));
-    tester.widget<DropdownButton<int>>(dropdown).onChanged!(value);
-    await tester.pumpAndSettle();
+    for (final key in ['logic-$field-$row', 'logic-option-$value']) {
+      final piece = find.byKey(ValueKey(key));
+      await tester.ensureVisible(piece);
+      await tester.pumpAndSettle();
+      await tester.tap(piece);
+      await tester.pumpAndSettle();
+    }
   }
 
   testWidgets(
@@ -66,7 +73,7 @@ void main() {
       await choose(tester, 'house', anchor, (house + 1) % 3);
       expect(find.textContaining('That choice conflicts'), findsOneWidget);
       final petField = find.byKey(ValueKey('logic-pet-$anchor'));
-      expect(petField, findsNothing);
+      expect(tester.widget<PlayPiece>(petField).onTap, isNull);
       await choose(tester, 'house', anchor, house);
       expect(find.textContaining('Use the next clue'), findsOneWidget);
       await choose(tester, 'pet', anchor, pet);
@@ -116,14 +123,19 @@ void main() {
       tick += 300;
       await press(tester, 'Check answer');
       expect(find.text('6 of 8 correct · 75/100'), findsOneWidget);
-      expect(find.byIcon(Icons.error_outline_rounded), findsWidgets);
+      expect(
+        tester.widget<PlayClues>(find.byType(PlayClues)).marks,
+        contains(false),
+      );
       tick += 15000;
       final correction = find.byKey(const ValueKey('logic-pet-0'));
-      tester.widget<DropdownButton<int>>(correction).onTap!();
+      await tester.tap(correction);
+      await tester.pumpAndSettle();
       tick += 400;
       await choose(tester, 'pet', 0, puzzle.solution.pets[0]);
       await press(tester, 'Check answer');
       expect(find.text('Puzzle solved · 100/100'), findsOneWidget);
+      await press(tester, 'See results');
       expect((await store.latestLogicResult())!.activeMs, 3100);
       await press(tester, 'Next puzzle');
       expect(

@@ -165,6 +165,7 @@ class PlayPad extends StatelessWidget {
       selected: key.selected,
       tapKey: key.tapKey,
       onTap: key.onTap,
+      steady: key.text != null,
       content: (look, ink) => content(ink),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/logic/logic_grid_rules.dart';
+import 'package:cognivia/games/logic/mini_sudoku_rules.dart';
 import 'package:cognivia/games/memory/sequence_recall_rules.dart';
 import 'package:cognivia/games/speed/reaction_tap_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -10,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Games that run their own stages inside the play frame.
 const ownGames = [
   'MEM02', 'MEM03', 'SPD01', 'MAT01', 'ATT02', 'SPA01', 'PAT01', //
+  'MUL01', 'LOG01', 'LOG06', //
 ];
 
 /// Plays one of [ownGames] through its screen, far enough to see every state,
@@ -69,16 +72,23 @@ class OwnDriver {
     await wait();
     await shot('intro');
     await press(
-      find.text([copy.starter, copy.standard, copy.advanced][tier]),
+      find.text(
+        id == 'LOG06'
+            ? copy.sudokuSize(SudokuSize.values[tier].side)
+            : [copy.starter, copy.standard, copy.advanced][tier],
+      ),
       200,
     );
     if (id == 'ATT02') await press(find.text(copy.colorTimed));
+    if (id == 'MUL01' && tier > 0) await press(find.text(copy.dualTimed));
     await press(
       find.text(
         [
           copy.start,
           copy.colorStart,
           copy.patternStart,
+          copy.dualStart,
+          copy.logicStart,
         ].firstWhere((text) => find.text(text).evaluate().isNotEmpty),
       ),
     );
@@ -93,6 +103,12 @@ class OwnDriver {
         await _addition();
       case 'ATT02':
         await _colors();
+      case 'LOG01':
+        await _neighbours();
+      case 'LOG06':
+        await _sudoku();
+      case 'MUL01':
+        await _dual();
       case 'SPA01':
         await _pick(() async {
           final run = (await store.activeRotation())!.replay();
@@ -250,6 +266,99 @@ class OwnDriver {
       expect(frame.verdict, i != 1 && i != 2);
       await next();
     }
+    await shot('result');
+  }
+
+  Future<void> _dual() async {
+    final trials = (await store.activeDual())!.replay().trials;
+    for (final (i, cue) in trials.indexed) {
+      await shot(i == 0 ? 'waiting' : 'later');
+      await wait(900);
+      await shot('play');
+      final odd = cue.number.isOdd, same = cue.target == cue.signal;
+      await press(
+        find.text(odd == (i != 1) ? copy.dualOdd : copy.dualEven),
+        300,
+      );
+      await shot('half');
+      await press(find.text(same ? copy.dualMatch : copy.dualDifferent), 500);
+      expect(frame.verdict, i != 1);
+      await shot(i == 1 ? 'wrong' : 'right');
+      await next();
+    }
+    await shot('result');
+  }
+
+  Future<void> _neighbours() async {
+    final session = (await store.activeLogic())!;
+    final right = LogicPuzzle.generate(
+      seed: session.seed,
+      tier: session.tier,
+    ).solution;
+    Future<void> put(String field, int row, int value) async {
+      await press(find.byKey(ValueKey('logic-$field-$row')), 200);
+      await press(find.byKey(ValueKey('logic-option-$value')), 300);
+    }
+
+    await shot('play');
+    final count = right.houses.length;
+    for (var row = 0; row < count; row++) {
+      await put('house', row, right.houses[row]);
+      await put('pet', row, right.pets[row < 2 ? 1 - row : row]);
+      if (row == 1) await shot('answer');
+    }
+    await main();
+    await shot('wrong');
+    await put('pet', 0, right.pets[0]);
+    await main();
+    expect(frame.verdict, isTrue);
+    await shot('right');
+    await next();
+    await shot('result');
+  }
+
+  Future<void> _sudoku() async {
+    final run = (await store.activeSudoku())!.replay();
+    final side = run.puzzle.size.side;
+    Finder key(int digit) => find.descendant(
+      of: find.byType(PlayPad),
+      matching: find.text('$digit'),
+    );
+    Future<void> tapCell(int cell) async {
+      final box = tester.getRect(find.byType(PlayCells));
+      final pitch = (box.shortestSide - 14) / side;
+      final at =
+          box.center +
+          Offset(cell % side - side / 2 + .5, cell ~/ side - side / 2 + .5) *
+              pitch;
+      await tester.tapAt(at);
+      await wait(200);
+    }
+
+    await shot('empty');
+    final open = [
+      for (var i = 0; i < run.puzzle.givens.length; i++)
+        if (!run.isFixed(i)) i,
+    ];
+    await tapCell(open.last);
+    await press(find.bySemanticsLabel(copy.sudokuPencil), 200);
+    await press(key(1), 200);
+    await press(key(3), 200);
+    await press(find.bySemanticsLabel(copy.sudokuPencil), 200);
+    for (final (i, cell) in open.indexed) {
+      final digit = run.puzzle.solution[cell];
+      await tapCell(cell);
+      if (i == open.length ~/ 2) {
+        await press(key(digit % side + 1), 200);
+        await shot('wrong');
+      }
+      await press(key(digit), 200);
+      if (i == open.length ~/ 3) await shot('play');
+    }
+    await wait(300);
+    expect(frame.verdict, isTrue);
+    await shot('right');
+    await next();
     await shot('result');
   }
 }

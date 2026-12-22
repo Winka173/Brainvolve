@@ -4,6 +4,7 @@ library;
 
 export 'play_cells.dart';
 export 'play_cells_picture.dart';
+export 'play_clues.dart';
 export 'play_frame.dart';
 export 'play_grid.dart';
 export 'play_hud.dart';

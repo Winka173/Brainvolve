@@ -1,17 +1,14 @@
 import 'dart:async';
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
-import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
@@ -56,6 +53,10 @@ class _LogicGridScreenState
   LogicSession? _session;
   LogicSession? _lastResult;
   bool _leaving = false;
+
+  /// The place the next choice goes to.
+  ({int row, bool house}) _slot = (row: 0, house: true);
+  bool _showResult = false;
 
   bool get _complete => !_houses.contains(null) && !_pets.contains(null);
   bool get _teaching => _practice && _practiceStep < 2;
@@ -113,6 +114,7 @@ class _LogicGridScreenState
   void _apply(LogicSession session) {
     if (_puzzle == null || _seed != session.seed || _tier != session.tier) {
       _puzzle = LogicPuzzle.generate(seed: session.seed, tier: session.tier);
+      _slot = (row: 0, house: true);
     }
     _session = session;
     _trainingTime.restore(session.activeMs);
@@ -152,6 +154,7 @@ class _LogicGridScreenState
       _trainingTime.restore(null);
       _seed = seed;
       _puzzle = puzzle;
+      _slot = (row: 0, house: true);
       _houses = List.filled(_tier.count, null);
       _pets = List.filled(_tier.count, null);
       _score = null;
@@ -168,6 +171,7 @@ class _LogicGridScreenState
     setState(() {
       _practice = true;
       _practiceStep = 0;
+      _slot = (row: puzzle.clues.first.left.index, house: true);
       _practiceMismatch = false;
       _session = null;
       _trainingTime.restore(null);
@@ -193,12 +197,10 @@ class _LogicGridScreenState
       (row != _puzzle!.clues[_practiceStep].left.index ||
           isHouse != (_practiceStep == 0));
 
-  void _pick(List<int?> previousChoices, int row, int? value) {
-    final house = identical(previousChoices, _houses);
-    if (value == null ||
-        _paused ||
-        storageLocked ||
-        _practiceLocked(row, house)) {
+  void _pick(int value) {
+    final (:row, :house) = _slot;
+    final previousChoices = house ? _houses : _pets;
+    if (_paused || storageLocked || _practiceLocked(row, house)) {
       return;
     }
     if (_teaching) {
@@ -222,11 +224,36 @@ class _LogicGridScreenState
       }
       choices[row] = value;
     }
+    if (_teaching) {
+      _slot = (row: row, house: false);
+    } else if (value >= 0) {
+      _slot = _nextSlot(house ? choices : _houses, house ? _pets : choices);
+    }
     _record(
       houses: house ? choices : _houses,
       pets: house ? _pets : choices,
       checked: false,
     );
+  }
+
+  /// The next empty place, in the same column first; the same one when all
+  /// are filled.
+  ({int row, bool house}) _nextSlot(List<int?> houses, List<int?> pets) {
+    for (final house in [_slot.house, !_slot.house]) {
+      final values = house ? houses : pets;
+      for (var step = 1; step <= values.length; step++) {
+        final row = (_slot.row + step) % values.length;
+        if (values[row] == null) return (row: row, house: house);
+      }
+    }
+    return _slot;
+  }
+
+  void _select(int row, bool house) {
+    if (_paused || storageLocked || _practiceLocked(row, house)) return;
+    setState(() => _slot = (row: row, house: house));
+    // Going on after a check: the time counts again.
+    if (_inForeground && _score != null) _trainingTime.start();
   }
 
   Future<void> _record({
@@ -265,10 +292,8 @@ class _LogicGridScreenState
     if (checked) _playCheckFeedback();
   }
 
-  void _playCheckFeedback() => FeedbackAudio.play(
-    context,
-    _score!.solved ? FeedbackCue.complete : FeedbackCue.review,
-  );
+  void _playCheckFeedback() =>
+      FeedbackAudio.outcome(context, correct: _score!.solved);
 
   void _startClockAfterFrame() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -320,24 +345,14 @@ class _LogicGridScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardLogic(session);
       if (!mounted) return;
@@ -354,427 +369,299 @@ class _LogicGridScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final puzzle = _puzzle;
-    return PopScope<void>(
+    final playing = puzzle != null && !_paused && !(_score?.solved ?? false);
+    return PlayStages(
+      skill: SkillAxis.logic,
       canPop:
           !storageBusy &&
           (_session?.activeMs == null ||
               _paused ||
               _session?.completedMs != null),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_leave());
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.logicTitle),
-          actions: [
-            if (puzzle != null && !_paused && !(_score?.solved ?? false))
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: storageLocked ? null : _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        body: SafeArea(
-          top: false,
-          child: LayoutBuilder(
-            builder: (context, viewport) => Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: puzzle != null && !_paused ? 1000 : 540,
-                ),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (saveStatus case final status?) ...[
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(switch (status) {
-                            SessionSaveStatus.changed => copy.storageChanged,
-                            SessionSaveStatus.unavailable =>
-                              copy.storageUnavailable,
-                            SessionSaveStatus.failed => copy.logicSaveFailed,
-                          }),
-                        ),
-                        if (status == SessionSaveStatus.failed)
-                          TextButton(
-                            onPressed: storageBusy ? null : retryStoredSession,
-                            child: Text(copy.retrySavingProgress),
-                          )
-                        else
-                          TextButton(
-                            onPressed: storageBusy ? null : _load,
-                            child: Text(copy.reloadSession),
-                          ),
-                        const SizedBox(height: 16),
-                      ],
-                      if (storageBusy && puzzle == null)
-                        const Center(child: CircularProgressIndicator())
-                      else if (_paused)
-                        _pauseView(copy)
-                      else if (puzzle == null)
-                        _intro(copy)
-                      else
-                        KeyedSubtree(
-                          key: ValueKey(_teaching ? _practiceStep : 2),
-                          child: BoardSkin(
-                            feel: true,
-                            skill: GameSkillScope.maybeOf(context),
-                            child: _board(
-                              copy,
-                              puzzle,
-                              viewport.maxWidth >= 840,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      onLeave: () => unawaited(_leave()),
+      onPause: playing && !storageLocked ? _pause : null,
+      child: _paused
+          ? PlayPause(
+              title: copy.logicTitle,
+              message: _restored ? copy.logicRestored : copy.pauseHelp,
+              notice: _notice(copy),
+              onResume: storageLocked ? null : _resume,
+              onLeave: storageBusy ? null : () => Navigator.maybePop(context),
+              onDiscard: _session != null && !storageLocked
+                  ? () => _discard(copy)
+                  : null,
+              rules: [copy.logicPremise, copy.logicSwapHelp],
+            )
+          : puzzle == null
+          ? _intro(copy)
+          : _showResult
+          ? _result(copy)
+          : _board(copy, puzzle),
     );
   }
 
+  Widget? _notice(AppLocalizations copy) => playNotice(
+    status: saveStatus,
+    busy: storageBusy,
+    reload: _load,
+    retry: retryStoredSession,
+  );
+
   Widget _intro(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final unavailable = saveStatus == SessionSaveStatus.unavailable;
+    return PlaySetup(
+      title: copy.logicTitle,
+      rule: copy.logicPremise,
+      notice: _notice(copy),
+      locked: storageLocked,
+      temporary: unavailable,
+      startLabel: copy.logicStart,
+      tutorialLabel: copy.logicPracticeStart,
+      onStart: () {
+        if (unavailable) {
+          setState(() {
+            clearStorageNotice();
+            _temporary = true;
+          });
+        }
+        _start();
+      },
+      onTutorial: storageLocked ? null : _startPractice,
+      onLastResult: switch (_lastResult) {
+        final result? => () => setState(() {
+          _apply(result);
+          _showResult = true;
+        }),
+        null => null,
+      },
       children: [
-        Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  Icons.home_work_outlined,
-                  size: 42,
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                copy.logicPremise,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 22),
         TierPicker(
           values: LogicTier.values,
           selected: _tier,
           locked: storageLocked,
           onSelected: (tier) => setState(() => _tier = tier),
         ),
-        const SizedBox(height: 18),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable,
-          onStart: _start,
-          onTemporary: () {
-            setState(() {
-              clearStorageNotice();
-              _temporary = true;
-            });
-            _start();
-          },
-          onTutorial: _startPractice,
-          onLastResult: switch (_lastResult) {
-            final result? => () => setState(() => _apply(result)),
-            null => null,
-          },
-          startLabel: copy.logicStart,
-          tutorialLabel: copy.logicPracticeStart,
-        ),
       ],
     );
   }
 
-  Widget _pauseView(AppLocalizations copy) => SessionPausePanel(
-    message: _restored ? copy.logicRestored : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null ? () => _discard(copy) : null,
+  Widget _result(AppLocalizations copy) => PlayResult(
+    title: copy.logicTitle,
+    onBack: () => Navigator.maybePop(context),
+    figure: copy.scoreCount(_score!.points, 100),
+    marks: [_score!.solved],
+    total: 1,
+    lines: [copy.logicSolved(_score!.points)],
+    buttons: [
+      FilledButton(
+        onPressed: storageLocked
+            ? null
+            : () {
+                _showResult = false;
+                _start(next: true);
+              },
+        child: Text(copy.logicNext, textAlign: TextAlign.center),
+      ),
+      OutlinedButton(
+        onPressed: storageLocked
+            ? null
+            : () => setState(() {
+                _showResult = false;
+                _puzzle = null;
+              }),
+        child: Text(copy.logicSetup, textAlign: TextAlign.center),
+      ),
+    ],
   );
 
-  Widget _board(AppLocalizations copy, LogicPuzzle puzzle, bool wide) {
-    final clues = _clues(copy, puzzle);
-    final assignments = _assignments(copy, puzzle);
-    return wide
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 5, child: clues),
-              const SizedBox(width: 26),
-              Expanded(flex: 6, child: assignments),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [clues, const SizedBox(height: 24), assignments],
+  Widget _board(AppLocalizations copy, LogicPuzzle puzzle) {
+    final score = _score;
+    final solved = score?.solved ?? false;
+    final checked = _checked;
+    final open = !solved && !storageLocked;
+    final clues = _teaching ? [puzzle.clues[_practiceStep]] : puzzle.clues;
+    final result = score == null
+        ? null
+        : _practice
+        ? (solved ? copy.logicPracticeSolved : copy.logicPracticeReview)
+        : solved
+        ? copy.logicSolved(score.points)
+        : copy.logicScore(
+            score.correctEntries,
+            score.totalEntries,
+            score.points,
           );
+    // How swapping works is on the pause screen.
+    final help = _practice
+        ? _practiceMismatch
+              ? copy.logicPracticeTryAgain
+              : switch (_practiceStep) {
+                  0 => copy.logicPracticeHouse,
+                  1 => copy.logicPracticePet,
+                  _ => copy.logicPracticeContinue,
+                }
+        : _temporary
+        ? copy.logicTemporaryHelp
+        : null;
+    final ask = PlayAsk(copy.logicClues, note: help);
+    final rows = puzzle.tier.count;
+    final filled = _houses.nonNulls.length + _pets.nonNulls.length;
+    return PlayFrame(
+      round: (_seed, _tier, _practice),
+      hud: PlayHud(
+        onPause: storageLocked || solved ? null : _pause,
+        progress: filled / (rows * 2),
+        figure: _practice ? copy.practice : '$filled/${rows * 2}',
+      ),
+      ask: result == null ? ask : PlayAsk(result),
+      asks: [ask],
+      minBoard: rows * 54 + 74 + 200,
+      board: ReadAndAnswer(
+        answerHeight: rows * 54 + 78,
+        read: PlayClues(
+          key: ValueKey((_seed, _tier, _practice, _teaching, _practiceStep)),
+          [for (final clue in clues) _clueText(copy, clue)],
+          ticks: !_teaching,
+          marks: checked == null
+              ? null
+              : [for (final clue in clues) checked.satisfies(clue)],
+          markLabel: copy.logicClueMismatch,
+        ),
+        answer: _answers(copy, puzzle, open),
+      ),
+      verdict: solved ? true : null,
+      said: solved ? saidVerdict(context, true, result!) : null,
+      action: FilledButton(
+        onPressed: open && _complete && score == null
+            ? () => _record(houses: _houses, pets: _pets, checked: true)
+            : null,
+        child: Text(copy.check),
+      ),
+      extras: _practice
+          ? TextButton(
+              onPressed: _exitPractice,
+              child: Text(copy.practiceDone, textAlign: TextAlign.center),
+            )
+          : null,
+      next: PlayNext(
+        label: _practice ? copy.practiceDone : copy.viewResults,
+        auto: false,
+        go: storageLocked
+            ? null
+            : _practice
+            ? _exitPractice
+            : () => setState(() => _showResult = true),
+      ),
+      notice: _notice(copy),
+    );
   }
 
-  Widget _clues(AppLocalizations copy, LogicPuzzle puzzle) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final checked = _checked;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  /// A row for each person with a place for the house and one for the pet,
+  /// and what can go into the chosen place under them.
+  Widget _answers(AppLocalizations copy, LogicPuzzle puzzle, bool open) {
+    final count = puzzle.tier.count;
+    String name(bool house, int value) =>
+        house ? copy.logicHouse(value + 1) : _pet(copy, value);
+    Widget slot(int row, bool house) {
+      final value = (house ? _houses : _pets)[row];
+      final can = open && !_practiceLocked(row, house);
+      final chosen = can && _slot == (row: row, house: house);
+      final field = house
+          ? copy.logicHouseFor(_person(copy, row))
+          : copy.logicPetFor(_person(copy, row));
+      return PlayPiece(
+        key: ValueKey('logic-${house ? 'house' : 'pet'}-$row'),
+        quick: true,
+        look: _score?.solved ?? false
+            ? PieceLook.right
+            : chosen
+            ? PieceLook.lit
+            : can
+            ? PieceLook.idle
+            : PieceLook.rest,
+        face: PlayTone.plain,
+        steady: true,
+        selected: chosen,
+        label: copy.logicChoiceLabel(
+          field,
+          value == null ? copy.logicChoose : name(house, value),
+        ),
+        onTap: can ? () => _select(row, house) : null,
+        content: (look, ink) => PieceText(
+          value == null ? '?' : name(house, value),
+          color: ink,
+          size: 21,
+        ),
+      );
+    }
+
+    final house = _slot.house;
+    final values = house ? _houses : _pets;
+    final picks = open && !_practiceLocked(_slot.row, house);
+    return Builder(
+      builder: (context) => Column(
+        spacing: 6,
         children: [
-          Semantics(
-            header: true,
-            child: Text(copy.logicClues, style: theme.textTheme.titleLarge),
-          ),
-          const SizedBox(height: 10),
-          for (final clue
-              in _teaching ? [puzzle.clues[_practiceStep]] : puzzle.clues)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
+          for (var row = 0; row < count; row++)
+            Expanded(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
                 children: [
-                  if (checked != null && !checked.satisfies(clue))
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: Icon(
-                        Icons.error_outline_rounded,
-                        size: 19,
-                        color: colors.error,
-                        semanticLabel: copy.logicClueMismatch,
+                  Expanded(
+                    flex: 3,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: PieceText(
+                        _person(copy, row),
+                        color: PlayTheme.of(context).ink,
+                        size: 22,
+                        pad: EdgeInsets.zero,
                       ),
-                    )
-                  else
-                    const Padding(
-                      padding: EdgeInsetsDirectional.only(end: 8, top: 5),
-                      child: Icon(Icons.fiber_manual_record, size: 8),
                     ),
-                  Expanded(child: Text(_clueText(copy, clue))),
+                  ),
+                  Expanded(flex: 4, child: slot(row, true)),
+                  Expanded(flex: 4, child: slot(row, false)),
                 ],
               ),
             ),
-        ],
-      ),
-    );
-  }
-
-  Widget _assignments(AppLocalizations copy, LogicPuzzle puzzle) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final score = _score;
-    final solved = score?.solved ?? false;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.logicAssignments, style: theme.textTheme.titleLarge),
-        ),
-        const SizedBox(height: 8),
-        if (_practice) ...[
-          Text(copy.practiceNote, style: theme.textTheme.labelLarge),
-          if (!solved) ...[
-            const SizedBox(height: 6),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _practiceMismatch
-                    ? copy.logicPracticeTryAgain
-                    : switch (_practiceStep) {
-                        0 => copy.logicPracticeHouse,
-                        1 => copy.logicPracticePet,
-                        _ => copy.logicPracticeContinue,
-                      },
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-          ],
-        ] else
-          Text(
-            _temporary ? copy.logicTemporaryHelp : copy.logicSwapHelp,
-            style: theme.textTheme.bodyMedium,
-          ),
-        const SizedBox(height: 14),
-        for (var row = 0; row < puzzle.tier.count; row++)
-          if (!_teaching || row == puzzle.clues[_practiceStep].left.index)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _person(copy, row),
-                        style: theme.textTheme.titleMedium,
+          SizedBox(
+            height: 66,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: PlayPad(
+                size: 20,
+                gap: 6,
+                direction: Directionality.of(context),
+                face: PlayTheme.of(context).faces.first,
+                rows: [
+                  [
+                    for (var value = 0; value < count; value++)
+                      PadKey(
+                        tapKey: ValueKey('logic-option-$value'),
+                        text: name(house, value),
+                        flex: 3,
+                        // Taken ones can still be moved here.
+                        look: picks && !values.contains(value)
+                            ? PieceLook.idle
+                            : PieceLook.rest,
+                        onTap: picks && values[_slot.row] != value
+                            ? () => _pick(value)
+                            : null,
                       ),
-                      const SizedBox(height: 7),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final house = _choice(
-                            key: ValueKey('logic-house-$row'),
-                            label: copy.logicHouseFor(_person(copy, row)),
-                            values: _houses,
-                            row: row,
-                            names: [
-                              for (var i = 0; i < puzzle.tier.count; i++)
-                                copy.logicHouse(i + 1),
-                            ],
-                            locked:
-                                solved ||
-                                storageLocked ||
-                                _practiceLocked(row, true),
-                          );
-                          final pet = _choice(
-                            key: ValueKey('logic-pet-$row'),
-                            label: copy.logicPetFor(_person(copy, row)),
-                            values: _pets,
-                            row: row,
-                            names: [
-                              for (var i = 0; i < puzzle.tier.count; i++)
-                                _pet(copy, i),
-                            ],
-                            locked:
-                                solved ||
-                                storageLocked ||
-                                _practiceLocked(row, false),
-                          );
-                          if (_teaching) {
-                            return _practiceStep == 0 ? house : pet;
-                          }
-                          if (MediaQuery.textScalerOf(context).scale(16) > 24 ||
-                              constraints.maxWidth < 265) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [house, const SizedBox(height: 8), pet],
-                            );
-                          }
-                          return Row(
-                            children: [
-                              Expanded(child: house),
-                              const SizedBox(width: 8),
-                              Expanded(child: pet),
-                            ],
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        if (score != null) ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _practice
-                  ? (solved
-                        ? copy.logicPracticeSolved
-                        : copy.logicPracticeReview)
-                  : solved
-                  ? copy.logicSolved(score.points)
-                  : copy.logicScore(
-                      score.correctEntries,
-                      score.totalEntries,
-                      score.points,
+                    PadKey(
+                      icon: Icons.backspace_rounded,
+                      label: copy.logicClear,
+                      face: PlayTone.plain,
+                      flex: 2,
+                      onTap: picks && values[_slot.row] != null
+                          ? () => _pick(-1)
+                          : null,
                     ),
-              style: theme.textTheme.titleMedium,
+                  ],
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 10),
         ],
-        FilledButton(
-          onPressed: storageLocked
-              ? null
-              : solved
-              ? (_practice ? _exitPractice : () => _start(next: true))
-              : (_complete
-                    ? () => _record(houses: _houses, pets: _pets, checked: true)
-                    : null),
-          child: Text(
-            solved
-                ? (_practice ? copy.practiceDone : copy.logicNext)
-                : copy.check,
-          ),
-        ),
-        if (_practice && !solved)
-          TextButton(onPressed: _exitPractice, child: Text(copy.practiceDone)),
-        if (solved && !_practice) ...[
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => setState(() => _puzzle = null),
-            child: Text(copy.logicSetup),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _choice({
-    required Key key,
-    required String label,
-    required List<int?> values,
-    required int row,
-    required List<String> names,
-    required bool locked,
-  }) {
-    final copy = AppLocalizations.of(context);
-    Widget named(String value) => Semantics(
-      label: copy.logicChoiceLabel(label, value),
-      child: ExcludeSemantics(child: Text(value)),
-    );
-    return InputDecorator(
-      decoration: InputDecoration(
-        label: ExcludeSemantics(child: Text(label)),
-        isDense: true,
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<int>(
-          onTap: () {
-            if (_inForeground && !_paused) _trainingTime.start();
-          },
-          key: key,
-          value: values[row],
-          isExpanded: true,
-          hint: named(copy.logicChoose),
-          selectedItemBuilder: (_) => [
-            named(copy.logicClear),
-            ...names.map(named),
-          ],
-          items: [
-            DropdownMenuItem(value: -1, child: Text(copy.logicClear)),
-            for (var index = 0; index < names.length; index++)
-              DropdownMenuItem(value: index, child: Text(names[index])),
-          ],
-          onChanged: locked ? null : (value) => _pick(values, row, value),
-        ),
       ),
     );
   }

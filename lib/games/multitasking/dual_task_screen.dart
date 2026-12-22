@@ -1,6 +1,4 @@
 import 'dart:async';
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -9,11 +7,11 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/tier_picker.dart';
 import 'dual_task_panels.dart';
 import 'dual_task_rules.dart';
 import 'dual_task_session.dart';
@@ -45,7 +43,6 @@ class _DualTaskScreenState
   final _clock = Stopwatch()..start();
   late final _trainingTime = ActiveTrainingClock(elapsedMilliseconds: _now);
   final _visible = <DualChannel>{};
-  final _scroll = ScrollController();
   late final AppLifecycleListener _lifecycle;
   late int _seed = widget.initialSeed;
   _Stage _stage = _Stage.setup;
@@ -80,7 +77,6 @@ class _DualTaskScreenState
     _timer?.cancel();
     _trainingTime.stop();
     _lifecycle.dispose();
-    _scroll.dispose();
     _clock.stop();
     super.dispose();
   }
@@ -150,10 +146,6 @@ class _DualTaskScreenState
     if (same && session.revision == 0 && _foreground) _beginPair();
   });
 
-  void _top() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
-  }
-
   void _beginPair({bool recovered = false}) {
     final run = _run!;
     final trial = DualTrial(run.cue, run.tier, timed: run.timed);
@@ -167,7 +159,6 @@ class _DualTaskScreenState
       _visible.add(trial.cue.lead);
       if (!trial.timed) _visible.add(trial.cue.lead.other);
     });
-    _top();
     _registerVisible(trial);
   }
 
@@ -322,30 +313,19 @@ class _DualTaskScreenState
     if (_stage == _Stage.result) {
       FeedbackAudio.play(context, FeedbackCue.complete);
     }
-    _top();
   }
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     await _write(() async {
       await widget.store.discardDual(session);
       if (!mounted) return;
@@ -359,273 +339,196 @@ class _DualTaskScreenState
     });
   }
 
-  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
-    outcome: switch (_grade) {
-      final g? =>
-        g.spatial && g.number ? RoundOutcome.right : RoundOutcome.wrong,
-      null => null,
-    },
-    title: switch (_grade) {
-      final g? => g.spatial && g.number ? copy.praise1 : copy.miss1,
-      null => null,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: _advance,
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : _run!.complete
-            ? copy.viewResults
-            : copy.next,
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.multitasking,
       canPop:
           !storageLocked &&
           (_stage != _Stage.active || _session?.activeMs == null),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave();
+      onLeave: _leave,
+      onPause: _stage == _Stage.active && !storageLocked ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy),
+        _Stage.active => _active(copy),
+        _Stage.paused => PlayPause(
+          title: copy.dualTitle,
+          message: _restored
+              ? copy.dualRestored(_run!.answered)
+              : copy.pauseHelp,
+          notice: _notice(),
+          onResume: storageLocked ? null : _resume,
+          onLeave: storageLocked ? null : () => Navigator.maybePop(context),
+          onDiscard: _session != null && !storageLocked
+              ? () => _discard(copy)
+              : null,
+          rules: [copy.dualIntro, copy.dualSpatialHelp, copy.dualNumberHelp],
+        ),
+        _Stage.result => _result(copy),
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.dualTitle),
-          actions: [
-            if (_stage == _Stage.active)
-              IconButton(
-                icon: const Icon(Icons.pause_circle_outline),
-                tooltip: copy.pause,
-                onPressed: storageLocked ? null : _pause,
-              ),
-          ],
-        ),
-        bottomNavigationBar: _stage == _Stage.active && _grade != null
-            ? _reviewAction(copy)
-            : null,
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 866),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 15, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      LinearProgressIndicator(
-                        semanticsLabel: copy.loadingSession,
-                      ),
-                    if (saveStatus case final status?)
-                      SessionStorageNotice(
-                        status: status,
-                        reload: _load,
-                        retry: retryStoredSession,
-                      ),
-                    switch (_stage) {
-                      _Stage.setup => _setup(copy),
-                      _Stage.active => BoardSkin(
-                        feel: true,
-                        skill: GameSkillScope.maybeOf(context),
-                        child: _active(copy),
-                      ),
-                      _Stage.paused => _paused(copy),
-                      _Stage.result => _result(copy),
-                    },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _heading(String text) => Semantics(
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.headlineSmall),
-  );
+  Widget? _notice() =>
+      playNotice(status: saveStatus, reload: _load, retry: retryStoredSession);
 
-  Widget _center(Widget child) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 510),
-      child: child,
-    ),
-  );
-
-  Widget _setup(AppLocalizations copy) => _center(
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(copy.dualIntro, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 15),
-        Text(copy.dualSpatialHelp),
-        const SizedBox(height: 7),
-        Text(copy.dualNumberHelp),
-        const SizedBox(height: 23),
-        _heading(copy.difficulty),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final tier in DualTier.values)
-              ChoiceChip(
-                selected: tier == _tier,
-                label: Text(switch (tier) {
-                  DualTier.starter => copy.starter,
-                  DualTier.standard => copy.standard,
-                  DualTier.advanced => copy.advanced,
-                }),
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Text(
-          _timed
-              ? copy.dualTier(_tier.rounds, _tier.windowMs / 1000)
-              : copy.dualUntimedTier(_tier.rounds),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(copy.dualTimed),
-          subtitle: Text(_timed ? copy.dualTimingHelp : copy.dualUntimedHelp),
-          value: _timed,
-          onChanged: storageLocked
-              ? null
-              : (value) => setState(() => _timed = value),
-        ),
-        const SizedBox(height: 18),
-        FilledButton(
-          onPressed: storageLocked ? null : _start,
-          child: Text(copy.dualStart),
-        ),
-        OutlinedButton(
-          onPressed: storageLocked ? null : _startPractice,
-          child: Text(copy.practice),
-        ),
-        if (_latest != null)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() {
-                    _run = _latest!.replay();
-                    _stage = _Stage.result;
-                  }),
-            child: Text(copy.lastResult),
-          ),
-      ],
-    ),
+  Widget _setup(AppLocalizations copy) => PlaySetup(
+    title: copy.dualTitle,
+    rule: copy.dualIntro,
+    notice: _notice(),
+    locked: storageLocked,
+    startLabel: copy.dualStart,
+    tutorialLabel: copy.practice,
+    onStart: _start,
+    onTutorial: storageLocked ? null : _startPractice,
+    onLastResult: _latest == null
+        ? null
+        : () => setState(() {
+            _run = _latest!.replay();
+            _stage = _Stage.result;
+          }),
+    children: [
+      PlayText('${copy.dualSpatialHelp} ${copy.dualNumberHelp}'),
+      const SizedBox(height: 16),
+      TierPicker(
+        values: DualTier.values,
+        selected: _tier,
+        locked: storageLocked,
+        onSelected: (tier) => setState(() => _tier = tier),
+      ),
+      const SizedBox(height: 8),
+      PlayText(
+        _timed
+            ? copy.dualTier(_tier.rounds, _tier.windowMs / 1000)
+            : copy.dualUntimedTier(_tier.rounds),
+      ),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(copy.dualTimed),
+        subtitle: Text(_timed ? copy.dualTimingHelp : copy.dualUntimedHelp),
+        value: _timed,
+        onChanged: storageLocked
+            ? null
+            : (value) => setState(() => _timed = value),
+      ),
+    ],
   );
 
   Widget _active(AppLocalizations copy) {
     final run = _run!;
     final grade = _grade;
+    final rounds = run.tier.rounds;
     final round = _practice ? 1 : run.answered + (grade == null ? 1 : 0);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          _practice
-              ? copy.practiceNote
-              : copy.roundLabel(round, run.tier.rounds),
-        ),
-        const SizedBox(height: 5),
-        if (grade != null) _heading(copy.dualReview),
-        const SizedBox(height: 6),
-        Text(
-          _practice
-              ? copy.dualPractice
-              : run.timed
-              ? copy.dualTimingHelp
-              : copy.dualUntimedHelp,
-        ),
-        const SizedBox(height: 15),
-        DualPanels(
-          trial: _trial!,
-          visible: _visible,
-          review: grade,
-          onAnswer: _answer,
-        ),
-      ],
+    final right = grade == null ? null : grade.spatial && grade.number;
+    final brief = PlayAsk.tight(context);
+    final ask = PlayAsk(
+      _practice
+          ? copy.dualPractice
+          : run.timed
+          ? copy.dualTimingHelp
+          : copy.dualUntimedHelp,
+      brief: brief,
+    );
+    final review = PlayAsk(copy.dualReview, brief: brief);
+    return PlayFrame(
+      round: (run.seed, _practice, round),
+      hud: PlayHud(
+        onPause: storageLocked ? null : _pause,
+        progress: _practice ? 0 : run.answered / rounds,
+        figure: _practice ? copy.practice : '$round/$rounds',
+        figureLabel: _practice ? null : copy.roundLabel(round, rounds),
+      ),
+      ask: grade == null ? ask : review,
+      asks: [ask, review],
+      minBoard: DualPanels.least(context),
+      board: DualPanels(
+        trial: _trial!,
+        visible: _visible,
+        review: grade,
+        onAnswer: _answer,
+      ),
+      verdict: right,
+      said: right == null
+          ? null
+          : saidVerdict(
+              context,
+              right,
+              DualPanels.answers(copy, _trial!.cue).join('. '),
+            ),
+      marks: _practice ? const [] : run.marks,
+      total: _practice ? 0 : rounds,
+      hold: 1100,
+      next: PlayNext(
+        label: _practice
+            ? copy.practiceDone
+            : run.complete
+            ? copy.viewResults
+            : copy.next,
+        auto: !_practice,
+        go: storageLocked ? null : _advance,
+      ),
+      notice: _notice(),
     );
   }
 
-  Widget _paused(AppLocalizations copy) => _center(
-    SessionPausePanel(
-      message: _restored ? copy.dualRestored(_run!.answered) : copy.pauseHelp,
-      locked: storageLocked,
-      onResume: _resume,
-      onDiscard: _session != null ? () => _discard(copy) : null,
-    ),
-  );
-
   Widget _result(AppLocalizations copy) {
     final run = _run!;
-    final theme = Theme.of(context);
-    return _center(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _heading(copy.summary),
-          const SizedBox(height: 12),
-          Text(copy.sessionScore),
-          Text(
-            copy.scoreCount(run.points, 100),
-            style: theme.textTheme.displaySmall,
-          ),
-          const SizedBox(height: 14),
-          for (final channel in DualChannel.values)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      channel == DualChannel.spatial
-                          ? copy.dualSpatial
-                          : copy.dualNumber,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    Text(
-                      copy.dualChannelCorrect(
-                        run.stats(channel).correct,
-                        run.tier.rounds,
+    return PlayResult(
+      title: copy.summary,
+      onBack: () => Navigator.maybePop(context),
+      figure: copy.scoreCount(run.points, 100),
+      marks: run.marks,
+      total: run.tier.rounds,
+      lines: [copy.sessionScore],
+      more: [
+        const SizedBox(height: 14),
+        for (final channel in DualChannel.values)
+          if (run.stats(channel) case final stats)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: PlayWell(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    spacing: 4,
+                    children: [
+                      Text(
+                        channel == DualChannel.spatial
+                            ? copy.dualSpatial
+                            : copy.dualNumber,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                    ),
-                    if (run.timed) ...[
-                      Text(copy.dualMissCount(run.stats(channel).missed)),
-                      Text(switch (run.stats(channel).medianMs) {
-                        final ms? => copy.dualMedian(ms),
-                        null => copy.dualNoMedian,
-                      }),
+                      PlayText(
+                        [
+                          copy.dualChannelCorrect(
+                            stats.correct,
+                            run.tier.rounds,
+                          ),
+                          if (run.timed) ...[
+                            copy.dualMissCount(stats.missed),
+                            switch (stats.medianMs) {
+                              final ms? => copy.dualMedian(ms),
+                              null => copy.dualNoMedian,
+                            },
+                          ],
+                        ].join('\n'),
+                      ),
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () => setState(() {
-              _seed = (_seed - 1 + 88661) % DualRun.maxSeed + 1;
-              _stage = _Stage.setup;
-            }),
-            child: Text(copy.repeat),
-          ),
-        ],
-      ),
+      ],
+      buttons: [
+        FilledButton(
+          onPressed: () => setState(() {
+            _seed = (_seed - 1 + 88661) % DualRun.maxSeed + 1;
+            _stage = _Stage.setup;
+          }),
+          child: Text(copy.repeat, textAlign: TextAlign.center),
+        ),
+      ],
     );
   }
 }

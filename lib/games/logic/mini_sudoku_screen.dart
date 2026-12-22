@@ -1,7 +1,3 @@
-import 'dart:math' as math;
-
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -9,7 +5,9 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
 import 'mini_sudoku_rules.dart';
 import 'mini_sudoku_session.dart';
@@ -33,7 +31,6 @@ class MiniSudokuScreen extends StatefulWidget {
 class _MiniSudokuScreenState
     extends SessionStorageState<MiniSudokuScreen, SudokuSessionConflict> {
   final _clock = ActiveTrainingClock();
-  final _horizontal = ScrollController();
   late final AppLifecycleListener _lifecycle;
   late int _seed = widget.initialSeed;
   var _stage = _Stage.setup;
@@ -59,7 +56,6 @@ class _MiniSudokuScreenState
   void dispose() {
     _lifecycle.dispose();
     _clock.stop();
-    _horizontal.dispose();
     super.dispose();
   }
 
@@ -119,40 +115,45 @@ class _MiniSudokuScreenState
     });
   }
 
-  bool get _canEdit =>
+  bool get _open =>
       _stage == _Stage.playing &&
-      !storageLocked &&
-      (_active?.canEdit ?? true) &&
-      _cell != null;
+      !_run!.complete &&
+      (_active?.canEdit ?? _practice);
 
-  void _number(int digit) {
-    if (!_canEdit) return;
-    final cell = _cell!;
+  /// What a key does to the cell it was pressed for, as text: taps wait in
+  /// line while the one before is saved.
+  static String _entry(int cell, int digit, bool pencil) =>
+      '$cell $digit ${pencil ? 1 : 0}';
+  static const _hintDigit = -1;
+
+  bool _can(String entry) {
+    final [cell, digit, pencil] = entry.split(' ').map(int.parse).toList();
     final run = _run!;
-    if (_pencil && digit > 0) {
-      if (run.valueAt(cell) == 0) {
-        _move(SudokuMove(SudokuMoveKind.note, cell, digit));
-      }
-      return;
-    }
-    if (run.valueAt(cell) != digit) {
-      _move(SudokuMove(SudokuMoveKind.place, cell, digit));
-    }
+    if (!_open || run.isFixed(cell)) return false;
+    final value = run.valueAt(cell);
+    return digit == _hintDigit || pencil == 1 && digit > 0
+        ? value == 0
+        : value != digit;
   }
 
-  void _hint() {
-    if (_canEdit && _run!.valueAt(_cell!) == 0) {
-      _move(SudokuMove.hint(_cell!));
-    }
+  void _enter(String entry) {
+    if (storageLocked || !_can(entry)) return;
+    final [cell, digit, pencil] = entry.split(' ').map(int.parse).toList();
+    _move(
+      digit == _hintDigit
+          ? SudokuMove.hint(cell)
+          : pencil == 1 && digit > 0
+          ? SudokuMove(SudokuMoveKind.note, cell, digit)
+          : SudokuMove(SudokuMoveKind.place, cell, digit),
+    );
   }
 
   void _move(SudokuMove move) {
     if (_practice) {
       setState(() {
         move.apply(_run!);
-        if (_run!.complete) _stage = _Stage.result;
       });
-      if (_run!.complete) FeedbackAudio.play(context, FeedbackCue.complete);
+      if (_run!.complete) FeedbackAudio.outcome(context, correct: true);
       return;
     }
     final previous = _active!;
@@ -169,19 +170,18 @@ class _MiniSudokuScreenState
         _active = saved.completedMs == null ? saved : null;
         if (_run!.complete) {
           _latest = saved;
-          _stage = _Stage.result;
         } else if (_foreground && _stage == _Stage.playing) {
           _clock.start();
         }
       });
       if (_run!.complete && _foreground) {
-        FeedbackAudio.play(context, FeedbackCue.complete);
+        FeedbackAudio.outcome(context, correct: true);
       }
     });
   }
 
   Future<void> _pause() async {
-    if (_stage != _Stage.playing) return;
+    if (_stage != _Stage.playing || _run!.complete) return;
     final elapsed = _clock.stop();
     setState(() => _stage = _Stage.paused);
     final active = _active;
@@ -228,24 +228,14 @@ class _MiniSudokuScreenState
       _setup();
       return;
     }
-    final approved = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (approved != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     await _write(() async {
       await widget.store.discardSudoku(active);
       if (!mounted) return;
@@ -254,426 +244,403 @@ class _MiniSudokuScreenState
     });
   }
 
+  void _finish() {
+    if (_practice) {
+      _setup();
+    } else {
+      setState(() => _stage = _Stage.result);
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.logic,
       canPop: !locked && (_stage != _Stage.playing || _active == null),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.sudokuTitle),
-          actions: [
-            if (_stage == _Stage.playing)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: locked ? null : _pause,
-                icon: const Icon(Icons.pause_circle_outline),
-              ),
+      onLeave: _leave,
+      onPause: _stage == _Stage.playing && !_run!.complete && !locked
+          ? _pause
+          : null,
+      child: switch (_stage) {
+        _Stage.setup => PlaySetup(
+          title: copy.sudokuTitle,
+          rule: copy.sudokuIntro,
+          notice: _notice(),
+          locked: locked,
+          onStart: _start,
+          onTutorial: !locked || saveStatus == SessionSaveStatus.unavailable
+              ? _practiceBoard
+              : null,
+          onLastResult: _latest == null
+              ? null
+              : () => setState(() {
+                  _run = _latest!.replay();
+                  _stage = _Stage.result;
+                }),
+          children: [
+            Text(
+              copy.difficulty,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final size in SudokuSize.values)
+                  ChoiceChip(
+                    label: Text(copy.sudokuSize(size.side)),
+                    selected: _size == size,
+                    onSelected: locked
+                        ? null
+                        : (_) => setState(() => _size = size),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            PlayText(copy.sudokuScoreHelp),
           ],
         ),
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 556),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      const ExcludeSemantics(
-                        child: LinearProgressIndicator(minHeight: 2),
-                      )
-                    else
-                      const SizedBox(height: 2),
-                    if (saveStatus case final status?)
-                      SessionStorageNotice(
-                        status: status,
-                        reload: _load,
-                        retry: retryStoredSession,
-                      ),
-                    const SizedBox(height: 12),
-                    ...switch (_stage) {
-                      _Stage.setup => _options(copy, locked),
-                      _Stage.playing => [
-                        BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: _board(copy, locked),
-                          ),
-                        ),
-                      ],
-                      _Stage.paused => _paused(copy, locked),
-                      _Stage.result => _result(copy),
-                    },
-                  ],
-                ),
-              ),
-            ),
+        _Stage.playing => _board(copy, locked),
+        _Stage.paused => PlayPause(
+          title: copy.sudokuTitle,
+          message: copy.sudokuProgress(
+            _run!.filled,
+            _run!.puzzle.size.cellCount,
           ),
+          notice: _notice(),
+          onResume: locked ? null : _resume,
+          onLeave: locked ? null : () => Navigator.maybePop(context),
+          onDiscard: locked ? null : () => _discard(copy),
+          discardLabel: _practice ? copy.practiceDone : null,
+          rules: [copy.sudokuIntro, copy.sudokuScoreHelp],
+        ),
+        _Stage.result => _result(copy),
+      },
+    );
+  }
+
+  Widget? _notice() =>
+      playNotice(status: saveStatus, reload: _load, retry: retryStoredSession);
+
+  Widget _board(AppLocalizations copy, bool locked) {
+    final run = _run!;
+    final size = run.puzzle.size;
+    final done = run.complete;
+    final exhausted = _active?.canEdit == false;
+    final ask = PlayAsk(
+      copy.sudokuSelect,
+      note: _practice ? copy.sudokuPracticeHelp : null,
+    );
+    // Nine digits and the eraser stand in two rows.
+    final rows = size.side > 6 ? 2 : 1;
+    return PlayFrame(
+      round: (_seed, _practice),
+      hud: PlayHud(
+        onPause: locked || done ? null : _pause,
+        progress: run.filled / size.cellCount,
+        figure: '${run.filled}/${size.cellCount}',
+        figureLabel: copy.sudokuProgress(run.filled, size.cellCount),
+      ),
+      ask: done ? PlayAsk(copy.gridSolved) : ask,
+      asks: [ask, PlayAsk(copy.gridSolved)],
+      minBoard: PlayCells.least(size.side) + rows * 64 + 10,
+      board: BufferedRoundInput(
+        run: PlayTurn(round: 0, can: _can),
+        send: locked ? null : _enter,
+        builder: (context, queue) => _SudokuBoard(
+          run: run,
+          selected: done ? null : _cell,
+          pencil: _pencil,
+          can: _can,
+          open: _open,
+          onSelect: (cell) => setState(() => _cell = cell),
+          onEnter: (cell, digit) => queue(_entry(cell, digit, _pencil)),
+        ),
+      ),
+      action: _Tools(
+        pencil: _pencil,
+        onPencil: _open ? (value) => setState(() => _pencil = value) : null,
+        onHint:
+            !locked && _cell != null && _can(_entry(_cell!, _hintDigit, false))
+            ? () => _enter(_entry(_cell!, _hintDigit, false))
+            : null,
+      ),
+      verdict: done ? true : null,
+      said: done ? saidVerdict(context, true, copy.gridSolved) : null,
+      hold: 1700,
+      next: PlayNext(
+        label: _practice ? copy.practiceDone : copy.viewResults,
+        auto: !_practice,
+        go: locked ? null : _finish,
+      ),
+      notice: exhausted
+          ? Column(
+              children: [
+                ?_notice(),
+                PlayText(copy.savedBoardMoveLimit),
+                TextButton(
+                  onPressed: locked ? null : () => _discard(copy),
+                  child: Text(copy.discardSession),
+                ),
+              ],
+            )
+          : _notice(),
+    );
+  }
+
+  Widget _result(AppLocalizations copy) {
+    final run = _run!;
+    return PlayResult(
+      title: copy.sudokuResult,
+      onBack: () => Navigator.maybePop(context),
+      figure: copy.scoreCount(run.points, 100),
+      marks: const [true],
+      total: 1,
+      lines: [
+        copy.sessionScore,
+        copy.sudokuResultCounts(run.mistakes, run.hints),
+      ],
+      buttons: [
+        FilledButton(
+          onPressed: () {
+            _seed = _seed % SudokuPuzzle.maxSeed + 1;
+            _setup();
+          },
+          child: Text(copy.sequenceNew, textAlign: TextAlign.center),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pencil marks and the hint, on one line under the keys.
+class _Tools extends StatelessWidget {
+  const _Tools({
+    required this.pencil,
+    required this.onPencil,
+    required this.onHint,
+  });
+
+  final bool pencil;
+  final ValueChanged<bool>? onPencil;
+  final VoidCallback? onHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    PadKey tool(
+      IconData icon,
+      String text, {
+      required VoidCallback? onTap,
+      bool? selected,
+    }) => PadKey(
+      label: text,
+      selected: selected,
+      look: selected ?? false ? PieceLook.lit : PieceLook.idle,
+      face: PlayTone.plain,
+      onTap: onTap,
+      child: (ink) => Row(
+        children: [
+          const SizedBox(width: 12),
+          Icon(icon, size: 24, color: ink),
+          Expanded(child: PieceText(text, color: ink, size: 18)),
+        ],
+      ),
+    );
+    return Center(
+      heightFactor: 1,
+      child: SizedBox(
+        height: 58,
+        child: PlayPad(
+          most: 460,
+          direction: Directionality.of(context),
+          rows: [
+            [
+              tool(
+                Icons.edit_rounded,
+                copy.sudokuPencil,
+                selected: pencil,
+                onTap: onPencil == null ? null : () => onPencil!(!pencil),
+              ),
+              tool(
+                Icons.lightbulb_outline_rounded,
+                copy.sudokuHint,
+                onTap: onHint,
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
+}
 
-  Widget _heading(String label) => Semantics(
-    header: true,
-    child: Text(label, style: Theme.of(context).textTheme.headlineSmall),
-  );
+class _SudokuBoard extends StatelessWidget {
+  const _SudokuBoard({
+    required this.run,
+    required this.selected,
+    required this.pencil,
+    required this.open,
+    required this.can,
+    required this.onSelect,
+    required this.onEnter,
+  });
 
-  List<Widget> _options(AppLocalizations copy, bool locked) => [
-    Text(copy.sudokuIntro, style: Theme.of(context).textTheme.titleLarge),
-    const SizedBox(height: 20),
-    _heading(copy.difficulty),
-    const SizedBox(height: 8),
-    Wrap(
-      spacing: 8,
-      children: [
-        for (final size in SudokuSize.values)
-          ChoiceChip(
-            label: Text(copy.sudokuSize(size.side)),
-            selected: _size == size,
-            onSelected: locked ? null : (_) => setState(() => _size = size),
-          ),
-      ],
-    ),
-    const SizedBox(height: 12),
-    Text(copy.sudokuScoreHelp),
-    const SizedBox(height: 20),
-    FilledButton(onPressed: locked ? null : _start, child: Text(copy.start)),
-    const SizedBox(height: 8),
-    OutlinedButton(
-      onPressed: !locked || saveStatus == SessionSaveStatus.unavailable
-          ? _practiceBoard
-          : null,
-      child: Text(copy.tutorial),
-    ),
-    if (_latest != null)
-      TextButton(
-        onPressed: locked
-            ? null
-            : () => setState(() {
-                _run = _latest!.replay();
-                _stage = _Stage.result;
-              }),
-        child: Text(copy.lastResult),
-      ),
-  ];
+  final SudokuRun run;
+  final int? selected;
+  final bool pencil, open;
+  final bool Function(String entry) can;
+  final ValueChanged<int> onSelect;
+  final void Function(int cell, int digit) onEnter;
 
-  List<Widget> _paused(AppLocalizations copy, bool locked) => [
-    _heading(copy.paused),
-    const SizedBox(height: 8),
-    Text(copy.sudokuProgress(_run!.filled, _run!.puzzle.size.cellCount)),
-    const SizedBox(height: 16),
-    FilledButton(onPressed: locked ? null : _resume, child: Text(copy.resume)),
-    TextButton(
-      onPressed: locked ? null : () => _discard(copy),
-      child: Text(_practice ? copy.practiceDone : copy.discardSession),
-    ),
-  ];
-
-  List<Widget> _board(AppLocalizations copy, bool locked) {
-    final run = _run!;
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final tone = PlayTheme.of(context);
     final size = run.puzzle.size;
-    final canEdit = _canEdit;
-    final exhausted = _active?.canEdit == false;
-    return [
-      if (_practice) Text(copy.practice),
-      _heading(copy.sudokuProgress(run.filled, size.cellCount)),
-      const SizedBox(height: 8),
-      if (_practice) Text(copy.sudokuPracticeHelp),
-      if (_cell == null && !_practice) Text(copy.sudokuSelect),
-      if (exhausted) ...[
-        Text(copy.savedBoardMoveLimit),
-        TextButton(
-          onPressed: locked ? null : () => _discard(copy),
-          child: Text(copy.discardSession),
-        ),
-      ],
-      const SizedBox(height: 8),
-      CallbackShortcuts(
-        bindings: {
-          if (canEdit)
-            for (var digit = 1; digit <= size.side; digit++) ...{
-              SingleActivator(
-                LogicalKeyboardKey(LogicalKeyboardKey.digit0.keyId + digit),
-              ): () =>
-                  _number(digit),
-              SingleActivator(
-                LogicalKeyboardKey(LogicalKeyboardKey.numpad0.keyId + digit),
-              ): () =>
-                  _number(digit),
-            },
-          if (canEdit)
-            const SingleActivator(LogicalKeyboardKey.backspace): () =>
-                _number(0),
-        },
-        child: Focus(
-          autofocus: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _grid(copy, run, locked || exhausted),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (var digit = 1; digit <= size.side; digit++)
-                    FilledButton.tonal(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(46, 48),
-                        padding: EdgeInsets.zero,
-                      ),
-                      onPressed:
-                          canEdit && (!_pencil || run.valueAt(_cell!) == 0)
-                          ? () => _number(digit)
-                          : null,
-                      child: Text(digit.toString()),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  FilterChip(
-                    label: Text(copy.sudokuPencil),
-                    selected: _pencil,
-                    onSelected: locked || exhausted
-                        ? null
-                        : (value) => setState(() => _pencil = value),
-                  ),
-                  TextButton(
-                    onPressed: canEdit && run.valueAt(_cell!) != 0
-                        ? () => _number(0)
-                        : null,
-                    child: Text(copy.sudokuClear),
-                  ),
-                  TextButton(
-                    onPressed: canEdit && run.valueAt(_cell!) == 0
-                        ? _hint
-                        : null,
-                    child: Text(copy.sudokuHint),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+    final side = size.side;
+    final cell = selected;
+    PadKey key(int digit) => PadKey(
+      text: digit == 0 ? null : '$digit',
+      icon: digit == 0 ? Icons.backspace_rounded : null,
+      label: digit == 0 ? copy.sudokuClear : null,
+      face: digit == 0 ? PlayTone.plain : null,
+      onTap:
+          cell != null &&
+              open &&
+              can(_MiniSudokuScreenState._entry(cell, digit, pencil))
+          ? () => onEnter(cell, digit)
+          : null,
+    );
+    final keys = [
+      for (var digit = 1; digit <= side; digit++) key(digit),
+      key(0),
     ];
+    return BoardAndPad(
+      padHeight: side > 6 ? 124 : 62,
+      board: PlayCells(
+        rows: side,
+        columns: side,
+        boardLabel: copy.gridBoard(side, side),
+        cell: (i) => _cell(run, i),
+        label: (i) => copy.sudokuCell(
+          i ~/ side + 1,
+          i % side + 1,
+          _describe(copy, run, i),
+        ),
+        selected: cell,
+        solved: run.complete,
+        // Only what clashes is marked; other mistakes are for the player.
+        verdict: (i) => !run.complete && run.hasConflict(i) ? false : null,
+        overlay: (pitch) => CellBorders.on(
+          tone,
+          group: [
+            for (var i = 0; i < size.cellCount; i++)
+              size.boxAt(i ~/ side, i % side),
+          ],
+          columns: side,
+          pitch: pitch,
+        ),
+        enabled: (i) => !run.isFixed(i),
+        onTap: open ? onSelect : null,
+        onKey: (key) {
+          final digit =
+              key == LogicalKeyboardKey.backspace ||
+                  key == LogicalKeyboardKey.delete
+              ? 0
+              : int.tryParse(NumberStage.digitOf(key) ?? '');
+          if (cell == null || digit == null || digit > side || !open) {
+            return false;
+          }
+          onEnter(cell, digit);
+          return true;
+        },
+      ),
+      pad: (beside) => PlayPad(
+        most: side > 6 ? 460 : 440,
+        gap: 6,
+        face: tone.faces.first,
+        rows: side > 6 ? [keys.sublist(0, 5), keys.sublist(5)] : [keys],
+      ),
+    );
   }
 
-  Widget _grid(AppLocalizations copy, SudokuRun run, bool locked) =>
-      LayoutBuilder(
-        builder: (context, bounds) {
-          final side = run.puzzle.size.side;
-          final extent = math.max(
-            44.0,
-            math.min(56.0, (bounds.maxWidth / side).floorToDouble()),
-          );
-          final grid = Column(
-            children: [
-              for (var row = 0; row < side; row++)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var column = 0; column < side; column++)
-                      _tile(copy, run, row, column, extent, locked),
-                  ],
-                ),
-            ],
-          );
-          if (extent * side <= bounds.maxWidth) return grid;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(copy.sudokuScroll),
-              const SizedBox(height: 8),
-              Scrollbar(
-                controller: _horizontal,
-                thumbVisibility: true,
-                child: SingleChildScrollView(
-                  controller: _horizontal,
-                  scrollDirection: Axis.horizontal,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: grid,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      );
+  static PlayCell _cell(SudokuRun run, int i) {
+    final value = run.valueAt(i);
+    if (run.isFixed(i)) {
+      return PlayCell.given(content: (ink) => CellText('$value', ink));
+    }
+    final notes = run.notesAt(i);
+    return PlayCell(
+      value: value == 0 && notes.isNotEmpty ? notes.join() : value,
+      content: value != 0
+          ? (ink) => CellText('$value', ink)
+          : notes.isEmpty
+          ? null
+          : (ink) => _Notes(notes, run.puzzle.size, ink),
+    );
+  }
 
-  Widget _tile(
-    AppLocalizations copy,
-    SudokuRun run,
-    int row,
-    int column,
-    double extent,
-    bool locked,
-  ) {
-    final size = run.puzzle.size;
-    final cell = row * size.side + column;
-    final fixed = run.isFixed(cell);
-    final conflict = run.hasConflict(cell);
+  static String _describe(AppLocalizations copy, SudokuRun run, int cell) {
     final value = run.valueAt(cell);
     final notes = run.notesAt(cell).join(', ');
-    final chosen = cell == _cell;
-    final colors = Theme.of(context).colorScheme;
-    final description = switch ((
-      fixed,
-      conflict,
-      value != 0,
-      notes.isNotEmpty,
-    )) {
-      (true, true, _, _) => copy.sudokuFixedConflict(value),
-      (true, false, _, _) => copy.sudokuFixed(value),
-      (false, true, _, _) => copy.sudokuConflict(value),
-      (false, false, true, _) => copy.sudokuDigit(value),
-      (false, false, false, true) => copy.sudokuNotes(notes),
-      _ => copy.sudokuEmpty,
+    return switch ((run.isFixed(cell), run.hasConflict(cell), value != 0)) {
+      (true, true, _) => copy.sudokuFixedConflict(value),
+      (true, false, _) => copy.sudokuFixed(value),
+      (false, true, _) => copy.sudokuConflict(value),
+      (false, false, true) => copy.sudokuDigit(value),
+      _ => notes.isEmpty ? copy.sudokuEmpty : copy.sudokuNotes(notes),
     };
-    void select() => setState(() => _cell = cell);
-    final strong =
-        GameSkillScope.maybeOf(
-          context,
-        )?.colors(Theme.of(context).brightness).deep ??
-        colors.outline;
-    return Semantics(
-      label: copy.sudokuCell(row + 1, column + 1, description),
-      button: true,
-      enabled: !fixed && !locked,
-      selected: chosen,
-      onTap: !fixed && !locked ? select : null,
-      excludeSemantics: true,
-      child: SizedBox(
-        width: extent,
-        height: extent,
-        child: DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            // Box edges are thick and in the skill colour; cell lines are
-            // hairlines, so the boxes read at a glance.
-            border: Border(
-              top: BorderSide(
-                width: row % size.boxRows == 0 ? 2.5 : 0.5,
-                color: row % size.boxRows == 0 ? strong : colors.outlineVariant,
-              ),
-              left: BorderSide(
-                width: column % size.boxColumns == 0 ? 2.5 : 0.5,
-                color: column % size.boxColumns == 0
-                    ? strong
-                    : colors.outlineVariant,
-              ),
-              right: column == size.side - 1
-                  ? BorderSide(width: 2.5, color: strong)
-                  : BorderSide.none,
-              bottom: row == size.side - 1
-                  ? BorderSide(width: 2.5, color: strong)
-                  : BorderSide.none,
-            ),
-            boxShadow: chosen
-                ? [
-                    BoxShadow(
-                      color: strong.withValues(alpha: .45),
-                      blurRadius: 8,
-                      blurStyle: BlurStyle.inner,
+  }
+}
+
+/// Small digits, each always in its own corner of the cell.
+class _Notes extends StatelessWidget {
+  const _Notes(this.notes, this.size, this.ink);
+
+  final Set<int> notes;
+  final SudokuSize size;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) {
+    final across = size.side > 4 ? 3 : 2;
+    return Padding(
+      padding: const EdgeInsets.all(1),
+      child: Column(
+        children: [
+          for (var row = 0; row < (size.side / across).ceil(); row++)
+            Expanded(
+              child: Row(
+                children: [
+                  for (var column = 0; column < across; column++)
+                    Expanded(
+                      child: notes.contains(row * across + column + 1)
+                          ? FittedBox(
+                              child: Text(
+                                '${row * across + column + 1}',
+                                textScaler: TextScaler.noScaling,
+                                style: playText(
+                                  context,
+                                  20,
+                                  color: ink,
+                                  height: 1,
+                                ),
+                              ),
+                            )
+                          : const SizedBox(),
                     ),
-                  ]
-                : null,
-          ),
-          child: Material(
-            color: conflict
-                ? colors.errorContainer
-                : chosen
-                ? colors.primaryContainer
-                : fixed
-                ? colors.surfaceContainerHighest
-                : colors.surfaceContainerLow,
-            child: InkWell(
-              onTap: !fixed && !locked ? select : null,
-              child: Center(
-                child: value != 0
-                    ? Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Center(
-                            child: Text(
-                              value.toString(),
-                              style: TextStyle(
-                                color: conflict
-                                    ? colors.onErrorContainer
-                                    : colors.onSurface,
-                                fontWeight: fixed
-                                    ? FontWeight.w700
-                                    : FontWeight.normal,
-                              ),
-                              maxLines: 1,
-                            ),
-                          ),
-                          if (conflict)
-                            Positioned(
-                              top: 4,
-                              right: 3,
-                              child: Icon(
-                                Icons.error_outline,
-                                size: 12,
-                                color: colors.onErrorContainer,
-                              ),
-                            ),
-                        ],
-                      )
-                    : Text(
-                        notes,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: colors.onSurfaceVariant,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                ],
               ),
             ),
-          ),
-        ),
+        ],
       ),
     );
-  }
-
-  List<Widget> _result(AppLocalizations copy) {
-    final run = _run!;
-    return [
-      _heading(_practice ? copy.sudokuPracticeSolved : copy.sudokuResult),
-      const SizedBox(height: 12),
-      if (!_practice) ...[
-        Text(
-          copy.colorInAppScore(run.points),
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-        Text(copy.sudokuResultCounts(run.mistakes, run.hints)),
-        const SizedBox(height: 16),
-      ],
-      FilledButton(
-        onPressed: () {
-          if (!_practice) _seed = _seed % SudokuPuzzle.maxSeed + 1;
-          _setup();
-        },
-        child: Text(_practice ? copy.practiceDone : copy.sequenceNew),
-      ),
-    ];
   }
 }
