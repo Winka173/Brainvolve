@@ -72,7 +72,7 @@ PlayRound _play(
   final arrived = copy.riverCrossingArrived(run.roundPoints);
   final rows = puzzle.tier.passengers > 3 ? 2 : 1;
   final lines = (puzzle.incompatible.length / _pairColumns(puzzle)).ceil();
-  final pairs = lines * (lines > 2 ? 28.0 : 34.0);
+  final pairs = lines * (lines > 2 ? 26.0 : 34.0);
   return machineRound(
     context,
     run: run,
@@ -94,7 +94,7 @@ PlayRound _play(
       empty ? copy.riverCrossingEmptyTrip : copy.riverCrossingCross,
       RiverCrossingRun.crossAction,
     ),
-    minBoard: rows * 2 * 50 + (rows > 1 ? 132 : 140) + pairs + 44,
+    minBoard: (rows > 1 ? 304 : 240) + pairs + 44,
     hold: 1700,
     board: (send, press) => _River(run: run, press: press, rows: rows),
   );
