@@ -120,8 +120,8 @@ class PremiumAccess extends ChangeNotifier {
   /// Subscription IDs to create in Google Play Console and App Store
   /// Connect before release.
   static const productIds = {
-    'cognivia_premium_monthly',
-    'cognivia_premium_yearly',
+    'brainvolve_premium_monthly',
+    'brainvolve_premium_yearly',
   };
   static const offlineGrace = Duration(days: 7);
 

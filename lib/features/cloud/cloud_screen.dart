@@ -48,7 +48,8 @@ class _CloudScreenState extends State<CloudScreen> {
     });
   }
 
-  /// The result comes back through [account] when the browser closes.
+  /// The result comes back through [account] when the browser or the sheet
+  /// closes.
   Future<void> _visit(AppLocalizations copy, Future<bool> Function() open) =>
       _run(() async {
         final opened = await open();
@@ -76,12 +77,14 @@ class _CloudScreenState extends State<CloudScreen> {
     if (confirmed != true || !mounted) return;
     await _run(() async {
       final result = await account.deleteAccount();
-      if (result == CloudDeletion.done) _deleting = false;
-      // For confirmAgain the card asks for the sign-in once more.
-      return (
-        result == CloudDeletion.failed ? copy.cloudDeleteFailed : null,
-        true,
-      );
+      if (!account.signedIn) _deleting = false;
+      return switch (result) {
+        CloudDeletion.done => (null, false),
+        CloudDeletion.doneAppleListed => (copy.cloudDeletedAppleLeft, false),
+        // The card asks for the sign-in once more.
+        CloudDeletion.confirmAgain => (null, false),
+        CloudDeletion.failed => (copy.cloudDeleteFailed, true),
+      };
     });
   }
 

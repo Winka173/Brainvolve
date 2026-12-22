@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "계정과 모든 클라우드 데이터가 삭제돼요. 이 기기에 저장된 진행 상황은 유지돼요.",
   "cloudDeleteConfirm": "정말 계정과 모든 클라우드 데이터를 삭제할까요? 삭제하면 되돌릴 수 없어요.",
   "cloudDeleteFailed": "삭제에 실패했어요. 나중에 다시 시도해 주세요.",
+  "cloudDeletedAppleLeft": "계정을 삭제했어요. Apple에서 한 단계가 남았어요. iPhone 또는 iPad에서 설정을 열고 내 이름, Apple로 로그인을 차례로 탭한 다음 Brainvolve를 삭제해 주세요.",
   "cloudBackupNow": "지금 백업",
   "cloudSyncDone": "백업을 업로드했어요.",
   "cloudSyncConflict": "클라우드 백업이 더 최신이거나 다른 기기에서 만든 백업이에요. 해당 기록에서 이어서 하려면 먼저 백업을 복원해 주세요.",

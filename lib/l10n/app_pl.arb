@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Usunięcie konta spowoduje też usunięcie wszystkich danych z chmury. Postępy zapisane na tym urządzeniu zostaną zachowane.",
   "cloudDeleteConfirm": "Na pewno usunąć konto i wszystkie dane z chmury? Tej operacji nie można cofnąć.",
   "cloudDeleteFailed": "Nie udało się usunąć konta. Spróbuj ponownie później.",
+  "cloudDeletedAppleLeft": "Konto usunięte. Został jeden krok w Apple: na iPhonie lub iPadzie otwórz Ustawienia, stuknij swoje imię i nazwisko, potem Zaloguj się przez Apple, i usuń tam Brainvolve.",
   "cloudBackupNow": "Utwórz kopię teraz",
   "cloudSyncDone": "Przesłano kopię zapasową.",
   "cloudSyncConflict": "Kopia w chmurze jest nowsza lub pochodzi z innego urządzenia. Aby kontynuować grę od tego miejsca, najpierw przywróć kopię.",

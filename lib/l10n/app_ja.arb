@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "アカウントとクラウド上のすべてのデータが削除されます。この端末の進行状況は残ります。",
   "cloudDeleteConfirm": "アカウントとクラウド上のすべてのデータを本当に削除しますか？この操作は取り消せません。",
   "cloudDeleteFailed": "削除できませんでした。しばらくしてからもう一度お試しください。",
+  "cloudDeletedAppleLeft": "アカウントを削除しました。Apple側の手順が1つ残っています。iPhoneまたはiPadで「設定」を開き、自分の名前、「Appleでサインイン」の順にタップして、Brainvolveを削除してください。",
   "cloudBackupNow": "今すぐバックアップ",
   "cloudSyncDone": "バックアップをアップロードしました。",
   "cloudSyncConflict": "クラウド上のデータのほうが新しいか、別の端末のデータです。その続きからプレイするには、先に復元してください。",
