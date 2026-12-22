@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/cue_recall_run.dart';
 import 'sound_memory_rules.dart';
 import 'sound_memory_session.dart';
@@ -87,7 +88,7 @@ class _SoundMemoryScreenState extends State<SoundMemoryScreen> {
       },
       setupExtra: _modePicker,
       practice: () => SoundMemoryRun(SoundMemoryDeck.practice(_mode)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSoundMemory,
         latest: store.latestSoundMemory,
@@ -146,102 +147,117 @@ class _SoundMemoryScreenState extends State<SoundMemoryScreen> {
     );
   }
 
-  List<Widget> _board(
+  PlayRound _play(
     BuildContext context,
     SoundMemoryRun run,
     ValueChanged<String>? act,
   ) {
     final copy = AppLocalizations.of(context);
-    final total = run.puzzle.cues.length;
+    final cues = run.puzzle.cues;
+    final total = cues.length;
     final audible = run.deck.mode == SoundMemoryMode.audio;
-    return switch (run.phase) {
-      CueRecallPhase.show => [
-        ChoiceHeading(audible ? copy.soundMemoryListen : copy.soundMemoryWatch),
-        const SizedBox(height: 8),
-        Text(copy.soundMemoryCueProgress(run.cueIndex + 1, total)),
-        const SizedBox(height: 12),
-        _SoundCue(
-          key: ValueKey((run.round, run.cueIndex)),
-          pitch: run.currentCue,
-          mode: run.deck.mode,
-          voice: run.deck.timbreAt(run.round, run.cueIndex),
-          interval: run.deck.cueInterval,
-          play: widget.playTone,
-          stop: widget.stopTone,
-          advance: act == null ? null : () => act(CueRecallRun.nextCue),
-        ),
-      ],
-      CueRecallPhase.recall => [
-        ChoiceHeading(copy.soundMemoryRebuild),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(copy.soundMemoryCount(run.answer.length, total)),
-        ),
-        const SizedBox(height: 12),
-        _pitchStrip(context, run.answer),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (index, pitch) in run.puzzle.pad.indexed)
-              OutlinedButton(
-                onPressed: act != null && run.canApply('$index')
-                    ? () {
-                        if (audible) {
-                          unawaited(
-                            widget.playTone(
-                              soundMemoryClip(
-                                run.deck.timbreAt(run.round, 0),
-                                pitch,
-                              ),
-                            ),
-                          );
-                        }
-                        act('$index');
-                      }
-                    : null,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(74, 64),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _PitchMark(level: pitch.index + 1, height: 16),
-                    const SizedBox(height: 4),
-                    Text(copy.soundMemoryPitch(pitch.index + 1)),
-                  ],
-                ),
+    final showing = run.phase == CueRecallPhase.show;
+    SequenceRow row(List<TonePitch> pitches, {bool judged = false}) =>
+        SequenceRow(
+          length: total,
+          next: !run.reviewing,
+          items: [
+            for (final (i, pitch) in pitches.indexed)
+              (
+                content: (ink) => _PitchMark(pitch.index + 1, ink, small: true),
+                label: copy.soundMemoryPosition(i + 1, pitch.index + 1),
+                face: null,
+                look: judged ? placeLook(pitch == cues[i]) : PieceLook.idle,
               ),
           ],
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
+        );
+    PlayAsk watch(int index) => PlayAsk(
+      audible ? copy.soundMemoryListen : copy.soundMemoryWatch,
+      note: copy.soundMemoryCueProgress(index + 1, total),
+    );
+    PlayAsk enter(int count) => PlayAsk(
+      copy.soundMemoryRebuild,
+      note: copy.soundMemoryCount(count, total),
+    );
+    if (run.reviewing) {
+      final grade = copy.soundMemoryGrade(run.roundHits, total);
+      return PlayRound(
+        ask: PlayAsk(grade),
+        said: saidVerdict(context, run.correct, grade),
+        minBoard: SequenceStage.least,
+        board: SequenceReview([
+          (copy.soundMemoryExpected, row(cues)),
+          (copy.soundMemoryEntered, row(run.answer, judged: true)),
+        ]),
+        extras: const SizedBox(height: 48),
+      );
+    }
+    return PlayRound(
+      ask: showing ? watch(run.cueIndex) : enter(run.answer.length),
+      asks: [watch(0), enter(0)],
+      minBoard: SequenceStage.least,
+      board: SequenceStage(
+        places: showing
+            ? SequenceRow(
+                length: total,
+                next: true,
+                items: List.filled(run.cueIndex, null),
+              )
+            : row(run.answer),
+        child: showing
+            ? _SoundCue(
+                key: ValueKey((run.round, run.cueIndex)),
+                pitch: run.currentCue,
+                mode: run.deck.mode,
+                voice: run.deck.timbreAt(run.round, run.cueIndex),
+                interval: run.deck.cueInterval,
+                play: widget.playTone,
+                stop: widget.stopTone,
+                advance: act == null ? null : () => act(CueRecallRun.nextCue),
+              )
+            : SequencePad(
+                run: run,
+                send: act,
+                count: run.puzzle.pad.length,
+                enabled: run.answer.length < total,
+                before: audible
+                    ? (index) => unawaited(
+                        widget.playTone(
+                          soundMemoryClip(
+                            run.deck.timbreAt(run.round, 0),
+                            run.puzzle.pad[index],
+                          ),
+                        ),
+                      )
+                    : null,
+                label: (index) =>
+                    copy.soundMemoryPitch(run.puzzle.pad[index].index + 1),
+                content: (index, ink) => NamedFace(
+                  name: copy.soundMemoryPitch(run.puzzle.pad[index].index + 1),
+                  ink: ink,
+                  child: _PitchMark(run.puzzle.pad[index].index + 1, ink),
+                ),
+              ),
+      ),
+      action: Visibility.maintain(
+        visible: !showing,
+        child: FilledButton(
           onPressed: act != null && run.canApply(CueRecallRun.submitAction)
               ? () => act(CueRecallRun.submitAction)
               : null,
           child: Text(copy.soundMemoryCheck),
         ),
-        TextButton(
+      ),
+      extras: Visibility.maintain(
+        visible: !showing,
+        child: TextButton(
           onPressed: act != null && run.canApply(CueRecallRun.undoAction)
               ? () => act(CueRecallRun.undoAction)
               : null,
           child: Text(copy.soundMemoryUndo),
         ),
-      ],
-      CueRecallPhase.review => [
-        ChoiceHeading(copy.soundMemoryGrade(run.roundHits, total)),
-        const SizedBox(height: 12),
-        Text(copy.soundMemoryExpected),
-        const SizedBox(height: 5),
-        _pitchStrip(context, run.puzzle.cues),
-        const SizedBox(height: 12),
-        Text(copy.soundMemoryEntered),
-        const SizedBox(height: 5),
-        _pitchStrip(context, run.answer),
-      ],
-    };
+      ),
+    );
   }
 }
 
@@ -250,64 +266,37 @@ String _modeLabel(AppLocalizations copy, SoundMemoryMode mode) =>
     ? copy.soundMemoryAudio
     : copy.soundMemoryVisual;
 
-Widget _pitchStrip(BuildContext context, List<TonePitch> pitches) {
-  final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
-  return Wrap(
-    spacing: 6,
-    runSpacing: 6,
-    children: [
-      for (final (index, pitch) in pitches.indexed)
-        Semantics(
-          label: copy.soundMemoryPosition(index + 1, pitch.index + 1),
-          excludeSemantics: true,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(9),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _PitchMark(level: pitch.index + 1, height: 13),
-                Text((pitch.index + 1).toString()),
-              ],
-            ),
-          ),
-        ),
-    ],
-  );
-}
-
+/// Five bars; as many are filled as the tone is high. A small one has its
+/// number under it, because bars alone are hard to count there.
 class _PitchMark extends StatelessWidget {
-  const _PitchMark({required this.level, required this.height});
+  const _PitchMark(this.level, this.ink, {this.small = false});
 
   final int level;
-  final double height;
+  final Color ink;
+  final bool small;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (var bar = 1; bar <= 5; bar++)
-            Container(
-              width: height / 4,
-              height: height * (.35 + bar * .13),
-              margin: EdgeInsets.only(right: bar == 5 ? 0 : height / 7),
-              decoration: BoxDecoration(
-                color: bar <= level ? colors.primary : colors.outlineVariant,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: small
+        ? PieceText('$level', color: ink, size: 30)
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            textDirection: TextDirection.ltr,
+            children: [
+              for (var bar = 1; bar <= 5; bar++)
+                Container(
+                  width: 11,
+                  height: 14.0 + bar * 9,
+                  margin: EdgeInsets.only(right: bar == 5 ? 0 : 5),
+                  decoration: BoxDecoration(
+                    color: bar <= level ? ink : ink.withValues(alpha: .18),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+            ],
+          ),
+  );
 }
 
 class _SoundCue extends StatefulWidget {
@@ -340,6 +329,7 @@ class _SoundCueState extends State<_SoundCue> {
   bool _visible = false;
   bool _unavailable = false;
   bool _finished = false;
+  bool _sent = false;
   bool _starting = false;
 
   bool get _audible => widget.mode == SoundMemoryMode.audio;
@@ -381,9 +371,24 @@ class _SoundCueState extends State<_SoundCue> {
         : widget.interval - const Duration(milliseconds: 180);
     _blank = Timer(shown, () => setState(() => _visible = false));
     _next = Timer(widget.interval, () {
-      setState(() => _finished = true);
-      widget.advance?.call();
+      _finished = true;
+      _send();
     });
+  }
+
+  /// Once, as soon as the game can take it.
+  void _send() {
+    if (!mounted || !_finished || _sent || widget.advance == null) return;
+    _sent = true;
+    widget.advance!();
+  }
+
+  @override
+  void didUpdateWidget(_SoundCue old) {
+    super.didUpdateWidget(old);
+    if (_finished && !_sent && widget.advance != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _send());
+    }
   }
 
   @override
@@ -397,60 +402,44 @@ class _SoundCueState extends State<_SoundCue> {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     final pitch = widget.pitch.index + 1;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          container: true,
-          liveRegion: _visible && !_audible,
-          label: _visible && !_audible ? copy.soundMemoryPitch(pitch) : null,
-          excludeSemantics: true,
-          child: Container(
-            height: 122,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: _visible
-                  ? colors.primaryContainer
-                  : colors.surfaceContainer,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: !_visible
-                ? null
-                : _audible
-                ? Icon(
-                    Icons.graphic_eq_rounded,
-                    size: 44,
-                    color: colors.onPrimaryContainer,
-                  )
-                : Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _PitchMark(level: pitch, height: 42),
-                      const SizedBox(height: 6),
-                      Text(copy.soundMemoryPitch(pitch)),
-                    ],
-                  ),
+    if (_unavailable) {
+      return Center(
+        child: SingleChildScrollView(
+          child: Column(
+            spacing: 14,
+            children: [
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  copy.soundMemoryUnavailable,
+                  textAlign: TextAlign.center,
+                  style: playText(context, 18, height: 1.35),
+                ),
+              ),
+              FilledButton(
+                onPressed: _start,
+                child: Text(copy.soundMemoryRetry),
+              ),
+            ],
           ),
         ),
-        if (_unavailable || (_finished && widget.advance != null)) ...[
-          const SizedBox(height: 12),
-          if (_unavailable) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(copy.soundMemoryUnavailable),
+      );
+    }
+    return SequenceCue(
+      shown: _visible,
+      label: _audible ? null : copy.soundMemoryPitch(pitch),
+      child: _audible
+          // The picture says that a tone plays, not which.
+          ? const FittedBox(
+              child: Icon(Icons.graphic_eq_rounded, color: PlayTone.onFace),
+            )
+          : NamedFace(
+              name: copy.soundMemoryPitch(pitch),
+              ink: PlayTone.onFace,
+              size: 30,
+              child: _PitchMark(pitch, PlayTone.onFace),
             ),
-            const SizedBox(height: 8),
-          ],
-          FilledButton(
-            onPressed: _unavailable ? _start : widget.advance,
-            child: Text(
-              _unavailable ? copy.soundMemoryRetry : copy.soundMemoryContinue,
-            ),
-          ),
-        ],
-      ],
     );
   }
 }

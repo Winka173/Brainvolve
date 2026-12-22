@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'symbol_recall_art.dart';
 import 'symbol_recall_rules.dart';
 import 'symbol_recall_session.dart';
@@ -41,7 +40,7 @@ class SymbolRecallScreen extends StatelessWidget {
         );
       },
       practice: () => SymbolRecallRun(SymbolRecallDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSymbolRecall,
         latest: store.latestSymbolRecall,
@@ -58,106 +57,124 @@ class SymbolRecallScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SymbolRecallRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final hide = act == null ? null : () => act(SymbolRecallRun.hideAction);
-  return switch (run.phase) {
-    SymbolRecallPhase.study => [
-      TimedExposure(
-        key: ValueKey(run.round),
-        duration: run.deck.exposure,
-        hide: hide,
-        visible: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.symbolRecallStudy),
-            const SizedBox(height: 8),
-            Text(copy.symbolRecallStudyHint),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final glyph in run.puzzle.study) _GlyphTile(glyph: glyph),
-              ],
-            ),
-          ],
-        ),
-        concealed: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.symbolRecallHidden),
-            const SizedBox(height: 10),
-            FilledButton(
-              onPressed: hide,
-              child: Text(copy.symbolRecallContinue),
-            ),
-          ],
-        ),
+  final tray = run.puzzle.tray;
+  final studying = run.phase == SymbolRecallPhase.study;
+  final recalling = run.phase == SymbolRecallPhase.recall;
+  final asking = recalling && !run.allAnswered;
+  String status(bool seen) =>
+      seen ? copy.symbolRecallSeen : copy.symbolRecallNew;
+  bool seen(int index) => run.puzzle.target.contains(tray[index]);
+  final study = PlayAsk(
+    copy.symbolRecallStudy,
+    note: copy.symbolRecallStudyHint,
+  );
+  PlayAsk prompt(bool all, int done) => PlayAsk(
+    all ? copy.symbolRecallAll : copy.symbolRecallPrompt,
+    note: copy.symbolRecallProgress(done, tray.length),
+  );
+  final grade = run.reviewing
+      ? copy.symbolRecallGrade(run.roundHits, tray.length)
+      : '';
+  final Widget board;
+  if (studying) {
+    board = PlayExposure(
+      id: run.round,
+      duration: run.deck.exposure,
+      hide: act == null ? null : () => act(SymbolRecallRun.hideAction),
+      builder: (context, shown) => RecallGrid(
+        run: run,
+        count: run.puzzle.study.length,
+        instant: true,
+        maxAspect: 1,
+        minAspect: .9,
+        look: (_) => shown ? PieceLook.lit : PieceLook.idle,
+        content: (index, look, ink) =>
+            shown ? _Glyph(run.puzzle.study[index], ink) : null,
+        label: (index) =>
+            shown ? _describe(copy, run.puzzle.study[index]) : null,
       ),
-    ],
-    SymbolRecallPhase.recall => [
-      ChoiceHeading(
-        run.allAnswered ? copy.symbolRecallAll : copy.symbolRecallPrompt,
+    );
+  } else if (asking) {
+    board = SampleBoard(
+      height: 230,
+      aspect: 1,
+      share: .5,
+      label: _describe(copy, run.current),
+      sample: _Glyph(run.current, PlayTone.onFace),
+      board: RecallGrid(
+        run: run,
+        send: act,
+        count: 2,
+        instant: true,
+        maxAspect: .72,
+        minAspect: .4,
+        look: (_) => PieceLook.idle,
+        content: (index, look, ink) =>
+            PieceText(status(index == 0), color: ink, size: 26),
+        label: (index) => status(index == 0),
+        action: (index) => index == 0 ? 'y' : 'n',
       ),
-      const SizedBox(height: 8),
-      Text(
-        copy.symbolRecallProgress(run.answers.length, run.puzzle.tray.length),
+    );
+  } else {
+    // What was said about every symbol, and what was true.
+    board = RecallGrid(
+      run: run,
+      count: tray.length,
+      instant: true,
+      maxAspect: 1.15,
+      minAspect: .9,
+      look: (index) => run.reviewing
+          ? placeLook(run.answers[index] == seen(index))
+          : PieceLook.idle,
+      content: (index, look, ink) => NamedFace(
+        name: status(run.reviewing ? seen(index) : run.answers[index]),
+        ink: ink,
+        size: 19,
+        child: RecallGlyphArt.ink(tray[index], ink: ink, size: 64),
       ),
-      const SizedBox(height: 13),
-      if (run.allAnswered)
-        FilledButton(
-          onPressed: act == null
-              ? null
-              : () => act(SymbolRecallRun.gradeAction),
-          child: Text(copy.symbolRecallCheck),
-        )
-      else ...[
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: _GlyphTile(glyph: run.current, size: 96, live: true),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            FilledButton.tonal(
-              onPressed: act == null ? null : () => act('y'),
-              child: Text(copy.symbolRecallSeen),
-            ),
-            OutlinedButton(
-              onPressed: act == null ? null : () => act('n'),
-              child: Text(copy.symbolRecallNew),
-            ),
-          ],
-        ),
-      ],
-      if (run.answers.isNotEmpty) ...[
-        const SizedBox(height: 6),
-        TextButton(
-          onPressed: act == null ? null : () => act(SymbolRecallRun.undoAction),
-          child: Text(copy.symbolRecallUndo),
-        ),
-      ],
-    ],
-    SymbolRecallPhase.review => [
-      ChoiceHeading(
-        copy.symbolRecallGrade(run.roundHits, run.puzzle.tray.length),
+      label: (index) {
+        final described = _describe(copy, tray[index]);
+        return run.reviewing
+            ? '$described. ${copy.symbolRecallReview(run.answers[index] == seen(index) ? 'correct' : 'incorrect', status(seen(index)))}'
+            : '$described. ${status(run.answers[index])}';
+      },
+    );
+  }
+  return PlayRound(
+    ask: studying
+        ? study
+        : recalling
+        ? prompt(run.allAnswered, run.answers.length)
+        : PlayAsk(grade),
+    asks: [study, prompt(true, tray.length), prompt(false, tray.length)],
+    said: run.reviewing ? saidVerdict(context, run.correct, grade) : null,
+    minBoard: 260,
+    board: board,
+    action: Visibility.maintain(
+      visible: recalling,
+      child: FilledButton(
+        onPressed: act != null && recalling && run.allAnswered
+            ? () => act(SymbolRecallRun.gradeAction)
+            : null,
+        child: Text(copy.symbolRecallCheck),
       ),
-      const SizedBox(height: 14),
-      for (final (index, glyph) in run.puzzle.tray.indexed)
-        _ReviewRow(
-          glyph: glyph,
-          seen: run.puzzle.target.contains(glyph),
-          choice: run.answers[index],
-        ),
-    ],
-  };
+    ),
+    extras: Visibility.maintain(
+      visible: recalling,
+      child: TextButton(
+        onPressed: act != null && recalling && run.answers.isNotEmpty
+            ? () => act(SymbolRecallRun.undoAction)
+            : null,
+        child: Text(copy.symbolRecallUndo),
+      ),
+    ),
+  );
 }
 
 String _describe(AppLocalizations copy, RecallGlyph glyph) =>
@@ -166,72 +183,15 @@ String _describe(AppLocalizations copy, RecallGlyph glyph) =>
       copy.symbolRecallDetail(glyph.detail.name),
     );
 
-class _GlyphTile extends StatelessWidget {
-  const _GlyphTile({required this.glyph, this.size = 60, this.live = false});
+class _Glyph extends StatelessWidget {
+  const _Glyph(this.glyph, this.ink);
 
   final RecallGlyph glyph;
-  final double size;
-  final bool live;
+  final Color ink;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final copy = AppLocalizations.of(context);
-    return Semantics(
-      container: true,
-      liveRegion: live,
-      label: _describe(copy, glyph),
-      excludeSemantics: true,
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: colors.primaryContainer,
-          border: Border.all(color: colors.outlineVariant),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: RecallGlyphArt(glyph, size: size * .72),
-      ),
-    );
-  }
-}
-
-class _ReviewRow extends StatelessWidget {
-  const _ReviewRow({
-    required this.glyph,
-    required this.seen,
-    required this.choice,
-  });
-
-  final RecallGlyph glyph;
-  final bool seen;
-  final bool choice;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        children: [
-          _GlyphTile(glyph: glyph, size: 48),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              copy.symbolRecallReview(
-                choice == seen ? 'correct' : 'incorrect',
-                seen ? copy.symbolRecallSeen : copy.symbolRecallNew,
-              ),
-            ),
-          ),
-          Icon(
-            seen == choice ? CandyIcons.check : CandyIcons.cross,
-            color: seen == choice ? colors.primary : colors.error,
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(8),
+    child: FittedBox(child: RecallGlyphArt.ink(glyph, ink: ink, size: 64)),
+  );
 }

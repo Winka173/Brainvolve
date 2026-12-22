@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'number_recall_rules.dart';
 import 'number_recall_session.dart';
 
@@ -51,7 +50,7 @@ class _NumberRecallScreenState extends State<NumberRecallScreen> {
         _draft = null;
         return NumberRecallRun(const NumberRecallDeck.practice());
       },
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNumberRecall,
         latest: store.latestNumberRecall,
@@ -70,184 +69,142 @@ class _NumberRecallScreenState extends State<NumberRecallScreen> {
     );
   }
 
-  List<Widget> _board(
+  PlayRound _play(
     BuildContext context,
     NumberRecallRun run,
     ValueChanged<String>? act,
   ) {
     final copy = AppLocalizations.of(context);
-    final draft = _draft;
-    return switch (run.phase) {
-      NumberRecallPhase.study => [
-        _NumberExposure(
-          key: ValueKey(run.round),
-          digits: run.digits,
-          duration: run.deck.exposure,
-          hide: act == null ? null : () => act(NumberRecallRun.hideAction),
-        ),
-      ],
-      NumberRecallPhase.entry => [
-        ChoiceHeading(copy.numberRecallEnter),
-        const SizedBox(height: 8),
-        Text(copy.numberRecallLength(run.digits.length)),
-        const SizedBox(height: 16),
-        _DigitEntry(
-          length: run.digits.length,
-          initial: draft?.round == run.round ? draft!.value : '',
-          saveDraft: (value) => _draft = (round: run.round, value: value),
-          submit: act,
-        ),
-      ],
-      NumberRecallPhase.review => [
-        ChoiceHeading(
-          copy.numberRecallGrade(run.currentHits, run.digits.length),
-        ),
-        const SizedBox(height: 10),
-        Text(copy.numberRecallExpected(_grouped(run.digits))),
-        const SizedBox(height: 6),
-        Text(copy.numberRecallEntered(_grouped(run.answer!))),
-      ],
-    };
+    final length = run.digits.length;
+    final study = PlayAsk(
+      copy.numberRecallStudy,
+      note: copy.numberRecallExposure,
+    );
+    final enter = PlayAsk(
+      copy.numberRecallEnter,
+      note: copy.numberRecallLength(length),
+    );
+    final asks = [study, enter];
+    const least = 290.0;
+    switch (run.phase) {
+      case NumberRecallPhase.study:
+        final groups = NumberRecallDeck.groups(run.digits);
+        return PlayRound(
+          ask: study,
+          asks: asks,
+          minBoard: least,
+          board: PlayExposure(
+            id: run.round,
+            duration: run.deck.exposure,
+            hide: act == null ? null : () => act(NumberRecallRun.hideAction),
+            builder: (context, shown) => SequenceCue(
+              shown: shown,
+              aspect: 1.5,
+              label: copy.numberRecallCue(
+                groups.map((group) => group.split('').join(' ')).join(', '),
+              ),
+              child: Column(
+                children: [
+                  // One line for each group, as they are to be remembered.
+                  for (final group in groups)
+                    Expanded(
+                      child: PieceText(
+                        group,
+                        color: PlayTone.onFace,
+                        size: 84,
+                        direction: TextDirection.ltr,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      case NumberRecallPhase.entry:
+        final draft = _draft?.round == run.round ? _draft!.value : '';
+        final full = draft.length == length;
+        void type(String action) {
+          if (action == _erase) {
+            if (draft.isEmpty) return;
+            _write(run.round, draft.substring(0, draft.length - 1));
+          } else if (action == _check) {
+            if (full) act?.call(draft);
+          } else if (!full) {
+            _write(run.round, draft + action);
+          }
+        }
+        return PlayRound(
+          ask: enter,
+          asks: asks,
+          minBoard: least,
+          board: NumberStage(
+            run: run,
+            send: act,
+            type: type,
+            erase: _erase,
+            eraseLabel: copy.divisionMasterDelete,
+            check: _check,
+            can: (action) =>
+                act != null &&
+                (action == _erase
+                    ? draft.isNotEmpty
+                    : action == _check
+                    ? full
+                    : !full),
+            slots: [
+              TypeSlot(
+                text: draft,
+                label:
+                    '${copy.numberRecallInput}: ${draft.split('').join(' ')}',
+              ),
+            ],
+          ),
+          action: FilledButton(
+            onPressed: act != null && full ? () => act(draft) : null,
+            child: Text(copy.numberRecallCheck),
+          ),
+        );
+      case NumberRecallPhase.review:
+        final grade = copy.numberRecallGrade(run.currentHits, length);
+        final given = run.answer!;
+        SequenceRow row(String digits, {bool judged = false}) => SequenceRow(
+          length: length,
+          direction: TextDirection.ltr,
+          items: [
+            for (var i = 0; i < length; i++)
+              (
+                content: (ink) => PieceText(digits[i], color: ink, size: 30),
+                label: digits[i],
+                face: null,
+                look: judged
+                    ? placeLook(digits[i] == run.digits[i])
+                    : PieceLook.idle,
+              ),
+          ],
+        );
+        return PlayRound(
+          ask: PlayAsk(grade),
+          said: saidVerdict(
+            context,
+            run.correct,
+            '$grade. ${copy.numberRecallExpected(run.digits.split('').join(' '))}',
+          ),
+          minBoard: least,
+          board: SequenceReview([
+            (copy.numberRecallExpected(_grouped(run.digits)), row(run.digits)),
+            (
+              copy.numberRecallEntered(_grouped(given)),
+              row(given, judged: true),
+            ),
+          ]),
+        );
+    }
   }
+
+  static const _erase = 'erase', _check = 'check';
+
+  void _write(int round, String value) =>
+      setState(() => _draft = (round: round, value: value));
 }
 
 String _grouped(String value) => NumberRecallDeck.groups(value).join(' · ');
-
-class _NumberExposure extends StatelessWidget {
-  const _NumberExposure({
-    super.key,
-    required this.digits,
-    required this.duration,
-    required this.hide,
-  });
-
-  final String digits;
-  final Duration duration;
-  final VoidCallback? hide;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final groups = NumberRecallDeck.groups(digits);
-    return TimedExposure(
-      duration: duration,
-      hide: hide,
-      visible: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ChoiceHeading(copy.numberRecallStudy),
-          const SizedBox(height: 8),
-          Text(copy.numberRecallExposure),
-          const SizedBox(height: 18),
-          Semantics(
-            container: true,
-            liveRegion: true,
-            label: copy.numberRecallCue(
-              groups.map((group) => group.split('').join(' ')).join(', '),
-            ),
-            excludeSemantics: true,
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final group in groups)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 9,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      group,
-                      style: theme.textTheme.headlineLarge?.copyWith(
-                        color: colors.onPrimaryContainer,
-                        letterSpacing: 2,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      concealed: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ChoiceHeading(copy.numberRecallHidden),
-          const SizedBox(height: 8),
-          FilledButton(onPressed: hide, child: Text(copy.numberRecallContinue)),
-        ],
-      ),
-    );
-  }
-}
-
-class _DigitEntry extends StatefulWidget {
-  const _DigitEntry({
-    required this.length,
-    required this.initial,
-    required this.saveDraft,
-    required this.submit,
-  });
-
-  final int length;
-  final String initial;
-  final ValueChanged<String> saveDraft;
-  final ValueChanged<String>? submit;
-
-  @override
-  State<_DigitEntry> createState() => _DigitEntryState();
-}
-
-class _DigitEntryState extends State<_DigitEntry> {
-  late final _controller = TextEditingController(text: widget.initial);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  bool get _ready =>
-      widget.submit != null && _controller.text.length == widget.length;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          controller: _controller,
-          enabled: widget.submit != null,
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.done,
-          autocorrect: false,
-          enableSuggestions: false,
-          maxLength: widget.length,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: (value) {
-            widget.saveDraft(value);
-            setState(() {});
-          },
-          onSubmitted: (value) {
-            if (_ready) widget.submit!(value);
-          },
-          decoration: InputDecoration(labelText: copy.numberRecallInput),
-        ),
-        const SizedBox(height: 8),
-        FilledButton(
-          onPressed: _ready ? () => widget.submit!(_controller.text) : null,
-          child: Text(copy.numberRecallCheck),
-        ),
-      ],
-    );
-  }
-}

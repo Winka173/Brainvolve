@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/memory/number_recall_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -30,7 +31,7 @@ void main() {
       await _tap(tester, find.text(copy.tutorial));
       expect(find.bySemanticsLabel('Các chữ số 0 4, 7 2'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
-      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(PlayPad), findsNothing);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 15));
@@ -42,18 +43,26 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Các chữ số 0 4, 7 2'), findsNothing);
       expect(find.text(copy.numberRecallEnter), findsOneWidget);
-      await tester.enterText(find.byType(TextField), '04');
-      await tester.pump();
+      Future<void> type(String digits) async {
+        for (final digit in digits.split('')) {
+          await _tap(
+            tester,
+            find.descendant(
+              of: find.byType(PlayPad),
+              matching: find.text(digit),
+            ),
+          );
+        }
+      }
+
+      await type('04');
       final check = find.widgetWithText(FilledButton, copy.numberRecallCheck);
       expect(tester.widget<FilledButton>(check).onPressed, isNull);
       await _tap(tester, find.byTooltip(copy.pause));
       await _tap(tester, find.text(copy.resume));
-      expect(
-        tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        '04',
-      );
-      await tester.enterText(find.byType(TextField), '0472');
-      await tester.pump();
+      expect(find.text('04'), findsOneWidget);
+      await type('72');
+      expect(find.text('0472'), findsOneWidget);
       await _tap(tester, check);
       expect(find.text(copy.numberRecallGrade(4, 4)), findsOneWidget);
       expect(find.text(copy.numberRecallEntered('04 · 72')), findsOneWidget);

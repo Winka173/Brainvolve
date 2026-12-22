@@ -80,10 +80,15 @@ Future<void> playStills(
     if (find.text(viewCopy(tester).sequenceNextRound).evaluate().isNotEmpty) {
       await tapText(tester, viewCopy(tester).sequenceNextRound);
     }
-    await pressMain(tester);
-    await still('hidden');
-    await settle(tester, 6000);
-    await pressMain(tester);
+    if (cueGames.contains(id)) {
+      await toRecall(tester);
+      await still('hidden');
+    } else {
+      await pressMain(tester);
+      await still('hidden');
+      await settle(tester, 6000);
+      await pressMain(tester);
+    }
     await recall(tester, right: false);
     await still('wrong');
     return;

@@ -1,11 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/cue_recall_run.dart';
-import '../framework/timed_exposure.dart';
 import 'reverse_sequence_rules.dart';
 import 'reverse_sequence_session.dart';
 
@@ -42,7 +40,7 @@ class ReverseSequenceScreen extends StatelessWidget {
         );
       },
       practice: () => ReverseSequenceRun(const ReverseSequenceDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeReverseSequence,
         latest: store.latestReverseSequence,
@@ -59,217 +57,110 @@ class ReverseSequenceScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ReverseSequenceRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final total = run.puzzle.cues.length;
-  final next = act == null ? null : () => act(CueRecallRun.nextCue);
-  return switch (run.phase) {
-    CueRecallPhase.show => [
-      ChoiceHeading(copy.reverseSequenceWatch),
-      const SizedBox(height: 8),
-      Text(copy.reverseSequenceCueProgress(run.cueIndex + 1, total)),
-      const SizedBox(height: 12),
-      TimedExposure(
-        key: ValueKey((run.round, run.cueIndex)),
-        duration: Duration(milliseconds: run.deck.exposureMs),
-        hide: null,
-        visible: _NumberCue(value: run.currentCue),
-        concealed: _CueGap(
-          delay: Duration(milliseconds: run.deck.gapMs),
-          advance: next,
+  final cues = run.puzzle.cues;
+  final total = cues.length;
+  final showing = run.phase == CueRecallPhase.show;
+  SequenceRow row(List<int> digits, {bool judged = false}) => SequenceRow(
+    length: total,
+    direction: TextDirection.ltr,
+    next: !run.reviewing,
+    items: [
+      for (final (i, digit) in digits.indexed)
+        (
+          content: (ink) => PieceText('$digit', color: ink, size: 30),
+          label: copy.reverseSequencePosition(i + 1, digit),
+          face: null,
+          look: judged
+              ? placeLook(digit == run.expectedOrder[i])
+              : PieceLook.idle,
         ),
-      ),
     ],
-    CueRecallPhase.recall => [
-      ChoiceHeading(copy.reverseSequenceEnter),
-      const SizedBox(height: 8),
-      Text(copy.reverseSequenceHint),
-      const SizedBox(height: 12),
-      Semantics(
-        liveRegion: true,
-        child: Text(copy.reverseSequenceCount(run.answer.length, total)),
-      ),
-      const SizedBox(height: 8),
-      _Strip(values: run.answer, length: total),
-      const SizedBox(height: 16),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final (index, digit) in run.puzzle.pad.indexed)
-            OutlinedButton(
-              onPressed: act != null && run.canApply('$index')
-                  ? () => act('$index')
-                  : null,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(52, 52),
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+  );
+  PlayAsk watch(int index) => PlayAsk(
+    copy.reverseSequenceWatch,
+    note: copy.reverseSequenceCueProgress(index + 1, total),
+  );
+  PlayAsk enter(int count) => PlayAsk(
+    copy.reverseSequenceEnter,
+    note: copy.reverseSequenceHint,
+    line: copy.reverseSequenceCount(count, total),
+  );
+  if (run.reviewing) {
+    final grade = copy.reverseSequenceGrade(run.roundHits, total);
+    return PlayRound(
+      ask: PlayAsk(grade),
+      said: saidVerdict(context, run.correct, grade),
+      minBoard: SequenceStage.least,
+      board: SequenceReview([
+        (copy.reverseSequenceOriginal, row(cues)),
+        (copy.reverseSequenceExpected, row(run.expectedOrder)),
+        (copy.reverseSequenceEntered, row(run.answer, judged: true)),
+      ]),
+      extras: const SizedBox(height: 48),
+    );
+  }
+  return PlayRound(
+    ask: showing ? watch(run.cueIndex) : enter(run.answer.length),
+    asks: [watch(0), enter(0)],
+    minBoard: SequenceStage.least,
+    board: SequenceStage(
+      places: showing
+          ? SequenceRow(
+              length: total,
+              direction: TextDirection.ltr,
+              next: true,
+              items: List.filled(run.cueIndex, null),
+            )
+          : row(run.answer),
+      child: showing
+          ? PlayExposure(
+              id: (run.round, run.cueIndex),
+              duration: Duration(milliseconds: run.deck.exposureMs),
+              gap: Duration(milliseconds: run.deck.gapMs),
+              hide: act == null ? null : () => act(CueRecallRun.nextCue),
+              builder: (context, shown) => SequenceCue(
+                shown: shown,
+                label: copy.reverseSequenceDigit(run.currentCue),
+                child: PieceText(
+                  '${run.currentCue}',
+                  color: PlayTone.onFace,
+                  size: 130,
                 ),
               ),
-              child: Text('$digit'),
+            )
+          : SequencePad(
+              run: run,
+              send: act,
+              count: run.puzzle.pad.length,
+              enabled: run.answer.length < total,
+              label: (index) => '${run.puzzle.pad[index]}',
+              content: (index, ink) =>
+                  PieceText('${run.puzzle.pad[index]}', color: ink, size: 44),
             ),
-        ],
-      ),
-      const SizedBox(height: 16),
-      FilledButton(
+    ),
+    action: Visibility.maintain(
+      visible: !showing,
+      child: FilledButton(
         onPressed: act != null && run.canApply(CueRecallRun.submitAction)
             ? () => act(CueRecallRun.submitAction)
             : null,
         child: Text(copy.reverseSequenceCheck),
       ),
-      TextButton(
+    ),
+    extras: Visibility.maintain(
+      visible: !showing,
+      child: TextButton(
         onPressed: act != null && run.canApply(CueRecallRun.undoAction)
             ? () => act(CueRecallRun.undoAction)
             : null,
         child: Text(copy.reverseSequenceUndo),
       ),
-    ],
-    CueRecallPhase.review => [
-      ChoiceHeading(copy.reverseSequenceGrade(run.roundHits, total)),
-      const SizedBox(height: 12),
-      Text(copy.reverseSequenceOriginal),
-      const SizedBox(height: 6),
-      _Strip(values: run.puzzle.cues, length: total),
-      const SizedBox(height: 12),
-      Text(copy.reverseSequenceExpected),
-      const SizedBox(height: 6),
-      _Strip(values: run.expectedOrder, length: total),
-      const SizedBox(height: 12),
-      Text(copy.reverseSequenceEntered),
-      const SizedBox(height: 6),
-      _Strip(values: run.answer, length: total, expected: run.expectedOrder),
-    ],
-  };
-}
-
-class _NumberCue extends StatelessWidget {
-  const _NumberCue({this.value});
-
-  final int? value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final copy = AppLocalizations.of(context);
-    final digit = value;
-    return Semantics(
-      container: true,
-      liveRegion: digit != null,
-      label: digit == null ? null : copy.reverseSequenceDigit(digit),
-      excludeSemantics: true,
-      child: Container(
-        height: 125,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: digit == null
-              ? colors.surfaceContainer
-              : colors.primaryContainer,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: digit == null
-            ? null
-            : Text(
-                '$digit',
-                style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                  color: colors.onPrimaryContainer,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-      ),
-    );
-  }
-}
-
-class _CueGap extends StatefulWidget {
-  const _CueGap({required this.delay, required this.advance});
-
-  final Duration delay;
-  final VoidCallback? advance;
-
-  @override
-  State<_CueGap> createState() => _CueGapState();
-}
-
-class _CueGapState extends State<_CueGap> {
-  Timer? _timer;
-  bool _finished = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(widget.delay, () {
-      setState(() => _finished = true);
-      widget.advance?.call();
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const _NumberCue(),
-      if (_finished && widget.advance != null) ...[
-        const SizedBox(height: 10),
-        FilledButton(
-          onPressed: widget.advance,
-          child: Text(AppLocalizations.of(context).reverseSequenceContinue),
-        ),
-      ],
-    ],
+    ),
   );
-}
-
-class _Strip extends StatelessWidget {
-  const _Strip({required this.values, required this.length, this.expected});
-
-  final List<int> values;
-  final int length;
-  final List<int>? expected;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme;
-    final copy = AppLocalizations.of(context);
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (var index = 0; index < length; index++)
-          Semantics(
-            label: index < values.length
-                ? copy.reverseSequencePosition(index + 1, values[index])
-                : null,
-            excludeSemantics: true,
-            child: Container(
-              width: 39,
-              height: 39,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: index >= values.length
-                    ? color.surfaceContainer
-                    : expected != null && expected![index] != values[index]
-                    ? color.errorContainer
-                    : color.primaryContainer,
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: color.outlineVariant),
-              ),
-              child: index < values.length ? Text('${values[index]}') : null,
-            ),
-          ),
-      ],
-    );
-  }
 }

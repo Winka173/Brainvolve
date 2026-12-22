@@ -65,14 +65,20 @@ class _PlayWaitState extends State<PlayWait> {
 /// Shows a board for [duration], counted from its first rendered frame, then
 /// hides it and reports that with [hide] (kept until it can be sent). With a
 /// null duration nothing is shown. The board is one widget all along, so its
-/// pieces turn over in place.
+/// pieces turn over in place. A new [id] is a new exposure; with a [gap] the
+/// report waits that much longer.
 class PlayExposure extends StatefulWidget {
   const PlayExposure({
     super.key,
     required this.duration,
     required this.hide,
     required this.builder,
+    this.id,
+    this.gap = Duration.zero,
   });
+
+  final Object? id;
+  final Duration gap;
 
   final Duration? duration;
   final VoidCallback? hide;
@@ -84,7 +90,7 @@ class PlayExposure extends StatefulWidget {
 
 class _PlayExposureState extends State<PlayExposure> {
   Timer? _timer;
-  var _shown = false, _sent = true;
+  var _shown = false, _sent = true, _waiting = false;
 
   /// Counts exposures, so a late callback of an older one does nothing.
   var _turn = 0;
@@ -98,9 +104,10 @@ class _PlayExposureState extends State<PlayExposure> {
   @override
   void didUpdateWidget(PlayExposure old) {
     super.didUpdateWidget(old);
-    if ((old.duration == null) != (widget.duration == null)) {
+    if ((old.duration == null) != (widget.duration == null) ||
+        old.id != widget.id) {
       _begin();
-    } else if (!_shown && !_sent && widget.hide != null) {
+    } else if (!_shown && !_waiting && !_sent && widget.hide != null) {
       final turn = _turn;
       WidgetsBinding.instance.addPostFrameCallback((_) => _send(turn));
     }
@@ -111,12 +118,21 @@ class _PlayExposureState extends State<PlayExposure> {
     final turn = ++_turn;
     _shown = widget.duration != null;
     _sent = !_shown;
+    _waiting = false;
     if (!_shown) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || turn != _turn) return;
       _timer = Timer(widget.duration!, () {
         setState(() => _shown = false);
-        _send(turn);
+        if (widget.gap == Duration.zero) {
+          _send(turn);
+          return;
+        }
+        _waiting = true;
+        _timer = Timer(widget.gap, () {
+          _waiting = false;
+          _send(turn);
+        });
       });
     });
   }
@@ -157,6 +173,8 @@ class RecallGrid extends StatelessWidget {
     this.maxAspect = 1.2,
     this.minAspect = .78,
     this.face,
+    this.faceOf,
+    this.before,
   });
 
   final RoundRun run;
@@ -186,6 +204,12 @@ class RecallGrid extends StatelessWidget {
   final double maxAspect, minAspect;
   final Color? face;
 
+  /// Where the pieces differ in colour because the colour is the thing asked.
+  final Color? Function(int index)? faceOf;
+
+  /// Runs with a tap itself, before its answer is sent.
+  final ValueChanged<int>? before;
+
   @override
   Widget build(BuildContext context) => BufferedRoundInput(
     key: ValueKey(run.round),
@@ -210,7 +234,7 @@ class RecallGrid extends StatelessWidget {
             child: PlayPiece(
               key: ValueKey('recall-$index'),
               order: columns == null ? index : 0,
-              face: face ?? tone.face(run.round),
+              face: faceOf?.call(index) ?? face ?? tone.face(run.round),
               stays: columns != null,
               instant: instant,
               quick: instant,
@@ -218,7 +242,12 @@ class RecallGrid extends StatelessWidget {
               look: look,
               label: label?.call(index),
               selected: toggles && act != null ? look == PieceLook.lit : null,
-              onTap: act == null ? null : () => submit(act),
+              onTap: act == null
+                  ? null
+                  : () {
+                      before?.call(index);
+                      submit(act);
+                    },
               content: (look, ink) {
                 final child = content?.call(index, look, ink);
                 return child == null ? null : MarkFace(look, ink, child: child);

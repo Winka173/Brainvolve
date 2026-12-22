@@ -1,4 +1,7 @@
+import 'package:cognivia/games/framework/cue_recall_run.dart';
 import 'package:cognivia/games/framework/play/play.dart';
+import 'package:cognivia/games/memory/number_recall_rules.dart';
+import 'package:cognivia/games/memory/symbol_recall_rules.dart';
 import 'package:cognivia/games/memory/dual_memory_rules.dart';
 import 'package:cognivia/games/memory/face_name_rules.dart';
 import 'package:cognivia/games/memory/hidden_objects_rules.dart';
@@ -14,6 +17,12 @@ import 'play_games.dart';
 /// Games that show something, hide it and ask for it.
 const recallGames = [
   'MEM04', 'MEM07', 'MEM10', 'MEM14', 'MEM16', 'MEM17', 'MEM18', //
+  ...cueGames,
+];
+
+/// Games that show for a set time and then ask by themselves.
+const cueGames = [
+  'MEM05', 'MEM06', 'MEM08', 'MEM12', 'MEM13', //
 ];
 
 /// Presses [button] and looks again before a hidden interval is over; the
@@ -46,6 +55,20 @@ Future<void> tapRecall(WidgetTester tester, int index) async {
 
 /// Hides what is being studied and waits until answers are taken.
 Future<void> toRecall(WidgetTester tester) async {
+  final asks = tester.widget<PlayFrame>(find.byType(PlayFrame)).ask.title;
+  bool waits() => find.byType(PlayExposure).evaluate().isNotEmpty;
+  if (waits() || find.byType(SequenceStage).evaluate().isNotEmpty) {
+    for (
+      var t = 0;
+      t < 300 &&
+          tester.widget<PlayFrame>(find.byType(PlayFrame)).ask.title == asks;
+      t++
+    ) {
+      await settle(tester, 100);
+    }
+    await settle(tester, 400);
+    return;
+  }
   await pressMain(tester);
   await settle(tester, 6000);
   await pressMain(tester);
@@ -138,6 +161,39 @@ Future<void> recall(
           await tester.tap(find.byType(PlayTool).last);
           await settle(tester, 200);
         }
+      }
+      await pressMain(tester);
+    case NumberRecallRun(:final digits):
+      final typed = right
+          ? digits
+          : '${digits.substring(0, digits.length - 1)}'
+                '${(int.parse(digits[digits.length - 1]) + 1) % 10}';
+      for (final (i, digit) in typed.split('').indexed) {
+        if (i == 2) await midway?.call();
+        final key = find.descendant(
+          of: find.byType(PlayPad),
+          matching: find.text(digit),
+        );
+        await tester.ensureVisible(key);
+        await tester.tap(key);
+        await settle(tester, 100);
+      }
+      await pressMain(tester);
+    case SymbolRecallRun(:final puzzle):
+      for (final (i, glyph) in puzzle.tray.indexed) {
+        if (i == 1) await midway?.call();
+        final seen = puzzle.target.contains(glyph);
+        await tapRecall(tester, seen == (right || i > 0) ? 0 : 1);
+      }
+      await pressMain(tester);
+    case CueRecallRun(:final puzzle, :final expectedOrder):
+      for (final (i, cue) in expectedOrder.indexed) {
+        if (i == 2) await midway?.call();
+        final at = puzzle.pad.indexOf(cue);
+        await tapRecall(
+          tester,
+          i == 0 && !right ? (at + 1) % puzzle.pad.length : at,
+        );
       }
       await pressMain(tester);
     default:
