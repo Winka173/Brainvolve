@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:convert' show utf8;
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
@@ -26,6 +29,12 @@ typedef CloudMarks = ({
   Future<void> Function(String key, String value) save,
 });
 
+/// Shows Apple's sign-in sheet for the hashed nonce. Null when the user closed
+/// it. The identity token goes to the sign-in service, the one-time code only
+/// to the deletion function, which needs it to revoke the Apple authorization.
+typedef AppleSheet =
+    Future<({String idToken, String code})?> Function(String hashedNonce);
+
 enum CloudStatus { signedOut, signedIn }
 
 /// Why the last visit to the provider's sign-in page did not work.
@@ -39,6 +48,9 @@ enum CloudSignInProblem {
 
 enum CloudDeletion {
   done,
+
+  /// Deleted, but Apple still lists the app: the user removes it in Settings.
+  doneAppleListed,
 
   /// The provider sign-in is too old for the server; confirm again.
   confirmAgain,
@@ -95,12 +107,14 @@ class CloudAccount extends ChangeNotifier {
     GameHistoryStore? history,
     CloudMarks? marks,
     Future<bool> Function(Uri page)? launch,
+    AppleSheet? appleSheet,
   }) {
     final account = CloudAccount._(client)
       .._backupStore = backup
       .._historyStore = history
       .._marks = marks
-      .._launch = launch ?? _openBrowser;
+      .._launch = launch ?? _openBrowser
+      .._appleSheet = appleSheet ?? _showAppleSheet;
     return account
       .._listen()
       .._refresh();
@@ -274,6 +288,7 @@ class CloudAccount extends ChangeNotifier {
     _lastAutoBackup = null;
     lastPushedHash = null;
     _identityConfirmed = false;
+    _appleCode = null;
   }
 
   Future<void> _revisionLoaded = Future.value();
@@ -330,7 +345,8 @@ class CloudAccount extends ChangeNotifier {
       };
 
   /// The provider that can confirm this account. An address used with both
-  /// is one account with two providers.
+  /// is one account with two providers; on iOS Apple goes first, because only
+  /// its sheet gives the code that revokes the Apple authorization.
   OAuthProvider get confirmProvider {
     final data = _client.auth.currentUser?.appMetadata ?? const {};
     final names = {data['provider'], ...?(data['providers'] as List?)};
@@ -338,7 +354,7 @@ class CloudAccount extends ChangeNotifier {
       for (final provider in const [OAuthProvider.google, OAuthProvider.apple])
         if (names.contains(provider.name)) provider,
     ];
-    return linked.where(offeredProviders.contains).firstOrNull ??
+    return offeredProviders.where(linked.contains).firstOrNull ??
         linked.firstOrNull ??
         OAuthProvider.google;
   }
@@ -353,6 +369,31 @@ class CloudAccount extends ChangeNotifier {
         ? launcher.LaunchMode.inAppBrowserView
         : launcher.LaunchMode.externalApplication,
   );
+
+  AppleSheet _appleSheet = _showAppleSheet;
+
+  static Future<({String idToken, String code})?> _showAppleSheet(
+    String hashedNonce,
+  ) async {
+    try {
+      final credential = await SignInWithApple.getAppleIDCredential(
+        // The app never shows a name, so it does not ask for one.
+        scopes: const [AppleIDAuthorizationScopes.email],
+        nonce: hashedNonce,
+      );
+      final idToken = credential.identityToken;
+      if (idToken == null) throw const FormatException('No identity token.');
+      return (idToken: idToken, code: credential.authorizationCode);
+    } on SignInWithAppleAuthorizationException catch (error) {
+      if (error.code == AuthorizationErrorCode.canceled) return null;
+      rethrow;
+    }
+  }
+
+  /// Apple's code of the last confirmation. It works once and for five
+  /// minutes; a minute less leaves time for the way to the server.
+  ({String code, DateTime at})? _appleCode;
+  static const _appleCodeLife = Duration(minutes: 4);
 
   var _awaitingProvider = false;
   String? _confirming;
@@ -395,6 +436,7 @@ class CloudAccount extends ChangeNotifier {
   bool _providerAnswered(String? userId) {
     final expected = _confirming;
     if (_awaitingProvider) _endVisit();
+    _confirming = null;
     if (expected == null) return true;
     if (expected == userId) {
       _identityConfirmed = true;
@@ -406,8 +448,8 @@ class CloudAccount extends ChangeNotifier {
     return false;
   }
 
-  /// Opens the provider's sign-in page. True when it is open; the result
-  /// arrives later through this notifier.
+  /// Opens the provider's sign-in page, or on iOS Apple's own sheet. False when
+  /// that did not work; the result arrives through this notifier.
   Future<bool> signInWith(OAuthProvider provider) async {
     _problem = null;
     _confirming = null;
@@ -421,6 +463,7 @@ class CloudAccount extends ChangeNotifier {
     if (!signedIn || userId == null) return false;
     _problem = null;
     _identityConfirmed = false;
+    _appleCode = null;
     try {
       await _client.auth.getUser().timeout(_callTimeout);
     } on AuthException catch (error) {
@@ -440,7 +483,39 @@ class CloudAccount extends ChangeNotifier {
     return _visit(confirmProvider);
   }
 
+  Future<bool> _signInWithApple() async {
+    try {
+      // Apple signs the hash into its token and the service compares it with
+      // the nonce itself, so a token caught elsewhere is worthless here.
+      final nonce = _client.auth.generateRawNonce();
+      final answer = await _appleSheet(
+        sha256.convert(utf8.encode(nonce)).toString(),
+      );
+      if (answer == null) {
+        _confirming = null;
+        return true;
+      }
+      if (_confirming != null) {
+        _appleCode = (code: answer.code, at: DateTime.now());
+      }
+      await _client.auth
+          .signInWithIdToken(
+            provider: OAuthProvider.apple,
+            idToken: answer.idToken,
+            nonce: nonce,
+          )
+          .timeout(_callTimeout);
+      return true;
+    } on Object catch (error) {
+      _lastError = error;
+      _confirming = null;
+      _appleCode = null;
+      return false;
+    }
+  }
+
   Future<bool> _visit(OAuthProvider provider) async {
+    if (provider == OAuthProvider.apple) return _signInWithApple();
     try {
       final page = await _client.auth.getOAuthSignInUrl(
         provider: provider,
@@ -570,18 +645,32 @@ class CloudAccount extends ChangeNotifier {
 
   /// Store-required self-service deletion: removes every cloud row and the
   /// account itself through the edge function, which accepts only a session
-  /// from a provider sign-in of the last ten minutes ([confirmIdentity]).
+  /// from a provider sign-in of the last ten minutes ([confirmIdentity]). With
+  /// Apple's code it also revokes the app's authorization at Apple.
   Future<CloudDeletion> deleteAccount() async {
     if (!signedIn) return CloudDeletion.failed;
+    final apple = _appleCode;
+    if (apple != null && DateTime.now().difference(apple.at) > _appleCodeLife) {
+      _appleCode = null;
+      _identityConfirmed = false;
+      notifyListeners();
+      return CloudDeletion.confirmAgain;
+    }
     try {
       // No explicit token: the client sends the session's and refreshes an
       // expired one first.
       final response = await _client.functions
-          .invoke('delete-brainvolve-account')
+          .invoke(
+            'delete-brainvolve-account',
+            body: {'appleCode': ?apple?.code},
+          )
           .timeout(_callTimeout);
       if (response.status != 200) return CloudDeletion.failed;
       await signOut();
-      return CloudDeletion.done;
+      return switch (response.data) {
+        {'appleRevoked': false} => CloudDeletion.doneAppleListed,
+        _ => CloudDeletion.done,
+      };
     } on FunctionException catch (error) {
       _lastError = error;
       if (error.status != 403) return CloudDeletion.failed;

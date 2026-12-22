@@ -8,6 +8,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'shown.dart';
+
 Future<void> checkQuickStorage<S>({
   required Future<S> Function(MemorySqlStore) start,
   required Future<S> Function(MemorySqlStore, S, String, int) save,
@@ -84,7 +86,7 @@ Future<void> checkQuickPractice(
   // Written on the older boards, announced on the play frame.
   expect(
     find.text(copy.quickChoiceRight).evaluate().isNotEmpty ||
-        find.bySemanticsLabel(copy.quickChoiceRight).evaluate().isNotEmpty,
+        shown(copy.quickChoiceRight).evaluate().isNotEmpty,
     isTrue,
   );
   expect(tester.takeException(), isNull);

@@ -36,9 +36,9 @@ void main() {
         find.bySemanticsLabel(copy.wordGuessKey(letter.toUpperCase())),
       );
     }
-    expect(find.text(copy.wordGuessTyping('NHÀ')), findsOneWidget);
+    expect(find.bySemanticsLabel(copy.wordGuessTyping('NHÀ')), findsOneWidget);
     await tap(tester, find.bySemanticsLabel(copy.wordGuessEnter));
-    expect(find.text(copy.wordGuessSolved(1)), findsOneWidget);
+    expect(find.bySemanticsLabel(copy.wordGuessSolved(1)), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp(copy.wordGuessCorrectLetter('N'))),
       findsWidgets,

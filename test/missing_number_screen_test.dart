@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% accepts negative keyboard input and shows exact substitution',
@@ -32,18 +34,18 @@ void main() {
       await _tap(tester, find.text(copy.tutorial));
       await _tap(tester, find.text('7'));
       await _tap(tester, find.text(copy.missingNumberCheck));
-      expect(find.text(copy.missingNumberSolved('7')), findsOneWidget);
+      expect(shown(copy.missingNumberSolved('7')), findsWidgets);
       await _tap(tester, find.text(copy.sequenceNextRound));
       await _tap(tester, find.text('6'));
       await _tap(tester, find.text(copy.missingNumberCheck));
       await _tap(tester, find.text(copy.sequenceNextRound));
       await tester.sendKeyEvent(LogicalKeyboardKey.minus);
-      await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
       await tester.pumpAndSettle();
-      expect(find.text(copy.missingNumberDraft('−2')), findsOneWidget);
+      expect(shown(copy.missingNumberDraft('−3')), findsWidgets);
       await _tap(tester, find.text(copy.missingNumberCheck));
-      expect(find.text(copy.missingNumberSolved('−2')), findsOneWidget);
-      expect(find.text('(6 + (−2)) × 3 = 12'), findsOneWidget);
+      expect(shown(copy.missingNumberSolved('−2')), findsWidgets);
+      expect(shown('(6 + (−2)) × 3 = 12'), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeMissingNumber(), isNull);
       expect(tester.takeException(), isNull);

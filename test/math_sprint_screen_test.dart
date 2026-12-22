@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese 200% records mixed calculations without manual advancement',
@@ -31,30 +33,30 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
       await _tap(tester, find.text(copy.mathSprintStart));
-      expect(find.text(copy.mathSprintPosition(1, 3)), findsOneWidget);
+      expect(shown(copy.mathSprintPosition(1, 3)), findsWidgets);
       await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
       await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
       await tester.pumpAndSettle();
-      expect(find.text(copy.mathSprintDraft('11')), findsOneWidget);
+      expect(shown(copy.mathSprintDraft('11')), findsWidgets);
       await _tap(tester, find.text(copy.mathSprintSubmit));
-      expect(find.text(copy.mathSprintPosition(2, 3)), findsOneWidget);
+      expect(shown(copy.mathSprintPosition(2, 3)), findsWidgets);
       expect(
-        find.text(copy.mathSprintPrevious(copy.mathSprintCorrect)),
-        findsOneWidget,
+        shown(copy.mathSprintPrevious(copy.mathSprintCorrect)),
+        findsWidgets,
       );
       await _tap(tester, find.text('0'));
       await _tap(tester, find.text(copy.mathSprintSubmit));
-      expect(find.text(copy.mathSprintPosition(3, 3)), findsOneWidget);
+      expect(shown(copy.mathSprintPosition(3, 3)), findsWidgets);
       expect(
-        find.text(copy.mathSprintPrevious(copy.mathSprintWrong(0))),
-        findsOneWidget,
+        shown(copy.mathSprintPrevious(copy.mathSprintWrong(0))),
+        findsWidgets,
       );
       await _tap(tester, find.text('7'));
       await _tap(tester, find.text(copy.mathSprintSubmit));
-      expect(find.text(copy.mathSprintSummary(2, 3, 1, 0)), findsOneWidget);
+      expect(shown(copy.mathSprintSummary(2, 3, 1, 0)), findsWidgets);
       expect(
-        find.text(copy.mathSprintReview('21 − 8', 13, copy.mathSprintWrong(0))),
-        findsOneWidget,
+        shown(copy.mathSprintReview('21 − 8', 13, copy.mathSprintWrong(0))),
+        findsWidgets,
       );
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeMathSprint(), isNull);

@@ -7,6 +7,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets('Vietnamese practice at 200% sorts the cards by colour', (
     tester,
@@ -48,7 +50,7 @@ void main() {
       }
     }
     await tap(tester, find.text(copy.patternSortingCheck));
-    expect(find.text(copy.patternSortingCorrect), findsOneWidget);
+    expect(shown(copy.patternSortingCorrect), findsWidgets);
     expect(await store.activePatternSorting(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

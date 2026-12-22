@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
-import 'buffered_number_input.dart';
 import 'exact_fraction.dart';
 import 'financial_math_rules.dart';
 import 'financial_math_session.dart';
@@ -38,7 +38,7 @@ class FinancialMathScreen extends StatelessWidget {
         return copy.financialMathScope(tier.rounds, tier.forms);
       },
       practice: () => FinancialMathRun(FinancialMathDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeFinancialMath,
         latest: store.latestFinancialMath,
@@ -55,13 +55,12 @@ class FinancialMathScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   FinancialMathRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
   final number = NumberFormat.decimalPatternDigits(
     locale: copy.localeName,
     decimalDigits: 2,
@@ -112,138 +111,72 @@ List<Widget> _board(
       copy.financialMathCheckoutFormula(money(price), discount, money(fee)),
     ),
   };
-  return [
-    ChoiceHeading(prompt),
-    const SizedBox(height: 7),
-    DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(11),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(11),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final line in lines)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Text(line),
-              ),
-          ],
-        ),
-      ),
+
+  final review = run.reviewing;
+  final separator = copy.financialMathDecimal;
+  final draft = run.draft.replaceFirst('.', separator);
+  final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+  return PlayRound(
+    ask: PlayAsk(prompt, note: copy.financialMathRounding, brief: large),
+    said: review
+        ? saidVerdict(
+            context,
+            run.correct,
+            copy.financialMathAnswer(money(question.cents)),
+          )
+        : null,
+    minBoard: NumberStage.least() + (lines.length > 3 ? 24 : 0),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(FinancialMathRun.checkAction)
+          ? () => act(FinancialMathRun.checkAction)
+          : null,
+      child: Text(copy.financialMathCheck, textAlign: TextAlign.center),
     ),
-    const SizedBox(height: 10),
-    if (run.reviewing) ...[
-      ChoiceHeading(copy.financialMathAnswer(money(question.cents))),
-      if (!run.correct)
-        Text(copy.financialMathSubmitted(money(run.enteredCents!))),
-      const SizedBox(height: 6),
-      Text(formula),
-      Text(
-        copy.financialMathExact(
-          (question.exactCents / ExactFraction(100)).toString(),
+    board: NumberStage(
+      run: run,
+      send: act,
+      can: run.canApply,
+      face: PlayTheme.of(context).face(run.round),
+      cue: CueLines(lines),
+      slots: [
+        TypeSlot(
+          text: review && !run.correct
+              ? number.format(run.enteredCents! / 100)
+              : draft,
+          label: draft.isEmpty
+              ? copy.financialMathBlank
+              : copy.financialMathDraft(draft),
+          active: !review,
+          right: review ? run.correct : null,
+          answer: number.format(question.cents / 100),
         ),
-      ),
-      Text(copy.financialMathRounding),
-    ] else
-      _Entry(run: run, act: act),
-  ];
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({required this.run, required this.act});
-
-  final FinancialMathRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) => BufferedRoundInput(
-    run: run,
-    send: act,
-    builder: (context, queue) {
-      final copy = AppLocalizations.of(context);
-      final separator = copy.financialMathDecimal;
-      VoidCallback? press(String action) =>
-          act != null && run.canApply(action) ? () => queue(action) : null;
-      final check = press(FinancialMathRun.checkAction);
-      return CallbackShortcuts(
-        bindings: {
-          ...digitBindings(queue),
-          const SingleActivator(LogicalKeyboardKey.period): () =>
-              queue(FinancialMathRun.decimalAction),
-          const SingleActivator(LogicalKeyboardKey.comma): () =>
-              queue(FinancialMathRun.decimalAction),
-          const SingleActivator(LogicalKeyboardKey.numpadDecimal): () =>
-              queue(FinancialMathRun.decimalAction),
-          const SingleActivator(LogicalKeyboardKey.backspace): () =>
-              queue(FinancialMathRun.eraseAction),
-          const SingleActivator(LogicalKeyboardKey.enter): ?check,
-          const SingleActivator(LogicalKeyboardKey.numpadEnter): ?check,
+      ],
+      erase: FinancialMathRun.eraseAction,
+      eraseLabel: copy.missingNumberDelete,
+      check: FinancialMathRun.checkAction,
+      extra: (
+        action: FinancialMathRun.decimalAction,
+        text: separator,
+        label: copy.percentageChallengeDecimal,
+        keys: {
+          LogicalKeyboardKey.period,
+          LogicalKeyboardKey.comma,
+          LogicalKeyboardKey.numpadDecimal,
         },
-        child: Focus(
-          autofocus: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(copy.financialMathRounding),
-              const SizedBox(height: 7),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  run.draft.isEmpty
-                      ? copy.financialMathBlank
-                      : copy.financialMathDraft(
-                          run.draft.replaceFirst('.', separator),
-                        ),
-                  style: Theme.of(context).textTheme.titleMedium,
+      ),
+      review: review && !run.correct
+          ? SingleChildScrollView(
+              child: PlayLines([
+                formula,
+                copy.financialMathAnswer(money(question.cents)),
+                copy.financialMathSubmitted(money(run.enteredCents!)),
+                copy.financialMathExact(
+                  (question.exactCents / ExactFraction(100)).toString(),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 5,
-                runSpacing: 5,
-                children: [
-                  for (var digit = 0; digit < 10; digit++)
-                    _Digit('$digit', press('$digit')),
-                  _Digit(separator, press(FinancialMathRun.decimalAction)),
-                  OutlinedButton(
-                    onPressed: press(FinancialMathRun.eraseAction),
-                    child: Semantics(
-                      label: copy.missingNumberDelete,
-                      excludeSemantics: true,
-                      child: const Icon(Icons.backspace_outlined),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: check,
-                child: Text(copy.financialMathCheck),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
-
-class _Digit extends StatelessWidget {
-  const _Digit(this.label, this.onPressed);
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onPressed,
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size(47, 46),
-      padding: const EdgeInsets.all(6),
+                copy.financialMathRounding,
+              ]),
+            )
+          : null,
     ),
-    child: Text(label),
   );
 }

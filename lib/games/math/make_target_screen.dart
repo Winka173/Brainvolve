@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'make_target_rules.dart';
 import 'make_target_session.dart';
 import 'quick_choice.dart';
-import 'quick_choice_board.dart';
 
 class MakeTargetScreen extends StatelessWidget {
   const MakeTargetScreen({
@@ -36,45 +36,7 @@ class MakeTargetScreen extends StatelessWidget {
         return copy.makeTargetScope(tier.rounds, tier.target);
       },
       practice: () => QuickChoiceRun(MakeTargetDeck.practice().questions),
-      buildBoard: (context, run, act) {
-        final q = run.puzzle;
-        final theme = Theme.of(context);
-        return quickChoiceBoard(
-          context,
-          run,
-          act,
-          heading: copy.makeTargetPrompt(q.data[0]),
-          prompt: Semantics(
-            label: copy.makeTargetNumbers(q.data.skip(1).take(4).join(', ')),
-            excludeSemantics: true,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 10,
-              children: [
-                for (final n in q.data.skip(1).take(4))
-                  Container(
-                    width: 56,
-                    height: 56,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.tertiaryContainer,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      '$n',
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        color: theme.colorScheme.onTertiaryContainer,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          optionLabel: (i, option) =>
-              run.reviewing ? '$option = ${q.data[5 + i]}' : option,
-        );
-      },
+      playRound: _play,
       actions: (
         active: store.activeMakeTarget,
         latest: store.latestMakeTarget,
@@ -89,4 +51,66 @@ class MakeTargetScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+PlayRound _play(
+  BuildContext context,
+  QuickChoiceRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+
+  final q = run.puzzle;
+  final numbers = q.data.skip(1).take(4).toList();
+  final review = run.reviewing;
+  String option(int i) =>
+      review ? '${q.options[i]} = ${q.data[5 + i]}' : q.options[i];
+  final ask = PlayAsk(copy.makeTargetPrompt(q.data[0]));
+  return PlayRound(
+    ask: ask,
+    asks: [ask],
+    said: review
+        ? '${run.correct ? copy.quickChoiceRight : copy.quickChoiceWrong} '
+              '${option(q.answerIndex)}'
+        : null,
+    minBoard: 110 + PlayGrid.least(q.options.length, columns: 1),
+    hold: 1300,
+    board: SampleBoard(
+      height: 120,
+      aspect: 2.6,
+      share: .24,
+      sample: CueFormula(
+        numbers.join('   '),
+        label: copy.makeTargetNumbers(numbers.join(', ')),
+        size: 52,
+      ),
+      board: PlayGrid(
+        count: q.options.length,
+        columns: PlayFrame.sideways(context) ? 2 : 1,
+        maxWidth: 420,
+        minAspect: .12,
+        maxAspect: .4,
+        builder: (context, i) => PlayPiece(
+          order: i,
+          look: gradedLook(
+            i,
+            answer: q.answerIndex,
+            chosen: run.selected,
+            graded: review,
+          ),
+          face: PlayTheme.of(context).face(run.round),
+          settles: i == run.selected,
+          label: option(i),
+          onTap: act == null || review ? null : () => act(i.toRadixString(20)),
+          content: (look, ink) => PieceText(
+            option(i),
+            color: ink,
+            size: 30,
+            pad: const EdgeInsets.symmetric(horizontal: 30, vertical: 4),
+            direction: TextDirection.ltr,
+          ),
+        ),
+      ),
+    ),
+  );
 }

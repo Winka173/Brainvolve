@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/timed_exposure.dart';
-import 'buffered_number_input.dart';
 import 'math_sprint_rules.dart';
 import 'math_sprint_session.dart';
 
@@ -57,7 +56,7 @@ class _MathSprintScreenState extends State<MathSprintScreen> {
         const MathSprintDeck.practice(),
         MathSprintMode.untimed,
       ),
-      buildBoard: _board,
+      playRound: _play,
       advanceLabel: (copy, _) => copy.mathSprintNextBlock,
       showRoundProgress: false,
       actions: (
@@ -104,201 +103,153 @@ class _MathSprintScreenState extends State<MathSprintScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MathSprintRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  return [
-    ChoiceHeading(copy.mathSprintBlock(run.round + 1, run.roundCount)),
-    const SizedBox(height: 9),
-    if (run.reviewing)
-      _Review(run: run)
-    else if (run.showing)
-      _Entry(key: ValueKey((run.round, run.index)), run: run, act: act)
-    else ...[
-      Text(
-        run.timed
-            ? copy.mathSprintTimedHelp(run.problem.windowMs / 1000)
-            : copy.mathSprintUntimedHelp,
+
+  final total = run.block.length;
+  final review = run.reviewing;
+  if (review) {
+    final details = run.review;
+    final correct = details.where((d) => d.answer == d.correct).length;
+    final late = details.where((d) => d.timedOut).length;
+    return PlayRound(
+      ask: PlayAsk(
+        copy.mathSprintBlock(run.round + 1, run.roundCount),
+        note: copy.mathSprintSummary(
+          correct,
+          total,
+          total - correct - late,
+          late,
+        ),
       ),
-      const SizedBox(height: 8),
-      FilledButton(
-        onPressed: act == null ? null : () => act(MathSprintRun.showAction),
-        child: Text(copy.mathSprintStart),
-      ),
-    ],
-  ];
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({super.key, required this.run, required this.act});
-
-  final MathSprintRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) => BufferedRoundInput(
-    run: run,
-    send: act,
-    builder: (context, queue) {
-      final copy = AppLocalizations.of(context);
-      final answer = act;
-      VoidCallback? press(String action) =>
-          answer != null && run.canApply(action) ? () => queue(action) : null;
-      final submit = press(MathSprintRun.submitAction);
-      final page = _CueControls(run: run, press: press);
-      return CallbackShortcuts(
-        bindings: {
-          ...digitBindings(queue),
-          const SingleActivator(LogicalKeyboardKey.backspace): () =>
-              queue(MathSprintRun.eraseAction),
-          const SingleActivator(LogicalKeyboardKey.enter): ?submit,
-          const SingleActivator(LogicalKeyboardKey.numpadEnter): ?submit,
-        },
-        child: Focus(
-          autofocus: true,
-          child: run.timed
-              ? TimedExposure(
-                  key: ValueKey(run.draft),
-                  duration: Duration(milliseconds: run.remainingMs),
-                  visible: page,
-                  concealed: Text(copy.mathSprintExpired),
-                  hide: answer == null
-                      ? null
-                      : () => answer(MathSprintRun.expireAction),
-                )
-              : page,
-        ),
-      );
-    },
-  );
-}
-
-class _CueControls extends StatelessWidget {
-  const _CueControls({required this.run, required this.press});
-
-  final MathSprintRun run;
-  final VoidCallback? Function(String) press;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final equation = _expression(run.problem);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(copy.mathSprintPosition(run.index + 1, run.block.length)),
-        const SizedBox(height: 5),
-        Semantics(
-          label: copy.mathSprintExpression(equation),
-          excludeSemantics: true,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.primaryContainer,
-              border: Border.all(color: colors.primary),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-              child: Text(
-                equation,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: colors.onPrimaryContainer,
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            run.draft.isEmpty
-                ? copy.mathSprintBlank
-                : copy.mathSprintDraft(run.draft),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
+      auto: false,
+      score: run.points,
+      progress: 1,
+      board: SingleChildScrollView(
+        child: Column(
+          spacing: 14,
           children: [
-            for (var digit = 0; digit < 10; digit++)
-              OutlinedButton(
-                onPressed: press('$digit'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(50, 49),
-                  padding: const EdgeInsets.all(7),
-                ),
-                child: Text('$digit'),
+            SizedBox(
+              height: (total / 5).ceil() * 66,
+              child: StreamReview(
+                marks: [for (final d in details) d.answer == d.correct],
               ),
-            TextButton(
-              onPressed: press(MathSprintRun.eraseAction),
-              child: Text(copy.mathSprintDelete),
             ),
+            PlayLines([
+              for (final (i, d) in details.indexed)
+                copy.mathSprintReview(
+                  _expression(run.block[i]),
+                  d.correct,
+                  _feedback(copy, d),
+                ),
+            ]),
           ],
         ),
-        const SizedBox(height: 8),
-        FilledButton(
-          onPressed: press(MathSprintRun.submitAction),
-          child: Text(copy.mathSprintSubmit),
-        ),
-        if (run.review.lastOrNull case final detail?)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(copy.mathSprintPrevious(_feedback(copy, detail))),
-          ),
-      ],
+      ),
     );
   }
-}
-
-class _Review extends StatelessWidget {
-  const _Review({required this.run});
-
-  final MathSprintRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final review = run.review;
-    final correct = review
-        .where((detail) => detail.answer == detail.correct)
-        .length;
-    final timedOut = review.where((detail) => detail.timedOut).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          copy.mathSprintSummary(
-            correct,
-            review.length,
-            review.length - correct - timedOut,
-            timedOut,
+  final showing = run.showing;
+  final previous = run.review.lastOrNull;
+  final equation = _expression(run.problem);
+  final ask = PlayAsk(
+    copy.mathSprintPosition(run.index + 1, total),
+    line: previous == null
+        ? null
+        : copy.mathSprintPrevious(_feedback(copy, previous)),
+    brief: true,
+  );
+  final stage = NumberStage(
+    key: ValueKey((run.round, run.index)),
+    run: run,
+    send: act,
+    can: (action) => showing && run.canApply(action),
+    face: PlayTheme.of(context).face(run.index),
+    cue: showing
+        ? CueFormula(equation, label: copy.mathSprintExpression(equation))
+        : const SizedBox(),
+    slots: [
+      TypeSlot(
+        text: run.draft,
+        label: run.draft.isEmpty
+            ? copy.mathSprintBlank
+            : copy.mathSprintDraft(run.draft),
+        active: showing,
+      ),
+    ],
+    erase: MathSprintRun.eraseAction,
+    eraseLabel: copy.mathSprintDelete,
+    check: MathSprintRun.submitAction,
+  );
+  return PlayRound(
+    ask: showing
+        ? ask
+        : PlayAsk(
+            copy.mathSprintBlock(run.round + 1, run.roundCount),
+            note: run.timed
+                ? copy.mathSprintTimedHelp(run.problem.windowMs / 1000)
+                : copy.mathSprintUntimedHelp,
+            brief: PlayAsk.tight(context),
           ),
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: 8),
-        for (final (index, detail) in review.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 5),
-            child: Text(
-              copy.mathSprintReview(
-                _expression(run.block[index]),
-                detail.correct,
-                _feedback(copy, detail),
-              ),
+    asks: showing
+        ? [
+            PlayAsk(
+              copy.mathSprintPosition(total, total),
+              line: copy.mathSprintPrevious(copy.mathSprintWrong(999)),
+              brief: true,
             ),
+          ]
+        : const [],
+    figure: '${run.index + 1}/$total',
+    figureLabel: copy.mathSprintPosition(run.index + 1, total),
+    progress: run.index / total,
+    score: run.points,
+    time: showing && run.timed
+        ? PlayTime(
+            id: (run.round, run.index),
+            total: Duration(milliseconds: run.windowMs),
+            left: Duration(milliseconds: run.remainingMs),
+          )
+        : null,
+    minBoard: NumberStage.least(),
+    action: showing
+        ? FilledButton(
+            onPressed: act != null && run.canApply(MathSprintRun.submitAction)
+                ? () => act(MathSprintRun.submitAction)
+                : null,
+            child: Text(copy.mathSprintSubmit, textAlign: TextAlign.center),
+          )
+        : FilledButton(
+            onPressed: act == null ? null : () => act(MathSprintRun.showAction),
+            child: Text(copy.mathSprintStart, textAlign: TextAlign.center),
           ),
-      ],
-    );
-  }
+    board: !showing || !run.timed
+        ? stage
+        : Stack(
+            children: [
+              Positioned.fill(child: stage),
+              // The problem's own clock; nothing is typed once it is over.
+              Positioned.fill(
+                child: TimedExposure(
+                  key: ValueKey((run.index, run.draft)),
+                  duration: Duration(milliseconds: run.remainingMs),
+                  visible: const IgnorePointer(child: SizedBox.expand()),
+                  concealed: Semantics(
+                    liveRegion: true,
+                    label: copy.mathSprintExpired,
+                    child: const AbsorbPointer(child: SizedBox.expand()),
+                  ),
+                  hide: act == null
+                      ? null
+                      : () => act(MathSprintRun.expireAction),
+                ),
+              ),
+            ],
+          ),
+  );
 }
 
 String _feedback(AppLocalizations copy, SprintReview detail) => detail.timedOut

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/answer_feedback.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'quick_subtraction_rules.dart';
 import 'quick_subtraction_session.dart';
@@ -39,7 +39,7 @@ class QuickSubtractionScreen extends StatelessWidget {
         );
       },
       practice: () => SubtractionRun(const SubtractionDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSubtraction,
         latest: store.latestSubtraction,
@@ -56,75 +56,70 @@ class QuickSubtractionScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SubtractionRun run,
-  ValueChanged<String>? choose,
+  ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
+
   final puzzle = run.puzzle;
-  final colors = Theme.of(context).colorScheme;
-  final text = Theme.of(context).textTheme;
-  final prompt = copy.subtractionEquation(puzzle.left, puzzle.right);
+  final review = run.reviewing;
   final solution = '${puzzle.left} − ${puzzle.right} = ${puzzle.answer}';
-  return [
-    ChoiceHeading(copy.subtractionPrompt),
-    const SizedBox(height: 12),
-    Semantics(
-      label: prompt,
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.primaryContainer,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 22),
-          child: Text(
-            '${puzzle.left} − ${puzzle.right}',
-            textAlign: TextAlign.center,
-            style: text.headlineMedium?.copyWith(
-              color: colors.onPrimaryContainer,
-            ),
+  final said = !review
+      ? null
+      : run.correct
+      ? copy.subtractionRight(solution)
+      : copy.subtractionReview(puzzle.choices[run.selected!], solution);
+  final hint = puzzle.answer < 0
+      ? copy.subtractionNegative
+      : puzzle.borrows > 0
+      ? copy.subtractionBorrow(puzzle.borrows)
+      : null;
+  final ask = PlayAsk(copy.subtractionPrompt);
+  final wrong = PlayAsk(
+    copy.subtractionPrompt,
+    note: copy.subtractionReview(puzzle.answer, solution),
+    line: hint,
+  );
+  return PlayRound(
+    ask: review && !run.correct
+        ? PlayAsk(copy.subtractionPrompt, note: said, line: hint)
+        : ask,
+    asks: [ask, wrong],
+    said: said,
+    minBoard: 120 + PlayGrid.least(puzzle.choices.length),
+    board: SampleBoard(
+      height: 170,
+      aspect: 2.1,
+      share: .34,
+      sample: CueFormula(
+        review ? solution : '${puzzle.left} − ${puzzle.right}',
+        label: copy.subtractionEquation(puzzle.left, puzzle.right),
+      ),
+      board: PlayGrid(
+        count: puzzle.choices.length,
+        maxAspect: 2.2,
+        builder: (context, i) => PlayPiece(
+          order: i,
+          look: gradedLook(
+            i,
+            answer: puzzle.answerIndex,
+            chosen: run.selected,
+            graded: review,
+          ),
+          face: PlayTheme.of(context).face(run.round),
+          settles: i == run.selected,
+          label: '${puzzle.choices[i]}',
+          onTap: act == null || review ? null : () => act('$i'),
+          content: (look, ink) => PieceText(
+            '${puzzle.choices[i]}'.replaceFirst('-', '−'),
+            color: ink,
+            size: 40,
+            direction: TextDirection.ltr,
           ),
         ),
       ),
     ),
-    const SizedBox(height: 16),
-    Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final (index, answer) in puzzle.choices.indexed)
-          ChoiceMark(
-            reviewing: run.reviewing,
-            answer: index == puzzle.answerIndex,
-            chosen: index == run.selected,
-            child: FilledButton.tonal(
-              style: FilledButton.styleFrom(minimumSize: const Size(80, 52)),
-              onPressed: choose == null ? null : () => choose(index.toString()),
-              child: Text(answer.toString()),
-            ),
-          ),
-      ],
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 16),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          run.correct
-              ? copy.subtractionRight(solution)
-              : copy.subtractionReview(puzzle.choices[run.selected!], solution),
-        ),
-      ),
-      if (puzzle.answer < 0) ...[
-        const SizedBox(height: 6),
-        Text(copy.subtractionNegative),
-      ] else if (puzzle.borrows > 0) ...[
-        const SizedBox(height: 6),
-        Text(copy.subtractionBorrow(puzzle.borrows)),
-      ],
-    ],
-  ];
+  );
 }

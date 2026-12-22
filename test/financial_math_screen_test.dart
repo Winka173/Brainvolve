@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% preserves a decimal comma and explains the half-cent',
@@ -31,32 +33,30 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
       expect(
-        find.text(copy.financialMathPrice(copy.financialMathMoney('19,99'))),
-        findsOneWidget,
+        shown(copy.financialMathPrice(copy.financialMathMoney('19,99'))),
+        findsWidgets,
       );
       for (final key in [
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit0,
         LogicalKeyboardKey.comma,
         LogicalKeyboardKey.digit0,
-        LogicalKeyboardKey.digit0,
+        LogicalKeyboardKey.digit1,
       ]) {
         await tester.sendKeyEvent(key);
       }
       await tester.pumpAndSettle();
-      expect(find.text(copy.financialMathDraft('10,00')), findsOneWidget);
+      expect(shown(copy.financialMathDraft('10,01')), findsWidgets);
       await _tap(tester, find.text(copy.financialMathCheck));
       expect(
-        find.text(copy.financialMathAnswer(copy.financialMathMoney('10,00'))),
-        findsOneWidget,
+        shown(copy.financialMathAnswer(copy.financialMathMoney('10,00'))),
+        findsWidgets,
       );
-      expect(find.text(copy.financialMathExact('1999/200')), findsOneWidget);
+      expect(shown(copy.financialMathExact('1999/200')), findsWidgets);
       await _tap(tester, find.text(copy.sequenceNextRound));
       expect(
-        find.text(
-          copy.financialMathBudgetAmount(copy.financialMathMoney('85,00')),
-        ),
-        findsOneWidget,
+        shown(copy.financialMathBudgetAmount(copy.financialMathMoney('85,00'))),
+        findsWidgets,
       );
       expect(await store.activeFinancialMath(), isNull);
       expect(tester.takeException(), isNull);

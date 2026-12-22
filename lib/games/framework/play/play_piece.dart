@@ -214,7 +214,8 @@ class _PlayPieceState extends State<PlayPiece> with TickerProviderStateMixin {
   }
 
   void _down(bool down) {
-    if (widget.onTap == null && down) return;
+    // A dragged piece hears the finger leave after it has gone.
+    if (!mounted || widget.onTap == null && down) return;
     if (Motion.still(context)) {
       _press.value = down ? 1 : 0;
     } else {

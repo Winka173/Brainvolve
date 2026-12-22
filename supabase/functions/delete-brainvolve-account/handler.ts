@@ -1,7 +1,9 @@
 // Self-service account deletion, required by the app stores. Verifies the
 // caller's session, purges their cloud data with their own permissions and
 // removes the auth user with the project's secret key. Brainvolve stores no
-// media, so deletion completes in one pass without a drain queue.
+// media, so deletion completes in one pass without a drain queue. At the end it
+// revokes the Sign in with Apple authorization when the owner has set a key;
+// that never holds up the deletion.
 //
 // Safe to repeat: every step may already have happened in an earlier call
 // whose answer got lost.
@@ -50,9 +52,92 @@ function signedInAt(token: string) {
   }
 }
 
+const base64url = (bytes: Uint8Array) =>
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+/** The short-lived JWT Apple wants as client secret, signed with the .p8 key. */
+async function appleSecret(app: string, team: string, id: string, pem: string) {
+  const der = atob(
+    pem.replace(/-----[^-]+-----/g, "").replace(/\\n|\s/g, ""),
+  );
+  const signer = await crypto.subtle.importKey(
+    "pkcs8",
+    Uint8Array.from(der, (c) => c.charCodeAt(0)),
+    { name: "ECDSA", namedCurve: "P-256" },
+    false,
+    ["sign"],
+  );
+  const now = Math.floor(Date.now() / 1000);
+  const text = new TextEncoder();
+  const unsigned = [
+    { alg: "ES256", kid: id },
+    {
+      iss: team,
+      iat: now,
+      exp: now + 300,
+      aud: "https://appleid.apple.com",
+      sub: app,
+    },
+  ].map((part) => base64url(text.encode(JSON.stringify(part)))).join(".");
+  const signature = await crypto.subtle.sign(
+    { name: "ECDSA", hash: "SHA-256" },
+    signer,
+    text.encode(unsigned),
+  );
+  return `${unsigned}.${base64url(new Uint8Array(signature))}`;
+}
+
+/**
+ * Trades the one-time code of the native sheet for a token and revokes it.
+ * False when no key is set or Apple refuses; never throws. The log names the
+ * step and nothing about the user.
+ */
+async function revokeApple(code: unknown, apple: string, timeoutMs: number) {
+  const [team, id, pem] = ["TEAM_ID", "KEY_ID", "PRIVATE_KEY"]
+    .map((name) => Deno.env.get(`BRAINVOLVE_APPLE_${name}`)?.trim() ?? "");
+  if (!team || !id || !pem) return false;
+  if (typeof code !== "string" || code === "" || code.length > 2000) {
+    return false;
+  }
+  try {
+    const app = "com.apps.winka.brainvolve";
+    const client = {
+      client_id: app,
+      client_secret: await appleSecret(app, team, id, pem),
+    };
+    const post = (path: string, form: Record<string, string>) =>
+      fetch(`${apple}/auth/${path}`, {
+        method: "POST",
+        body: new URLSearchParams({ ...client, ...form }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    const traded = await post("token", {
+      grant_type: "authorization_code",
+      code,
+    });
+    const token = (await traded.json().catch(() => null))?.refresh_token;
+    if (!traded.ok || typeof token !== "string") {
+      console.error(`Apple token: ${traded.status}`);
+      return false;
+    }
+    const revoked = await post("revoke", {
+      token,
+      token_type_hint: "refresh_token",
+    });
+    await revoked.body?.cancel();
+    if (!revoked.ok) console.error(`Apple revoke: ${revoked.status}`);
+    return revoked.ok;
+  } catch (error) {
+    console.error(`Apple: ${error instanceof Error ? error.name : "error"}`);
+    return false;
+  }
+}
+
 export async function handle(
   request: Request,
   timeoutMs = 8_000,
+  apple = "https://appleid.apple.com",
 ): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: cors });
@@ -123,7 +208,15 @@ export async function handle(
     if (!deleted.ok && deleted.status !== 404) {
       return answer(503, { error: "deletion failed" });
     }
-    return answer(200, { deleted: true });
+    // Last, because the code works only once: a failure above can be retried.
+    if (!user.app_metadata?.providers?.includes?.("apple")) {
+      return answer(200, { deleted: true });
+    }
+    const body = await request.json().catch(() => null);
+    return answer(200, {
+      deleted: true,
+      appleRevoked: await revokeApple(body?.appleCode, apple, timeoutMs),
+    });
   } catch {
     // Timeout or network. No account details in the function log.
     return answer(503, { error: "try again" });

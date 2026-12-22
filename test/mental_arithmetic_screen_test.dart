@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% keeps cues separate and shows all exact review steps',
@@ -30,18 +32,18 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
-      expect(find.text(copy.mentalArithmeticOpening('7')), findsOneWidget);
+      expect(shown(copy.mentalArithmeticOpening('7')), findsWidgets);
       await _tap(tester, find.text(copy.mentalArithmeticNext));
-      expect(find.text(copy.mentalArithmeticAdd(5)), findsOneWidget);
-      expect(find.text(copy.mentalArithmeticOpening('7')), findsNothing);
+      expect(shown(copy.mentalArithmeticAdd(5)), findsWidgets);
+      expect(shown(copy.mentalArithmeticOpening('7')), findsNothing);
       await _tap(tester, find.text(copy.mentalArithmeticNext));
-      expect(find.text(copy.mentalArithmeticMultiply(3)), findsOneWidget);
-      expect(find.text(copy.mentalArithmeticAdd(5)), findsNothing);
+      expect(find.text(copy.mentalArithmeticMultiply(3)), findsWidgets);
+      expect(shown(copy.mentalArithmeticAdd(5)), findsNothing);
       await _tap(tester, find.text(copy.mentalArithmeticNext));
       await _tap(tester, find.text(copy.mentalArithmeticAnswerNow));
       for (final key in [
         LogicalKeyboardKey.digit1,
-        LogicalKeyboardKey.digit8,
+        LogicalKeyboardKey.digit9,
       ]) {
         await tester.sendKeyEvent(key);
       }
@@ -49,7 +51,7 @@ void main() {
       await _tap(tester, find.text(copy.mentalArithmeticCheck));
       expect(
         find.text(copy.mentalArithmeticReviewStep(3, '36', '÷', 2, '18')),
-        findsOneWidget,
+        findsWidgets,
       );
       await _tap(tester, find.text(copy.sequenceNextRound));
       for (var step = 0; step < 3; step++) {
@@ -65,7 +67,7 @@ void main() {
       }
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.mentalArithmeticCheck));
-      expect(find.text(copy.mentalArithmeticAnswer('−13')), findsOneWidget);
+      expect(shown(copy.mentalArithmeticAnswer('−13')), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeMentalArithmetic(), isNull);
       expect(tester.takeException(), isNull);

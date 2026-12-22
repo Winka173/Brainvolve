@@ -211,7 +211,7 @@ void main() {
       WordLanguage.vietnamese,
     ).ladders.single;
     for (final step in ladder.steps) {
-      await tap(spoken(step.options[step.answer].toUpperCase()));
+      await tap(option(step.answer));
     }
     expect(find.text(copy.wordLadderClimbed), findsOneWidget);
     expect(tester.takeException(), isNull);

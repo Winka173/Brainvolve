@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'language_seeds.dart';
 
+import 'support/shown.dart';
+
 void main() {
   test('hives list exactly the lexicon words they allow', () {
     for (final language in LetterHiveDeck.languages) {
@@ -207,7 +209,7 @@ void main() {
       );
     }
     await tap(find.text(copy.wordGuessEnter));
-    expect(find.text(copy.wordGridList(word.toUpperCase())), findsOneWidget);
+    expect(shown(copy.wordGridList(word.toUpperCase())), findsWidgets);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });

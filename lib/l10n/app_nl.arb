@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Je verwijdert je account en alle gegevens in de cloud. Je voortgang op dit apparaat blijft bewaard.",
   "cloudDeleteConfirm": "Wil je je account en alle gegevens in de cloud echt verwijderen? Je kunt dit niet ongedaan maken.",
   "cloudDeleteFailed": "Verwijderen mislukt. Probeer het later opnieuw.",
+  "cloudDeletedAppleLeft": "Account verwijderd. Er is nog één stap bij Apple: open op je iPhone of iPad Instellingen, tik op je naam, dan op Log in met Apple, en verwijder Brainvolve daar.",
   "cloudBackupNow": "Nu een back-up maken",
   "cloudSyncDone": "Back-up geüpload.",
   "cloudSyncConflict": "De back-up in de cloud is nieuwer of komt van een ander apparaat. Zet die back-up eerst terug als je daarmee verder wilt spelen.",

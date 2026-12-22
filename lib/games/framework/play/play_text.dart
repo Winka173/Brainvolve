@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/generated/app_localizations.dart';
 import 'play_tone.dart';
 
 /// Words on a piece: as large as fit, wrapping between words and never inside
@@ -26,7 +27,8 @@ class PieceText extends StatelessWidget {
   /// For formulas and codes that read left to right in every language.
   final TextDirection? direction;
 
-  static final _space = RegExp(r'\s+');
+  /// A no-break space keeps a formula in one piece.
+  static final _space = RegExp(r'[ \n\t]+');
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -84,4 +86,12 @@ class PieceText extends StatelessWidget {
       );
     },
   );
+}
+
+/// What a screen reader hears after an answer: right or wrong first, then
+/// [detail], such as the answer itself.
+String saidVerdict(BuildContext context, bool right, String detail) {
+  final copy = AppLocalizations.of(context);
+  return '${right ? copy.languageChoiceCorrect : copy.languageChoiceIncorrect}. '
+      '$detail';
 }

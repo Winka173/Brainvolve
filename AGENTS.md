@@ -110,7 +110,7 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - New theme (indigo, Be Vietnam Pro) in `lib/core/design/cognivia_theme.dart`; skill colours `skill_palette.dart` (+ `GameSkillScope` set in `_screenForGame`); `GameThumbnail` uses `assets/art/{skills,games}/*.webp`.
 - Art: Flat Candy style made with Codex CLI (`C:/Users/Winka/.vscode/extensions/openai.chatgpt-26.1209.32027-win32-x64/bin/windows-x86_64/codex.exe exec`). Work dir `build/codex-art/flat` (`style.txt`, `premium_{1..4}.txt`, `run_premium.sh`). Import with `python -X utf8 tools/asset_pipeline/import_art.py build/codex-art/flat` (downscales, rebuilds manifest + illustrated set).
 - Home = Today card + illustrated free-game grid (non-lazy, cards announce `playLabel`); library = illustrated cards; shared result card counts up in skill colours.
-- Premium: `lib/features/purchases/` (`PremiumAccess`, `StorePurchaseGateway`, `PaywallScreen`), schema v16 `app_state`, `lib/app/premium_games.dart` factory for 130 screens. Product IDs `cognivia_premium_monthly|yearly` must be created by the owner.
+- Premium: `lib/features/purchases/` (`PremiumAccess`, `StorePurchaseGateway`, `PaywallScreen`), schema v16 `app_state`, `lib/app/premium_games.dart` factory for 130 screens. Product IDs `brainvolve_premium_monthly|yearly` must be created by the owner.
 - Done: all 155 game illustrations (`import_art.py` also writes `art_colors.dart` for seamless banners), premium in personal modes (`isPlayable`), 5 polish rounds (screens in `docs/redesign/app/`, layout test `test/redesign_layout_test.dart`).
 - Owner-only before release: create the two subscriptions + sandbox tests, art/legal review of AI illustrations, native language review, signing and device QA.
 

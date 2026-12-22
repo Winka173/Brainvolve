@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets('Vietnamese practice at 200% picks the content language first', (
     tester,
@@ -30,7 +32,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    expect(find.text(copy.languageContentReview), findsOneWidget);
+    expect(shown(copy.languageContentReview), findsWidgets);
     await tap(tester, find.text(copy.vietnamese));
     expect(
       find.bySemanticsLabel(
@@ -38,8 +40,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tap(tester, find.text('1. sẵn sàng'));
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    await tap(tester, find.text('sẵn sàng'));
+    expect(find.bySemanticsLabel(copy.languageChoiceCorrect), findsOneWidget);
     expect(await store.activeSpellingChallenge(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

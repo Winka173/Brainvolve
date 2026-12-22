@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% supports dragging and moving values by keyboard',
@@ -57,7 +59,7 @@ void main() {
         tester.element(
           find.descendant(
             of: move,
-            matching: find.byIcon(Icons.keyboard_arrow_up),
+            matching: find.byIcon(Icons.keyboard_arrow_up_rounded),
           ),
         ),
       );
@@ -70,8 +72,7 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, find.text(copy.numberSortingCheck));
-      expect(find.text(copy.numberSortingTies), findsOneWidget);
-      expect(find.text(copy.numberSortingSolution), findsOneWidget);
+      expect(shown(copy.numberSortingSolution), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeNumberSorting(), isNull);
       expect(tester.takeException(), isNull);

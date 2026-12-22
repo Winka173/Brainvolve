@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/design/cognivia_theme.dart';
 import '../../../core/design/skill_palette.dart';
 import '../game_definition.dart';
 
@@ -45,7 +46,7 @@ class PlayTone {
   /// Finished rounds on the shelf.
   final Color token;
 
-  /// The one main button.
+  /// The app's main button; the same as in cognivia_theme.dart.
   final Color action, onAction;
 
   /// Keyboard focus ring.
@@ -123,7 +124,7 @@ class PlayTone {
         ink: dark ? _white : const Color(0xff000000),
         well: dark ? const Color(0xff2b2b2b) : const Color(0xffdedede),
         token: dark ? const Color(0xffe8e8e8) : const Color(0xffbdbdbd),
-        action: dark ? _white : const Color(0xff000000),
+        action: dark ? const Color(0xfff1eeff) : const Color(0xff27255b),
         onAction: dark ? const Color(0xff000000) : _white,
         focus: dark ? _sky : const Color(0xff0a4fd6),
         faces: faces,
@@ -136,8 +137,8 @@ class PlayTone {
       ink: dark ? _bone : _navy,
       well: dark ? nightWell : dayWell,
       token: dark ? const Color(0xfff0e4c6) : const Color(0xffbcc7d8),
-      action: dark ? _bone : _navy,
-      onAction: dark ? night : _white,
+      action: dark ? const Color(0xffa5b4fc) : const Color(0xff4338ca),
+      onAction: dark ? const Color(0xff1e1b4b) : _white,
       focus: dark ? _sky : const Color(0xff1f5fd0),
       faces: faces,
     );
@@ -275,49 +276,44 @@ class PlayTheme extends StatelessWidget {
       bodyColor: tone.ink,
       displayColor: tone.ink,
     );
-    final label = playText(context, 20, display: true);
-    BorderSide? ring(Set<WidgetState> states) =>
-        states.contains(WidgetState.focused)
-        ? BorderSide(
-            color: tone.focus,
-            width: 3,
-            strokeAlign: BorderSide.strokeAlignOutside,
-          )
-        : tone.outline == null
-        ? BorderSide.none
-        : BorderSide(color: tone.outline!, width: 2);
-    ButtonStyle button(Color face, Color ink, {double height = 58}) =>
-        ButtonStyle(
-          // Face and label change together; fading one before the other hides
-          // the label for a moment.
-          animationDuration: Duration.zero,
-          elevation: const WidgetStatePropertyAll(0),
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.disabled)
-                ? tone.well.withValues(alpha: face == tone.well ? .5 : 1)
-                : face,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.disabled)
-                ? tone.ink.withValues(alpha: .62)
-                : ink,
-          ),
-          overlayColor: WidgetStatePropertyAll(ink.withValues(alpha: .1)),
-          side: WidgetStateProperty.resolveWith(ring),
-          minimumSize: WidgetStatePropertyAll(Size(48, height)),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          ),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          ),
-          textStyle: WidgetStatePropertyAll(label),
-          // Long labels wrap; each line stays centred.
-          foregroundBuilder: (context, states, child) => DefaultTextStyle.merge(
-            textAlign: TextAlign.center,
-            child: child ?? const SizedBox(),
-          ),
-        );
+    final texts = base.textTheme;
+    // The app's own buttons, with a focus ring that shows on every ground and
+    // a rest state in the ground's colours.
+    ButtonStyle button(
+      ButtonStyle app, {
+      Color? face,
+      Color? ink,
+      Color? rest,
+    }) => app.copyWith(
+      // Face and label change together; fading one before the other hides
+      // the label for a moment.
+      animationDuration: Duration.zero,
+      backgroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? rest ?? Colors.transparent
+            : face ?? Colors.transparent,
+      ),
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? tone.ink.withValues(alpha: .62)
+            : ink ?? tone.action,
+      ),
+      side: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.focused)
+            ? BorderSide(
+                color: tone.focus,
+                width: 3,
+                strokeAlign: BorderSide.strokeAlignOutside,
+              )
+            : tone.outline == null
+            ? app.side?.resolve(states)
+            : BorderSide(color: tone.outline!, width: 2),
+      ),
+    );
+    final app = base.colorScheme.copyWith(
+      primary: tone.action,
+      onPrimary: tone.onAction,
+    );
     return _ToneScope(
       tone: tone,
       child: Theme(
@@ -327,41 +323,18 @@ class PlayTheme extends StatelessWidget {
           scaffoldBackgroundColor: tone.ground,
           iconTheme: base.iconTheme.copyWith(color: tone.ink),
           filledButtonTheme: FilledButtonThemeData(
-            style: button(tone.action, tone.onAction),
+            style: button(
+              bvFilledButton(app, texts),
+              face: tone.action,
+              ink: tone.onAction,
+              rest: tone.well,
+            ),
           ),
           outlinedButtonTheme: OutlinedButtonThemeData(
-            style: button(tone.well, tone.ink),
+            style: button(bvOutlinedButton(app, texts)),
           ),
           textButtonTheme: TextButtonThemeData(
-            style: button(Colors.transparent, tone.ink, height: 48).copyWith(
-              backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-              padding: const WidgetStatePropertyAll(
-                EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              ),
-              textStyle: WidgetStatePropertyAll(playText(context, 16)),
-            ),
-          ),
-          chipTheme: ChipThemeData(
-            backgroundColor: tone.well,
-            selectedColor: tone.action,
-            disabledColor: tone.well,
-            checkmarkColor: tone.onAction,
-            labelStyle: playText(context, 16).copyWith(
-              color: WidgetStateColor.resolveWith(
-                (states) => states.contains(WidgetState.selected)
-                    ? tone.onAction
-                    : tone.ink,
-              ),
-            ),
-            side: tone.outline == null
-                ? BorderSide.none
-                : BorderSide(color: tone.outline!, width: 2),
-            elevation: 0,
-            pressElevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
+            style: button(bvTextButton(app, texts)),
           ),
           switchTheme: SwitchThemeData(
             trackColor: WidgetStateProperty.resolveWith(

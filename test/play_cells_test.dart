@@ -17,6 +17,12 @@ const _others = [
   'PRB15',
   'PRB16',
   'PAT07',
+  'ATT01',
+  'ATT03',
+  'ATT06',
+  'ATT08',
+  'ATT14',
+  'LAN17',
 ];
 const _puzzles = [
   'LOG21',
@@ -31,7 +37,8 @@ const _puzzles = [
 
 void main() {
   stageChecks([..._puzzles, ..._others]);
-  stageTargets(_others);
+  // Letters stand as close as on a phone's own keyboard: at least 32 wide.
+  stageTargets([..._others]..remove('LAN17'));
   // At 320 px the nonogram's clues leave 44 for a cell, the most that fits.
   stageTargets([..._puzzles]..remove('LOG21'));
 

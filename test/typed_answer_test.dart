@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   test('typed text matches ignoring case and spacing, not tone marks', () {
     expect(LanguageChoiceRun.typedMatches('  Necessary ', 'necessary'), isTrue);
@@ -61,7 +63,7 @@ void main() {
     await tester.enterText(field, '  Sẵn Sàng ');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    expect(shown(copy.languageChoiceCorrect), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

@@ -150,11 +150,11 @@ class ContentLanguagePicker extends StatelessWidget {
             child: language == suggested
                 ? FilledButton(
                     onPressed: () => onPick(language),
-                    child: Text(_name(copy, language)),
+                    child: Text(name(copy, language)),
                   )
                 : OutlinedButton(
                     onPressed: () => onPick(language),
-                    child: Text(_name(copy, language)),
+                    child: Text(name(copy, language)),
                   ),
           ),
         Text(copy.languageContentReview),
@@ -162,7 +162,7 @@ class ContentLanguagePicker extends StatelessWidget {
     );
   }
 
-  static String _name(AppLocalizations copy, ContentLanguage language) =>
+  static String name(AppLocalizations copy, ContentLanguage language) =>
       switch (language) {
         WordLanguage.english => copy.english,
         WordLanguage.vietnamese => copy.vietnamese,
@@ -177,8 +177,10 @@ class TypedAnswerField extends StatefulWidget {
     super.key,
     required this.answer,
     required this.submit,
+    this.enabled = true,
   });
 
+  final bool enabled;
   final String answer;
   final ValueChanged<String> submit;
 
@@ -214,13 +216,25 @@ class _TypedAnswerFieldState extends State<TypedAnswerField> {
           Expanded(
             child: TextField(
               controller: _text,
+              enabled: widget.enabled,
               decoration: InputDecoration(labelText: copy.languageTypeLabel),
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _check(),
             ),
           ),
           const SizedBox(width: 8),
-          FilledButton(onPressed: _check, child: Text(copy.languageTypeCheck)),
+          Tooltip(
+            message: copy.languageTypeCheck,
+            child: IconButton.filled(
+              onPressed: widget.enabled ? _check : null,
+              constraints: const BoxConstraints.tightFor(width: 56, height: 56),
+              icon: Icon(
+                Icons.check_rounded,
+                color: Theme.of(context).colorScheme.onPrimary,
+                semanticLabel: copy.languageTypeCheck,
+              ),
+            ),
+          ),
         ],
       ),
     );

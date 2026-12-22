@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
-import 'buffered_number_input.dart';
 import 'ratio_puzzle_rules.dart';
 import 'ratio_puzzle_session.dart';
 
@@ -40,7 +40,7 @@ class RatioPuzzleScreen extends StatelessWidget {
         return copy.ratioPuzzleScope(tier.rounds, tier.forms);
       },
       practice: () => RatioPuzzleRun(const RatioPuzzleDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeRatioPuzzle,
         latest: store.latestRatioPuzzle,
@@ -57,53 +57,169 @@ class RatioPuzzleScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   RatioPuzzleRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
+
   final puzzle = run.board;
-  return [
-    ChoiceHeading(switch (puzzle.form) {
-      RatioPuzzleForm.equivalent => copy.ratioPuzzleEquivalent,
-      RatioPuzzleForm.split => copy.ratioPuzzleSplit,
-      RatioPuzzleForm.mapDistance => copy.ratioPuzzleMapDistance,
-      RatioPuzzleForm.mapLength => copy.ratioPuzzleMapLength,
-    }),
-    const SizedBox(height: 8),
-    _Clues(puzzle),
-    const SizedBox(height: 10),
-    if (run.reviewing) ...[
-      Text(switch (puzzle.form) {
-        RatioPuzzleForm.equivalent => copy.ratioPuzzleMultiplier(
-          puzzle.multiplier.toString(),
-        ),
-        RatioPuzzleForm.split => copy.ratioPuzzleShareUnit(
-          puzzle.multiplier.toString(),
-        ),
-        RatioPuzzleForm.mapDistance => copy.ratioPuzzleToMeters(
-          puzzle.multiplier.toString(),
-        ),
-        RatioPuzzleForm.mapLength => copy.ratioPuzzleToCentimeters(
-          puzzle.multiplier.toString(),
-        ),
-      }),
-      const SizedBox(height: 5),
-      for (final (index, value) in puzzle.answers.indexed)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 5),
-          child: Text(
-            copy.ratioPuzzleAnswer(
-              _field(copy, puzzle.form, index),
-              value.toString(),
-              run.written(index),
+  final review = run.reviewing;
+  final (first, second, given) = (puzzle.first, puzzle.second, puzzle.given);
+  final ratio =
+      puzzle.form == RatioPuzzleForm.equivalent ||
+      puzzle.form == RatioPuzzleForm.split;
+  final facts = switch (puzzle.form) {
+    RatioPuzzleForm.equivalent => [
+      copy.ratioPuzzleBaseRatio(first, second),
+      copy.ratioPuzzleMissingRatio(given),
+    ],
+    RatioPuzzleForm.split => [
+      copy.ratioPuzzleBaseRatio(first, second),
+      copy.ratioPuzzleTotal(given),
+    ],
+    RatioPuzzleForm.mapDistance => [
+      copy.ratioPuzzleMapScale(first, second),
+      copy.ratioPuzzleGivenMap(given),
+    ],
+    RatioPuzzleForm.mapLength => [
+      copy.ratioPuzzleMapScale(first, second),
+      copy.ratioPuzzleGivenReal(given),
+    ],
+  };
+  final step = switch (puzzle.form) {
+    RatioPuzzleForm.equivalent => copy.ratioPuzzleMultiplier(
+      puzzle.multiplier.toString(),
+    ),
+    RatioPuzzleForm.split => copy.ratioPuzzleShareUnit(
+      puzzle.multiplier.toString(),
+    ),
+    RatioPuzzleForm.mapDistance => copy.ratioPuzzleToMeters(
+      puzzle.multiplier.toString(),
+    ),
+    RatioPuzzleForm.mapLength => copy.ratioPuzzleToCentimeters(
+      puzzle.multiplier.toString(),
+    ),
+  };
+  String exact(int i) => copy.ratioPuzzleAnswer(
+    _field(copy, puzzle.form, i),
+    puzzle.answers[i].toString(),
+    run.written(i),
+  );
+  final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+  return PlayRound(
+    ask: PlayAsk(
+      switch (puzzle.form) {
+        RatioPuzzleForm.equivalent => copy.ratioPuzzleEquivalent,
+        RatioPuzzleForm.split => copy.ratioPuzzleSplit,
+        RatioPuzzleForm.mapDistance => copy.ratioPuzzleMapDistance,
+        RatioPuzzleForm.mapLength => copy.ratioPuzzleMapLength,
+      },
+      note: copy.ratioPuzzleInputHint,
+      brief: large,
+    ),
+    said: review
+        ? saidVerdict(
+            context,
+            run.correct,
+            [for (var i = 0; i < run.responseCount; i++) exact(i)].join('. '),
+          )
+        : null,
+    minBoard: NumberStage.least(names: true) + 10,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(RatioPuzzleRun.checkAction)
+          ? () => act(RatioPuzzleRun.checkAction)
+          : null,
+      child: Text(copy.ratioPuzzleCheck, textAlign: TextAlign.center),
+    ),
+    board: NumberStage(
+      run: run,
+      send: act,
+      can: run.canApply,
+      face: PlayTheme.of(context).face(run.round),
+      aspect: 2.6,
+      cue: Column(
+        children: [
+          Expanded(child: CueLines(facts)),
+          if (ratio)
+            ExcludeSemantics(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: _RatioBar(first, second),
+              ),
             ),
+        ],
+      ),
+      slots: [
+        for (var i = 0; i < run.responseCount; i++)
+          TypeSlot(
+            name: _field(copy, puzzle.form, i),
+            text: run.written(i),
+            label: copy.ratioPuzzleDraft(
+              _field(copy, puzzle.form, i),
+              run.written(i).isEmpty ? copy.ratioPuzzleBlank : run.written(i),
+            ),
+            active: i == run.active && !review,
+            right: review
+                ? parseRatioPuzzleAnswer(run.written(i)) == puzzle.answers[i]
+                : null,
+            answer: puzzle.answers[i].toString(),
+            onTap: act == null || review || run.responseCount == 1
+                ? null
+                : () {
+                    if (i != run.active) act(RatioPuzzleRun.selectAction(i));
+                  },
           ),
+      ],
+      erase: RatioPuzzleRun.eraseAction,
+      eraseLabel: copy.missingNumberDelete,
+      check: RatioPuzzleRun.checkAction,
+      keys: {LogicalKeyboardKey.delete: RatioPuzzleRun.clearAction},
+      extra: (
+        action: RatioPuzzleRun.slashAction,
+        text: '/',
+        label: copy.ratioPuzzleSlash,
+        keys: {LogicalKeyboardKey.slash, LogicalKeyboardKey.numpadDivide},
+      ),
+      review: review && !run.correct
+          ? SingleChildScrollView(
+              child: PlayLines([
+                step,
+                for (var i = 0; i < run.responseCount; i++) exact(i),
+              ]),
+            )
+          : null,
+    ),
+  );
+}
+
+/// The two parts against each other.
+class _RatioBar extends StatelessWidget {
+  const _RatioBar(this.first, this.second);
+
+  final int first, second;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget part(int flex, Color color) => Expanded(
+      flex: flex,
+      child: Container(
+        height: 12,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(4),
         ),
-    ] else
-      _Entry(run: run, act: act),
-  ];
+      ),
+    );
+    return Row(
+      spacing: 3,
+      children: [
+        part(first, PlayTone.mixed[0]),
+        part(second, PlayTone.mixed[1]),
+      ],
+    );
+  }
 }
 
 String _field(AppLocalizations copy, RatioPuzzleForm form, int index) =>
@@ -114,220 +230,3 @@ String _field(AppLocalizations copy, RatioPuzzleForm form, int index) =>
       RatioPuzzleForm.mapDistance => copy.ratioPuzzleMeters,
       RatioPuzzleForm.mapLength => copy.ratioPuzzleCentimeters,
     };
-
-class _Clues extends StatelessWidget {
-  const _Clues(this.puzzle);
-  final RatioPuzzleBoard puzzle;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final copy = AppLocalizations.of(context);
-    final colors = theme.colorScheme;
-    final (first, second, given) = (puzzle.first, puzzle.second, puzzle.given);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (puzzle.form == RatioPuzzleForm.equivalent) ...[
-              Text(
-                copy.ratioPuzzleBaseRatio(first, second),
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                copy.ratioPuzzleMissingRatio(given),
-                style: theme.textTheme.titleMedium,
-              ),
-            ] else if (puzzle.form == RatioPuzzleForm.split) ...[
-              Text(
-                copy.ratioPuzzleBaseRatio(first, second),
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                copy.ratioPuzzleTotal(given),
-                style: theme.textTheme.titleMedium,
-              ),
-            ] else ...[
-              Text(
-                copy.ratioPuzzleMapScale(first, second),
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                puzzle.form == RatioPuzzleForm.mapDistance
-                    ? copy.ratioPuzzleGivenMap(given)
-                    : copy.ratioPuzzleGivenReal(given),
-              ),
-            ],
-            if (puzzle.form == RatioPuzzleForm.equivalent ||
-                puzzle.form == RatioPuzzleForm.split) ...[
-              const SizedBox(height: 10),
-              ExcludeSemantics(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: first,
-                        child: ColoredBox(
-                          color: colors.primary,
-                          child: const SizedBox(height: 11),
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      Expanded(
-                        flex: second,
-                        child: ColoredBox(
-                          color: colors.tertiary,
-                          child: const SizedBox(height: 11),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({required this.run, required this.act});
-  final RatioPuzzleRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) => BufferedRoundInput(
-    run: run,
-    send: act,
-    builder: (context, queue) {
-      final copy = AppLocalizations.of(context);
-      final colors = Theme.of(context).colorScheme;
-      VoidCallback? press(String action) =>
-          act != null && run.canApply(action) ? () => queue(action) : null;
-      final check = press(RatioPuzzleRun.checkAction);
-      return CallbackShortcuts(
-        bindings: {
-          ...digitBindings(queue),
-          const SingleActivator(LogicalKeyboardKey.slash): () =>
-              queue(RatioPuzzleRun.slashAction),
-          const SingleActivator(LogicalKeyboardKey.numpadDivide): () =>
-              queue(RatioPuzzleRun.slashAction),
-          const SingleActivator(LogicalKeyboardKey.backspace): () =>
-              queue(RatioPuzzleRun.eraseAction),
-          const SingleActivator(LogicalKeyboardKey.delete): () =>
-              queue(RatioPuzzleRun.clearAction),
-          const SingleActivator(LogicalKeyboardKey.enter): ?check,
-          const SingleActivator(LogicalKeyboardKey.numpadEnter): ?check,
-        },
-        child: Focus(
-          autofocus: true,
-          child: Builder(
-            builder: (fieldContext) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var index = 0; index < run.responseCount; index++)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: OutlinedButton(
-                      onPressed: act == null
-                          ? null
-                          : () {
-                              Focus.of(fieldContext).requestFocus();
-                              if (index != run.active) {
-                                queue(RatioPuzzleRun.selectAction(index));
-                              }
-                            },
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: index == run.active
-                            ? colors.secondaryContainer
-                            : null,
-                        foregroundColor: index == run.active
-                            ? colors.onSecondaryContainer
-                            : null,
-                      ),
-                      child: Text(
-                        copy.ratioPuzzleDraft(
-                          _field(copy, run.board.form, index),
-                          run.written(index).isEmpty
-                              ? copy.ratioPuzzleBlank
-                              : run.written(index),
-                        ),
-                      ),
-                    ),
-                  ),
-                Text(copy.ratioPuzzleInputHint),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 5,
-                  runSpacing: 5,
-                  children: [
-                    for (var digit = 0; digit < 10; digit++)
-                      _EntryKey(label: '$digit', onPressed: press('$digit')),
-                    _EntryKey(
-                      label: '/',
-                      accessibleName: copy.ratioPuzzleSlash,
-                      onPressed: press(RatioPuzzleRun.slashAction),
-                    ),
-                    OutlinedButton(
-                      onPressed: press(RatioPuzzleRun.eraseAction),
-                      child: Semantics(
-                        label: copy.missingNumberDelete,
-                        excludeSemantics: true,
-                        child: const Icon(Icons.backspace_outlined),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                FilledButton(
-                  onPressed: check,
-                  child: Text(copy.ratioPuzzleCheck),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    },
-  );
-}
-
-class _EntryKey extends StatelessWidget {
-  const _EntryKey({
-    required this.label,
-    required this.onPressed,
-    this.accessibleName,
-  });
-  final String label;
-  final String? accessibleName;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onPressed,
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size(47, 46),
-      padding: const EdgeInsets.all(6),
-    ),
-    child: accessibleName == null
-        ? Text(label)
-        : Semantics(
-            label: accessibleName,
-            excludeSemantics: true,
-            child: Text(label),
-          ),
-  );
-}

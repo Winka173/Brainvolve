@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/audio/haptics.dart';
+import '../../../core/design/cognivia_theme.dart';
 import '../../../core/design/motion.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'play_hud.dart';
@@ -121,6 +122,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
   );
   final _shelf = GlobalKey();
   final _scroll = ScrollController();
+  final _next = FocusNode(debugLabel: 'next');
   Offset? _answeredAt;
 
   /// The verdict was already there when this frame opened (after a pause),
@@ -186,6 +188,10 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
       _verdict
         ..duration = Duration(milliseconds: _auto ? hold.round() : 1400)
         ..forward(from: 0);
+      // The board that was played on lets the keyboard go.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _next.context != null) _next.requestFocus();
+      });
     } else if (widget.notice != null && _leave.value > 0) {
       // Moving on failed: bring the graded board back.
       _leave.value = 0;
@@ -207,6 +213,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     _enter.dispose();
     _leave.dispose();
     _scroll.dispose();
+    _next.dispose();
     super.dispose();
   }
 
@@ -293,6 +300,8 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     final shelf =
         widget.total > 1 &&
         widget.total <= PlayShelf.most &&
+        // Room for a system keyboard.
+        MediaQuery.viewInsetsOf(context).bottom == 0 &&
         size.height >=
             (scale > 1.5
                 ? 760
@@ -466,7 +475,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
     final next = widget.next;
     final waits = widget.verdict != null && next != null && !_auto;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 58),
+      constraints: const BoxConstraints(minHeight: 54),
       child: Stack(
         children: [
           // Keeps the board still when the button to come has a longer label.
@@ -476,14 +485,19 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
               child: ExcludeSemantics(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 10,
+                    horizontal: 22,
+                    vertical: 12,
                   ),
                   child: Center(
                     heightFactor: 1,
-                    child: _GhostText(
-                      next.label,
-                      playText(context, 20, display: true),
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.5,
+                      child: Builder(
+                        builder: (context) => _GhostText(
+                          next.label,
+                          bvButtonLabel(Theme.of(context).textTheme),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -496,6 +510,7 @@ class _PlayFrameState extends State<PlayFrame> with TickerProviderStateMixin {
               if (waits)
                 FilledButton(
                   autofocus: true,
+                  focusNode: _next,
                   onPressed: next.go == null ? null : _goOn,
                   child: Text(next.label, textAlign: TextAlign.center),
                 )

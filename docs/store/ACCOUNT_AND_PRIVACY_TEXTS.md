@@ -1,7 +1,8 @@
 # Account and privacy texts for the release with the cloud account
 
 True for a build made with `brainvolve.cloud.json` (see `docs/CLOUD_BACKEND.md`).
-Publish together with that build, not before. Owner approval needed.
+Publish together with that build, not before. Owner approval needed; the 30 days for
+deletion requests by email are approved (2026-12-22).
 
 What the app does: signing in is optional (Settings > Cloud account). Signed in,
 it uploads a backup when the app leaves the screen, at most every ten minutes,
@@ -41,8 +42,8 @@ Add "Optional cloud account":
 
 EN: On Android, iPhone and iPad you can sign in with Google or, on iPhone and
 iPad, with Apple. We then receive your email address (Apple can give us a relay
-address instead) and an account identifier, and Google or Apple may also send
-your name and the address of your profile picture. While you are signed in, the
+address instead) and an account identifier; Google also sends your name and the
+address of your profile picture. While you are signed in, the
 app stores a backup of your progress and the scores of your finished games: the
 game, the level, the share of the maximum score and the time. Scores of games
 played in kids mode are not sent separately, but those games are part of your
@@ -56,8 +57,8 @@ your account. Signing out stops uploads and keeps the backup.
 
 VI: Trên Android, iPhone và iPad, bạn có thể đăng nhập bằng Google hoặc, trên
 iPhone và iPad, bằng Apple. Khi đó chúng tôi nhận địa chỉ email của bạn (Apple có
-thể đưa địa chỉ chuyển tiếp thay thế) và mã định danh tài khoản; Google hoặc
-Apple cũng có thể gửi tên và địa chỉ ảnh đại diện. Trong lúc bạn đăng nhập, app
+thể đưa địa chỉ chuyển tiếp thay thế) và mã định danh tài khoản; Google còn
+gửi tên và địa chỉ ảnh đại diện. Trong lúc bạn đăng nhập, app
 lưu một bản sao lưu tiến độ và điểm của các trò đã chơi xong: trò nào, cấp nào,
 tỉ lệ so với điểm tối đa và thời điểm chơi. Điểm của các lượt chơi trong chế độ
 trẻ em không được gửi riêng, nhưng các lượt đó nằm trong bản sao lưu. Chúng tôi
@@ -93,13 +94,17 @@ Add first, "Delete your cloud account":
 
 EN: Open Brainvolve, then Settings > Cloud account > Delete account, and sign in
 once more with Google or Apple to confirm. This removes the account, the cloud
-backup and all submitted scores at once. Progress on your device stays. Without
+backup and all submitted scores at once. If the app then says that one step is
+left at Apple, open Settings on your iPhone or iPad, tap your name, then Sign in
+with Apple, and delete Brainvolve there. Progress on your device stays. Without
 the app, write to apps.winka.studio@gmail.com from the address of the account
 with the subject "Delete Brainvolve account"; we delete it within 30 days.
 
 VI: Mở Brainvolve, vào Cài đặt > Tài khoản cloud > Xóa tài khoản, rồi đăng nhập
 lại một lần bằng Google hoặc Apple để xác nhận. Tài khoản, bản sao lưu trên cloud
-và mọi điểm đã gửi bị xóa ngay. Tiến độ trên máy vẫn còn. Nếu không còn app, hãy
+và mọi điểm đã gửi bị xóa ngay. Nếu app báo còn một bước ở phía Apple, hãy mở Cài
+đặt trên iPhone hoặc iPad, chạm vào tên của bạn, chọn Đăng nhập bằng Apple rồi
+xóa Brainvolve ở đó. Tiến độ trên máy vẫn còn. Nếu không còn app, hãy
 gửi email tới apps.winka.studio@gmail.com từ địa chỉ của tài khoản, tiêu đề
 "Delete Brainvolve account"; chúng tôi xóa trong vòng 30 ngày.
 
@@ -128,11 +133,14 @@ Sign-in is optional. All free games, daily training, statistics and file backup
 work without an account.
 
 Settings > Cloud account: Continue with Apple or Continue with Google. Any
-account works; the page opens inside the app and returns by itself. Signed in,
+account works. Apple uses the system sheet; Google's page opens inside the app
+and returns by itself. Signed in,
 the same screen has Back up now, Restore from cloud (asks first, merges and
 keeps local sessions), Sign out and Delete account. Deleting asks for the Apple
 or Google sign-in once more, then a final confirmation, and removes the account
-and all server data at once.
+and all server data at once. For an Apple account it also revokes the Sign in
+with Apple token (true only when the function secrets are set, see
+`docs/CLOUD_BACKEND.md`; leave this sentence out otherwise).
 
 After a finished game a signed-in player may see "Better than about X% of
 players". It appears only when at least 20 other players have a score for that

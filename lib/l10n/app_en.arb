@@ -16638,6 +16638,7 @@
   "cloudDeleteBody": "Deleting removes the account and all cloud data. Local progress on this device is kept.",
   "cloudDeleteConfirm": "Really delete the account and all cloud data? This cannot be undone.",
   "cloudDeleteFailed": "Deletion failed. Try again later.",
+  "cloudDeletedAppleLeft": "Account deleted. One step is left at Apple: on your iPhone or iPad open Settings, tap your name, then Sign in with Apple, and delete Brainvolve there.",
   "cloudBackupNow": "Back up now",
   "cloudSyncDone": "Backup uploaded.",
   "cloudSyncConflict": "The cloud copy is newer or from another device. Restore it first if you want to continue there.",

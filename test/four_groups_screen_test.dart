@@ -30,8 +30,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tap(tester, find.text(copy.tutorial));
     expect(find.text(copy.languageContentReview), findsOneWidget);
+    await tap(tester, find.text(copy.tutorial));
     for (final group in fourGroupsVietnamese.first.take(2)) {
       for (final word in group.words) {
         await tap(tester, find.bySemanticsLabel(word));

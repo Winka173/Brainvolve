@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Akun dan semua data di cloud akan dihapus. Progres di perangkat ini tetap tersimpan.",
   "cloudDeleteConfirm": "Yakin ingin menghapus akun dan semua data di cloud? Tindakan ini tidak bisa dibatalkan.",
   "cloudDeleteFailed": "Gagal menghapus akun. Coba lagi nanti.",
+  "cloudDeletedAppleLeft": "Akun sudah dihapus. Tinggal satu langkah di Apple: di iPhone atau iPad, buka Pengaturan, ketuk nama Anda, pilih Masuk dengan Apple, lalu hapus Brainvolve di sana.",
   "cloudBackupNow": "Cadangkan sekarang",
   "cloudSyncDone": "Cadangan berhasil diunggah.",
   "cloudSyncConflict": "Cadangan di cloud lebih baru atau berasal dari perangkat lain. Pulihkan dulu cadangan itu jika ingin melanjutkan dari sana.",

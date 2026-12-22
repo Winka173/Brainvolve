@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Ao excluir a conta, você também apaga todos os dados na nuvem. Seu progresso neste dispositivo será mantido.",
   "cloudDeleteConfirm": "Tem certeza de que quer excluir a conta e todos os dados na nuvem? Essa ação não pode ser desfeita.",
   "cloudDeleteFailed": "Falha ao excluir a conta. Tente de novo mais tarde.",
+  "cloudDeletedAppleLeft": "Conta excluída. Falta um passo na Apple: no iPhone ou iPad, abra Ajustes, toque no seu nome, depois em Iniciar Sessão com a Apple, e apague o Brainvolve ali.",
   "cloudBackupNow": "Fazer backup agora",
   "cloudSyncDone": "Backup enviado.",
   "cloudSyncConflict": "O backup na nuvem é mais recente ou veio de outro dispositivo. Para continuar de onde parou nesse backup, restaure-o primeiro.",

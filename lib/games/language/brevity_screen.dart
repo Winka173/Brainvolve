@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'brevity_rules.dart';
+import 'word_answer_round.dart';
 import 'brevity_session.dart';
 import 'language_choice.dart';
 
@@ -34,7 +35,8 @@ class BrevityScreen extends StatelessWidget {
       tierDescription: (index) =>
           copy.brevityScope(BrevityTier.values[index].rounds),
       practice: () => BrevityRun(BrevityDeck.practice(language)),
-      buildBoard: _board,
+      setupExtra: contentReviewNote,
+      playRound: _play,
       actions: (
         active: store.activeBrevity,
         latest: store.latestBrevity,
@@ -52,127 +54,72 @@ class BrevityScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   BrevityRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
+
   final item = run.item;
-  final input = run.reviewing ? null : act;
-  return [
-    Text(copy.languageContentReview, style: theme.textTheme.bodySmall),
-    const SizedBox(height: 8),
-    ChoiceHeading(
-      run.reviewing
-          ? (run.correct ? copy.brevityRight : copy.brevityWrong)
-          : copy.brevityPrompt,
-    ),
-    const SizedBox(height: 12),
-    Wrap(
-      spacing: 6,
-      runSpacing: 8,
-      children: [
-        for (final (i, word) in item.words.indexed)
-          _Word(
-            word: word,
-            label: copy.brevityWord(i + 1, word),
-            state: !run.reviewing
-                ? _State.idle
-                : i == item.extra
-                ? _State.extra
-                : i == run.picked
-                ? _State.wrong
-                : _State.idle,
-            onTap: input != null && run.canApply(BrevityRun.wordAction(i))
-                ? () => input(BrevityRun.wordAction(i))
-                : null,
-          ),
-      ],
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 12),
-      Semantics(
-        liveRegion: true,
-        child: Text(copy.brevityTrimmed(item.trimmed)),
-      ),
-    ],
-  ];
-}
-
-enum _State { idle, extra, wrong }
-
-/// A tappable word. After grading, the unneeded word is struck through and
-/// fades out of the sentence; a wrong pick is outlined in red.
-class _Word extends StatelessWidget {
-  const _Word({
-    required this.word,
-    required this.label,
-    required this.state,
-    required this.onTap,
-  });
-
-  final String word;
-  final String label;
-  final _State state;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final chip = Material(
-      color: switch (state) {
-        _State.extra => const Color(0xffdcfce7),
-        _State.wrong => scheme.errorContainer,
-        _State.idle => scheme.surfaceContainerHigh,
-      },
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(
-          color: state == _State.wrong ? scheme.error : scheme.outlineVariant,
-          width: state == _State.idle ? 1 : 2,
+  final review = run.reviewing;
+  final trimmed = copy.brevityTrimmed(item.trimmed);
+  final brief = PlayAsk.tight(context);
+  final ask = PlayAsk(copy.brevityPrompt, brief: brief);
+  final wrong = PlayAsk(copy.brevityWrong, note: trimmed, brief: brief);
+  final right = PlayAsk(copy.brevityRight, note: trimmed, brief: brief);
+  return PlayRound(
+    ask: !review
+        ? ask
+        : run.correct
+        ? right
+        : wrong,
+    asks: [ask, if (review) wrong],
+    said: review
+        ? '${run.correct ? copy.brevityRight : copy.brevityWrong} $trimmed'
+        : null,
+    // The shorter sentence is worth reading.
+    hold: 2000,
+    minBoard: 70.0 * (item.words.length / 2.4).ceil() + 20,
+    board: PlayFlow(
+      texts: item.words,
+      size: 34,
+      height: 62,
+      rtl: Directionality.of(context) == TextDirection.rtl,
+      builder: (context, i, font) => PlayPiece(
+        order: i,
+        look: gradedLook(
+          i,
+          answer: item.extra,
+          chosen: run.picked,
+          graded: review,
         ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Text(
-              word,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                decoration: state == _State.extra
-                    ? TextDecoration.lineThrough
-                    : null,
-                color: switch (state) {
-                  _State.extra => const Color(0xff166534),
-                  _State.wrong => scheme.onErrorContainer,
-                  _State.idle => scheme.onSurface,
-                },
-              ),
+        face: PlayTheme.of(context).face(run.round),
+        settles: i == run.picked,
+        label: copy.brevityWord(i + 1, item.words[i]),
+        onTap: act != null && run.canApply(BrevityRun.wordAction(i))
+            ? () => act(BrevityRun.wordAction(i))
+            : null,
+        content: (look, ink) => Stack(
+          alignment: Alignment.center,
+          fit: StackFit.expand,
+          children: [
+            PieceText(
+              item.words[i],
+              color: ink,
+              size: font,
+              pad: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
             ),
-          ),
+            if (review && i == item.extra)
+              Center(
+                child: ColoredBox(
+                  color: ink,
+                  child: const SizedBox(width: double.infinity, height: 3),
+                ),
+              ),
+          ],
         ),
       ),
-    );
-    final semantic = Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: chip,
-    );
-    if (state != _State.extra || Motion.still(context)) return semantic;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 1, end: .45),
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeOut,
-      builder: (context, t, child) => Opacity(opacity: t, child: child),
-      child: semantic,
-    );
-  }
+    ),
+  );
 }

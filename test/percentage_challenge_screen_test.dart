@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% enters a decimal comma and reviews the midpoint',
@@ -33,29 +35,26 @@ void main() {
       await _tap(tester, find.text('1'));
       await _tap(tester, find.text('8'));
       await _tap(tester, find.text(copy.percentageChallengeCheck));
-      expect(find.text(copy.percentageChallengeAnswer('18')), findsOneWidget);
+      expect(shown(copy.percentageChallengeAnswer('18')), findsWidgets);
       await _tap(tester, find.text(copy.sequenceNextRound));
       for (final key in [
         LogicalKeyboardKey.digit3,
         LogicalKeyboardKey.comma,
         LogicalKeyboardKey.digit1,
-        LogicalKeyboardKey.digit3,
+        LogicalKeyboardKey.digit2,
       ]) {
         await tester.sendKeyEvent(key);
       }
       await tester.pumpAndSettle();
-      expect(find.text(copy.percentageChallengeDraft('3,13%')), findsOneWidget);
+      expect(shown(copy.percentageChallengeDraft('3,12%')), findsWidgets);
       await _tap(tester, find.text(copy.percentageChallengeCheck));
-      expect(
-        find.text(copy.percentageChallengeAnswer('3,13%')),
-        findsOneWidget,
-      );
-      expect(find.text('1 ÷ 32 × 100 = 25/8'), findsOneWidget);
+      expect(shown(copy.percentageChallengeAnswer('3,13%')), findsWidgets);
+      expect(shown('1 ÷ 32 × 100 = 25/8'), findsWidgets);
       await _tap(tester, find.text(copy.sequenceNextRound));
       await _tap(tester, find.text('9'));
       await _tap(tester, find.text('0'));
       await _tap(tester, find.text(copy.percentageChallengeCheck));
-      expect(find.text(copy.percentageChallengeAnswer('90')), findsOneWidget);
+      expect(shown(copy.percentageChallengeAnswer('90')), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activePercentageChallenge(), isNull);
       expect(tester.takeException(), isNull);

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import '../patterns/pattern_matrix_board.dart';
 import 'focus_target_rules.dart';
@@ -36,7 +37,7 @@ class FocusTargetScreen extends StatelessWidget {
         return copy.focusTargetSize(tier.rounds, tier.rows * tier.columns);
       },
       practice: () => FocusTargetRun(const FocusTargetDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeFocusTarget,
         latest: store.latestFocusTarget,
@@ -53,167 +54,100 @@ class FocusTargetScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   FocusTargetRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
+
   final puzzle = run.puzzle;
-  final selected = run.selection;
-  final targets = run.reviewing ? puzzle.targets : const <int>{};
-  final example = describePatternTile(copy, puzzle.reference, true);
-  return [
-    ChoiceHeading(copy.focusTargetPrompt),
-    const SizedBox(height: 8),
-    Text(copy.focusTargetRule(puzzle.cue.name)),
-    const SizedBox(height: 12),
-    Semantics(
-      label: copy.focusTargetReference(example),
-      excludeSemantics: true,
-      child: Container(
-        height: 64,
-        decoration: BoxDecoration(
-          color: colors.primaryContainer,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            const SizedBox(width: 12),
-            Text(copy.focusTargetSample),
-            Expanded(
-              child: PatternGlyphs(
-                tile: puzzle.reference,
-                color: colors.onPrimaryContainer,
-                usesMark: true,
-              ),
-            ),
-          ],
-        ),
-      ),
+  final picked = run.selection;
+  final review = run.reviewing;
+  final targets = review ? puzzle.targets : const <int>{};
+  final count = copy.focusTargetSelected(picked.length, puzzle.targetCount);
+  final rule = copy.focusTargetRule(puzzle.cue.name);
+  final found = copy.focusTargetHits(run.lastHits, puzzle.targetCount);
+  final brief = PlayAsk.tight(context);
+  final ask = PlayAsk(
+    copy.focusTargetPrompt,
+    note: rule,
+    line: count,
+    brief: brief,
+  );
+  final sample = copy.focusTargetReference(
+    describePatternTile(copy, puzzle.reference, true),
+  );
+  return PlayRound(
+    ask: review && !run.correct
+        ? PlayAsk(found, note: rule, brief: brief)
+        : ask,
+    asks: [
+      ask,
+      PlayAsk(found, note: rule, brief: brief),
+    ],
+    minBoard: SampleBoard.least(
+      puzzle.tiles.length ~/ puzzle.columns * 57.0 + 24,
     ),
-    const SizedBox(height: 10),
-    Semantics(
-      liveRegion: true,
-      child: Text(
-        run.reviewing
-            ? copy.focusTargetHits(run.lastHits, puzzle.targetCount)
-            : copy.focusTargetSelected(selected.length, puzzle.targetCount),
-      ),
+    said: review ? found : null,
+    action: FilledButton(
+      onPressed: act == null || !run.ready
+          ? null
+          : () => act(FocusTargetRun.submit),
+      child: Text(copy.check),
     ),
-    const SizedBox(height: 10),
-    LayoutBuilder(
-      builder: (context, constraints) {
-        const gap = 6.0;
-        final width =
-            ((constraints.maxWidth - gap * (puzzle.columns - 1)) /
-                    puzzle.columns)
-                .floorToDouble();
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (var index = 0; index < puzzle.tiles.length; index++)
-              SizedBox(
-                width: width,
-                height: 58,
-                child: _tile(
-                  context,
-                  copy,
-                  run,
-                  index,
-                  selected.contains(index),
-                  targets.contains(index),
-                  act,
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => SampleBoard(
+        label: sample,
+        sample: PatternGlyphs(
+          tile: puzzle.reference,
+          color: PlayTone.onFace,
+          usesMark: true,
+          fill: true,
+        ),
+        board: PlayGrid(
+          count: puzzle.tiles.length,
+          columns: puzzle.columns,
+          maxAspect: 1.25,
+          builder: (context, i) {
+            final mine = picked.contains(i), target = targets.contains(i);
+            return PlayPiece(
+              order: i,
+              look: markLook(marked: mine, target: target, graded: review),
+              face: PlayTheme.of(context).face(run.round),
+              selected: review ? null : mine,
+              label: copy
+                  .focusTargetTile(
+                    i + 1,
+                    describePatternTile(copy, puzzle.tiles[i], true),
+                    target
+                        ? copy.focusTargetMatch
+                        : !mine
+                        ? ''
+                        : review
+                        ? copy.focusTargetMismatch
+                        : copy.focusTargetPicked,
+                  )
+                  .trim(),
+              onTap: run.canToggle(i) ? () => queue(i.toRadixString(20)) : null,
+              content: (look, ink) => MarkFace(
+                look,
+                ink,
+                child: Padding(
+                  padding: const EdgeInsets.all(5),
+                  child: PatternGlyphs(
+                    tile: puzzle.tiles[i],
+                    color: ink,
+                    usesMark: true,
+                    fill: true,
+                  ),
                 ),
               ),
-          ],
-        );
-      },
-    ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 14),
-      FilledButton(
-        onPressed: act == null || !run.ready
-            ? null
-            : () => act(FocusTargetRun.submit),
-        child: Text(copy.check),
-      ),
-    ],
-  ];
-}
-
-Widget _tile(
-  BuildContext context,
-  AppLocalizations copy,
-  FocusTargetRun run,
-  int index,
-  bool picked,
-  bool target,
-  ValueChanged<String>? act,
-) {
-  final colors = Theme.of(context).colorScheme;
-  final visual = run.puzzle.tiles[index];
-  final miss = run.reviewing && picked && !target;
-  final hit = run.reviewing && target;
-  final current = picked && !run.reviewing;
-  final detail = describePatternTile(copy, visual, true);
-  final state = hit
-      ? copy.focusTargetMatch
-      : miss
-      ? copy.focusTargetMismatch
-      : current
-      ? copy.focusTargetPicked
-      : '';
-  final label = copy.focusTargetTile(index + 1, detail, state).trim();
-  final enabled = act != null && run.canToggle(index);
-  final background = hit
-      ? colors.primaryContainer
-      : miss
-      ? colors.errorContainer
-      : current
-      ? colors.secondaryContainer
-      : colors.surfaceContainerLow;
-  final foreground = hit
-      ? colors.onPrimaryContainer
-      : miss
-      ? colors.onErrorContainer
-      : current
-      ? colors.onSecondaryContainer
-      : colors.onSurface;
-  void select() => act!(index.toRadixString(20));
-  return Semantics(
-    button: true,
-    selected: current,
-    enabled: enabled,
-    label: label,
-    onTap: enabled ? select : null,
-    excludeSemantics: true,
-    child: OutlinedButton(
-      onPressed: enabled ? select : null,
-      style: OutlinedButton.styleFrom(
-        backgroundColor: background,
-        disabledBackgroundColor: background,
-        side: BorderSide(color: colors.outlineVariant),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-        padding: const EdgeInsets.all(4),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          PatternGlyphs(tile: visual, color: foreground, usesMark: true),
-          if (hit || miss || current)
-            Positioned(
-              right: 0,
-              top: 0,
-              child: Icon(
-                miss ? CandyIcons.cross : CandyIcons.check,
-                size: 12,
-                color: foreground,
-              ),
-            ),
-        ],
+            );
+          },
+        ),
       ),
     ),
   );

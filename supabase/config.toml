@@ -41,9 +41,8 @@ token_refresh = 150
 [auth.email]
 enable_signup = false
 
-# Client ids and secrets come from the environment and are never committed.
-# In Google Cloud and at Apple the return address is
-# https://<project-ref>.supabase.co/auth/v1/callback
+# Id and secret come from the environment and are never committed. In Google
+# Cloud the return address is https://<project-ref>.supabase.co/auth/v1/callback
 [auth.external.google]
 enabled = true
 client_id = "env(BRAINVOLVE_GOOGLE_CLIENT_ID)"
@@ -51,10 +50,11 @@ secret = "env(BRAINVOLVE_GOOGLE_CLIENT_SECRET)"
 
 [auth.external.apple]
 enabled = true
-# The Services ID, com.apps.winka.brainvolve.signin
-client_id = "env(BRAINVOLVE_APPLE_SERVICES_ID)"
-# A JWT made from the .p8 key; Apple accepts it for at most 6 months.
-secret = "env(BRAINVOLVE_APPLE_CLIENT_SECRET)"
+# The iOS bundle id: the audience of the tokens from Apple's native sheet.
+client_id = "com.apps.winka.brainvolve"
+# Only the web flow, which the app does not use, needs one (and a new one every
+# 6 months). The key for revoking on deletion is a function secret instead.
+secret = ""
 
 [functions.delete-brainvolve-account]
 enabled = true

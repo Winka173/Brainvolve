@@ -3925,6 +3925,7 @@
   "cloudDeleteBody": "Mabubura ang account at lahat ng data sa cloud. Mananatili ang progreso mo sa device na ito.",
   "cloudDeleteConfirm": "Sigurado ka bang buburahin mo ang account at lahat ng data sa cloud? Hindi na ito maibabalik.",
   "cloudDeleteFailed": "Hindi nabura ang account. Subukan ulit mamaya.",
+  "cloudDeletedAppleLeft": "Nabura na ang account. May isa pang hakbang sa Apple: sa iPhone o iPad, buksan ang Settings, i-tap ang pangalan mo, piliin ang Sign in with Apple, at burahin doon ang Brainvolve.",
   "cloudBackupNow": "I-back up ngayon",
   "cloudSyncDone": "Na-upload na ang backup.",
   "cloudSyncConflict": "Mas bago ang kopya sa cloud o galing ito sa ibang device. Ibalik muna ang kopyang iyon kung gusto mong magpatuloy mula roon.",
