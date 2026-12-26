@@ -3,6 +3,7 @@
     android:initialLayout="@layout/cognivia_widget"
     android:minWidth="110dp"
     android:minHeight="56dp"
+    android:previewLayout="@layout/cognivia_widget_preview"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="2"
     android:targetCellHeight="1"

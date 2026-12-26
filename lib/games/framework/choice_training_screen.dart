@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../app/primary_navigation.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -1217,8 +1218,10 @@ class _ChoiceTrainingScreenState<
         label: Text(copy.resultShare),
       ),
       OutlinedButton.icon(
-        onPressed: () =>
-            Navigator.of(context).popUntil((route) => route.isFirst),
+        onPressed: () {
+          homeTabTick.value++;
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        },
         icon: const Icon(Icons.home_outlined),
         label: Text(copy.resultHome),
       ),

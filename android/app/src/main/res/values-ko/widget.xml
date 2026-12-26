@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">5일 연속 기록</string>
+    <string name="widget_preview_today">3개 중 2개 완료</string>
+</resources>

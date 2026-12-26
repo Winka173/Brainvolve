@@ -31,6 +31,7 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
   var _loadRequest = 0;
   late final AppLifecycleListener _lifecycle;
   Timer? _midnight;
+  Locale? _language;
 
   DateTime get _now => widget.now?.call() ?? DateTime.now();
 
@@ -47,6 +48,27 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
     super.didChangeDependencies();
     final route = ModalRoute.of(context);
     if (route is PageRoute<void>) homeRouteObserver.subscribe(this, route);
+    final language = Localizations.localeOf(context);
+    if (_language != null && _language != language) _syncWidget();
+    _language = language;
+  }
+
+  void _syncWidget() {
+    final streak = _streak;
+    if (streak == null) return;
+    final copy = AppLocalizations.of(context);
+    final now = _now;
+    syncHomeWidget(
+      'streak',
+      text: copy.streakLabel(streak.days),
+      // A day played today keeps the streak alive through tomorrow.
+      until: DateTime(
+        now.year,
+        now.month,
+        now.day + (streak.doneToday ? 1 : 0),
+      ),
+      zero: copy.streakLabel(0),
+    );
   }
 
   @override
@@ -104,10 +126,7 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
       if (streak.doneToday && streak.days == 7) {
         ReviewPrompt.happyMoment(finishedSessions: played.length);
       }
-      syncHomeWidget(
-        'streak',
-        AppLocalizations.of(context).streakLabel(streak.days),
-      );
+      _syncWidget();
     } on Object {
       // Without history the pill stays hidden.
     }

@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">เล่นต่อเนื่อง 5 วัน</string>
+    <string name="widget_preview_today">เสร็จแล้ว 2 จาก 3</string>
+</resources>

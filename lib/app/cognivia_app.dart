@@ -114,6 +114,7 @@ import '../features/insights/streak_pill.dart';
 import 'achievements_button.dart';
 import 'skill_carousel.dart';
 import 'today_card.dart';
+import 'try_first_card.dart';
 import '../core/audio/game_music.dart';
 import '../core/design/finite_motion.dart';
 import '../features/modes/daily_puzzles_screen.dart';
@@ -1178,29 +1179,10 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 14),
                           if (showTrainingSetup) ...[
                             // First run: play before any questions.
-                            Card(
-                              color: theme.colorScheme.secondaryContainer,
-                              child: ListTile(
-                                contentPadding: const EdgeInsets.all(14),
-                                leading: SizedBox.square(
-                                  dimension: 52,
-                                  child: GameThumbnail(
-                                    game: GameDefinition.addition,
-                                    radius: 14,
-                                  ),
-                                ),
-                                title: Text(
-                                  copy.homeTryFirst,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                subtitle: Text(copy.homeTryFirstHelp),
-                                trailing: const Icon(Icons.play_circle_rounded),
-                                onTap: () => launch(GameDefinition.addition),
-                              ),
+                            TryFirstCard(
+                              activity: activity,
+                              play: () => launch(GameDefinition.addition),
                             ),
-                            const SizedBox(height: 12),
                           ],
                           TodayCard(
                             loadToday: loadToday,
