@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "キッズモード",
   "settingsKidsModeHelp": "正解が表示される前にもう一度挑戦できます。回答の制限時間がなくなり、文字も大きくなります。キッズモードの得点は自己ベストや脳スコアに反映されません。",
   "kidsModeResult": "キッズモード",
-  "kidsTryAgain": "もう一度やってみよう！あと1回チャンスがあるよ。"
+  "kidsTryAgain": "もう一度やってみよう！あと1回チャンスがあるよ。",
+  "welcomeMeetTitle": "Brainvolveへようこそ",
+  "welcomeMeetText": "記憶、論理、数字、ことばなどの短いゲームが楽しめます。",
+  "welcomePlayTitle": "ルールはすぐわかる",
+  "welcomePlayText": "マスを思い出す、仲間はずれを見つける、足し算をする。正解するたびに棚にブロックが並びます。",
+  "welcomeChooseTitle": "{count}ゲーム、10スキル",
+  "welcomeChooseText": "{free}ゲームは無料。残りはPremiumで遊べます。",
+  "welcomeDayTitle": "1日3ゲーム",
+  "welcomeDayText": "毎日のプランが用意されています。1ゲーム終えれば連続記録が続きます。",
+  "welcomeGrowTitle": "遊ぶほど積み重なる",
+  "welcomeGrowText": "遊びながらレベルを上げて、バッジを集めましょう。",
+  "welcomeNext": "次へ",
+  "welcomeStart": "遊ぶ",
+  "settingsWelcome": "紹介を見る"
 }

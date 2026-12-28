@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Modo criança",
   "settingsKidsModeHelp": "Mais uma tentativa antes de mostrar a resposta, sem tempo limite para responder e texto maior. As pontuações deste modo não contam para recordes nem para a pontuação cerebral.",
   "kidsTryAgain": "Tenta outra vez! Tens mais uma oportunidade.",
-  "kidsModeResult": "Modo criança"
+  "kidsModeResult": "Modo criança",
+  "welcomeMeetTitle": "Conheça o Brainvolve",
+  "welcomeMeetText": "Jogos curtos de memória, lógica, números, palavras e muito mais.",
+  "welcomePlayTitle": "Regras claras, rodadas rápidas",
+  "welcomePlayText": "Encontre as casas, descubra o diferente, faça a soma. Cada acerto vai para a sua prateleira.",
+  "welcomeChooseTitle": "{count} jogos, dez habilidades",
+  "welcomeChooseText": "{free} jogos são grátis. Os outros vêm com o Premium.",
+  "welcomeDayTitle": "Três jogos por dia",
+  "welcomeDayText": "Todo dia há um plano pronto para você. Termine um jogo para manter sua sequência.",
+  "welcomeGrowTitle": "Todo jogo conta",
+  "welcomeGrowText": "Suba de nível e ganhe medalhas enquanto joga.",
+  "welcomeNext": "Avançar",
+  "welcomeStart": "Vamos jogar",
+  "settingsWelcome": "Ver a introdução"
 }

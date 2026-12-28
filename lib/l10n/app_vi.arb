@@ -4067,5 +4067,18 @@
   "settingsKidsMode": "Chế độ trẻ em",
   "settingsKidsModeHelp": "Được thử thêm một lần trước khi hiện đáp án, không đếm giờ trả lời, chữ to hơn. Điểm ở chế độ này không tính vào kỷ lục và Điểm não.",
   "kidsTryAgain": "Thử lại nào! Con còn một lượt nữa.",
-  "kidsModeResult": "Chế độ trẻ em"
+  "kidsModeResult": "Chế độ trẻ em",
+  "welcomeMeetTitle": "Làm quen với Brainvolve",
+  "welcomeMeetText": "Những trò chơi ngắn về trí nhớ, logic, con số, từ ngữ và nhiều hơn nữa.",
+  "welcomePlayTitle": "Luật rõ ràng, lượt chơi nhanh",
+  "welcomePlayText": "Tìm lại các ô, chỉ ra hình khác biệt, cộng cho đúng. Mỗi câu đúng thêm một khối vào kệ của bạn.",
+  "welcomeChooseTitle": "{count} trò chơi, mười kỹ năng",
+  "welcomeChooseText": "{free} trò miễn phí. Các trò còn lại có trong Premium.",
+  "welcomeDayTitle": "Mỗi ngày ba trò",
+  "welcomeDayText": "Ngày nào cũng có sẵn kế hoạch cho bạn. Chơi xong một trò là giữ được chuỗi ngày.",
+  "welcomeGrowTitle": "Trò nào cũng được tính",
+  "welcomeGrowText": "Vừa chơi vừa lên cấp và sưu tầm huy hiệu.",
+  "welcomeNext": "Tiếp",
+  "welcomeStart": "Chơi thôi",
+  "settingsWelcome": "Xem lại phần giới thiệu"
 }

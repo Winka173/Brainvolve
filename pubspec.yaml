@@ -59,6 +59,7 @@ flutter:
     - assets/art/brand/levels/
     - assets/art/brand/empty/
     - assets/art/brand/welcome/
+    - assets/art/brand/welcome/film/
     - assets/art/brand/streak/
     - assets/rive/
   fonts:

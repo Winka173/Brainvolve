@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "बच्चों का मोड",
   "settingsKidsModeHelp": "जवाब दिखाने से पहले एक और मौका मिलता है। जवाब देने की कोई समय सीमा नहीं है और टेक्स्ट बड़ा दिखता है। इस मोड के स्कोर आपके सर्वश्रेष्ठ स्कोर और ब्रेन स्कोर में नहीं गिने जाते।",
   "kidsTryAgain": "फिर कोशिश करो! एक मौका और है।",
-  "kidsModeResult": "बच्चों का मोड"
+  "kidsModeResult": "बच्चों का मोड",
+  "welcomeMeetTitle": "Brainvolve से मिलिए",
+  "welcomeMeetText": "याददाश्त, तर्क, संख्या, शब्द और बहुत कुछ के छोटे खेल।",
+  "welcomePlayTitle": "साफ़ नियम, छोटे राउंड",
+  "welcomePlayText": "खाने ढूँढें, अलग चीज़ पहचानें, जोड़ लगाएँ। हर सही जवाब आपकी शेल्फ़ पर आता है।",
+  "welcomeChooseTitle": "{count} खेल, दस कौशल",
+  "welcomeChooseText": "{free} खेल मुफ़्त हैं। बाकी Premium के साथ मिलते हैं।",
+  "welcomeDayTitle": "रोज़ तीन खेल",
+  "welcomeDayText": "हर दिन आपके लिए योजना तैयार रहती है। सिलसिला बनाए रखने के लिए एक खेल पूरा करें।",
+  "welcomeGrowTitle": "हर खेल गिना जाता है",
+  "welcomeGrowText": "खेलते-खेलते लेवल बढ़ाएँ और बैज जुटाएँ।",
+  "welcomeNext": "आगे",
+  "welcomeStart": "चलो खेलें",
+  "settingsWelcome": "परिचय देखें"
 }

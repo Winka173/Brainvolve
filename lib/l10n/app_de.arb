@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Kindermodus",
   "settingsKidsModeHelp": "Du hast einen zusätzlichen Versuch, bevor die Lösung erscheint. Du hast unbegrenzt Zeit und der Text ist größer. Ergebnisse im Kindermodus zählen weder für deine persönlichen Rekorde noch für deinen Gehirnscore.",
   "kidsTryAgain": "Versuch’s noch mal! Du hast noch einen Versuch.",
-  "kidsModeResult": "Kindermodus"
+  "kidsModeResult": "Kindermodus",
+  "welcomeMeetTitle": "Das ist Brainvolve",
+  "welcomeMeetText": "Kurze Spiele für Gedächtnis, Logik, Zahlen, Wörter und mehr.",
+  "welcomePlayTitle": "Klare Regeln, kurze Runden",
+  "welcomePlayText": "Felder wiederfinden, den Ausreißer entdecken, richtig addieren. Jede richtige Antwort landet auf deinem Regal.",
+  "welcomeChooseTitle": "{count} Spiele, zehn Fähigkeiten",
+  "welcomeChooseText": "{free} Spiele sind kostenlos. Die übrigen gehören zu Premium.",
+  "welcomeDayTitle": "Drei Spiele am Tag",
+  "welcomeDayText": "Jeden Tag wartet ein fertiger Plan. Ein beendetes Spiel hält deine Serie am Leben.",
+  "welcomeGrowTitle": "Jedes Spiel zählt",
+  "welcomeGrowText": "Steige beim Spielen Level auf und sammle Abzeichen.",
+  "welcomeNext": "Weiter",
+  "welcomeStart": "Los geht's",
+  "settingsWelcome": "Einführung ansehen"
 }

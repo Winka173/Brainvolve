@@ -37,6 +37,7 @@ import '../features/modes/personal_best_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/welcome/welcome_film.dart';
 import '../features/training/training_reminder.dart';
 import '../features/training/training_reminder_screen.dart';
 import '../features/training/training_setup_screen.dart';
@@ -145,6 +146,8 @@ class CogniviaApp extends StatefulWidget {
     this.premium,
     this.loadFavourites,
     this.saveFavourites,
+    this.loadWelcomeSeen,
+    this.saveWelcomeSeen,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -177,6 +180,10 @@ class CogniviaApp extends StatefulWidget {
   /// Favourite games kept on the device; null hides favourites.
   final Future<Set<String>> Function()? loadFavourites;
   final Future<void> Function(Set<String> ids)? saveFavourites;
+
+  /// Whether the welcome film was seen; null never shows it by itself.
+  final Future<bool?> Function()? loadWelcomeSeen;
+  final Future<void> Function()? saveWelcomeSeen;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -575,100 +582,104 @@ class _CogniviaAppState extends State<CogniviaApp> {
             ),
           );
         },
-        home: PrimaryNavigation(
-          train: _dailyPage,
-          games: () => GameLibraryScreen(
-            openGame: _screenForGame,
-            premiumUnlocked: widget.premium?.entitled ?? false,
-            recent: _recentGames,
-            loadFavourites: widget.loadFavourites,
-            saveFavourites: widget.saveFavourites,
-          ),
-          insights: () => _historyPage(insights: true),
-          journey: _journeyPage,
-          home: _Home(
-            premiumUnlocked: widget.premium?.entitled ?? false,
-            loadToday: widget.dailyTrainingStore.loadDailyTraining,
-            allHistory: () async {
-              try {
-                return await widget.historyStore.historyForExport();
-              } on HistoryExportTooLarge {
-                // Very long histories: the latest sessions are enough here.
-                return (await widget.historyStore.completedHistory(
-                  limit: 100,
-                )).entries;
-              }
-            },
-            activity: (asOf) => widget.historyStore.historyActivity(
-              HistoryWindow.year,
-              asOf: asOf,
+        home: WelcomeGate(
+          load: widget.loadWelcomeSeen,
+          save: widget.saveWelcomeSeen,
+          child: PrimaryNavigation(
+            train: _dailyPage,
+            games: () => GameLibraryScreen(
+              openGame: _screenForGame,
+              premiumUnlocked: widget.premium?.entitled ?? false,
+              recent: _recentGames,
+              loadFavourites: widget.loadFavourites,
+              saveFavourites: widget.saveFavourites,
             ),
-            recent: () async => (await widget.historyStore.completedHistory(
-              limit: 100,
-            )).entries,
-            recentGames: _recentGames,
-            openQuick: switch (widget.dailyChallengeStore) {
-              final seeded? => (context) => _push(
-                context,
-                PlaylistScreen(
-                  mode: GameMode.quickTraining,
-                  store: seeded,
-                  openGame: _screenForGame,
-                ),
+            insights: () => _historyPage(insights: true),
+            journey: _journeyPage,
+            home: _Home(
+              premiumUnlocked: widget.premium?.entitled ?? false,
+              loadToday: widget.dailyTrainingStore.loadDailyTraining,
+              allHistory: () async {
+                try {
+                  return await widget.historyStore.historyForExport();
+                } on HistoryExportTooLarge {
+                  // Very long histories: the latest sessions are enough here.
+                  return (await widget.historyStore.completedHistory(
+                    limit: 100,
+                  )).entries;
+                }
+              },
+              activity: (asOf) => widget.historyStore.historyActivity(
+                HistoryWindow.year,
+                asOf: asOf,
               ),
-              null => null,
-            },
-            openGame: _screenForGame,
-            openBackup: _openBackup,
-            openGarden: _openGarden,
-            openJourney: (context) => Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => _journeyPage())),
-            openDaily: (context) => Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
-            openModes: _openModes,
-            openChallenge: widget.dailyChallengeStore == null
-                ? null
-                : (context) => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => DailyChallengeScreen(
-                        store: widget.dailyChallengeStore!,
-                        openGame: _screenForGame,
-                      ),
-                    ),
+              recent: () async => (await widget.historyStore.completedHistory(
+                limit: 100,
+              )).entries,
+              recentGames: _recentGames,
+              openQuick: switch (widget.dailyChallengeStore) {
+                final seeded? => (context) => _push(
+                  context,
+                  PlaylistScreen(
+                    mode: GameMode.quickTraining,
+                    store: seeded,
+                    openGame: _screenForGame,
                   ),
-            openHistory: (context) => Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => _historyPage())),
-            openSettings: (context) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => SettingsScreen(
-                  controller: _settings,
-                  openBackup: _openBackup,
-                  openTrainingSetup: _openTrainingSetup,
-                  openTrainingReminder: _openTrainingReminder,
-                  openPremium: switch (widget.premium) {
-                    final access?
-                        when access.storeAvailable || access.entitled =>
-                      (context) => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => PaywallScreen(access: access),
+                ),
+                null => null,
+              },
+              openGame: _screenForGame,
+              openBackup: _openBackup,
+              openGarden: _openGarden,
+              openJourney: (context) => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => _journeyPage())),
+              openDaily: (context) => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
+              openModes: _openModes,
+              openChallenge: widget.dailyChallengeStore == null
+                  ? null
+                  : (context) => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => DailyChallengeScreen(
+                          store: widget.dailyChallengeStore!,
+                          openGame: _screenForGame,
                         ),
                       ),
-                    _ => null,
-                  },
+                    ),
+              openHistory: (context) => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => _historyPage())),
+              openSettings: (context) => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SettingsScreen(
+                    controller: _settings,
+                    openBackup: _openBackup,
+                    openTrainingSetup: _openTrainingSetup,
+                    openTrainingReminder: _openTrainingReminder,
+                    openPremium: switch (widget.premium) {
+                      final access?
+                          when access.storeAvailable || access.entitled =>
+                        (context) => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => PaywallScreen(access: access),
+                          ),
+                        ),
+                      _ => null,
+                    },
+                  ),
                 ),
               ),
-            ),
-            openTrainingSetup: _openTrainingSetup,
-            showTrainingSetup:
-                !_settings.busy &&
-                _settings.available &&
-                !settings.trainingSetupSeen,
-            settingsBusy: _settings.busy,
-            onLocaleChanged: (locale) => _settings.change(
-              SettingsChange(language: AppLanguage.fromLocale(locale)),
+              openTrainingSetup: _openTrainingSetup,
+              showTrainingSetup:
+                  !_settings.busy &&
+                  _settings.available &&
+                  !settings.trainingSetupSeen,
+              settingsBusy: _settings.busy,
+              onLocaleChanged: (locale) => _settings.change(
+                SettingsChange(language: AppLanguage.fromLocale(locale)),
+              ),
             ),
           ),
         ),

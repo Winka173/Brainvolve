@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "وضع الأطفال",
   "settingsKidsModeHelp": "محاولة إضافية قبل ظهور الإجابة، ووقت غير محدود للإجابة، ونص أكبر. لا تُحتسب نتائج وضع الأطفال ضمن أفضل نتائجك الشخصية أو في حساب درجة الدماغ.",
   "kidsTryAgain": "حاول مجددًا! لديك محاولة أخرى.",
-  "kidsModeResult": "وضع الأطفال"
+  "kidsModeResult": "وضع الأطفال",
+  "welcomeMeetTitle": "تعرّف على Brainvolve",
+  "welcomeMeetText": "ألعاب قصيرة للذاكرة والمنطق والأرقام والكلمات وغيرها.",
+  "welcomePlayTitle": "قواعد واضحة وجولات سريعة",
+  "welcomePlayText": "اعثر على الخانات، واكتشف المختلف، واجمع الأرقام. كل إجابة صحيحة تنضم إلى رفّك.",
+  "welcomeChooseTitle": "{count} لعبة، عشر مهارات",
+  "welcomeChooseText": "{free} لعبة مجانية، والباقي ضمن Premium.",
+  "welcomeDayTitle": "ثلاث ألعاب في اليوم",
+  "welcomeDayText": "خطة جاهزة لك كل يوم. أكمل لعبة واحدة للحفاظ على سلسلة أيامك.",
+  "welcomeGrowTitle": "كل لعبة لها قيمة",
+  "welcomeGrowText": "ارتقِ في المستويات واجمع الشارات وأنت تلعب.",
+  "welcomeNext": "التالي",
+  "welcomeStart": "هيا نلعب",
+  "settingsWelcome": "مشاهدة المقدمة"
 }

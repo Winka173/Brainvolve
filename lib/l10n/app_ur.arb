@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "بچوں کا موڈ",
   "settingsKidsModeHelp": "جواب دکھانے سے پہلے ایک اور کوشش، جواب کے لیے وقت کی کوئی حد نہیں اور بڑا متن۔ اس موڈ کے اسکور ریکارڈز اور دماغی اسکور میں شامل نہیں ہوتے۔",
   "kidsTryAgain": "دوبارہ کوشش کرو! تمہارے پاس ایک اور موقع ہے۔",
-  "kidsModeResult": "بچوں کا موڈ"
+  "kidsModeResult": "بچوں کا موڈ",
+  "welcomeMeetTitle": "Brainvolve سے ملیے",
+  "welcomeMeetText": "یادداشت، منطق، اعداد، الفاظ اور بہت کچھ کے مختصر کھیل۔",
+  "welcomePlayTitle": "واضح اصول، مختصر راؤنڈ",
+  "welcomePlayText": "خانے ڈھونڈیں، الگ چیز پہچانیں، جمع کریں۔ ہر درست جواب آپ کے شیلف پر آ جاتا ہے۔",
+  "welcomeChooseTitle": "{count} کھیل، دس مہارتیں",
+  "welcomeChooseText": "{free} کھیل مفت ہیں۔ باقی Premium کے ساتھ ملتے ہیں۔",
+  "welcomeDayTitle": "روزانہ تین کھیل",
+  "welcomeDayText": "ہر دن آپ کے لیے منصوبہ تیار ہے۔ اپنا سلسلہ برقرار رکھنے کے لیے ایک کھیل مکمل کریں۔",
+  "welcomeGrowTitle": "ہر کھیل شمار ہوتا ہے",
+  "welcomeGrowText": "کھیلتے ہوئے لیول بڑھائیں اور بیجز جمع کریں۔",
+  "welcomeNext": "آگے",
+  "welcomeStart": "چلیں کھیلیں",
+  "settingsWelcome": "تعارف دیکھیں"
 }

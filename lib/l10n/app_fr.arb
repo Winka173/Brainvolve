@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Mode enfant",
   "settingsKidsModeHelp": "Un essai de plus avant de voir la réponse, sans limite de temps et avec un texte plus grand. Les scores du mode enfant ne comptent ni pour les records personnels ni pour le score cérébral.",
   "kidsTryAgain": "Réessaie ! Il te reste un essai.",
-  "kidsModeResult": "Mode enfant"
+  "kidsModeResult": "Mode enfant",
+  "welcomeMeetTitle": "Voici Brainvolve",
+  "welcomeMeetText": "Des jeux courts de mémoire, de logique, de chiffres, de mots et plus encore.",
+  "welcomePlayTitle": "Règles claires, parties rapides",
+  "welcomePlayText": "Retrouvez les cases, repérez l'intrus, faites la somme. Chaque bonne réponse rejoint votre étagère.",
+  "welcomeChooseTitle": "{count} jeux, dix compétences",
+  "welcomeChooseText": "{free} jeux sont gratuits. Les autres sont inclus dans Premium.",
+  "welcomeDayTitle": "Trois jeux par jour",
+  "welcomeDayText": "Un programme vous attend chaque jour. Terminez un jeu pour garder votre série.",
+  "welcomeGrowTitle": "Chaque jeu compte",
+  "welcomeGrowText": "Gagnez des niveaux et des badges en jouant.",
+  "welcomeNext": "Suivant",
+  "welcomeStart": "C'est parti",
+  "settingsWelcome": "Voir l'introduction"
 }

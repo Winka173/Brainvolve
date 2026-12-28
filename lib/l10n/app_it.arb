@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Modalità bambini",
   "settingsKidsModeHelp": "Un tentativo in più prima di vedere la risposta, nessun limite di tempo per rispondere e testo più grande. I punti ottenuti in modalità bambini non contano per i record personali né per il punteggio cerebrale.",
   "kidsTryAgain": "Riprova! Hai ancora un tentativo.",
-  "kidsModeResult": "Modalità bambini"
+  "kidsModeResult": "Modalità bambini",
+  "welcomeMeetTitle": "Ecco Brainvolve",
+  "welcomeMeetText": "Giochi brevi di memoria, logica, numeri, parole e altro ancora.",
+  "welcomePlayTitle": "Regole chiare, partite veloci",
+  "welcomePlayText": "Ritrova le caselle, scopri l'intruso, fai la somma. Ogni risposta giusta finisce sul tuo scaffale.",
+  "welcomeChooseTitle": "{count} giochi, dieci abilità",
+  "welcomeChooseText": "{free} giochi sono gratis. Gli altri sono inclusi in Premium.",
+  "welcomeDayTitle": "Tre giochi al giorno",
+  "welcomeDayText": "Ogni giorno trovi un programma pronto. Finisci un gioco per mantenere la serie.",
+  "welcomeGrowTitle": "Ogni gioco conta",
+  "welcomeGrowText": "Sali di livello e colleziona distintivi giocando.",
+  "welcomeNext": "Avanti",
+  "welcomeStart": "Si gioca",
+  "settingsWelcome": "Guarda l'introduzione"
 }

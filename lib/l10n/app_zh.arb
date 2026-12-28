@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "儿童模式",
   "settingsKidsModeHelp": "显示答案前可以再试一次，答题不计时，文字更大。此模式下的分数不计入个人最佳和大脑分数。",
   "kidsTryAgain": "再试一次！你还有一次机会。",
-  "kidsModeResult": "儿童模式"
+  "kidsModeResult": "儿童模式",
+  "welcomeMeetTitle": "認識 Brainvolve",
+  "welcomeMeetText": "記憶、邏輯、數字、文字等多種小遊戲。",
+  "welcomePlayTitle": "規則清楚，一局很快",
+  "welcomePlayText": "找回方格、挑出不同的一個、把數字加起來。每答對一題，架上就多一塊。",
+  "welcomeChooseTitle": "{count} 款遊戲，十種能力",
+  "welcomeChooseText": "{free} 款免費，其餘包含在 Premium 中。",
+  "welcomeDayTitle": "每天三款遊戲",
+  "welcomeDayText": "每天都有安排好的計畫。完成一款遊戲就能延續連續天數。",
+  "welcomeGrowTitle": "每一局都算數",
+  "welcomeGrowText": "邊玩邊升級，收集徽章。",
+  "welcomeNext": "下一步",
+  "welcomeStart": "開始玩",
+  "settingsWelcome": "觀看介紹"
 }

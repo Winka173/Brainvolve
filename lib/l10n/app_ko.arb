@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "어린이 모드",
   "settingsKidsModeHelp": "정답이 나오기 전에 한 번 더 도전할 수 있어요. 시간제한이 없고 글자가 더 커져요. 어린이 모드에서 얻은 점수는 개인 최고 기록과 두뇌 점수에 반영되지 않아요.",
   "kidsTryAgain": "다시 해 봐요! 기회가 한 번 더 있어요.",
-  "kidsModeResult": "어린이 모드"
+  "kidsModeResult": "어린이 모드",
+  "welcomeMeetTitle": "Brainvolve를 만나 보세요",
+  "welcomeMeetText": "기억, 논리, 숫자, 단어 등 다양한 짧은 게임이 있어요.",
+  "welcomePlayTitle": "쉬운 규칙, 짧은 라운드",
+  "welcomePlayText": "칸을 찾고, 다른 하나를 고르고, 덧셈을 해요. 맞힐 때마다 선반에 블록이 쌓여요.",
+  "welcomeChooseTitle": "게임 {count}개, 열 가지 능력",
+  "welcomeChooseText": "{free}개는 무료예요. 나머지는 Premium에 포함돼요.",
+  "welcomeDayTitle": "하루 세 게임",
+  "welcomeDayText": "매일 새 계획이 준비돼요. 한 게임을 마치면 연속 기록이 이어져요.",
+  "welcomeGrowTitle": "모든 게임이 쌓여요",
+  "welcomeGrowText": "플레이하면서 레벨을 올리고 배지를 모아 보세요.",
+  "welcomeNext": "다음",
+  "welcomeStart": "시작하기",
+  "settingsWelcome": "소개 보기"
 }

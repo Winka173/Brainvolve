@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Tryb dla dzieci",
   "settingsKidsModeHelp": "Jeszcze jedna próba przed pokazaniem odpowiedzi, bez limitu czasu na odpowiedź i większy tekst. Wyniki z tego trybu nie liczą się do rekordów ani do wyniku mózgu.",
   "kidsTryAgain": "Spróbuj jeszcze raz! Masz jeszcze jedną szansę.",
-  "kidsModeResult": "Tryb dla dzieci"
+  "kidsModeResult": "Tryb dla dzieci",
+  "welcomeMeetTitle": "Poznaj Brainvolve",
+  "welcomeMeetText": "Krótkie gry na pamięć, logikę, liczby, słowa i nie tylko.",
+  "welcomePlayTitle": "Jasne zasady, szybkie rundy",
+  "welcomePlayText": "Odszukaj pola, wskaż element, który nie pasuje, policz sumę. Każda dobra odpowiedź trafia na twoją półkę.",
+  "welcomeChooseTitle": "{count} gier, dziesięć umiejętności",
+  "welcomeChooseText": "Darmowe gry: {free}. Pozostałe są w Premium.",
+  "welcomeDayTitle": "Trzy gry dziennie",
+  "welcomeDayText": "Codziennie czeka gotowy plan. Ukończ jedną grę, aby utrzymać serię.",
+  "welcomeGrowTitle": "Każda gra się liczy",
+  "welcomeGrowText": "Zdobywaj poziomy i odznaki podczas gry.",
+  "welcomeNext": "Dalej",
+  "welcomeStart": "Gramy",
+  "settingsWelcome": "Obejrzyj wprowadzenie"
 }

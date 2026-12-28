@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Mode anak",
   "settingsKidsModeHelp": "Kamu bisa mencoba sekali lagi sebelum jawaban muncul. Tidak ada batas waktu untuk menjawab dan teks lebih besar. Skor di mode anak tidak dihitung dalam rekor pribadi maupun skor otak.",
   "kidsTryAgain": "Coba lagi! Kamu masih punya satu kesempatan.",
-  "kidsModeResult": "Mode anak"
+  "kidsModeResult": "Mode anak",
+  "welcomeMeetTitle": "Kenalan dengan Brainvolve",
+  "welcomeMeetText": "Permainan singkat untuk ingatan, logika, angka, kata, dan lainnya.",
+  "welcomePlayTitle": "Aturan jelas, ronde singkat",
+  "welcomePlayText": "Temukan kotaknya, cari yang berbeda, jumlahkan. Setiap jawaban benar masuk ke rak Anda.",
+  "welcomeChooseTitle": "{count} permainan, sepuluh keterampilan",
+  "welcomeChooseText": "{free} permainan gratis. Sisanya ada di Premium.",
+  "welcomeDayTitle": "Tiga permainan sehari",
+  "welcomeDayText": "Setiap hari ada rencana yang siap. Selesaikan satu permainan untuk menjaga rentetan Anda.",
+  "welcomeGrowTitle": "Setiap permainan dihitung",
+  "welcomeGrowText": "Naik level dan kumpulkan lencana sambil bermain.",
+  "welcomeNext": "Lanjut",
+  "welcomeStart": "Ayo main",
+  "settingsWelcome": "Tonton perkenalan"
 }

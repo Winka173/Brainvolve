@@ -108,6 +108,8 @@ void main() {
       premium: premium,
       loadFavourites: store.loadFavourites,
       saveFavourites: store.saveFavourites,
+      loadWelcomeSeen: () => store.loadAppFlag('welcome_seen'),
+      saveWelcomeSeen: () => store.saveAppFlag('welcome_seen', true),
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

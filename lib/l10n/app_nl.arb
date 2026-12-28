@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Kindermodus",
   "settingsKidsModeHelp": "Je krijgt een extra poging voordat je het antwoord ziet. Er is geen tijdslimiet en de tekst is groter. Scores in de kindermodus tellen niet mee voor je persoonlijke records of je breinscore.",
   "kidsTryAgain": "Probeer het nog eens! Je hebt nog één poging.",
-  "kidsModeResult": "Kindermodus"
+  "kidsModeResult": "Kindermodus",
+  "welcomeMeetTitle": "Dit is Brainvolve",
+  "welcomeMeetText": "Korte spellen met geheugen, logica, getallen, woorden en meer.",
+  "welcomePlayTitle": "Duidelijke regels, korte rondes",
+  "welcomePlayText": "Vind de vakjes terug, ontdek de vreemde eend, tel op. Elk goed antwoord komt op je plank.",
+  "welcomeChooseTitle": "{count} spellen, tien vaardigheden",
+  "welcomeChooseText": "{free} spellen zijn gratis. De rest hoort bij Premium.",
+  "welcomeDayTitle": "Drie spellen per dag",
+  "welcomeDayText": "Elke dag staat er een plan klaar. Speel één spel uit om je reeks te behouden.",
+  "welcomeGrowTitle": "Elk spel telt",
+  "welcomeGrowText": "Ga levels omhoog en verzamel badges terwijl je speelt.",
+  "welcomeNext": "Volgende",
+  "welcomeStart": "Spelen maar",
+  "settingsWelcome": "Bekijk de intro"
 }

@@ -3963,5 +3963,18 @@
   "settingsKidsMode": "Mod kanak-kanak",
   "settingsKidsModeHelp": "Cuba sekali lagi sebelum jawapan dipaparkan. Tiada had masa untuk menjawab dan teks lebih besar. Skor dalam mod kanak-kanak tidak diambil kira untuk rekod peribadi atau skor otak.",
   "kidsTryAgain": "Cuba lagi! Ada satu lagi peluang.",
-  "kidsModeResult": "Mod kanak-kanak"
+  "kidsModeResult": "Mod kanak-kanak",
+  "welcomeMeetTitle": "Kenali Brainvolve",
+  "welcomeMeetText": "Permainan ringkas untuk ingatan, logik, nombor, perkataan dan banyak lagi.",
+  "welcomePlayTitle": "Peraturan jelas, pusingan pantas",
+  "welcomePlayText": "Cari petaknya, kesan yang berbeza, buat kiraannya. Setiap jawapan betul masuk ke rak anda.",
+  "welcomeChooseTitle": "{count} permainan, sepuluh kemahiran",
+  "welcomeChooseText": "{free} permainan percuma. Selebihnya disertakan dengan Premium.",
+  "welcomeDayTitle": "Tiga permainan sehari",
+  "welcomeDayText": "Setiap hari ada pelan yang sedia untuk anda. Tamatkan satu permainan untuk mengekalkan rentetan.",
+  "welcomeGrowTitle": "Setiap permainan dikira",
+  "welcomeGrowText": "Naik tahap dan kumpul lencana sambil bermain.",
+  "welcomeNext": "Seterusnya",
+  "welcomeStart": "Jom main",
+  "settingsWelcome": "Tonton pengenalan"
 }

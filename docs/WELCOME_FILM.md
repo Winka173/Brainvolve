@@ -1,0 +1,30 @@
+# Welcome film: design contract
+
+A film of about 26 seconds before the first Home, and again from Settings > Watch the intro. The player does nothing in it: no try-it, no choice, no form. Code: `lib/features/welcome/`. Parts of the logo: `tools/asset_pipeline/cut_welcome_film.py`.
+
+**Job:** show a stranger what playing here feels like. **Primary action:** Next, and Let's play on the last chapter, which only opens Home. **Signature:** one hero, the orange block that sits loose in the head of the app icon. Everything unfolds from it, and it ends back in its place.
+
+| Chapter | What the block does | What is real |
+| --- | --- | --- |
+| Meet | The other blocks fly into the empty head; the hero lands, pops out again and the app icon is complete | The logo's own art, taken apart |
+| Play | Becomes a tile of Memory Grid, then the odd one out, then a sum; each right answer throws a block on the shelf and the row locks into ×3 | The in-game pieces, tones and shelf of `lib/games/framework/play/` |
+| Choose | Bursts into a wall of game cards and lands on the number of games; the cards turn over to other games | Game count and free count come from `GameDefinition` |
+| Every day | Hops over the day's three games and lights the streak flame | Three games a day (`DailyTrainingPlan.activityCount`), one finished game keeps the streak |
+| Grow | Climbs level medals and badges, then drops into the head | Level tiers and achievement badges |
+
+## Rules
+
+- No claim that playing improves the brain. No feature that does not exist.
+- The picture is a function of one clock (`FilmTimes`), so pause, Next, tests and reduced motion all show true frames. Nothing loops; the last frame rests.
+- Painted art for pictures; the only drawn pieces are the ones the games themselves draw.
+- **HUD** like a game: pause, a thin line, Skip. Next runs the clock ahead to the next chapter instead of cutting.
+- **Reduced motion or effects off:** each chapter is its finished picture; only Next moves on. **Screen reader:** the film stops at the end of each chapter and the caption is announced.
+- Back goes one chapter back, then leaves. Left and right arrows move, Esc skips. The film stops while the app is in the background.
+- Phone: picture, caption, button. From 720 wide in a landscape window, or a phone on its side: picture beside caption. The caption keeps the height of the longest one; at large text it scrolls and the button stays.
+- Seen once: flag `welcome_seen` in `app_state`, kept on the device. If it cannot be read, Home opens.
+
+Rejected: separate illustrated pages, a persona or goal question, a sample game to play, confetti on every step, saturated grounds during play.
+
+## Checks
+
+`test/welcome_film_test.dart` (play-through, controls, reduced motion, screen reader, every language at four sizes, the gate) and `test/settings_screen_test.dart` (replay). Pictures and a film: `tool/welcome_film_test.dart`. Not measured yet: frame times on a real phone.
