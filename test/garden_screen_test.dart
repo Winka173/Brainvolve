@@ -46,6 +46,26 @@ void main() {
   );
 
   testWidgets(
+    'on a small phone picking a plant brings its controls into view',
+    (tester) async {
+      final store = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(store.close);
+      await tester.binding.setSurfaceSize(const Size(360, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await _open(tester, store);
+      await tester.tap(find.text('Fern · 2 available'));
+      await tester.pumpAndSettle();
+      final place = find.widgetWithText(FilledButton, 'Place here');
+      expect(place.hitTestable(), findsOneWidget);
+      // The garden stays above them, to choose a plot from.
+      expect(
+        find.byKey(const ValueKey('garden-plot-13')).hitTestable(),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'Vietnamese at 200 percent exposes labeled plots without overflow',
     (tester) async {
       final store = MemorySqlStore(NativeDatabase.memory());

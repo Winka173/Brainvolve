@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
 import 'dart:math' as math;
 
@@ -124,7 +125,23 @@ class _GardenScreenState extends State<GardenScreen> {
       _clearSelection();
       _placing = decor;
     });
+    _showEdits();
   }
+
+  /// Brings the controls under the garden into view: on a phone they lie below
+  /// the edge, and a choice would seem to do nothing.
+  void _showEdits() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final edit = _edits.currentContext;
+    if (edit == null || !edit.mounted) return;
+    Scrollable.ensureVisible(
+      edit,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      duration: Motion.still(edit)
+          ? Duration.zero
+          : const Duration(milliseconds: 420),
+      curve: Curves.easeInOutCubic,
+    );
+  });
 
   void _choosePlot(GardenPosition position) {
     setState(() {
@@ -138,6 +155,7 @@ class _GardenScreenState extends State<GardenScreen> {
         }
       }
     });
+    if (_placing != null || _selected != null) _showEdits();
   }
 
   ({GardenLayout? layout, GardenEditError? error})? get _candidate {
@@ -196,6 +214,8 @@ class _GardenScreenState extends State<GardenScreen> {
               busy: _busy,
               label: copy.loadingSession,
               child: ListView(
+                // Tall enough that the controls under the garden are there to show.
+                scrollCacheExtent: const ScrollCacheExtent.pixels(900),
                 padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
                 children: [
                   Text(copy.gardenIntro, style: theme.textTheme.bodyLarge),
@@ -295,8 +315,18 @@ class _GardenScreenState extends State<GardenScreen> {
     final count = saved.layout.available(decor, saved.skills);
     final title = _name(copy, decor);
     final label = unlocked ? copy.gardenInventoryCount(title, count) : title;
+    final picked = _placing == decor;
     return Card(
       margin: EdgeInsets.zero,
+      shape: picked
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+              side: BorderSide(
+                color: Theme.of(context).colorScheme.primary,
+                width: 2,
+              ),
+            )
+          : null,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -306,7 +336,16 @@ class _GardenScreenState extends State<GardenScreen> {
             height: 52,
             child: Bump(
               trigger: _returned[decor] ?? 0,
-              child: GardenArt(decor: decor),
+              // Picked up: it stands a little taller until it is planted.
+              child: AnimatedScale(
+                scale: picked ? 1.22 : 1,
+                alignment: Alignment.bottomCenter,
+                duration: Motion.still(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 260),
+                curve: Curves.easeOutBack,
+                child: GardenArt(decor: decor),
+              ),
             ),
           ),
           TextButton(
