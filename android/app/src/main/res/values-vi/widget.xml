@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">Chuỗi 5 ngày</string>
+    <string name="widget_preview_today">Đã xong 2/3</string>
+</resources>

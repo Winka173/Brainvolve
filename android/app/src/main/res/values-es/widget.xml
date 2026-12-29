@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">Días de racha: 5</string>
+    <string name="widget_preview_today">Completadas: 2 de 3</string>
+</resources>

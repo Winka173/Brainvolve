@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">Série de 5 jours</string>
+    <string name="widget_preview_today">2 sur 3 terminées</string>
+</resources>

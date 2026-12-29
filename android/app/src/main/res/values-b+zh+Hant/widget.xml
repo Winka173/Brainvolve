@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">連續紀錄：5 天</string>
+    <string name="widget_preview_today">已完成 2/3 項</string>
+</resources>

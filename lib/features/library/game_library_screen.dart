@@ -814,6 +814,8 @@ class _Shelf extends StatelessWidget {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
+              // Titles of one and two lines keep the pictures level.
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final game in games)
                   Padding(

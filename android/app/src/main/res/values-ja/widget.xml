@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">連続記録：5日</string>
+    <string name="widget_preview_today">3件中2件完了</string>
+</resources>

@@ -62,6 +62,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
   final _ringKey = GlobalKey();
   var _arrivals = 0;
   SkillAxis? _suggestion;
+  Locale? _language;
   var _loading = false;
   var _reloadForNewDay = false;
   late final DailyTrainingClock _clock;
@@ -93,6 +94,25 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
     super.didChangeDependencies();
     final route = ModalRoute.of(context);
     if (route is PageRoute<void>) homeRouteObserver.subscribe(this, route);
+    final language = Localizations.localeOf(context);
+    if (_language != null && _language != language) _syncWidget();
+    _language = language;
+  }
+
+  void _syncWidget() {
+    final plan = _plan;
+    if (plan == null) return;
+    final copy = AppLocalizations.of(context);
+    final total = plan.activities.length;
+    syncHomeWidget(
+      'today',
+      text: copy.homeProgressLabel(
+        plan.activities.where((a) => a.closed).length,
+        total,
+      ),
+      until: plan.date,
+      zero: copy.homeProgressLabel(0, total),
+    );
   }
 
   @override
@@ -177,13 +197,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
           _stacked = true;
         }
       });
-      final closed = plan.activities.where((a) => a.closed).length;
-      syncHomeWidget(
-        'today',
-        AppLocalizations.of(
-          context,
-        ).homeProgressLabel(closed, plan.activities.length),
-      );
+      _syncWidget();
     } on Object {
       // The card falls back to its static form if storage is unavailable.
     } finally {

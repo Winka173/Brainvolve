@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_preview_streak">Серия: 5 дн.</string>
+    <string name="widget_preview_today">Прогресс: 2 из 3</string>
+</resources>

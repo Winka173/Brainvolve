@@ -47,6 +47,23 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
     _taps++;
   });
 
+  @override
+  void initState() {
+    super.initState();
+    homeTabTick.addListener(_openHome);
+  }
+
+  @override
+  void dispose() {
+    homeTabTick.removeListener(_openHome);
+    super.dispose();
+  }
+
+  void _openHome() => setState(() {
+    _selected = _Destination.home;
+    _compact = false;
+  });
+
   bool _onScroll(UserScrollNotification n) {
     final compact = n.direction == ScrollDirection.reverse
         ? true
@@ -219,6 +236,9 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
 
 /// Asks the visible page to scroll back to its top (re-tapping its tab).
 final scrollToTopTick = ValueNotifier<int>(0);
+
+/// Opens the Home tab, for "Back to home" on a pushed screen.
+final homeTabTick = ValueNotifier<int>(0);
 
 /// Gives a scroll view a controller that returns to the top on
 /// [scrollToTopTick].

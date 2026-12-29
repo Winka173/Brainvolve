@@ -427,7 +427,9 @@ void main() {
 
   test('settings: one redirect, registered on both systems; no email '
       'sign-in; secrets from the environment', () {
-    String read(String path) => File(path).readAsStringSync();
+    // A Windows checkout may hold CRLF line endings.
+    String read(String path) =>
+        File(path).readAsStringSync().replaceAll('\r\n', '\n');
     final config = read('supabase/config.toml');
     expect(
       config,
