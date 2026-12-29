@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 import '../../core/audio/haptics.dart';
+import '../../core/design/busy_over.dart';
 import '../../core/design/bv_kit.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
@@ -191,41 +192,44 @@ class _GardenScreenState extends State<GardenScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 746),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
-              children: [
-                Text(copy.gardenIntro, style: theme.textTheme.bodyLarge),
-                const SizedBox(height: 16),
-                if (_busy)
-                  LinearProgressIndicator(semanticsLabel: copy.loadingSession),
-                if (_stale || _failed)
-                  _notice(
-                    copy,
-                    _stale ? copy.gardenConflict : copy.gardenSaveError,
-                  ),
-                if (saved != null) ...[
-                  _inventory(copy, saved, disabled),
-                  const SizedBox(height: 14),
-                  _board(copy, saved, candidate?.error, disabled),
-                  const SizedBox(height: 12),
-                  KeyedSubtree(
-                    key: _edits,
-                    child: _placing != null
-                        ? _placementControls(copy, saved, candidate, disabled)
-                        : _editControls(copy, saved, disabled),
-                  ),
-                  const SizedBox(height: 12),
-                  if (saved.previous != null)
-                    TextButton.icon(
-                      onPressed: disabled
-                          ? null
-                          : () => _write(() => widget.store.undoGarden(saved)),
-                      icon: const Icon(Icons.undo_rounded),
-                      label: Text(copy.gardenUndo),
+            child: BusyOver(
+              busy: _busy,
+              label: copy.loadingSession,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+                children: [
+                  Text(copy.gardenIntro, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 16),
+                  if (_stale || _failed)
+                    _notice(
+                      copy,
+                      _stale ? copy.gardenConflict : copy.gardenSaveError,
                     ),
-                  _list(copy, saved, disabled),
+                  if (saved != null) ...[
+                    _inventory(copy, saved, disabled),
+                    const SizedBox(height: 14),
+                    _board(copy, saved, candidate?.error, disabled),
+                    const SizedBox(height: 12),
+                    KeyedSubtree(
+                      key: _edits,
+                      child: _placing != null
+                          ? _placementControls(copy, saved, candidate, disabled)
+                          : _editControls(copy, saved, disabled),
+                    ),
+                    const SizedBox(height: 12),
+                    if (saved.previous != null)
+                      TextButton.icon(
+                        onPressed: disabled
+                            ? null
+                            : () =>
+                                  _write(() => widget.store.undoGarden(saved)),
+                        icon: const Icon(Icons.undo_rounded),
+                        label: Text(copy.gardenUndo),
+                      ),
+                    _list(copy, saved, disabled),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

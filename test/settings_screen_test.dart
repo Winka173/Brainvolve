@@ -55,6 +55,32 @@ void main() {
     expect((await store.readSettings()).soundEffects, isFalse);
   });
 
+  testWidgets('a scrolled page keeps its place while a choice is saved', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    await _open(tester, store, settings: _SlowSettings(store));
+    await _openSettings(tester);
+    await tester.scrollUntilVisible(find.text('Dark'), 150);
+    await tester.ensureVisible(find.text('Dark'));
+    await tester.pump();
+    await tester.drag(find.byType(ListView).last, const Offset(0, 90));
+    await tester.pumpAndSettle();
+    final motion = find.text('Reduce motion');
+    final before = tester.getTopLeft(motion).dy;
+    await tester.tap(find.text('Dark'));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(tester.getTopLeft(motion).dy, closeTo(before, 1));
+    }
+    await tester.pumpAndSettle();
+    expect((await store.readSettings()).appearance, AppAppearance.dark);
+  });
+
   testWidgets('settings update the app shell and persist across a new app', (
     tester,
   ) async {
@@ -124,6 +150,21 @@ void main() {
   });
 }
 
+/// Takes as long to save as a phone does, so the page is seen while busy.
+class _SlowSettings implements AppSettingsStore {
+  _SlowSettings(this.store);
+  final AppSettingsStore store;
+
+  @override
+  Future<AppSettings> readSettings() => store.readSettings();
+
+  @override
+  Future<AppSettings> updateSettings(SettingsChange change) async {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    return store.updateSettings(change);
+  }
+}
+
 Future<void> _press(WidgetTester tester, String text) async {
   final node = find.text(text);
   await tester.ensureVisible(node);
@@ -132,7 +173,11 @@ Future<void> _press(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
+Future<void> _open(
+  WidgetTester tester,
+  MemorySqlStore store, {
+  AppSettingsStore? settings,
+}) async {
   await tester.pumpWidget(
     CogniviaApp(
       sessionStore: store,
@@ -147,7 +192,7 @@ Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
       patternStore: store,
       expansionStore: store,
       dualStore: store,
-      settingsStore: store,
+      settingsStore: settings ?? store,
       historyStore: store,
       gardenStore: store,
       trainingProgressStore: store,
