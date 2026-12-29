@@ -429,7 +429,12 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                 ),
                                 child: Column(
                                   children: [
-                                    const BrandArt('empty/search', size: 140),
+                                    const ArrivingArt(
+                                      child: BrandArt(
+                                        'empty/search',
+                                        size: 140,
+                                      ),
+                                    ),
                                     Semantics(
                                       liveRegion: true,
                                       child: Text(copy.gameSearchEmpty),

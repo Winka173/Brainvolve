@@ -1,3 +1,4 @@
+import '../core/design/tile_over.dart';
 import '../games/framework/puzzle_levels.dart';
 import '../core/design/kids_mode.dart';
 import 'dart:async';
@@ -543,9 +544,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
           readable: readableFont.value,
           highContrast: true,
         ),
-        themeAnimationDuration: settings.reduceMotion
-            ? Duration.zero
-            : kThemeAnimationDuration,
+        // The old look is turned over tile by tile (TileOver); under it the new
+        // one is whole at once.
+        themeAnimationDuration: Duration.zero,
         themeMode: switch (settings.appearance) {
           AppAppearance.system => ThemeMode.system,
           AppAppearance.light => ThemeMode.light,
@@ -577,7 +578,13 @@ class _CogniviaAppState extends State<CogniviaApp> {
                 enabled: settings.soundEffects,
                 child: HistoryScope(
                   store: widget.historyStore,
-                  child: child ?? const SizedBox.shrink(),
+                  child: TileOver(
+                    look: (
+                      Theme.of(context).brightness,
+                      settings.highContrast || device.highContrast,
+                    ),
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),

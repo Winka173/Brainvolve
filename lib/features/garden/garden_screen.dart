@@ -23,6 +23,11 @@ class GardenScreen extends StatefulWidget {
 
 class _GardenScreenState extends State<GardenScreen> {
   final _edits = GlobalKey();
+  final _shelf = {for (final decor in GardenDecor.values) decor: GlobalKey()};
+  final _plots = <GardenPosition, GlobalKey>{};
+
+  /// Counts what came back to the shelf, so its picture bounces.
+  final _returned = <GardenDecor, int>{};
   GardenSnapshot? _saved;
   GardenPlacement? _selected;
   GardenDecor? _placing;
@@ -82,6 +87,35 @@ class _GardenScreenState extends State<GardenScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Puts [thing] back: once that is saved it leaves its plot in an arc and
+  /// lands on its place on the shelf.
+  Future<void> _store(
+    GardenSnapshot saved,
+    GardenLayout next,
+    GardenPlacement thing,
+  ) async {
+    final plot = _plots[thing.anchor]?.currentContext?.findRenderObject();
+    final from = plot is RenderBox && plot.hasSize
+        ? plot.localToGlobal(plot.size.center(Offset.zero))
+        : null;
+    await _write(() => widget.store.saveGarden(saved, next));
+    if (!mounted || _failed || _stale || from == null) return;
+    flyTo(
+      context,
+      target: _shelf[thing.decor]!,
+      from: from,
+      duration: const Duration(milliseconds: 620),
+      child: GardenArt(decor: thing.decor),
+      onArrive: () {
+        if (!mounted || !Motion.celebrate(context)) return;
+        Haptics.selection();
+        setState(
+          () => _returned[thing.decor] = (_returned[thing.decor] ?? 0) + 1,
+        );
+      },
+    );
   }
 
   void _choose(GardenDecor decor) {
@@ -263,7 +297,14 @@ class _GardenScreenState extends State<GardenScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: 46, child: GardenArt(decor: decor)),
+          SizedBox(
+            key: _shelf[decor],
+            height: 52,
+            child: Bump(
+              trigger: _returned[decor] ?? 0,
+              child: GardenArt(decor: decor),
+            ),
+          ),
           TextButton(
             onPressed: disabled || count == 0 ? null : () => _choose(decor),
             child: Text(label, textAlign: TextAlign.center),
@@ -351,6 +392,7 @@ class _GardenScreenState extends State<GardenScreen> {
                 label: _plotLabel(copy, cell, actual),
                 excludeSemantics: true,
                 child: Stack(
+                  key: _plots.putIfAbsent(cell, GlobalKey.new),
                   fit: StackFit.expand,
                   children: [
                     if (actual?.anchor == cell)
@@ -364,27 +406,50 @@ class _GardenScreenState extends State<GardenScreen> {
                                   key: ValueKey('sprout-$_sproutRun-$index'),
                                   decor: actual!.decor,
                                   turned: actual.turned,
+                                  half: 0,
+                                )
+                              // Water lies still; only its plants sway.
+                              : actual!.decor == GardenDecor.pond
+                              ? GardenArt(
+                                  decor: actual.decor,
+                                  turned: actual.turned,
+                                  half: 0,
                                 )
                               : Breathe(
                                   delay: Duration(milliseconds: 90 * index),
                                   child: GardenArt(
-                                    decor: actual!.decor,
+                                    decor: actual.decor,
                                     turned: actual.turned,
                                   ),
                                 ),
                         ),
                       )
                     else if (actual?.decor == GardenDecor.pond)
-                      const Center(
-                        child: Icon(
-                          Icons.water_rounded,
-                          color: Color(0xff558d96),
-                        ),
+                      Opacity(
+                        opacity: placing != null && actual == selected
+                            ? .45
+                            : 1,
+                        child: _sprouts.contains(actual!.anchor)
+                            ? _Sprout(
+                                key: ValueKey('sprout-$_sproutRun-$index'),
+                                decor: actual.decor,
+                                turned: actual.turned,
+                                half: 1,
+                              )
+                            : GardenArt(
+                                decor: actual.decor,
+                                turned: actual.turned,
+                                half: 1,
+                              ),
                       ),
                     if (preview && placing != null)
                       Opacity(
                         opacity: .64,
-                        child: GardenArt(decor: placing, turned: _turned),
+                        child: GardenArt(
+                          decor: placing,
+                          turned: _turned,
+                          half: cell == destination ? 0 : 1,
+                        ),
                       ),
                     if (_rippleAt == cell && actual?.anchor == cell)
                       _Ripple(key: ValueKey('ripple-$_ripples')),
@@ -488,9 +553,7 @@ class _GardenScreenState extends State<GardenScreen> {
                   ? null
                   : () {
                       final next = saved.layout.remove(selected.anchor);
-                      if (next != null) {
-                        _write(() => widget.store.saveGarden(saved, next));
-                      }
+                      if (next != null) _store(saved, next, selected);
                     },
               child: Text(copy.gardenStoreItem),
             ),
@@ -510,7 +573,7 @@ class _GardenScreenState extends State<GardenScreen> {
             padding: const EdgeInsets.only(top: 8),
             child: Column(
               children: [
-                const BrandArt('empty/garden', size: 130),
+                const ArrivingArt(child: BrandArt('empty/garden', size: 130)),
                 Text(copy.gardenEmpty),
               ],
             ),
@@ -572,10 +635,16 @@ class _GardenScreenState extends State<GardenScreen> {
 /// ([MotionToken.spatial]), flowers open their petals over 650 ms and a few
 /// soil specks puff out. Without celebrations it is simply there.
 class _Sprout extends StatefulWidget {
-  const _Sprout({super.key, required this.decor, required this.turned});
+  const _Sprout({
+    super.key,
+    required this.decor,
+    required this.turned,
+    this.half,
+  });
 
   final GardenDecor decor;
   final bool turned;
+  final int? half;
 
   @override
   State<_Sprout> createState() => _SproutState();
@@ -591,7 +660,11 @@ class _SproutState extends State<_Sprout> {
   @override
   Widget build(BuildContext context) {
     if (!Motion.celebrate(context)) {
-      return GardenArt(decor: widget.decor, turned: widget.turned);
+      return GardenArt(
+        decor: widget.decor,
+        turned: widget.turned,
+        half: widget.half,
+      );
     }
     final spatial = MotionToken.spatial;
     return TweenAnimationBuilder<double>(
@@ -601,15 +674,22 @@ class _SproutState extends State<_Sprout> {
         final grow = spatial.curve.transform(
           (t * MotionToken.slowSpatial.ms / spatial.ms).clamp(0.0, 1.0),
         );
+        final pond = widget.decor == GardenDecor.pond;
         return CustomPaint(
           foregroundPainter: t < .5 ? _Dust(t / .5) : null,
           child: Transform.scale(
-            scale: grow,
-            alignment: Alignment.bottomCenter,
+            // A pond fills from its middle, where its two plots meet.
+            scale: pond ? grow : .7 + .3 * grow,
+            alignment: !pond
+                ? Alignment.bottomCenter
+                : widget.turned
+                ? Alignment(0, widget.half == 0 ? 1 : -1)
+                : Alignment(widget.half == 0 ? 1 : -1, 0),
             child: GardenArt(
               decor: widget.decor,
               turned: widget.turned,
-              growth: Curves.easeOut.transform(t),
+              half: widget.half,
+              growth: pond ? 1 : Curves.easeOutCubic.transform(t),
             ),
           ),
         );

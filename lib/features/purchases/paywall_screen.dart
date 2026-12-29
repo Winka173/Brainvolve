@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import '../../core/design/bv_kit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/design/finite_motion.dart';
 import '../../core/design/game_thumbnail.dart';
+import '../../core/design/motion.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -49,9 +51,7 @@ class PaywallScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Center(
-                            child: BrandArt('paywall-hero', width: 300),
-                          ),
+                          const Center(child: _OpenChest()),
                           const SizedBox(height: 8),
                           Semantics(
                             header: true,
@@ -72,28 +72,7 @@ class PaywallScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    SizedBox(
-                      height: 76,
-                      child: ExcludeSemantics(
-                        child: ListView(
-                          scrollDirection: Axis.horizontal,
-                          children: [
-                            for (final game in GameDefinition.values)
-                              if (game.access == GameAccess.premium)
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: SizedBox.square(
-                                    dimension: 76,
-                                    child: GameThumbnail(
-                                      game: game,
-                                      radius: 16,
-                                    ),
-                                  ),
-                                ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    const _GameStrip(),
                     const SizedBox(height: 14),
                     Text(
                       copy.premiumTryWeekly(
@@ -208,6 +187,163 @@ class PaywallScreen extends StatelessWidget {
       _ when access.products.isEmpty => copy.premiumNoProducts,
       _ => copy.premiumChoose,
     };
+  }
+}
+
+final _premiumGames = [
+  for (final game in GameDefinition.values)
+    if (game.access == GameAccess.premium) game,
+];
+
+/// Every premium game side by side; the one in the middle is the largest.
+class _GameStrip extends StatefulWidget {
+  const _GameStrip();
+
+  @override
+  State<_GameStrip> createState() => _GameStripState();
+}
+
+class _GameStripState extends State<_GameStrip> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 84,
+    child: ExcludeSemantics(
+      child: FromMiddle(
+        controller: _scroll,
+        start: 0,
+        width: 80,
+        step: 86,
+        builder: (context, off) => ListView.builder(
+          controller: _scroll,
+          scrollDirection: Axis.horizontal,
+          itemExtent: 86,
+          itemCount: _premiumGames.length,
+          itemBuilder: (context, i) => Center(
+            child: Transform.scale(
+              scale: 1 - .16 * off(i).abs().clamp(0.0, 1.0),
+              child: SizedBox.square(
+                dimension: 80,
+                child: GameThumbnail(game: _premiumGames[i], radius: 16),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The chest lets real premium games out, five at a time, three times; the
+/// last five stay. With reduced motion they are simply out.
+class _OpenChest extends StatefulWidget {
+  const _OpenChest();
+
+  @override
+  State<_OpenChest> createState() => _OpenChestState();
+}
+
+class _OpenChestState extends State<_OpenChest>
+    with SingleTickerProviderStateMixin {
+  static const _rounds = 3, _cards = 5;
+  late final _play = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2500 * _rounds),
+  );
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (Motion.still(context)) {
+      _play.value = 1;
+    } else {
+      _play.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _play.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      width: 300,
+      height: 206,
+      child: AnimatedBuilder(
+        animation: _play,
+        child: const BrandArt('paywall-hero', width: 300),
+        builder: (context, chest) {
+          final at = _play.value * _rounds;
+          final round = at.floor().clamp(0, _rounds - 1);
+          final t = at - round;
+          return Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.bottomCenter,
+            children: [
+              Transform.scale(
+                // It gives a little as each hand of games jumps out.
+                scaleY: 1 - .05 * _bump(t, 0, .1),
+                alignment: Alignment.bottomCenter,
+                child: chest,
+              ),
+              for (var i = 0; i < _cards; i++) _card(i, round, t),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+
+  static double _span(double t, double a, double b) =>
+      ((t - a) / (b - a)).clamp(0.0, 1.0);
+  static double _bump(double t, double a, double b) {
+    final p = _span(t, a, b);
+    return 4 * p * (1 - p);
+  }
+
+  Widget _card(int i, int round, double t) {
+    final last = round == _rounds - 1;
+    final up = Curves.easeOutBack.transform(_span(t, i * .035, i * .035 + .22));
+    final down = last
+        ? 0.0
+        : Curves.easeInCubic.transform(_span(t, .8 + i * .02, .92 + i * .02));
+    final out = up * (1 - down);
+    if (out <= 0) return const SizedBox.shrink();
+    // A fan over the open lid.
+    final side = (i - (_cards - 1) / 2) / ((_cards - 1) / 2);
+    // Games far apart in the catalog, so five skills show at once.
+    final n = _premiumGames.length;
+    final game = _premiumGames[(round * 7 + i * (n ~/ _cards) + 3) % n];
+    return Positioned(
+      left: 150 - 31 + side * 118 * out,
+      bottom: 66 + (74 - 34 * side * side) * out,
+      child: Opacity(
+        opacity: (out * 4).clamp(0.0, 1.0),
+        child: Transform.rotate(
+          angle: side * .34 * out,
+          child: Transform.scale(
+            scale: .4 + .6 * out,
+            child: SizedBox.square(
+              dimension: 62,
+              child: GameThumbnail(game: game, radius: 14),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

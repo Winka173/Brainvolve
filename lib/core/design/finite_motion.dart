@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'candy_pieces.dart';
 import 'motion.dart';
 
 /// A gentle float of a few pixels that plays three times and stops, so
@@ -67,6 +68,12 @@ class _CelebrationBurstState extends State<CelebrationBurst> {
   late final _seed = 11 + 7 * _bursts++;
 
   @override
+  void initState() {
+    super.initState();
+    CandyPieces.warm();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final child = widget.child;
     if (!Motion.celebrate(context)) return child;
@@ -87,14 +94,6 @@ class _Confetti extends CustomPainter {
 
   final double t;
   final int seed;
-  static const _colors = [
-    Color(0xffffc800),
-    Color(0xffff4b4b),
-    Color(0xff1cb0f6),
-    Color(0xff58cc02),
-    Color(0xffce82ff),
-  ];
-
   @override
   void paint(Canvas canvas, Size size) {
     // Pieces burst from the middle and fly past the card's edges (nothing
@@ -102,26 +101,23 @@ class _Confetti extends CustomPainter {
     final random = math.Random(seed);
     final centre = size.center(Offset.zero);
     final reach = math.max(size.width, size.height) * .9 + 60;
-    final paint = Paint();
-    for (var i = 0; i < 32; i++) {
+    for (var i = 0; i < 26; i++) {
       final angle = -math.pi / 2 + (random.nextDouble() - .5) * math.pi * 1.6;
       final speed = reach * (.55 + random.nextDouble() * .6);
-      final x = centre.dx + math.cos(angle) * speed * t;
-      final y = centre.dy + math.sin(angle) * speed * t + 260 * t * t;
-      paint.color = _colors[(i + seed) % _colors.length].withValues(
-        alpha: (1 - t * t).clamp(0, 1),
-      );
-      canvas.save();
-      canvas.translate(x, y);
-      canvas.rotate(t * 8 + i);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(-4, -2, 8, 4),
-          const Radius.circular(1),
+      final size = 13 + random.nextDouble() * 11;
+      // They leave fast and hang before they fall.
+      final out = 1 - math.pow(1 - t, 2.2).toDouble();
+      CandyPieces.draw(
+        canvas,
+        i + seed,
+        Offset(
+          centre.dx + math.cos(angle) * speed * out,
+          centre.dy + math.sin(angle) * speed * out + 300 * t * t,
         ),
-        paint,
+        size,
+        angle: (i.isEven ? 1 : -1) * (t * 7 + i),
+        alpha: ((1 - t) / .3).clamp(0, 1),
       );
-      canvas.restore();
     }
   }
 
@@ -614,5 +610,140 @@ class _ScrollSwayState extends State<ScrollSway>
       child: Transform.rotate(angle: _sway.value * .01, child: child),
     ),
     child: widget.child,
+  );
+}
+
+/// The picture of an empty page: it hops in once, two sparks of the icon jump
+/// off it, and it rests within a second.
+class ArrivingArt extends StatefulWidget {
+  const ArrivingArt({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ArrivingArt> createState() => _ArrivingArtState();
+}
+
+class _ArrivingArtState extends State<ArrivingArt>
+    with SingleTickerProviderStateMixin {
+  late final _play = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 950),
+  );
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    CandyPieces.warm();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started || !TickerMode.valuesOf(context).enabled) return;
+    _started = true;
+    if (Motion.still(context)) {
+      _play.value = 1;
+    } else {
+      _play.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _play.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _play,
+    child: widget.child,
+    builder: (context, child) {
+      final t = _play.value;
+      final rise = Curves.elasticOut.transform((t / .9).clamp(0.0, 1.0));
+      return CustomPaint(
+        foregroundPainter: t <= 0 || t >= 1 ? null : _ArtSparks(t),
+        child: Opacity(
+          opacity: (t * 6).clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: .7 + .3 * rise,
+            alignment: Alignment.bottomCenter,
+            child: child,
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _ArtSparks extends CustomPainter {
+  const _ArtSparks(this.t);
+
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (i, way) in const [-1.0, 1.0, -.55, .6].indexed) {
+      final p = ((t - .18 - i * .05) / .6).clamp(0.0, 1.0);
+      if (p <= 0 || p >= 1) continue;
+      final out = 1 - (1 - p) * (1 - p);
+      CandyPieces.draw(
+        canvas,
+        i.isEven ? 3 : 1,
+        Offset(
+          size.width / 2 + way * size.width * .55 * out,
+          size.height * (.45 - .5 * out + .35 * p * p),
+        ),
+        size.shortestSide * (.12 + .03 * (i % 2)),
+        angle: way * p * 2,
+        alpha: (1 - p) / .35,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ArtSparks old) => old.t != t;
+}
+
+/// Tells its [builder] how far this child of a sideways strip stands from
+/// the middle of it, in widths of itself (0 in the middle, -1 one place to
+/// the left). At reduced motion everything is in the middle.
+class FromMiddle extends StatelessWidget {
+  const FromMiddle({
+    super.key,
+    required this.controller,
+    required this.start,
+    required this.width,
+    required this.step,
+    required this.builder,
+  });
+
+  final ScrollController controller;
+
+  /// Where the first child begins, how wide each is, and how far apart.
+  final double start, width, step;
+  final Widget Function(BuildContext context, double Function(int index) off)
+  builder;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: controller,
+    builder: (context, _) {
+      final still = Motion.still(context);
+      final ready =
+          controller.hasClients &&
+          controller.position.hasContentDimensions &&
+          controller.position.hasViewportDimension;
+      final middle = ready
+          ? controller.offset + controller.position.viewportDimension / 2
+          : start + width / 2;
+      return builder(
+        context,
+        (index) =>
+            still ? 0 : (start + index * step + width / 2 - middle) / step,
+      );
+    },
   );
 }

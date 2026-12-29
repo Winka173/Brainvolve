@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/design/skill_palette.dart';
 import '../../core/design/bv_kit.dart';
+import '../../core/design/finite_motion.dart';
 
 import '../../core/design/game_icons.dart';
 import '../../core/storage/backup_files.dart';
@@ -251,7 +252,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Center(
-                          child: BrandArt('empty/history', size: 150),
+                          child: ArrivingArt(
+                            child: BrandArt('empty/history', size: 150),
+                          ),
                         ),
                         const SizedBox(height: 12),
                         Text(
