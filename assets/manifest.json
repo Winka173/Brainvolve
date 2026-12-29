@@ -5904,6 +5904,71 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "art.garden.fern",
+      "path": "assets/art/garden/fern.webp",
+      "sha256": "c18ebdd22b503ef1254eccc481a42583b74742d9725a56f10a6ecad918844198",
+      "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
+      "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
+      "license": "Project-owned generated output",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.garden.flowers",
+      "path": "assets/art/garden/flowers.webp",
+      "sha256": "844dd521f5ad5cb23e7b4cf9ab52332cadb7624192cbb11737d426791afa1a2d",
+      "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
+      "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
+      "license": "Project-owned generated output",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.garden.pond_tall",
+      "path": "assets/art/garden/pond_tall.webp",
+      "sha256": "543229f46c14e6e95a4238f419430dff168cba2a74faa37b9eb9758291b89881",
+      "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
+      "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
+      "license": "Project-owned generated output",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.garden.pond_wide",
+      "path": "assets/art/garden/pond_wide.webp",
+      "sha256": "6276f0f38e3117313b65c3aeebfee7197d72b2690e7103dd6a4d594a8d04abfa",
+      "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
+      "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
+      "license": "Project-owned generated output",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.garden.stone",
+      "path": "assets/art/garden/stone.webp",
+      "sha256": "41f2404c571cab238f69a29b68e741d95715d4aec146466767f87a2c896dec34",
+      "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
+      "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
+      "license": "Project-owned generated output",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }
