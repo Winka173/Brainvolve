@@ -7,7 +7,10 @@ import '../../games/framework/play/play_motion.dart';
 /// The clock of the welcome film in milliseconds, and where its hero, the
 /// orange block of the app icon, is at any moment.
 abstract final class FilmTimes {
-  static const double total = 44400;
+  static const double total = 38700;
+
+  /// How much faster than this clock the film runs.
+  static const double pace = 1.15;
 
   /// When each chapter begins.
   static const starts = <double>[
@@ -17,9 +20,8 @@ abstract final class FilmTimes {
     15800, // the day
     21300, // climb
     25700, // ways to play
-    30500, // how it goes
-    34900, // garden
-    39500, // home
+    29200, // garden
+    33800, // home
   ];
 
   /// A finished picture of each chapter, for reduced motion.
@@ -29,9 +31,8 @@ abstract final class FilmTimes {
     15500,
     21000,
     25500,
-    30300,
-    34700,
-    39300,
+    29000,
+    33600,
     total,
   ];
 
@@ -59,21 +60,20 @@ abstract final class FilmTimes {
   static const cardHits = <double>[16800, 17400, 18000];
   static const double ignite = 18450;
 
-  // The steps, the ways to play, the bars and the garden ---------------------
+  // The steps, the ways to play and the garden ---------------------
 
   static const stepHits = <double>[22000, 22650, 23300, 23950];
-  static const passes = <double>[26500, 27150, 27800, 28450];
-  static const double choice = 29200;
-  static const barHits = <double>[31300, 31800, 32300, 32800];
-  static const plotHits = <double>[35600, 36200, 36800, 37400, 38050];
+  static const passes = <double>[26500, 27150];
+  static const double choice = 27900;
+  static const plotHits = <double>[29900, 30500, 31100, 31700, 32350];
 
   // The end ----------------------------------------------------------------
 
-  static const medalHits = <double>[40550, 40870, 41190, 41510, 41830];
+  static const medalHits = <double>[34850, 35170, 35490, 35810, 36130];
 
   /// Dot gets off the block.
-  static const double off = 41900;
-  static const double home = 42500;
+  static const double off = 36200;
+  static const double home = 36800;
 }
 
 /// The film's stage. The picture is laid out in these units and scaled.
@@ -105,12 +105,6 @@ double stepTop(int i) => 318.0 - 58 * i;
 /// The two players between whom the block flies, and the mode board.
 const playerAt = [Offset(60, 214), Offset(300, 214)];
 const boardAt = Offset(180, 206);
-
-/// Bars of the score; the block uses some of them as stairs.
-const barTall = <double>[62, 104, 84, 146, 126, 206];
-const barSteps = [0, 1, 3, 5];
-double barX(int i) => 45.0 + 54 * i;
-const barFoot = 378.0;
 
 /// Plots of the garden.
 const plotSize = 74.0;
@@ -197,7 +191,7 @@ final _leaps = <_Leap>[
       turns: i == 0 ? 0 : .25,
       squash: 1.1,
     ),
-  // There and back between the players.
+  // From one player to the other.
   for (final (i, hit) in FilmTimes.passes.indexed)
     _Leap(
       hit - (i == 0 ? 740 : 560),
@@ -209,7 +203,7 @@ final _leaps = <_Leap>[
       squash: 1.2,
     ),
   _Leap(
-    28680,
+    27380,
     FilmTimes.choice,
     boardAt - const Offset(0, 86),
     50,
@@ -217,15 +211,6 @@ final _leaps = <_Leap>[
     turns: -.5,
     squash: 1.2,
   ),
-  for (final (i, hit) in FilmTimes.barHits.indexed)
-    _Leap(
-      hit - (i == 0 ? 720 : 400),
-      hit,
-      Offset(barX(barSteps[i]), barFoot - barTall[barSteps[i]] - 21),
-      44,
-      arc: i == 0 ? 70 : 40,
-      turns: i == 0 ? 0 : .25,
-    ),
   for (final (i, hit) in FilmTimes.plotHits.indexed)
     _Leap(
       hit - (i == 0 ? 640 : 480),
@@ -247,7 +232,7 @@ final _leaps = <_Leap>[
       squash: .7,
     ),
   _Leap(
-    41960,
+    36260,
     FilmTimes.home,
     headCell(headLast, 2),
     110 * 230 / 664,

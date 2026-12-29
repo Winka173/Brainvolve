@@ -95,8 +95,6 @@ void main() {
         copy.welcomeClimbText,
         copy.welcomeModesTitle,
         copy.welcomeModesText,
-        copy.welcomeScoreTitle,
-        copy.welcomeScoreText,
         copy.gardenTitle,
         copy.welcomeGardenText,
         copy.welcomeGrowText,
@@ -257,8 +255,15 @@ void main() {
     );
     expect(find.text('home'), findsNothing);
     await tester.tap(find.byKey(_skip));
+    // Home is laid out behind the film first, then the block opens on it.
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('home'), findsOneWidget);
+    expect(find.byType(WelcomeFilm), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 360));
+    expect(find.byType(WelcomeFilm), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
     expect(find.text('home'), findsOneWidget);
     expect(find.byType(WelcomeFilm), findsNothing);

@@ -15,6 +15,9 @@ import 'film_times.dart';
 const filmIndigo = Color(0xff4338ca);
 const _disc = Color(0xff6358dc);
 
+/// The block that leads through the film.
+const filmOrange = Color(0xfff59e0b);
+
 const _film = 'assets/art/brand/welcome/film';
 const _brand = 'assets/art/brand';
 
@@ -118,7 +121,6 @@ final filmArt = <String>{
   ])
     '$_film/$name.webp',
   ..._levels,
-  '$_brand/badges/hard.png',
   for (final skill in _skills) GameThumbnail.skillArt(skill),
   for (final name in ['fern', 'flowers', 'stone', 'pond_wide'])
     '$_garden/$name.webp',
@@ -216,10 +218,8 @@ class FilmPainter extends CustomPainter {
       case 5:
         _ways(t);
       case 6:
-        _score(t);
-      case 7:
         _plots(t);
-      case 8:
+      case 7:
         _grow(t);
     }
     canvas.restore();
@@ -253,8 +253,6 @@ class FilmPainter extends CustomPainter {
         case 6:
           _ways(t);
         case 7:
-          _score(t);
-        case 8:
           _plots(t);
       }
       // The new ground spreads from the block.
@@ -902,17 +900,33 @@ class FilmPainter extends CustomPainter {
   void _climb(double t) {
     final start = FilmTimes.starts[4], end = FilmTimes.starts[5];
     final tone = tones[4];
-    // What waits at the top.
-    final flag = seg(t, 24050, 24500, Curves.easeOutBack);
-    if (flag > 0) {
-      _sprite(
-        '$_brand/badges/hard.png',
-        const Offset(98, 112),
-        136 * flag,
-        angle: (1 - flag) * -.6,
-        squash: squashOf(t, 24500, .8),
+    // The score grows with every step, and the top one earns a star.
+    final up = seg(t, start + 480, start + 860, Curves.easeOutBack);
+    if (up > 0) {
+      var score = 0.0, press = 0.0;
+      for (final hit in FilmTimes.stepHits) {
+        score += 160 * seg(t, hit, hit + 420, Curves.easeOutCubic);
+        press += squashOf(t, hit + 60, .5);
+      }
+      _piece(
+        const Offset(98, 92),
+        const Size(150, 86),
+        PlayTone.plain,
+        scale: up,
+        squash: press,
+        tone: tone,
+        inside: (c) => _text('${score.round()}', c, 50, PlayTone.onFace),
       );
-      _burst(t, 24180, const Offset(98, 112), 9, 130);
+      final star = seg(t, 24050, 24500, Curves.easeOutBack);
+      if (star > 0) {
+        _sprite(
+          '$_film/star.webp',
+          const Offset(170, 54),
+          46 * star,
+          angle: (1 - star) * 3 + .15,
+        );
+        _burst(t, 24100, const Offset(170, 54), 7, 90);
+      }
     }
     for (var i = 0; i < 4; i++) {
       final come = seg(
@@ -985,7 +999,7 @@ class FilmPainter extends CustomPainter {
         Curves.easeOutBack,
       );
       if (come <= 0) continue;
-      final hits = [passes[i], passes[i + 2]];
+      final hits = [passes[i]];
       final color = i == 0 ? const Color(0xffffab5c) : const Color(0xff9ad8ff);
       final shake = hits.fold(0.0, (a, hit) => a + squashOf(t, hit, 1.1));
       _piece(
@@ -1017,14 +1031,14 @@ class FilmPainter extends CustomPainter {
       }
     }
     // The board between them turns from one way to the next.
-    double turnsAt(int i) => i == 0 ? start + 420 : 26200.0 + i * 640;
+    double turnsAt(int i) => i == 0 ? start + 420 : 26060.0 + i * 420;
     final shown = _modes.indexed.lastWhere(
       (m) => t >= turnsAt(m.$1),
       orElse: () => (-1, _modes.first),
     );
     if (shown.$1 >= 0) {
       final at = turnsAt(shown.$1);
-      final flip = shown.$1 == 0 ? 1.0 : seg(t, at, at + 320, Curves.easeInOut);
+      final flip = shown.$1 == 0 ? 1.0 : seg(t, at, at + 280, Curves.easeInOut);
       final face = flip < .5 ? _modes[shown.$1 - 1] : shown.$2;
       _piece(
         boardAt,
@@ -1059,74 +1073,11 @@ class FilmPainter extends CustomPainter {
     }
   }
 
-  // Bars of the score, climbed.
-
-  void _score(double t) {
-    final start = FilmTimes.starts[6], end = FilmTimes.starts[7];
-    final tone = tones[6];
-    for (var i = 0; i < barTall.length; i++) {
-      final come = seg(
-        t,
-        start + 200 + i * 90,
-        start + 660 + i * 90,
-        Curves.easeOutBack,
-      );
-      if (come <= 0) continue;
-      final step = barSteps.indexOf(i);
-      final hit = step < 0 ? 1e9 : FilmTimes.barHits[step];
-      final size = Size(46, math.max(20, barTall[i] * come));
-      _piece(
-        Offset(barX(i), barFoot - size.height / 2),
-        size,
-        t >= hit ? PlayTone.pop : tone.faces[1],
-        squash: squashOf(t, hit, .4),
-        tone: tone,
-      );
-      if (step >= 0) {
-        _burst(t, hit, Offset(barX(i), barFoot - barTall[i]), 4, 54);
-      }
-    }
-    // The score counts up with every hop.
-    final up = seg(t, start + 480, start + 860, Curves.easeOutBack);
-    if (up > 0) {
-      var score = 0.0;
-      for (final hit in FilmTimes.barHits) {
-        score += 160 * seg(t, hit, hit + 380, Curves.easeOutCubic);
-      }
-      _piece(
-        const Offset(100, 92),
-        const Size(150, 86),
-        PlayTone.plain,
-        scale: up,
-        squash: FilmTimes.barHits.fold(
-          0.0,
-          (a, hit) => a + squashOf(t, hit + 60, .5),
-        ),
-        tone: tone,
-        inside: (c) => _text('${score.round()}', c, 50, PlayTone.onFace),
-      );
-      final star = seg(t, 32900, 33300, Curves.easeOutBack);
-      if (star > 0) {
-        _sprite(
-          '$_film/star.webp',
-          const Offset(172, 54),
-          46 * star,
-          angle: (1 - star) * 3 + .15,
-        );
-        _burst(t, 32950, const Offset(172, 54), 6, 80);
-      }
-    }
-    if (t < end) {
-      _hero(t);
-      _dot(t);
-    }
-  }
-
   // The garden wakes up under the block.
 
   void _plots(double t) {
-    final start = FilmTimes.starts[7], end = FilmTimes.starts[8];
-    final tone = tones[7];
+    final start = FilmTimes.starts[6], end = FilmTimes.starts[7];
+    final tone = tones[6];
     final hits = FilmTimes.plotHits;
     final open = seg(t, start + 200, start + 620, Curves.easeOutBack);
     if (open > 0) {
@@ -1199,7 +1150,7 @@ class FilmPainter extends CustomPainter {
   // Home again.
 
   void _grow(double t) {
-    final start = FilmTimes.starts[8];
+    final start = FilmTimes.starts[7];
     final rise = seg(t, start + 240, start + 760, Curves.easeOutBack);
     if (rise > 0) {
       _canvas
@@ -1304,7 +1255,6 @@ class FilmPainter extends CustomPainter {
       ...FilmTimes.stepHits,
       ...FilmTimes.passes,
       FilmTimes.choice,
-      ...FilmTimes.barHits,
       ...FilmTimes.plotHits,
       ...FilmTimes.medalHits.take(4),
     ]) {
@@ -1333,7 +1283,7 @@ class FilmPainter extends CustomPainter {
       mood: DotMood.happy,
       squash: squash,
       // Indigo on indigo: at the end it stands out like a sticker.
-      outline: t >= FilmTimes.starts[8] ? Colors.white : null,
+      outline: t >= FilmTimes.starts[7] ? Colors.white : null,
       tilt: jump >= 1 && down <= 0
           ? ((now.dx - feet.dx) * .02).clamp(-.35, .35)
           : 0,

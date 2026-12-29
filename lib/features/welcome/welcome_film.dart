@@ -28,19 +28,37 @@ class WelcomeGate extends StatefulWidget {
   State<WelcomeGate> createState() => _WelcomeGateState();
 }
 
-class _WelcomeGateState extends State<WelcomeGate> {
+class _WelcomeGateState extends State<WelcomeGate>
+    with SingleTickerProviderStateMixin {
   /// Null while the mark is being read.
   bool? _seen;
+
+  /// Home is laid out behind the film before the film opens on it, so the
+  /// change itself has nothing left to build.
+  var _behind = false;
+  late final AnimationController _open;
+  final _film = GlobalKey<WelcomeFilmState>();
+  Offset? _from;
 
   @override
   void initState() {
     super.initState();
+    _open = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 720),
+    );
     final load = widget.load;
     if (load == null) {
       _seen = true;
     } else {
       unawaited(_read(load));
     }
+  }
+
+  @override
+  void dispose() {
+    _open.dispose();
+    super.dispose();
   }
 
   Future<void> _read(Future<bool?> Function() load) async {
@@ -53,55 +71,151 @@ class _WelcomeGateState extends State<WelcomeGate> {
     if (mounted) setState(() => _seen = seen);
   }
 
-  void _done() {
-    setState(() => _seen = true);
+  void _prepare() {
+    if (mounted && !_behind) setState(() => _behind = true);
+  }
+
+  Future<void> _done() async {
     widget.save?.call().ignore();
+    _from = _film.currentState?.hero;
+    final still = Motion.still(context);
+    if (!_behind) {
+      _prepare();
+      // Its first frames are the heavy ones; the film stands still for them.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
+    if (still) {
+      _open.duration = const Duration(milliseconds: 120);
+    }
+    setState(() {});
+    await _open.forward().orCancel.catchError((Object _) {});
+    if (mounted) setState(() => _seen = true);
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.load == null) return widget.child;
+    final seen = _seen;
+    if (seen == null) {
+      return ColoredBox(color: Theme.of(context).colorScheme.surface);
+    }
+    final opening = _open.isAnimating || _open.isCompleted;
     final still = Motion.still(context);
-    return AnimatedSwitcher(
-      duration: Duration(milliseconds: still ? 120 : 420),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeIn,
-      layoutBuilder: (current, previous) =>
-          Stack(fit: StackFit.expand, children: [...previous, ?current]),
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: child.key == const ValueKey('film') && !still
-            // The head comes closer as the film gives way to Home.
-            ? AnimatedBuilder(
-                animation: animation,
-                builder: (context, film) => Transform.scale(
-                  scale: animation.status == AnimationStatus.reverse
-                      ? 1.18 - .18 * animation.value
-                      : 1,
-                  child: film,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (seen || _behind)
+          KeyedSubtree(
+            key: const ValueKey('home'),
+            child: TickerMode(
+              enabled: seen || opening,
+              child: ExcludeFocus(
+                excluding: !seen,
+                child: ExcludeSemantics(
+                  excluding: !seen,
+                  child: IgnorePointer(ignoring: !seen, child: widget.child),
                 ),
-                child: child,
-              )
-            : child,
-      ),
-      child: switch (_seen) {
-        null => ColoredBox(
-          key: const ValueKey('wait'),
-          color: Theme.of(context).colorScheme.surface,
-        ),
-        false => WelcomeFilm(key: const ValueKey('film'), onDone: _done),
-        true => KeyedSubtree(key: const ValueKey('home'), child: widget.child),
-      },
+              ),
+            ),
+          ),
+        if (!seen)
+          // The block opens like a lens: Home stands behind it.
+          IgnorePointer(
+            key: const ValueKey('film'),
+            ignoring: opening,
+            child: AnimatedBuilder(
+              animation: _open,
+              builder: (context, film) => still
+                  ? Opacity(opacity: 1 - _open.value, child: film)
+                  : CustomPaint(
+                      foregroundPainter: _LensRing(_open, _from),
+                      child: ClipPath(
+                        clipper: _Lens(_open, _from),
+                        child: film,
+                      ),
+                    ),
+              child: WelcomeFilm(
+                key: _film,
+                onDone: () => unawaited(_done()),
+                onEnd: _prepare,
+              ),
+            ),
+          ),
+      ],
     );
   }
+}
+
+/// How far the opening reaches at [t] of its time.
+double _lensRadius(double t, Size size, Offset at) {
+  final far = [
+    Offset.zero,
+    Offset(size.width, 0),
+    Offset(0, size.height),
+    Offset(size.width, size.height),
+  ].fold(0.0, (a, corner) => math.max(a, (corner - at).distance));
+  return Curves.easeInOutCubic.transform(t) * (far + 24);
+}
+
+class _Lens extends CustomClipper<Path> {
+  _Lens(this.open, this.from) : super(reclip: open);
+
+  final Animation<double> open;
+  final Offset? from;
+
+  @override
+  Path getClip(Size size) {
+    final all = Path()..addRect(Offset.zero & size);
+    if (open.value == 0) return all;
+    final at = from ?? size.center(Offset.zero);
+    return all
+      ..fillType = PathFillType.evenOdd
+      ..addOval(
+        Rect.fromCircle(center: at, radius: _lensRadius(open.value, size, at)),
+      );
+  }
+
+  @override
+  bool shouldReclip(_Lens old) => old.from != from;
+}
+
+/// The rim of the opening, in the colour of the block it came from.
+class _LensRing extends CustomPainter {
+  _LensRing(this.open, this.from) : super(repaint: open);
+
+  final Animation<double> open;
+  final Offset? from;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = open.value;
+    if (t == 0 || t == 1) return;
+    final at = from ?? size.center(Offset.zero);
+    final width = 26 * math.sin(math.pi * math.sqrt(t));
+    canvas.drawCircle(
+      at,
+      _lensRadius(t, size, at) + width / 2,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..color = filmOrange,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LensRing old) => old.from != from;
 }
 
 /// The film itself. The player only watches: it plays through, can be
 /// paused, moved on or skipped, and its last button ends it.
 class WelcomeFilm extends StatefulWidget {
-  const WelcomeFilm({super.key, required this.onDone});
+  const WelcomeFilm({super.key, required this.onDone, this.onEnd});
 
   final VoidCallback onDone;
+
+  /// The last picture stands still: a moment to get the next page ready.
+  final VoidCallback? onEnd;
 
   @override
   State<WelcomeFilm> createState() => WelcomeFilmState();
@@ -130,6 +244,16 @@ class WelcomeFilmState extends State<WelcomeFilm>
   var _waits = false;
 
   double get _t => clock.value * FilmTimes.total;
+
+  final _picture = GlobalKey();
+
+  /// Where the block is, in the window.
+  Offset? get hero {
+    final box = _picture.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    final at = blockAt(_t).at * (box.size.width / filmSize.width);
+    return box.localToGlobal(at);
+  }
 
   @override
   void initState() {
@@ -227,10 +351,12 @@ class WelcomeFilmState extends State<WelcomeFilm>
     clock
         .animateTo(
           to / FilmTimes.total,
-          duration: Duration(milliseconds: left.round()),
+          duration: Duration(milliseconds: (left / FilmTimes.pace).round()),
         )
         .whenComplete(() {
-          if (mounted) _playing.value = false;
+          if (!mounted) return;
+          _playing.value = false;
+          if (_t >= FilmTimes.total) widget.onEnd?.call();
         });
   }
 
@@ -305,7 +431,6 @@ class WelcomeFilmState extends State<WelcomeFilm>
         SkillAxis.attention,
         SkillAxis.logic,
         SkillAxis.language,
-        SkillAxis.math,
         SkillAxis.problemSolving,
         SkillAxis.patterns,
       ])
@@ -385,6 +510,7 @@ class WelcomeFilmState extends State<WelcomeFilm>
           : rtl
           ? -1
           : 1,
+      picture: _picture,
       clock: clock,
       images: _images,
       tones: tones,
@@ -629,11 +755,15 @@ class _LinePainter extends CustomPainter {
 /// what hangs in the air go on behind the caption.
 class _Stage extends StatelessWidget {
   const _Stage({
+    required this.picture,
     required this.words,
     required this.clock,
     required this.images,
     required this.tones,
   });
+
+  /// Finds the picture in the window.
+  final GlobalKey picture;
 
   /// See [FilmPainter.words].
   final int words;
@@ -658,6 +788,7 @@ class _Stage extends StatelessWidget {
             final size = filmSize * math.max(scale, .1);
             return Center(
               child: SizedBox.fromSize(
+                key: picture,
                 size: size,
                 child: Stack(
                   clipBehavior: Clip.none,
@@ -783,7 +914,6 @@ class _Captions extends StatelessWidget {
       (copy.dailyTitle, copy.welcomeDayText),
       (copy.welcomeClimbTitle, copy.welcomeClimbText),
       (copy.welcomeModesTitle, copy.welcomeModesText),
-      (copy.welcomeScoreTitle, copy.welcomeScoreText),
       (copy.gardenTitle, copy.welcomeGardenText),
       (copy.welcomeGrowTitle, copy.welcomeGrowText),
     ];
