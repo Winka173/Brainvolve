@@ -718,6 +718,14 @@
   "backupRestored": "استُوردت عناصر: {added} · حُدّثت عناصر: {updated}",
   "backupLocalKept": "بقيت الجلسة غير المكتملة محفوظة على هذا الجهاز.",
   "backupExported": "اكتمل تصدير النسخة الاحتياطية.",
+  "backupUnreadable": "عناصر تعذّرت قراءتها وتم تخطيها: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "هذا الملف تالف أو بتنسيق نسخ احتياطي غير مدعوم.",
   "backupTooLarge": "يتجاوز حجم النسخة الاحتياطية الحد المسموح به.",
   "backupConflict": "تختلف الإجابات المحفوظة للجلسة نفسها. راجع النسخة الاحتياطية قبل استبدال تقدمك المحلي.",
@@ -2944,7 +2952,7 @@
   "bridgeBuilderCheck": "تحقق من الجسور",
   "circuitPuzzleTitle": "لغز الدارة",
   "circuitPuzzlePlay": "اضبط المفاتيح لتضيء المصابيح حسب المطلوب",
-  "circuitPuzzleIntro": "تتحكم المفاتيح في دارة صغيرة من البوابات المنطقية. تعمل AND عندما يعمل المدخلان، وOR عندما يعمل أحدهما على الأقل، وXOR عندما يعمل واحد فقط. أما NOT فتعكس حالة مدخلها. اضبط المفاتيح حتى يضيء أو ينطفئ كل مصباح حسب المطلوب.",
+  "circuitPuzzleIntro": "تتحكم المفاتيح في دارة صغيرة من البوابات المنطقية. تعمل «و» عندما يعمل المدخلان، و«أو» عندما يعمل أحدهما على الأقل، و«أو الحصرية» عندما يعمل واحد فقط. أما «النفي» فتعكس حالة مدخلها. اضبط المفاتيح حتى يضيء أو ينطفئ كل مصباح حسب المطلوب.",
   "circuitPuzzleResult": "اكتمل لغز الدارة",
   "circuitPuzzleSummary": "ضبطت {correct} من أصل {rounds} دارة",
   "circuitPuzzleScope": "الدارات: {rounds} · المفاتيح: {switches} · البوابات: {gates} · المصابيح: {lamps}",
@@ -2954,10 +2962,10 @@
   "circuitPuzzleGatesTitle": "البوابات",
   "circuitPuzzleLampsTitle": "المصابيح",
   "circuitPuzzleGate": "{name} = {expression}",
-  "circuitPuzzleAnd": "{a} AND {b}",
-  "circuitPuzzleOr": "{a} OR {b}",
-  "circuitPuzzleXor": "{a} XOR {b}",
-  "circuitPuzzleNot": "NOT {a}",
+  "circuitPuzzleAnd": "{a} و {b}",
+  "circuitPuzzleOr": "{a} أو {b}",
+  "circuitPuzzleXor": "{a} أو الحصرية {b}",
+  "circuitPuzzleNot": "النفي {a}",
   "circuitPuzzleLamp": "المصباح {index} يعرض {wire}، المطلوب: {target}، الآن: {now}",
   "circuitPuzzleOn": "مضاء",
   "circuitPuzzleOff": "مطفأ",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "صيانة {name}",
   "controlCenterHelp": "تتقدّم المحاكاة خطوة مع كل عملية صيانة.",
   "languageContentPrompt": "اختر لغة المحتوى",
-  "languageContentReview": "لا يزال المحتوى اللغوي بانتظار مراجعة متحدثين أصليين.",
   "synonymMatchTitle": "مطابقة المرادفات",
   "synonymMatchPlay": "اختر الكلمة التي تحمل المعنى نفسه",
   "synonymMatchIntro": "تظهر كلمة في كل جولة. اختر الكلمة التي تعني الشيء نفسه في الاستعمال اليومي. لكل خيار آخر معنى مختلف.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "وضع الأطفال",
   "settingsKidsModeHelp": "محاولة إضافية قبل ظهور الإجابة، ووقت غير محدود للإجابة، ونص أكبر. لا تُحتسب نتائج وضع الأطفال ضمن أفضل نتائجك الشخصية أو في حساب درجة الدماغ.",
   "kidsTryAgain": "حاول مجددًا! لديك محاولة أخرى.",
-  "kidsModeResult": "وضع الأطفال"
+  "kidsModeResult": "وضع الأطفال",
+  "welcomeMeetTitle": "تعرّف على Brainvolve",
+  "welcomeMeetText": "ألعاب قصيرة للذاكرة والمنطق والأرقام والكلمات وغيرها.",
+  "welcomePlayTitle": "قواعد واضحة وجولات سريعة",
+  "welcomePlayText": "اعثر على الخانات، واكتشف المختلف، واجمع الأرقام. كل إجابة صحيحة تنضم إلى رفّك.",
+  "welcomeChooseTitle": "{count} لعبة، عشر مهارات",
+  "welcomeChooseText": "{free} لعبة مجانية، والباقي ضمن Premium.",
+  "welcomeDayTitle": "ثلاث ألعاب في اليوم",
+  "welcomeDayText": "خطة جاهزة لك كل يوم. أكمل لعبة واحدة للحفاظ على سلسلة أيامك.",
+  "welcomeGrowTitle": "كل لعبة لها قيمة",
+  "welcomeGrowText": "ارتقِ في المستويات واجمع الشارات وأنت تلعب.",
+  "welcomeNext": "التالي",
+  "welcomeStart": "هيا نلعب",
+  "settingsWelcome": "مشاهدة المقدمة"
 }

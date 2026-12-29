@@ -101,9 +101,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1000));
       expect(tester.widget<FilledButton>(choose).onPressed, isNull);
       await tester.pump(const Duration(milliseconds: 2500));
-      await tester.pump();
-      expect(find.text(copy.movingTargetSettled), findsOneWidget);
-      expect(tester.widget<FilledButton>(choose).onPressed, isNotNull);
+      await tester.pumpAndSettle();
+      // The choice opens by itself once everything has stopped.
+      expect(find.text(copy.movingTargetSelected(0, 1)), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(copy.movingTargetSlot('A1')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );

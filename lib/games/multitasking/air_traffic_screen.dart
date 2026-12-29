@@ -1,8 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'air_traffic_rules.dart';
 import 'air_traffic_session.dart';
 
@@ -35,14 +39,7 @@ class AirTrafficScreen extends StatelessWidget {
         return copy.airTrafficScope(tier.rounds, tier.planes, tier.maxHold);
       },
       practice: () => AirTrafficRun(AirTrafficDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _AirBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeAirTraffic,
         latest: store.latestAirTraffic,
@@ -68,22 +65,26 @@ List<String> headingNames(AppLocalizations copy) => [
   copy.directionRushLeft,
 ];
 
-class _AirBoard extends StatelessWidget {
-  const _AirBoard(this.run, this.submit);
+const _tickMs = 240;
 
-  final AirTrafficRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final space = run.space;
-    final names = headingNames(copy);
-    final conflict = run.conflict;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    final status = conflict == null
+PlayRound _play(
+  BuildContext context,
+  AirTrafficRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final space = run.space;
+  final names = headingNames(copy);
+  final conflict = run.conflict;
+  final ticks = space.maxHold + space.size + 1;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.airTrafficPrompt,
+    solved: copy.airTrafficCorrect,
+    failed: copy.airTrafficIncorrect,
+    note: conflict == null
         ? copy.airTrafficClear
         : copy.airTrafficConflictAt(
             planeName(conflict.a),
@@ -91,208 +92,331 @@ class _AirBoard extends StatelessWidget {
             conflict.tick,
             conflict.cell.$1 + 1,
             conflict.cell.$2 + 1,
-          );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.airTrafficPrompt
-              : run.correct
-              ? copy.airTrafficCorrect
-              : copy.airTrafficIncorrect,
-        ),
-        const SizedBox(height: 4),
-        Semantics(liveRegion: true, child: Text(status)),
-        const SizedBox(height: 8),
-        Center(
-          child: ExcludeSemantics(
-            child: SizedBox.square(
-              dimension: 252,
-              child: !run.reviewing
-                  ? CustomPaint(painter: _AirPainter(run, colors))
-                  : TweenAnimationBuilder<double>(
-                      // Replays the release tick by tick after checking.
-                      tween: Tween(
-                        begin: 0,
-                        end: (run.space.maxHold + run.space.size + 1)
-                            .toDouble(),
-                      ),
-                      duration: MediaQuery.of(context).disableAnimations
-                          ? Duration.zero
-                          : Duration(
-                              milliseconds:
-                                  300 *
-                                  (run.space.maxHold + run.space.size + 1),
-                            ),
-                      builder: (context, value, _) => CustomPaint(
-                        painter: _AirPainter(run, colors, tick: value.floor()),
-                      ),
-                    ),
-            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        for (final (i, plane) in space.planes.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                alignment: AlignmentDirectional.centerStart,
-                minimumSize: const Size(0, 40),
-              ),
-              onPressed: run.reviewing
-                  ? null
-                  : perform(AirTrafficRun.holdAction(i)),
-              child: Text(
-                copy.airTrafficPlane(
+    noteLines: 2,
+    help: copy.airTrafficHelp(space.maxHold),
+    exhausted: run.exhausted,
+    check: (copy.airTrafficCheck, AirTrafficRun.checkAction),
+    minBoard: 350,
+    // The flight is shown to its end.
+    hold: Motion.still(context) ? 1500 : ticks * _tickMs + 500,
+    board: (send, press) => BoardAndPad(
+      padHeight: 70,
+      board: _Sky(key: ValueKey(run.round), run: run),
+      pad: (_) => PlayPad(
+        gap: 7,
+        rows: [
+          [
+            for (final (i, plane) in space.planes.indexed)
+              PadKey(
+                face: PlayTone.letter(i),
+                tapKey: actionKey(AirTrafficRun.holdAction(i)),
+                onTap: press(AirTrafficRun.holdAction(i)),
+                label: copy.airTrafficPlane(
                   planeName(i),
                   plane.start.$1 + 1,
                   plane.start.$2 + 1,
                   names[plane.heading],
                   run.holds[i],
                 ),
+                child: (ink) => _Hold(
+                  name: planeName(i),
+                  heading: plane.heading,
+                  hold: run.holds[i],
+                  most: space.maxHold,
+                  ink: ink,
+                ),
+              ),
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+/// A plane's key: its letter and way, and a bar for every tick it waits.
+class _Hold extends StatelessWidget {
+  const _Hold({
+    required this.name,
+    required this.heading,
+    required this.hold,
+    required this.most,
+    required this.ink,
+  });
+
+  final String name;
+  final int heading, hold, most;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        flex: 5,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          textDirection: TextDirection.ltr,
+          children: [
+            Flexible(child: CellText(name, ink, size: .86)),
+            Flexible(
+              child: RotatedBox(
+                quarterTurns: heading,
+                child: CellIcon(Icons.flight_rounded, ink, size: .72),
+              ),
+            ),
+          ],
+        ),
+      ),
+      Expanded(
+        flex: 2,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          textDirection: TextDirection.ltr,
+          spacing: 3,
+          children: [
+            for (var i = 0; i < most; i++)
+              Container(
+                width: 11,
+                height: 11,
+                decoration: BoxDecoration(
+                  color: i < hold ? ink : null,
+                  border: Border.all(color: ink, width: 2),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+/// The sky with every route. Once released the planes fly it, tick by tick,
+/// up to where two of them meet.
+class _Sky extends StatefulWidget {
+  const _Sky({super.key, required this.run});
+
+  final AirTrafficRun run;
+
+  @override
+  State<_Sky> createState() => _SkyState();
+}
+
+class _SkyState extends State<_Sky> with SingleTickerProviderStateMixin {
+  late final int _end = widget.run.space.maxHold + widget.run.space.size + 1;
+  late final _flight = AnimationController(
+    vsync: this,
+    upperBound: _end.toDouble(),
+    duration: Duration(milliseconds: _end * _tickMs),
+  );
+  var _released = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _release();
+  }
+
+  @override
+  void didUpdateWidget(_Sky old) {
+    super.didUpdateWidget(old);
+    _release();
+  }
+
+  void _release() {
+    if (_released || !widget.run.reviewing) return;
+    _released = true;
+    final to = (widget.run.conflict?.tick ?? _end).toDouble();
+    if (Motion.still(context)) {
+      // Two that meet are shown there; safe ones before they set off.
+      _flight.value = widget.run.conflict == null ? 0 : to;
+    } else {
+      _flight.animateTo(
+        to,
+        duration: Duration(milliseconds: (to * _tickMs).round()),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _flight.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = playText(context, 20, display: true, height: 1);
+    return ExcludeSemantics(
+      child: PlayScene(
+        painter: (size, tone) => _RoutePainter(widget.run, tone),
+        layers: (size) => [
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _PlanePainter(
+                  widget.run,
+                  _flight,
+                  style,
+                  PlayTheme.of(context),
+                ),
               ),
             ),
           ),
-        if (!run.reviewing) ...[
-          Text(copy.airTrafficHelp(space.maxHold)),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          const SizedBox(height: 6),
-          FilledButton(
-            onPressed: perform(AirTrafficRun.checkAction),
-            child: Text(copy.airTrafficCheck),
-          ),
         ],
-      ],
+      ),
     );
   }
 }
 
-class _AirPainter extends CustomPainter {
-  _AirPainter(this.run, this.colors, {this.tick});
+Offset _centre(num row, num column, double unit) =>
+    Offset((column + .5) * unit, (row + .5) * unit);
+
+class _RoutePainter extends CustomPainter {
+  const _RoutePainter(this.run, this.tone);
 
   final AirTrafficRun run;
-  final ColorScheme colors;
-
-  /// During the replay, aircraft are drawn where they are at this tick.
-  final int? tick;
+  final PlayTone tone;
 
   @override
   void paint(Canvas canvas, Size size) {
     final space = run.space;
     final unit = size.width / space.size;
-    Offset centre((int, int) cell) =>
-        Offset((cell.$2 + .5) * unit, (cell.$1 + .5) * unit);
-    // Radar scope: a deep panel, faint grid and range rings.
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(14)),
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            Color.lerp(colors.primaryContainer, colors.surface, .3)!,
-            colors.surfaceContainerHigh,
-          ],
-        ).createShader(Offset.zero & size),
-    );
-    final grid = Paint()
-      ..color = colors.outlineVariant.withValues(alpha: .6)
-      ..style = PaintingStyle.stroke;
-    for (var i = 0; i <= space.size; i++) {
-      canvas.drawLine(Offset(i * unit, 0), Offset(i * unit, size.height), grid);
-      canvas.drawLine(Offset(0, i * unit), Offset(size.width, i * unit), grid);
-    }
-    final rings = Paint()
-      ..color = colors.primary.withValues(alpha: .12)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (var r = 1; r <= 3; r++) {
-      canvas.drawCircle(size.center(Offset.zero), size.width * r / 6.5, rings);
-    }
-    final conflict = run.conflict;
-    if (conflict != null) {
-      canvas.drawCircle(
-        centre(conflict.cell),
-        unit * .45,
-        Paint()..color = colors.errorContainer,
-      );
-      canvas.drawCircle(
-        centre(conflict.cell),
-        unit * .55,
-        Paint()
-          ..color = colors.error
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5,
+    for (var i = 0; i < space.size * space.size; i++) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: _centre(i ~/ space.size, i % space.size, unit),
+            width: unit - 3,
+            height: unit - 3,
+          ),
+          Radius.circular(unit * .14),
+        ),
+        Paint()..color = tone.ground,
       );
     }
-    final palette = [
-      colors.primary,
-      colors.tertiary,
-      colors.secondary,
-      colors.error,
-      colors.outline,
-    ];
     for (final (i, plane) in space.planes.indexed) {
       final path = plane.path(space.size);
-      final colour = palette[i % palette.length];
-      // The planned route is dashed; flown distance is a fading contrail.
-      final from = centre(path.first), to = centre(path.last);
-      final route = Paint()
-        ..color = colour.withValues(alpha: .45)
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round;
-      final length = (to - from).distance;
-      if (length > 0) {
-        final dir = (to - from) / length;
-        for (var d = 0.0; d < length; d += 12) {
-          canvas.drawLine(
-            from + dir * d,
-            from + dir * (d + 6).clamp(0, length),
-            route,
+      final from = _centre(path.first.$1, path.first.$2, unit);
+      final to = _centre(path.last.$1, path.last.$2, unit);
+      final long = (to - from).distance;
+      if (long == 0) continue;
+      final way = (to - from) / long;
+      // Dashes, side by side where two routes share a lane.
+      final aside = Offset(-way.dy, way.dx) * (i.isEven ? 3 : -3);
+      for (var d = 0.0; d < long; d += 15) {
+        final a = from + aside + way * d;
+        final b = from + aside + way * math.min(d + 8, long);
+        canvas
+          ..drawLine(
+            a,
+            b,
+            Paint()
+              ..color = PlayTone.onFace
+              ..strokeWidth = 7
+              ..strokeCap = StrokeCap.round,
+          )
+          ..drawLine(
+            a,
+            b,
+            Paint()
+              ..color = PlayTone.letter(i)
+              ..strokeWidth = 4.5
+              ..strokeCap = StrokeCap.round,
           );
-        }
       }
-      final text = TextPainter(
-        text: TextSpan(
-          text: '${planeName(i)}${run.holds[i] > 0 ? '+${run.holds[i]}' : ''}',
-          style: TextStyle(
-            color: colors.onPrimary,
-            fontWeight: FontWeight.bold,
-            fontSize: 12,
-          ),
+    }
+    if (run.conflict case final conflict?) {
+      final c = _centre(conflict.cell.$1, conflict.cell.$2, unit);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: c, width: unit - 3, height: unit - 3),
+          Radius.circular(unit * .14),
         ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      final at = tick == null ? path.first : space.at(i, tick!, run.holds);
-      if (at == null) continue;
-      final here = centre(at);
-      if (here != from) {
-        canvas.drawLine(
-          from,
-          here,
-          Paint()
-            ..shader = LinearGradient(
-              colors: [
-                colour.withValues(alpha: 0),
-                colour.withValues(alpha: .7),
-              ],
-            ).createShader(Rect.fromPoints(from, here))
-            ..strokeWidth = 5
-            ..strokeCap = StrokeCap.round,
-        );
-      }
-      canvas.drawCircle(
-        here,
-        unit * .5,
-        Paint()
-          ..color = colour.withValues(alpha: .35)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+        Paint()..color = PlayTone.wrong,
       );
-      canvas.drawCircle(here, unit * .38, Paint()..color = colour);
-      text.paint(canvas, centre(at) - Offset(text.width / 2, text.height / 2));
+      final r = unit * .2;
+      final pen = Paint()
+        ..color = PlayTone.onVerdict
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round;
+      canvas
+        ..drawLine(c - Offset(r, r), c + Offset(r, r), pen)
+        ..drawLine(c - Offset(r, -r), c + Offset(r, -r), pen);
     }
   }
 
   @override
-  bool shouldRepaint(_AirPainter oldDelegate) => true;
+  bool shouldRepaint(_RoutePainter old) => true;
+}
+
+class _PlanePainter extends CustomPainter {
+  _PlanePainter(this.run, this.flight, this.style, this.tone)
+    : super(repaint: flight);
+
+  final AirTrafficRun run;
+  final Animation<double> flight;
+  final TextStyle style;
+  final PlayTone tone;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final space = run.space;
+    final unit = size.width / space.size;
+    final time = flight.value;
+    final tick = time.floor();
+    for (final (i, plane) in space.planes.indexed) {
+      final path = plane.path(space.size);
+      final step = time - run.holds[i];
+      final c = !run.reviewing || step <= 0
+          ? _centre(path.first.$1, path.first.$2, unit)
+          : () {
+              final at = space.at(i, tick, run.holds);
+              if (at == null) return null;
+              final (dr, dc) = headings[plane.heading];
+              final part = time - tick;
+              return _centre(at.$1 + dr * part, at.$2 + dc * part, unit);
+            }();
+      if (c == null) continue;
+      canvas
+        ..save()
+        ..clipRect((Offset.zero & size).inflate(4));
+      final r = unit * .4;
+      // A drop shape: the point shows the way it flies.
+      canvas
+        ..save()
+        ..translate(c.dx, c.dy)
+        ..rotate(plane.heading * math.pi / 2);
+      final body = Path()
+        ..moveTo(0, -r * 1.22)
+        ..lineTo(r * .72, -r * .55)
+        ..arcToPoint(
+          Offset(-r * .72, -r * .55),
+          radius: Radius.circular(r * .92),
+          largeArc: true,
+        )
+        ..close();
+      canvas
+        ..drawPath(body, Paint()..color = PlayTone.letter(i))
+        ..drawPath(
+          body,
+          Paint()
+            ..color = tone.outline ?? PlayTone.onFace
+            ..style = PaintingStyle.stroke
+            ..strokeJoin = StrokeJoin.round
+            ..strokeWidth = 2.5,
+        )
+        ..restore();
+      paintLabel(
+        canvas,
+        c,
+        planeName(i),
+        style.copyWith(color: PlayTone.onFace, fontSize: unit * .4),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlanePainter old) => true;
 }

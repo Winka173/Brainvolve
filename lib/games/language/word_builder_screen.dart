@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
+import '../../core/audio/haptics.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_score_card.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
 import 'language_choice.dart';
+import 'word_tray.dart';
 
 enum _Stage { setup, tray, review, paused, result }
 
@@ -50,6 +48,10 @@ class _WordBuilderScreenState
   WordRun? _run;
   WordRound? _round;
   WordGuess? _message;
+  var _misses = 0;
+
+  /// The last word of a tray is still being shown before its review.
+  bool _settling = false;
   final _selected = <int>[];
   bool _confirming = false;
   bool _temporary = false;
@@ -173,6 +175,7 @@ class _WordBuilderScreenState
   }
 
   void _beginTray() {
+    _settling = false;
     _selected.clear();
     _message = null;
     _stage = _Stage.tray;
@@ -196,10 +199,13 @@ class _WordBuilderScreenState
     });
   }
 
-  void _remove(int tile) => setState(() {
-    _selected.remove(tile);
-    _message = null;
-  });
+  void _toggle(int tile) {
+    if (!_selected.contains(tile)) return _pick(tile);
+    setState(() {
+      _selected.remove(tile);
+      _message = null;
+    });
+  }
 
   void _clear() => setState(() {
     _selected.clear();
@@ -221,9 +227,10 @@ class _WordBuilderScreenState
     } else {
       setState(() {
         _message = guess;
-        if (guess == WordGuess.accepted) _append(word);
+        guess == WordGuess.accepted ? _append(word) : _misses++;
       });
       FeedbackAudio.outcome(context, correct: guess == WordGuess.accepted);
+      guess == WordGuess.accepted ? Haptics.success() : Haptics.miss();
     }
   }
 
@@ -236,6 +243,7 @@ class _WordBuilderScreenState
         _pausedFrom = _Stage.review;
       } else {
         _stage = _Stage.review;
+        _settling = true;
       }
     }
   }
@@ -265,6 +273,7 @@ class _WordBuilderScreenState
     if (_stage == _Stage.result) {
       FeedbackAudio.play(context, FeedbackCue.complete);
     } else if (word != null && _stage != _Stage.paused) {
+      Haptics.success();
       FeedbackAudio.outcome(context, correct: true);
     }
   });
@@ -299,6 +308,7 @@ class _WordBuilderScreenState
     if (_stage != _Stage.tray && _stage != _Stage.review) return;
     final activeMs = _trainingTime.stop();
     _pausedFrom = _stage;
+    _settling = false;
     setState(() => _stage = _Stage.paused);
     final session = _session;
     if (session == null ||
@@ -337,27 +347,16 @@ class _WordBuilderScreenState
       if (saveStatus == null) Navigator.pop(context);
       return;
     }
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-        ],
-      ),
+    final leave = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: copy.quitBody,
+      stay: copy.keepPlaying,
+      go: copy.quit,
     );
     if (!mounted) return;
     _confirming = false;
-    if (leave == true) {
+    if (leave) {
       Navigator.pop(context);
     } else if (!alreadyPaused &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -368,24 +367,14 @@ class _WordBuilderScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardWords(session);
       if (!mounted) return;
@@ -397,31 +386,6 @@ class _WordBuilderScreenState
       });
     });
   }
-
-  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
-    outcome: switch (_message) {
-      WordGuess.accepted => RoundOutcome.right,
-      null => null,
-      _ => RoundOutcome.wrong,
-    },
-    title: switch (_message) {
-      WordGuess.accepted => copy.praise1,
-      null => null,
-      _ => copy.miss1,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: storageLocked || _pending != null ? null : _next,
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : _answered + 1 == _tier.rounds
-            ? copy.viewResults
-            : copy.next,
-      ),
-    ),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -435,77 +399,33 @@ class _WordBuilderScreenState
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.wordTitle),
-          actions: [
-            if (_stage == _Stage.tray || _stage == _Stage.review)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        bottomNavigationBar: _stage == _Stage.review
-            ? _reviewAction(copy)
-            : null,
-        body: SafeArea(
-          top: false,
-          child: Align(
-            alignment: _stage == _Stage.tray || _stage == _Stage.review
-                ? Alignment.topCenter
-                : Alignment.center,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 660),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (saveStatus case final status?) _notice(copy, status),
-                    if (storageBusy && _stage == _Stage.setup)
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: copy.loadingSession,
-                        ),
-                      )
-                    else
-                      switch (_stage) {
-                        _Stage.setup => _setup(copy),
-                        _Stage.tray => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _tray(copy),
-                        ),
-                        _Stage.review => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _review(copy),
-                        ),
-                        _Stage.paused => _paused(copy),
-                        _Stage.result => _result(copy),
-                      },
-                  ],
-                ),
-              ),
-            ),
-          ),
+      child: PlayTheme(
+        skill: SkillAxis.language,
+        child: Builder(
+          builder: (context) => switch (_stage) {
+            _Stage.setup => _setup(copy),
+            _Stage.tray || _Stage.review => _board(context, copy),
+            _Stage.paused => _paused(copy),
+            _Stage.result => _result(copy),
+          },
         ),
       ),
     );
   }
 
-  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: SessionStorageNotice(
-      status: status,
-      busy: storageBusy,
-      reload: _load,
-      retry: _pending != null ? _save : retryStoredSession,
-      retryLabel: _pending != null ? copy.retrySaveAnswer : null,
+  Widget? _notice(AppLocalizations copy) => switch (saveStatus) {
+    final status? => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SessionStorageNotice(
+        status: status,
+        busy: storageBusy,
+        reload: _load,
+        retry: _pending != null ? _save : retryStoredSession,
+        retryLabel: _pending != null ? copy.retrySaveAnswer : null,
+      ),
     ),
-  );
+    null => null,
+  };
 
   String _languageLabel(AppLocalizations copy, WordLanguage language) =>
       switch (language) {
@@ -514,299 +434,244 @@ class _WordBuilderScreenState
         _ => language.nativeName,
       };
 
-  Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(23),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ExcludeSemantics(child: Icon(Icons.abc_rounded, size: 42)),
-              const SizedBox(height: 8),
-              Text(
-                copy.wordIntro,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-            ],
-          ),
+  Widget _setup(AppLocalizations copy) => PlayPage(
+    title: copy.wordTitle,
+    aside: const PlayArt(),
+    buttons: [
+      FilledButton(
+        onPressed: storageLocked
+            ? null
+            : saveStatus == SessionSaveStatus.unavailable || _temporary
+            ? () {
+                _temporary = true;
+                clearStorageNotice();
+                _start();
+              }
+            : _start,
+        child: Text(
+          saveStatus == SessionSaveStatus.unavailable || _temporary
+              ? copy.logicTemporary
+              : copy.start,
         ),
-        const SizedBox(height: 16),
-        Text(copy.wordLanguage, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final language in WordBoard.languages)
-              ChoiceChip(
-                label: Text(_languageLabel(copy, language)),
-                selected: language == _language,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _language = language),
-              ),
-          ],
+      ),
+      OutlinedButton(
+        onPressed: storageLocked ? null : () => _start(practice: true),
+        child: Text(copy.tutorial),
+      ),
+      if (_lastResult case final result?)
+        TextButton(
+          onPressed: storageLocked
+              ? null
+              : () => setState(() => _openSession(result, paused: false)),
+          child: Text(copy.lastResult),
         ),
-        const SizedBox(height: 10),
-        TierPicker(
-          values: WordTier.values,
-          selected: _tier,
-          locked: storageLocked,
-          onSelected: (tier) => setState(() => _tier = tier),
-        ),
-        const SizedBox(height: 7),
-        Text(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
-        const SizedBox(height: 12),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
-          onStart: _start,
-          onTemporary: () {
-            _temporary = true;
-            clearStorageNotice();
-            _start();
-          },
-          onTutorial: () => _start(practice: true),
-          onLastResult: switch (_lastResult) {
-            final result? => () => setState(
-              () => _openSession(result, paused: false),
-            ),
-            null => null,
-          },
-        ),
-      ],
-    );
-  }
-
-  String _roundLabel(AppLocalizations copy) =>
-      _practice ? copy.practice : copy.roundLabel(_answered + 1, _tier.rounds);
-
-  Widget _tray(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final round = _round!;
-    final board = round.board;
-    final blocked = storageLocked || _pending != null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(_roundLabel(copy), style: theme.textTheme.labelLarge),
-        const SizedBox(height: 6),
-        Text(
-          copy.wordGoal(board.tier.goal, board.minimum),
-          style: theme.textTheme.titleLarge,
-        ),
-        const SizedBox(height: 10),
-        Container(
-          constraints: const BoxConstraints(minHeight: 74),
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: _selected.isEmpty
-              ? Text(
-                  copy.wordBuildHere,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: colors.onSecondaryContainer,
-                  ),
-                )
-              : Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    for (final index in _selected)
-                      InputChip(
-                        label: Text(board.tiles[index].toUpperCase()),
-                        deleteButtonTooltipMessage: copy.wordRemoveTile(
-                          index + 1,
-                          board.tiles[index].toUpperCase(),
-                        ),
-                        onDeleted: blocked ? null : () => _remove(index),
-                      ),
-                  ],
-                ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (index, value) in board.tiles.indexed)
-              OutlinedButton(
-                key: ValueKey('word-tile-$index'),
-                onPressed: blocked || _selected.contains(index)
-                    ? null
-                    : () => _pick(index),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: const Color(0xfff6dcaa),
-                  disabledBackgroundColor: const Color(
-                    0xfff6dcaa,
-                  ).withValues(alpha: .4),
-                  foregroundColor: const Color(0xff5b3a12),
-                  side: const BorderSide(color: Color(0xffc9934d), width: 1.5),
-                  minimumSize: const Size(54, 56),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 9,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(13),
-                  ),
-                ),
-                child: Semantics(
-                  label: copy.wordTile(index + 1, value.toUpperCase()),
-                  child: ExcludeSemantics(
-                    child: Text(
-                      value.toUpperCase(),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        FilledButton(
-          onPressed: blocked || _selected.isEmpty ? null : _submit,
-          child: Text(copy.wordSubmit),
-        ),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          children: [
-            TextButton(
-              onPressed: blocked || _selected.isEmpty ? null : _clear,
-              child: Text(copy.wordClear),
-            ),
-            TextButton(
-              onPressed: blocked
-                  ? null
-                  : () => setState(() {
-                      _trainingTime.stop();
-                      _stage = _Stage.review;
-                    }),
-              child: Text(copy.wordReview),
-            ),
-          ],
-        ),
-        if (_message case final guess?)
-          Semantics(
-            liveRegion: true,
-            child: Text(switch (guess) {
-              WordGuess.accepted => copy.wordAccepted(
-                round.words.last.toUpperCase(),
-              ),
-              WordGuess.tooShort => copy.wordTooShort(board.minimum),
-              WordGuess.repeated => copy.wordRepeated,
-              WordGuess.unknown => copy.wordUnknown,
-            }),
-          ),
-        const SizedBox(height: 10),
-        _words(copy, round.words, board.tier.goal),
-      ],
-    );
-  }
-
-  Widget _words(AppLocalizations copy, List<String> words, int goal) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+    ],
     children: [
+      ?_notice(copy),
+      PlayRule(copy.wordIntro),
+      TierPicker(
+        values: WordTier.values,
+        selected: _tier,
+        locked: storageLocked,
+        onSelected: (tier) => setState(() => _tier = tier),
+      ),
+      const SizedBox(height: 10),
+      PlayText(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
+      const SizedBox(height: 22),
       Text(
-        copy.wordFound(words.length, goal),
+        copy.wordLanguage,
+        textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.titleMedium,
       ),
-      if (words.isNotEmpty) ...[
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final word in words) Chip(label: Text(word.toUpperCase())),
-          ],
-        ),
-      ],
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.center,
+        children: [
+          for (final language in WordBoard.languages)
+            ChoiceChip(
+              label: Text(_languageLabel(copy, language)),
+              selected: language == _language,
+              onSelected: storageLocked
+                  ? null
+                  : (_) => setState(() => _language = language),
+            ),
+        ],
+      ),
     ],
   );
 
-  Widget _review(AppLocalizations copy) {
-    final theme = Theme.of(context);
+  /// Letters are shown in capitals where the language has them.
+  static String _show(String text) => text.toUpperCase();
+
+  List<bool> _marks() {
+    final goal = _tier.goal;
+    return [
+      if (_session case final session?)
+        for (final words in session.rounds) words.length >= goal
+      else if (_run case final run?)
+        ...run.fullRounds,
+      if (_stage == _Stage.review) _round!.complete,
+    ];
+  }
+
+  Widget _board(BuildContext context, AppLocalizations copy) {
     final round = _round!;
-    final examples = round.board.solutions
-        .difference(round.words.toSet())
-        .take(4);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(_roundLabel(copy), style: theme.textTheme.labelLarge),
-        const SizedBox(height: 8),
-        _words(copy, round.words, round.board.tier.goal),
-        if (examples.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Text(copy.wordOtherWords, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final word in examples)
-                Chip(label: Text(word.toUpperCase())),
-            ],
+    final board = round.board;
+    final goal = board.tier.goal;
+    final review = _stage == _Stage.review;
+    final blocked = storageLocked || _pending != null;
+    final total = _practice ? 0 : _tier.rounds;
+    final title = copy.wordGoal(goal, board.minimum);
+    final found = copy.wordFound(round.words.length, goal);
+    final words = [for (final word in round.words) _show(word)].join('  ');
+    final line = switch (_message) {
+      null => words.isEmpty ? copy.wordBuildHere : words,
+      WordGuess.accepted => copy.wordAccepted(_show(round.words.last)),
+      WordGuess.tooShort => copy.wordTooShort(board.minimum),
+      WordGuess.repeated => copy.wordRepeated,
+      WordGuess.unknown => copy.wordUnknown,
+    };
+    final others = board.solutions.difference(round.words.toSet()).take(4);
+    return PlayFrame(
+      round: (_session?.id, _practice, _seed, _answered),
+      hud: PlayHud(
+        onPause: _pause,
+        progress: _practice
+            ? round.words.length / goal
+            : (_answered + round.words.length / goal) / _tier.rounds,
+        figure: _practice ? copy.practice : '${_answered + 1}/${_tier.rounds}',
+        figureLabel: _practice
+            ? null
+            : copy.roundLabel(_answered + 1, _tier.rounds),
+      ),
+      ask: review && !_settling
+          ? PlayAsk(found)
+          : PlayAsk(title, note: found, line: line),
+      asks: [
+        // The longest line this board can show.
+        for (final text in [copy.wordUnknown, copy.wordRepeated])
+          PlayAsk(title, note: found, line: text),
+      ],
+      minBoard: review ? 200 : 300,
+      board: review && !_settling
+          ? Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    WordBlocks(
+                      found: true,
+                      words: [for (final word in round.words) _show(word)],
+                    ),
+                    if (others.isNotEmpty) ...[
+                      const SizedBox(height: 26),
+                      PlayTitle(copy.wordOtherWords, size: 19),
+                      const SizedBox(height: 10),
+                      WordBlocks(
+                        words: [for (final word in others) _show(word)],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            )
+          : WordTray(
+              tiles: _letters(board),
+              picked: List.of(_selected),
+              accepted: round.words.length,
+              misses: _misses,
+              rtl: board.language.script == LanguageScript.arabic,
+              wrong: _message != null && _message != WordGuess.accepted,
+              onToggle: blocked || review ? null : _toggle,
+              onSettled: () => setState(() => _settling = false),
+            ),
+      verdict: review ? round.complete : null,
+      marks: _practice ? const [] : _marks(),
+      total: total,
+      action: FilledButton(
+        onPressed: blocked || _selected.isEmpty ? null : _submit,
+        child: Text(copy.wordSubmit),
+      ),
+      extras: Wrap(
+        alignment: WrapAlignment.spaceEvenly,
+        spacing: 8,
+        children: [
+          TextButton(
+            onPressed: blocked || _selected.isEmpty ? null : _clear,
+            child: Text(copy.wordClear),
+          ),
+          TextButton(
+            onPressed: blocked
+                ? null
+                : () => setState(() {
+                    _trainingTime.stop();
+                    _stage = _Stage.review;
+                  }),
+            child: Text(copy.wordReview),
           ),
         ],
-      ],
+      ),
+      next: PlayNext(
+        // There are words to read, so the player moves on.
+        auto: false,
+        label: _practice
+            ? copy.practiceDone
+            : _answered + 1 == _tier.rounds
+            ? copy.viewResults
+            : copy.next,
+        go: blocked ? null : _next,
+      ),
+      notice: _notice(copy),
     );
   }
 
-  Widget _paused(AppLocalizations copy) => SessionPausePanel(
+  /// One list per board, so the tray can tell a new board from a rebuild.
+  List<String> _letters(WordBoard board) {
+    if (!identical(board, _lettersOf)) {
+      _lettersOf = board;
+      _shown = [for (final tile in board.tiles) _show(tile)];
+    }
+    return _shown;
+  }
+
+  WordBoard? _lettersOf;
+  var _shown = const <String>[];
+
+  Widget _paused(AppLocalizations copy) => PlayPause(
+    title: copy.wordTitle,
     message: _restored
         ? copy.wordRestored(_answered + 1, _round!.words.length)
         : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null && _session!.completedMs == null
+    notice: _notice(copy),
+    onResume: storageLocked ? null : _resume,
+    onLeave: storageLocked ? null : () => Navigator.maybePop(context),
+    onDiscard:
+        _session != null && _session!.completedMs == null && !storageLocked
         ? () => _discard(copy)
         : null,
+    rules: [copy.wordIntro],
   );
 
   Widget _result(AppLocalizations copy) {
-    final theme = Theme.of(context);
     final session = _session;
     final points = session?.points ?? _run!.points;
     final found = session?.found ?? _run!.found;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.summary, style: theme.textTheme.headlineMedium),
-        ),
-        const SizedBox(height: 12),
-        SessionScoreCard(
-          points: points,
-          tone: ScoreCardTone.secondary,
-          details: [Text(copy.wordFound(found, _tier.goal * _tier.rounds))],
-        ),
-        const SizedBox(height: 14),
-        if (_temporary) ...[
-          Text(copy.sessionOnlyResult),
-          const SizedBox(height: 16),
-        ],
+    return PlayResult(
+      title: copy.summary,
+      figure: copy.scoreCount(points, 100),
+      marks: _marks(),
+      total: _tier.rounds,
+      lines: [
+        copy.wordFound(found, _tier.goal * _tier.rounds),
+        if (_temporary) copy.sessionOnlyResult,
+      ],
+      buttons: [
         FilledButton(
           onPressed: storageLocked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked
               ? null

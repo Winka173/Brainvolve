@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/patterns/rhythm_pattern_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -35,7 +36,8 @@ void main() {
     final second = [h, h, r, h].join(' ');
     await tap(tester, find.bySemanticsLabel(copy.colorRushOption(2, second)));
     expect(find.text(copy.colorPatternCorrect), findsOneWidget);
-    expect(find.text(copy.rhythmPatternAnswer(second)), findsOneWidget);
+    final frame = tester.widget<PlayFrame>(find.byType(PlayFrame));
+    expect(frame.said, contains(copy.rhythmPatternAnswer(second)));
     expect(await store.activeRhythmPattern(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'memory_matrix_grid.dart';
 import 'memory_matrix_rules.dart';
 import 'memory_matrix_session.dart';
@@ -41,7 +41,7 @@ class MemoryMatrixScreen extends StatelessWidget {
         );
       },
       practice: () => MemoryMatrixRun(const MemoryMatrixDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeMemoryMatrix,
         latest: store.latestMemoryMatrix,
@@ -58,203 +58,242 @@ class MemoryMatrixScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MemoryMatrixRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final board = run.board;
-  final original = MemoryMatrixGrid(
-    side: board.side,
-    marked: board.tiles.keys.toSet(),
-    shapes: {
-      for (final item in board.tiles.entries) item.key: item.value.shape,
-    },
-    textures: {
-      for (final item in board.tiles.entries) item.key: item.value.texture,
-    },
+  final total = run.board.tiles.length;
+  final studying = run.phase == MemoryMatrixPhase.study;
+  final study = PlayAsk(
+    copy.memoryMatrixStudy,
+    note: copy.memoryMatrixStudyHelp,
   );
-  return switch (run.phase) {
-    MemoryMatrixPhase.study => [
-      TimedExposure(
-        key: ValueKey(run.round),
-        duration: run.deck.exposure,
-        hide: act == null ? null : () => act(MemoryMatrixRun.hideAction),
-        visible: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.memoryMatrixStudy),
-            const SizedBox(height: 8),
-            Text(copy.memoryMatrixStudyHelp),
-            const SizedBox(height: 12),
-            original,
-          ],
-        ),
-        concealed: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChoiceHeading(copy.memoryMatrixHidden),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: act == null
-                  ? null
-                  : () => act(MemoryMatrixRun.hideAction),
-              child: Text(copy.memoryMatrixContinue),
-            ),
-          ],
-        ),
+  PlayAsk ask(String title, String help, int filled) => PlayAsk(
+    title,
+    note: help,
+    line: copy.memoryMatrixLayerCount(filled, total),
+  );
+  PlayAsk positions(int filled) =>
+      ask(copy.memoryMatrixPositions, copy.memoryMatrixPositionHelp, filled);
+  PlayAsk shapes(int filled) =>
+      ask(copy.memoryMatrixShapes, copy.memoryMatrixLayerHelp, filled);
+  PlayAsk textures(int filled) =>
+      ask(copy.memoryMatrixTextures, copy.memoryMatrixLayerHelp, filled);
+  final grade = copy.memoryMatrixCount(
+    run.reviewing ? run.roundHits : 0,
+    total,
+  );
+  return PlayRound(
+    ask: switch (run.phase) {
+      MemoryMatrixPhase.study => study,
+      MemoryMatrixPhase.positions => positions(run.filled),
+      MemoryMatrixPhase.shapes => shapes(run.filled),
+      MemoryMatrixPhase.textures => textures(run.filled),
+      MemoryMatrixPhase.review => PlayAsk(
+        grade,
+        note: copy.memoryMatrixPositionScore(run.positionHits, total),
+        line: copy.memoryMatrixOriginal,
       ),
-    ],
-    MemoryMatrixPhase.positions ||
-    MemoryMatrixPhase.shapes ||
-    MemoryMatrixPhase.textures => [
-      _LayerControls(key: ValueKey(run.phase), run: run, act: act),
-    ],
-    MemoryMatrixPhase.review => [
-      ChoiceHeading(copy.memoryMatrixCount(run.roundHits, board.tiles.length)),
-      const SizedBox(height: 8),
-      Text(
-        copy.memoryMatrixPositionScore(run.positionHits, board.tiles.length),
+    },
+    asks: [study, positions(0), shapes(0), textures(0)],
+    said: run.reviewing
+        ? saidVerdict(
+            context,
+            run.correct,
+            [grade, ..._corrections(copy, run)].join(' '),
+          )
+        : null,
+    minBoard: run.board.side * 50.0 + 24 + _Layers.palette + 12,
+    board: PlayExposure(
+      id: run.round,
+      duration: studying ? run.deck.exposure : null,
+      hide: act == null || !studying
+          ? null
+          : () => act(MemoryMatrixRun.hideAction),
+      builder: (context, shown) => _Layers(run: run, act: act, shown: shown),
+    ),
+    action: Visibility.maintain(
+      visible: !studying,
+      child: FilledButton(
+        onPressed: act != null && run.canApply(MemoryMatrixRun.nextLayerAction)
+            ? () => act(MemoryMatrixRun.nextLayerAction)
+            : null,
+        child: Text(switch (run.phase) {
+          MemoryMatrixPhase.shapes => copy.memoryMatrixNextTextures,
+          MemoryMatrixPhase.textures ||
+          MemoryMatrixPhase.review => copy.memoryMatrixCheck,
+          _ => copy.memoryMatrixNextShapes,
+        }),
       ),
-      const SizedBox(height: 12),
-      Text(copy.memoryMatrixOriginal),
-      const SizedBox(height: 8),
-      original,
-      const SizedBox(height: 12),
-      ..._corrections(copy, run),
-    ],
-  };
+    ),
+  );
 }
 
-class _LayerControls extends StatefulWidget {
-  const _LayerControls({super.key, required this.run, required this.act});
+/// The grid through all its steps, with the shapes or patterns to choose
+/// from above it. Their room is kept from the start.
+class _Layers extends StatefulWidget {
+  const _Layers({required this.run, required this.act, required this.shown});
 
   final MemoryMatrixRun run;
   final ValueChanged<String>? act;
+  final bool shown;
+
+  static const double palette = 76;
 
   @override
-  State<_LayerControls> createState() => _LayerControlsState();
+  State<_Layers> createState() => _LayersState();
 }
 
-class _LayerControlsState extends State<_LayerControls> {
-  int _choice = 0;
+class _LayersState extends State<_Layers> {
+  var _choice = 0;
+  late var _phase = widget.run.phase;
+
+  @override
+  void didUpdateWidget(_Layers old) {
+    super.didUpdateWidget(old);
+    if (_phase != widget.run.phase) {
+      _phase = widget.run.phase;
+      _choice = 0;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final run = widget.run;
-    final act = widget.act;
-    final positions = run.phase == MemoryMatrixPhase.positions;
-    final shapes = run.phase == MemoryMatrixPhase.shapes;
     final board = run.board;
-
+    final tiles = board.tiles;
+    final original = run.reviewing || widget.shown;
+    final positions = run.phase == MemoryMatrixPhase.positions;
+    final naming =
+        run.phase == MemoryMatrixPhase.shapes ||
+        run.phase == MemoryMatrixPhase.textures;
     String action(int cell) => positions
         ? MemoryMatrixRun.mark(cell)
         : MemoryMatrixRun.setAttribute(cell, _choice);
-
-    final (heading, instructions, next) = switch (run.phase) {
-      MemoryMatrixPhase.positions => (
-        copy.memoryMatrixPositions,
-        copy.memoryMatrixPositionHelp,
-        copy.memoryMatrixNextShapes,
-      ),
-      MemoryMatrixPhase.shapes => (
-        copy.memoryMatrixShapes,
-        copy.memoryMatrixLayerHelp,
-        copy.memoryMatrixNextTextures,
-      ),
-      MemoryMatrixPhase.textures => (
-        copy.memoryMatrixTextures,
-        copy.memoryMatrixLayerHelp,
-        copy.memoryMatrixCheck,
-      ),
-      _ => throw StateError('Expected an editable Memory Matrix layer.'),
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(heading),
-        const SizedBox(height: 8),
-        Text(instructions),
-        const SizedBox(height: 8),
-        Text(copy.memoryMatrixLayerCount(run.filled, board.tiles.length)),
-        if (!positions) ...[
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (var index = 0; index < board.attributes; index++)
-                ChoiceChip(
-                  selected: index == _choice,
-                  padding: const EdgeInsets.symmetric(vertical: 9),
-                  avatar: ExcludeSemantics(
-                    child: shapes
-                        ? MemoryMatrixToken(shape: MatrixShape.values[index])
-                        : MemoryMatrixToken(
-                            shape: MatrixShape.square,
-                            texture: MatrixTexture.values[index],
-                          ),
-                  ),
-                  label: Text(
-                    shapes
-                        ? matrixShapeName(copy, MatrixShape.values[index])
-                        : matrixTextureName(copy, MatrixTexture.values[index]),
-                  ),
-                  onSelected: act == null
-                      ? null
-                      : (_) => setState(() => _choice = index),
-                ),
-            ],
+    bool right(int cell) =>
+        run.shapes[cell] == tiles[cell]?.shape &&
+        run.textures[cell] == tiles[cell]?.texture;
+    MatrixShape? shape(int cell) =>
+        (original ? tiles[cell]?.shape : null) ??
+        (run.phase == MemoryMatrixPhase.study ? null : run.shapes[cell]);
+    MatrixTexture? texture(int cell) =>
+        (original ? tiles[cell]?.texture : null) ??
+        (run.phase == MemoryMatrixPhase.study ? null : run.textures[cell]);
+    final grid = RecallGrid(
+      run: run,
+      send: widget.act,
+      count: board.side * board.side,
+      columns: board.side,
+      instant: true,
+      look: (cell) => run.reviewing
+          ? tiles.containsKey(cell)
+                ? (right(cell) ? PieceLook.right : PieceLook.answer)
+                : run.marks.contains(cell)
+                ? PieceLook.wrong
+                : PieceLook.rest
+          : (widget.shown ? tiles.containsKey(cell) : run.marks.contains(cell))
+          ? PieceLook.lit
+          : PieceLook.idle,
+      content: (cell, look, ink) => switch (shape(cell)) {
+        final shape? => Padding(
+          padding: const EdgeInsets.all(5),
+          child: FittedBox(
+            child: MemoryMatrixToken(
+              shape: shape,
+              texture: texture(cell),
+              ink: ink,
+            ),
           ),
-        ],
-        const SizedBox(height: 12),
-        MemoryMatrixGrid(
-          side: board.side,
-          marked: run.marks,
-          shapes: run.shapes,
-          textures: run.textures,
-          canChoose: (cell) => run.canApply(action(cell)),
-          onChoose: act == null ? null : (cell) => act(action(cell)),
         ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed:
-              act != null && run.canApply(MemoryMatrixRun.nextLayerAction)
-              ? () => act(MemoryMatrixRun.nextLayerAction)
-              : null,
-          child: Text(next),
-        ),
+        null => null,
+      },
+      label: (cell) {
+        final position = matrixCoordinate(copy, board.side, cell);
+        return switch ((shape(cell), texture(cell))) {
+          (final shape?, final texture?) => copy.memoryMatrixTile(
+            position,
+            matrixShapeName(copy, shape),
+            matrixTextureName(copy, texture),
+          ),
+          (final shape?, null) => copy.memoryMatrixShaped(
+            position,
+            matrixShapeName(copy, shape),
+          ),
+          _ when run.marks.contains(cell) => copy.memoryMatrixMarked(position),
+          _ => position,
+        };
+      },
+      toggles: positions,
+      action: (cell) => run.canApply(action(cell)) ? action(cell) : null,
+    );
+    final palette = naming
+        ? PlayPad(
+            direction: Directionality.of(context),
+            most: 440,
+            rows: [
+              [
+                for (var i = 0; i < board.attributes; i++)
+                  () {
+                    final shapes = run.phase == MemoryMatrixPhase.shapes;
+                    final name = shapes
+                        ? matrixShapeName(copy, MatrixShape.values[i])
+                        : matrixTextureName(copy, MatrixTexture.values[i]);
+                    return PadKey(
+                      label: name,
+                      face: PlayTone.plain,
+                      look: i == _choice ? PieceLook.lit : PieceLook.idle,
+                      selected: i == _choice,
+                      onTap: () => setState(() => _choice = i),
+                      child: (ink) => NamedFace(
+                        name: name,
+                        ink: ink,
+                        size: 17,
+                        child: MemoryMatrixToken(
+                          shape: shapes
+                              ? MatrixShape.values[i]
+                              : MatrixShape.square,
+                          texture: shapes ? null : MatrixTexture.values[i],
+                          ink: ink,
+                        ),
+                      ),
+                    );
+                  }(),
+              ],
+            ],
+          )
+        : null;
+    return Column(
+      spacing: 12,
+      children: [
+        SizedBox(height: _Layers.palette, child: palette),
+        Expanded(child: grid),
       ],
     );
   }
 }
 
-List<Widget> _corrections(AppLocalizations copy, MemoryMatrixRun run) {
+/// What was wrong, cell by cell, for screen readers.
+List<String> _corrections(AppLocalizations copy, MemoryMatrixRun run) {
   final board = run.board;
   final shapes = run.shapes;
   final textures = run.textures;
   return [
-    for (final entry in board.tiles.entries)
-      if (shapes[entry.key] != entry.value.shape ||
-          textures[entry.key] != entry.value.texture)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Text(
-            copy.memoryMatrixCorrection(
-              matrixCoordinate(copy, board.side, entry.key),
-              shapes[entry.key] == null
-                  ? copy.memoryMatrixEmpty
-                  : copy.memoryMatrixPair(
-                      matrixShapeName(copy, shapes[entry.key]!),
-                      matrixTextureName(copy, textures[entry.key]!),
-                    ),
-              copy.memoryMatrixPair(
-                matrixShapeName(copy, entry.value.shape),
-                matrixTextureName(copy, entry.value.texture),
-              ),
-            ),
+    for (final MapEntry(key: cell, value: tile) in board.tiles.entries)
+      if (shapes[cell] != tile.shape || textures[cell] != tile.texture)
+        copy.memoryMatrixCorrection(
+          matrixCoordinate(copy, board.side, cell),
+          shapes[cell] == null
+              ? copy.memoryMatrixEmpty
+              : copy.memoryMatrixPair(
+                  matrixShapeName(copy, shapes[cell]!),
+                  matrixTextureName(copy, textures[cell]!),
+                ),
+          copy.memoryMatrixPair(
+            matrixShapeName(copy, tile.shape),
+            matrixTextureName(copy, tile.texture),
           ),
         ),
   ];

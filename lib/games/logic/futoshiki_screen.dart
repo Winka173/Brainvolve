@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'futoshiki_rules.dart';
 import 'futoshiki_session.dart';
 import 'grid_puzzle.dart';
@@ -37,7 +38,7 @@ class FutoshikiScreen extends StatelessWidget {
       },
       practice: () =>
           GridPuzzleRun(FutoshikiDeck.practice().puzzles, input: GridInput.pad),
-      buildBoard: (context, run, act) => gridPuzzleBoard(
+      playRound: (context, run, act) => gridPuzzleRound(
         context,
         run,
         act,
@@ -59,19 +60,12 @@ class FutoshikiScreen extends StatelessWidget {
 }
 
 /// Digit cells shared by the Latin-square games.
-Widget latinDigit(BuildContext context, int value, {required bool given}) =>
-    Center(
-      child: Text(
-        value == 0 ? '' : '$value',
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: given ? FontWeight.w900 : FontWeight.w600,
-          color: given
-              ? Theme.of(context).colorScheme.onSurface
-              : Theme.of(context).colorScheme.primary,
-        ),
-      ),
-    );
+PlayCell latinCell(int value, {required bool given}) => given
+    ? PlayCell.given(content: (ink) => CellText('$value', ink))
+    : PlayCell(
+        value: value,
+        content: value == 0 ? null : (ink) => CellText('$value', ink),
+      );
 
 String latinLabel(
   AppLocalizations copy,
@@ -90,8 +84,8 @@ String latinLabel(
 
 final futoshikiLook = GridLook<FutoshikiPuzzle>(
   conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
-  cell: (context, p, cell, value) =>
-      latinDigit(context, value, given: p.givens[cell] != null),
+  cell: (tone, p, cell, value) =>
+      latinCell(value, given: p.givens[cell] != null),
   cellLabel: (copy, p, cell, value) {
     final base = latinLabel(copy, p.cols, cell, value, p.givens[cell] != null);
     final notes = [
@@ -103,12 +97,11 @@ final futoshikiLook = GridLook<FutoshikiPuzzle>(
     ];
     return notes.isEmpty ? base : '$base. ${notes.join('. ')}';
   },
-  overlay: (p, cell) => _SignPainter(p, cell),
-  maxCell: 52,
+  overlay: (tone, p, pitch) => _SignPainter(p, pitch),
 );
 
-/// Draws each sign as a small chevron pointing at the smaller cell, on the
-/// border between the two cells.
+/// Each sign as a small wedge on the border between two cells, its tip at
+/// the smaller one.
 class _SignPainter extends CustomPainter {
   _SignPainter(this.puzzle, this.cell);
 
@@ -118,10 +111,11 @@ class _SignPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final n = puzzle.cols;
-    final paint = Paint()
-      ..color = const Color(0xffdc2626)
+    final ground = Paint()..color = PlayTone.onFace;
+    final mark = Paint()
+      ..color = PlayTone.pop
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
+      ..strokeWidth = (cell * .055).clamp(2.2, 4)
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     for (final s in puzzle.signs) {
@@ -131,7 +125,7 @@ class _SignPainter extends CustomPainter {
       // Unit vector from the small cell toward the big one.
       final dir = Offset((cb - ca).toDouble(), (rb - ra).toDouble());
       final normal = Offset(-dir.dy, dir.dx);
-      final w = cell * .12;
+      final w = cell * .09;
       // The tip points at the small cell: "small < big".
       final tip = mid - dir * w;
       final path = Path()
@@ -144,7 +138,9 @@ class _SignPainter extends CustomPainter {
           (mid + dir * w - normal * w).dx,
           (mid + dir * w - normal * w).dy,
         );
-      canvas.drawPath(path, paint);
+      canvas
+        ..drawCircle(mid, cell * .2, ground)
+        ..drawPath(path, mark);
     }
   }
 

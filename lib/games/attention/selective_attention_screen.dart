@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import '../memory/memory_matrix_grid.dart';
 import '../memory/memory_matrix_rules.dart';
 import 'selective_attention_rules.dart';
@@ -61,7 +61,7 @@ class _SelectiveAttentionScreenState extends State<SelectiveAttentionScreen> {
         SelectiveAttentionDeck.practice(),
         SelectiveAttentionMode.untimed,
       ),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSelectiveAttention,
         latest: store.latestSelectiveAttention,
@@ -106,174 +106,122 @@ class _SelectiveAttentionScreenState extends State<SelectiveAttentionScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SelectiveAttentionRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final target = run.deck.target;
-  final stimulus = run.stimulus.tile;
-  return [
-    _Stimulus(
-      title: copy.selectiveAttentionTarget,
-      tile: target,
-      isTarget: true,
-    ),
-    const SizedBox(height: 12),
-    if (run.reviewing) ...[
-      _Stimulus(title: copy.selectiveAttentionCue, tile: stimulus),
-      const SizedBox(height: 10),
-      Text(switch ((run.valid, run.pressed)) {
-        (true, true) => copy.selectiveAttentionHit,
-        (true, false) => copy.selectiveAttentionMiss,
-        (false, true) => copy.selectiveAttentionFalseAlarm,
-        (false, false) => copy.selectiveAttentionWithheld,
-      }),
-    ] else if (run.showing)
-      if (run.timed)
-        TimedExposure(
-          key: ValueKey(run.round),
-          duration: Duration(milliseconds: run.remainingMs),
-          visible: _Response(run: run, act: act),
-          concealed: const SizedBox(height: 48),
-          hide: act == null
-              ? null
-              : () => act(SelectiveAttentionRun.passAction),
-        )
-      else
-        _Response(run: run, act: act)
-    else ...[
-      Text(
-        run.timed
-            ? copy.selectiveAttentionTimedHelp
-            : copy.selectiveAttentionManualHelp,
-      ),
-      const SizedBox(height: 8),
-      FilledButton(
-        onPressed: act == null
-            ? null
-            : () => act(SelectiveAttentionRun.showAction),
-        child: Text(copy.selectiveAttentionShow),
-      ),
-    ],
+  final brief = PlayAsk.tight(context);
+  String outcome(bool valid, bool pressed) => switch ((valid, pressed)) {
+    (true, true) => copy.selectiveAttentionHit,
+    (true, false) => copy.selectiveAttentionMiss,
+    (false, true) => copy.selectiveAttentionFalseAlarm,
+    (false, false) => copy.selectiveAttentionWithheld,
+  };
+  final ask = PlayAsk(
+    run.timed
+        ? copy.selectiveAttentionTimedHelp
+        : copy.selectiveAttentionManualHelp,
+    brief: brief,
+  );
+  final said = outcome(run.valid, run.pressed);
+  // On the clock, letting it run out is the other answer.
+  final actions = [
+    SelectiveAttentionRun.respondAction,
+    if (!run.timed) SelectiveAttentionRun.passAction,
   ];
-}
-
-class _Response extends StatelessWidget {
-  const _Response({required this.run, required this.act});
-
-  final SelectiveAttentionRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final answer = act;
-    return CallbackShortcuts(
-      bindings: {
-        if (answer != null) ...{
-          const SingleActivator(LogicalKeyboardKey.keyR): () =>
-              answer(SelectiveAttentionRun.respondAction),
-          if (!run.timed)
-            const SingleActivator(LogicalKeyboardKey.keyS): () =>
-                answer(SelectiveAttentionRun.passAction),
-        },
-      },
-      child: Focus(
-        autofocus: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Stimulus(
-              title: copy.selectiveAttentionCue,
-              tile: run.stimulus.tile,
+  return PlayRound(
+    ask: run.reviewing ? PlayAsk(said, brief: brief) : ask,
+    asks: [
+      ask,
+      for (final valid in [true, false])
+        for (final pressed in [true, false])
+          PlayAsk(outcome(valid, pressed), brief: brief),
+    ],
+    said: run.reviewing ? saidVerdict(context, run.correct, said) : null,
+    minBoard: 290,
+    hold: 480,
+    action: run.showing || run.reviewing
+        ? null
+        : FilledButton(
+            autofocus: true,
+            onPressed: act == null
+                ? null
+                : () => act(SelectiveAttentionRun.showAction),
+            child: Text(
+              copy.selectiveAttentionShow,
+              textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: answer == null
-                  ? null
-                  : () => answer(SelectiveAttentionRun.respondAction),
-              child: Text(copy.selectiveAttentionRespond),
-            ),
-            if (!run.timed)
-              OutlinedButton(
-                onPressed: answer == null
-                    ? null
-                    : () => answer(SelectiveAttentionRun.passAction),
-                child: Text(copy.selectiveAttentionPass),
-              ),
-          ],
+          ),
+    board: PlayStream(
+      item: run.round,
+      live: run.showing || run.reviewing,
+      empty: const CuePiece.empty(),
+      pinned: PinnedTarget(
+        title: copy.selectiveAttentionTarget,
+        label: _describe(copy, copy.selectiveAttentionTarget, run.deck.target),
+        child: _token(run.deck.target),
+      ),
+      cue: Semantics(
+        container: true,
+        excludeSemantics: true,
+        label: _describe(copy, copy.selectiveAttentionCue, run.stimulus.tile),
+        child: JudgedCue(
+          right: run.reviewing ? run.correct : null,
+          child: _token(run.stimulus.tile),
         ),
       ),
-    );
-  }
+      count: actions.length,
+      face: PlayTheme.of(context).face(run.round),
+      option: (i) =>
+          (look, ink) => PieceText(
+            i == 0
+                ? copy.selectiveAttentionRespond
+                : copy.selectiveAttentionPass,
+            color: ink,
+            size: 28,
+          ),
+      optionLabel: (i) =>
+          i == 0 ? copy.selectiveAttentionRespond : copy.selectiveAttentionPass,
+      look: (i) => gradedLook(
+        i,
+        answer: run.valid ? 0 : 1,
+        chosen: run.pressed
+            ? 0
+            : run.reviewing
+            ? 1
+            : null,
+        graded: run.reviewing,
+      ),
+      settles: run.reviewing ? (run.pressed ? 0 : 1) : null,
+      keys: {
+        LogicalKeyboardKey.keyR: 0,
+        if (!run.timed) LogicalKeyboardKey.keyS: 1,
+      },
+      left: run.showing && run.timed
+          ? Duration(milliseconds: run.remainingMs)
+          : null,
+      onExpire: act == null || !run.showing
+          ? null
+          : () => act(SelectiveAttentionRun.passAction),
+      busy: act == null,
+      onAnswer: run.showing ? (i) => act?.call(actions[i]) : null,
+    ),
+  );
 }
 
-class _Stimulus extends StatelessWidget {
-  const _Stimulus({
-    required this.title,
-    required this.tile,
-    this.isTarget = false,
-  });
-
-  final String title;
-  final MatrixTile tile;
-  final bool isTarget;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final label = copy.selectiveAttentionDescription(
+String _describe(AppLocalizations copy, String title, MatrixTile tile) =>
+    copy.selectiveAttentionDescription(
       title,
       matrixShapeName(copy, tile.shape),
       matrixTextureName(copy, tile.texture),
     );
-    final ink = isTarget ? colors.onPrimaryContainer : colors.onSurface;
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: label,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: isTarget
-              ? colors.primaryContainer
-              : colors.surfaceContainerLow,
-          border: Border.all(
-            color: isTarget ? colors.primary : colors.outlineVariant,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              SizedBox.square(
-                dimension: 50,
-                child: Center(
-                  child: Transform.scale(
-                    scale: 1.35,
-                    child: MemoryMatrixToken(
-                      shape: tile.shape,
-                      texture: tile.texture,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(color: ink),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+
+Widget _token(MatrixTile tile) => FittedBox(
+  child: MemoryMatrixToken(
+    shape: tile.shape,
+    texture: tile.texture,
+    ink: PlayTone.onFace,
+  ),
+);

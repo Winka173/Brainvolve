@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import 'knights_tour_rules.dart';
 import 'knights_tour_session.dart';
 
@@ -39,7 +40,7 @@ class KnightsTourScreen extends StatelessWidget {
         );
       },
       practice: () => KnightsTourRun(KnightsTourDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeKnightsTour,
         latest: store.latestKnightsTour,
@@ -56,182 +57,110 @@ class KnightsTourScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   KnightsTourRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
+  final tone = PlayTheme.of(context);
   final puzzle = run.puzzle;
   final tier = puzzle.tier;
   final path = run.path;
-  final legalCount = puzzle.open.where(run.canVisit).length;
-  return [
-    ChoiceHeading(copy.knightsTourBoard),
-    const SizedBox(height: 6),
-    Text(copy.knightsTourVisited(path.length, puzzle.open.length)),
-    const SizedBox(height: 4),
-    Text(copy.knightsTourEffort(run.effort, puzzle.open.length - 1)),
-    const SizedBox(height: 9),
-    Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 396),
-        child: AspectRatio(
-          aspectRatio: tier.columns / tier.rows,
-          child: Column(
-            children: [
-              for (var row = 0; row < tier.rows; row++)
-                Expanded(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (var column = 0; column < tier.columns; column++)
-                        Expanded(
-                          child: _Square(
-                            cell: row * tier.columns + column,
-                            run: run,
-                            path: path,
-                            activate: act,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    ),
-    const SizedBox(height: 11),
-    if (run.reviewing)
-      ChoiceHeading(copy.knightsTourCleared(run.roundPoints))
-    else ...[
-      if (legalCount == 0)
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            copy.knightsTourDeadEnd,
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.error),
-          ),
-        )
-      else
-        Text(copy.knightsTourLegend),
-      const SizedBox(height: 6),
-      OutlinedButton(
-        onPressed: act == null || !run.canApply(KnightsTourRun.undoAction)
-            ? null
-            : () => act(KnightsTourRun.undoAction),
-        child: Text(copy.knightsTourUndo),
-      ),
-    ],
-  ];
-}
-
-class _Square extends StatelessWidget {
-  const _Square({
-    required this.cell,
-    required this.run,
-    required this.path,
-    required this.activate,
-  });
-
-  final int cell;
-  final KnightsTourRun run;
-  final List<int> path;
-  final ValueChanged<String>? activate;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final puzzle = run.puzzle;
-    final row = cell ~/ puzzle.tier.columns;
-    final column = cell % puzzle.tier.columns;
-    final current = cell == run.current;
-    final blocked = !puzzle.open.contains(cell);
+  final stuck = !run.reviewing && !puzzle.open.any(run.canVisit);
+  final ask = PlayAsk(
+    copy.knightsTourVisited(path.length, puzzle.open.length),
+    note: copy.knightsTourEffort(run.effort, puzzle.open.length - 1),
+  );
+  final cleared = PlayAsk(copy.knightsTourCleared(run.roundPoints));
+  String place(int cell) =>
+      '${String.fromCharCode(65 + cell % tier.columns)}'
+      '${cell ~/ tier.columns + 1}';
+  String status(int cell) {
     final visited = path.indexOf(cell) + 1;
-    final legal = run.canVisit(cell);
-    final status = current
+    return cell == run.current
         ? copy.knightsTourHere(visited)
-        : blocked
+        : !puzzle.open.contains(cell)
         ? copy.knightsTourBlocked
         : visited > 0
         ? copy.knightsTourTrail(visited)
-        : legal
+        : run.canVisit(cell)
         ? copy.knightsTourLegal
         : copy.knightsTourOpen;
-    final location = '${String.fromCharCode(65 + column)}${row + 1}';
-    final fill = current
-        ? colors.primary
-        : blocked
-        ? colors.surfaceContainerHighest
-        : legal
-        ? colors.tertiaryContainer
-        : visited > 0
-        ? colors.secondaryContainer
-        : (row + column).isEven
-        ? colors.surfaceContainerLow
-        : colors.surfaceContainer;
-    final foreground = current
-        ? colors.onPrimary
-        : visited > 0
-        ? colors.onSecondaryContainer
-        : colors.onSurfaceVariant;
-    final cellLabel = copy.knightsTourSquare(location, status);
-    final symbol = ExcludeSemantics(
-      child: current
-          ? CustomPaint(
-              size: const Size.square(25),
-              painter: _Knight(foreground),
-            )
-          : blocked
-          ? Icon(CandyIcons.cross, size: 15, color: foreground)
-          : visited > 0
-          ? FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                '$visited',
-                style: theme.textTheme.labelLarge?.copyWith(color: foreground),
-              ),
-            )
-          : legal
-          ? Icon(Icons.circle, size: 12, color: colors.onTertiaryContainer)
-          : const SizedBox.shrink(),
-    );
-    final label = Semantics(
-      label: cellLabel,
-      child: Padding(padding: const EdgeInsets.all(4), child: symbol),
-    );
-    return Padding(
-      padding: const EdgeInsets.all(1.2),
-      child: DecoratedBox(
-        key: ValueKey(location),
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: colors.outlineVariant),
-        ),
-        child: legal && activate != null
-            ? TextButton(
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.zero,
-                  minimumSize: Size.zero,
-                ),
-                onPressed: () => activate!(KnightsTourRun.visit(cell)),
-                child: label,
-              )
-            : Semantics(
-                container: true,
-                label: cellLabel,
-                child: Center(child: symbol),
-              ),
-      ),
-    );
   }
+
+  return PlayRound(
+    ask: run.reviewing ? cleared : ask,
+    asks: [ask, cleared],
+    minBoard: 300,
+    hold: 1500,
+    progress:
+        (run.round + (path.length - 1) / (puzzle.open.length - 1)) /
+        run.roundCount,
+    action: OutlinedButton(
+      onPressed: act == null || !run.canApply(KnightsTourRun.undoAction)
+          ? null
+          : () => act(KnightsTourRun.undoAction),
+      child: Text(copy.knightsTourUndo, textAlign: TextAlign.center),
+    ),
+    board: Column(
+      children: [
+        Expanded(
+          child: BufferedRoundInput(
+            run: run,
+            send: act,
+            builder: (context, queue) => PlayCells(
+              rows: tier.rows,
+              columns: tier.columns,
+              boardLabel: copy.knightsTourBoard,
+              solved: run.reviewing,
+              cellKey: (i) => ValueKey(place(i)),
+              label: (i) => copy.knightsTourSquare(place(i), status(i)),
+              enabled: run.canVisit,
+              onTap: run.reviewing
+                  ? null
+                  : (i) => queue(KnightsTourRun.visit(i)),
+              cell: (i) {
+                final visited = path.indexOf(i) + 1;
+                if (i == run.current) {
+                  return PlayCell(
+                    face: PlayTone.lit,
+                    value: path.length,
+                    content: (ink) =>
+                        CustomPaint(size: Size.infinite, painter: _Knight(ink)),
+                  );
+                }
+                if (!puzzle.open.contains(i)) {
+                  return PlayCell.bare(
+                    content: (ink) =>
+                        CellIcon(Icons.close_rounded, ink, size: .5),
+                  );
+                }
+                if (visited > 0) {
+                  return PlayCell.given(
+                    content: (ink) => CellText('$visited', ink, size: .46),
+                  );
+                }
+                return run.canVisit(i)
+                    ? PlayCell(
+                        face: tone.face(run.round),
+                        content: (ink) => CellIcon(Icons.circle, ink, size: .3),
+                      )
+                    : const PlayCell();
+              },
+            ),
+          ),
+        ),
+        BoardNote(
+          run.reviewing
+              ? null
+              : stuck
+              ? copy.knightsTourDeadEnd
+              : copy.knightsTourLegend,
+        ),
+      ],
+    ),
+  );
 }
 
 class _Knight extends CustomPainter {
@@ -242,7 +171,10 @@ class _Knight extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / 26, size.height / 26);
+    final scale = size.shortestSide / 34;
+    canvas
+      ..translate((size.width - 26 * scale) / 2, (size.height - 26 * scale) / 2)
+      ..scale(scale);
     final outline = Path()
       ..moveTo(6, 23)
       ..lineTo(21, 23)

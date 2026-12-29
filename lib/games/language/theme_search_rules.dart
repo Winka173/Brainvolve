@@ -71,15 +71,27 @@ final class ThemeSearchDeck {
   }) : boards = _generate(seed, tier, language);
 
   ThemeSearchDeck.practice(this.language)
-    : boards = List.unmodifiable([
-        _place(
-          _themes(language, 5).first,
-          ThemeSearchTier.starter,
-          language,
-          SeededRandom(3),
-          side: 5,
-        )!,
-      ]);
+    : boards = List.unmodifiable([_practice(language)]);
+
+  /// The first small board whose words all find a place; in some languages
+  /// the first try leaves no room for the last one.
+  static ThemeSearchBoard _practice(WordLanguage language) {
+    for (final side in const [5, 6]) {
+      for (final theme in _themes(language, side)) {
+        for (var seed = 3; seed < 13; seed++) {
+          final board = _place(
+            theme,
+            ThemeSearchTier.starter,
+            language,
+            SeededRandom(seed),
+            side: side,
+          );
+          if (board != null) return board;
+        }
+      }
+    }
+    throw StateError('No practice board in ${language.name}');
+  }
 
   static const gameId = 'LAN23';
   static const generatorVersion = 6;

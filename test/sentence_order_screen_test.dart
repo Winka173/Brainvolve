@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets('Vietnamese practice at 200% rebuilds the sentence', (
     tester,
@@ -37,7 +39,7 @@ void main() {
       await tap(tester, find.text(piece));
     }
     await tap(tester, find.text(copy.sentenceOrderCheck));
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    expect(shown(copy.languageChoiceCorrect), findsWidgets);
     expect(await store.activeSentenceOrder(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

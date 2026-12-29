@@ -32,7 +32,7 @@ void main() {
       await _tap(tester, find.text(copy.tutorial));
       final first = TangramDeck.practice().panels.first.witness.first;
       expect(
-        find.text(copy.tangramActive(1, copy.tangramSquare, 0)),
+        find.bySemanticsLabel(copy.tangramActive(1, copy.tangramSquare, 0)),
         findsOneWidget,
       );
       await _tap(

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'maze_navigation_rules.dart';
 import 'maze_navigation_session.dart';
 
@@ -39,14 +40,7 @@ class MazeNavigationScreen extends StatelessWidget {
         return copy.mazeNavigationScope(tier.rounds, tier.size, tier.loops);
       },
       practice: () => MazeNavigationRun(MazeNavigationDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _MazeBoard(run: run, submit: submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeMazeNavigation,
         latest: store.latestMazeNavigation,
@@ -71,21 +65,61 @@ String directionName(AppLocalizations copy, MazeDirection direction) =>
       MazeDirection.left => copy.mazeNavigationLeft,
     };
 
-class _MazeBoard extends StatelessWidget {
-  const _MazeBoard({required this.run, required this.submit});
+PlayRound _play(
+  BuildContext context,
+  MazeNavigationRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final maze = run.maze;
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.mazeNavigationPrompt,
+    solved: copy.mazeNavigationSolved,
+    failed: copy.mazeNavigationUnsolved,
+    note: !run.reviewing
+        ? copy.mazeNavigationSteps(run.steps, run.stepLimit)
+        : run.correct
+        ? copy.mazeNavigationReview(run.steps, maze.shortest)
+        : copy.mazeNavigationMissed(maze.shortest),
+    noteLines: 2,
+    // Takes the place of the legend while playing.
+    under: BoardNote(
+      run.reviewing ? copy.mazeNavigationRouteLegend : null,
+      lines: 1,
+    ),
+    undo: (copy.mazeNavigationForfeit, MazeNavigationRun.forfeitAction),
+    minBoard: 370,
+    hold: 2000,
+    board: (send, press) => BoardAndPad(
+      padHeight: 58,
+      board: _Maze(run: run, send: send),
+      pad: (_) => ArrowPad(
+        label: (direction) => direction,
+        action: (i) => MazeNavigationRun.moveAction(MazeDirection.values[i]),
+        press: (i) =>
+            press(MazeNavigationRun.moveAction(MazeDirection.values[i])),
+      ),
+    ),
+  );
+}
+
+class _Maze extends StatelessWidget {
+  const _Maze({required this.run, required this.send});
 
   final MazeNavigationRun run;
-  final ValueChanged<String> submit;
+  final ValueChanged<String> send;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final maze = run.maze;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
+    final size = maze.size;
     void move(MazeDirection direction) {
       final action = MazeNavigationRun.moveAction(direction);
-      if (run.canApply(action)) submit(action);
+      if (run.canApply(action)) send(action);
     }
 
     final open = [
@@ -93,54 +127,6 @@ class _MazeBoard extends StatelessWidget {
         if (maze.step(run.position, direction) != null)
           directionName(copy, direction),
     ];
-    final size = maze.size;
-    final board = Semantics(
-      container: true,
-      image: true,
-      label: copy.mazeNavigationMap(
-        size,
-        run.position ~/ size + 1,
-        run.position % size + 1,
-        maze.exit ~/ size + 1,
-        maze.exit % size + 1,
-        open.isEmpty ? copy.mazeNavigationNone : open.join(', '),
-      ),
-      excludeSemantics: true,
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: LayoutBuilder(
-          builder: (context, limits) => GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            excludeFromSemantics: true,
-            onTapUp: run.reviewing
-                ? null
-                : (details) {
-                    final unit = limits.maxWidth / size;
-                    final row = (details.localPosition.dy / unit).floor();
-                    final column = (details.localPosition.dx / unit).floor();
-                    final here = run.position;
-                    for (final direction in MazeDirection.values) {
-                      if (row == here ~/ size + direction.rows &&
-                          column == here % size + direction.columns) {
-                        move(direction);
-                      }
-                    }
-                  },
-            child: RepaintBoundary(
-              child: CustomPaint(
-                painter: MazePainter(
-                  maze: maze,
-                  position: run.position,
-                  trail: run.trail,
-                  route: run.reviewing ? maze.route : null,
-                  colors: Theme.of(context).colorScheme,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
     return Focus(
       autofocus: true,
       includeSemantics: false,
@@ -153,98 +139,95 @@ class _MazeBoard extends StatelessWidget {
           LogicalKeyboardKey.arrowLeft => MazeDirection.left,
           _ => null,
         };
-        if (direction == null) return KeyEventResult.ignored;
+        if (direction == null || run.reviewing) return KeyEventResult.ignored;
         move(direction);
         return KeyEventResult.handled;
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ChoiceHeading(
-            !run.reviewing
-                ? copy.mazeNavigationPrompt
-                : run.correct
-                ? copy.mazeNavigationSolved
-                : copy.mazeNavigationUnsolved,
+      child: Semantics(
+        container: true,
+        image: true,
+        label: copy.mazeNavigationMap(
+          size,
+          run.position ~/ size + 1,
+          run.position % size + 1,
+          maze.exit ~/ size + 1,
+          maze.exit % size + 1,
+          open.isEmpty ? copy.mazeNavigationNone : open.join(', '),
+        ),
+        excludeSemantics: true,
+        child: PlayScene(
+          most: 560,
+          pad: 8,
+          painter: (box, tone) => MazePainter(
+            maze: maze,
+            trail: [...run.trail, run.position],
+            route: run.reviewing ? maze.route : null,
+            tone: tone,
           ),
-          const SizedBox(height: 8),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: board,
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (run.reviewing) ...[
-            Text(
-              run.correct
-                  ? copy.mazeNavigationReview(run.steps, maze.shortest)
-                  : copy.mazeNavigationMissed(maze.shortest),
-            ),
-            const SizedBox(height: 4),
-            Text(copy.mazeNavigationRouteLegend),
-          ] else ...[
-            Text(copy.mazeNavigationSteps(run.steps, run.stepLimit)),
-            const SizedBox(height: 8),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 300),
-                child: Column(
-                  children: [
-                    _Arrow(MazeDirection.up, run, perform),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _Arrow(MazeDirection.left, run, perform),
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: _Arrow(MazeDirection.right, run, perform),
-                        ),
-                      ],
-                    ),
-                    _Arrow(MazeDirection.down, run, perform),
-                  ],
+          layers: (box) {
+            final unit = box.width / size;
+            Rect at(int cell) => Rect.fromCenter(
+              center: Offset(
+                (cell % size + .5) * unit,
+                (cell ~/ size + .5) * unit,
+              ),
+              width: unit * .68,
+              height: unit * .68,
+            );
+            return [
+              Positioned.fromRect(
+                rect: at(maze.exit),
+                child: SceneSlab(
+                  flat: true,
+                  face: run.correct ? PlayTone.right : PlayTone.pop,
+                  child: CellIcon(
+                    Icons.flag_rounded,
+                    run.correct ? PlayTone.onVerdict : PlayTone.onFace,
+                    size: .8,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 6),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                onPressed: perform(MazeNavigationRun.forfeitAction),
-                child: Text(copy.mazeNavigationForfeit),
+              SceneMove(
+                rect: at(run.position),
+                child: SceneSlab(
+                  round: true,
+                  face: !run.reviewing
+                      ? PlayTone.lit
+                      : run.correct
+                      ? PlayTone.right
+                      : PlayTone.wrong,
+                  child: run.reviewing
+                      ? VerdictMark(
+                          run.correct,
+                          1,
+                          PlayTone.onVerdict,
+                          unit * .3,
+                        )
+                      : null,
+                ),
               ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Arrow extends StatelessWidget {
-  const _Arrow(this.direction, this.run, this.perform);
-
-  final MazeDirection direction;
-  final MazeNavigationRun run;
-  final VoidCallback? Function(String) perform;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(minimumSize: const Size(96, 48)),
-        onPressed: perform(MazeNavigationRun.moveAction(direction)),
-        icon: Icon(switch (direction) {
-          MazeDirection.up => Icons.arrow_upward,
-          MazeDirection.right => Icons.arrow_forward,
-          MazeDirection.down => Icons.arrow_downward,
-          MazeDirection.left => Icons.arrow_back,
-        }),
-        label: Text(directionName(copy, direction)),
+            ];
+          },
+          wrap: (box, scene) => GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTapUp: run.reviewing
+                ? null
+                : (details) {
+                    final unit = box.width / size;
+                    final row = (details.localPosition.dy / unit).floor();
+                    final column = (details.localPosition.dx / unit).floor();
+                    final here = run.position;
+                    for (final direction in MazeDirection.values) {
+                      if (row == here ~/ size + direction.rows &&
+                          column == here % size + direction.columns) {
+                        move(direction);
+                      }
+                    }
+                  },
+            child: scene,
+          ),
+        ),
       ),
     );
   }
@@ -253,17 +236,15 @@ class _Arrow extends StatelessWidget {
 class MazePainter extends CustomPainter {
   MazePainter({
     required this.maze,
-    required this.position,
     required this.trail,
     required this.route,
-    required this.colors,
+    required this.tone,
   });
 
   final Maze maze;
-  final int position;
   final List<int> trail;
   final List<int>? route;
-  final ColorScheme colors;
+  final PlayTone tone;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -272,59 +253,54 @@ class MazePainter extends CustomPainter {
     final unit = size.width / count;
     Offset centre(int cell) =>
         Offset((cell % count + .5) * unit, (cell ~/ count + .5) * unit);
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = colors.surfaceContainerLow,
-    );
-    final goal = Rect.fromCenter(
-      center: centre(maze.exit),
-      width: unit * .74,
-      height: unit * .74,
-    );
-    canvas.drawRect(goal, Paint()..color = colors.tertiaryContainer);
-    canvas.drawRect(
-      goal,
-      Paint()
-        ..color = colors.tertiary
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = (unit * .08).clamp(2, 4),
-    );
-    canvas.drawCircle(
-      centre(maze.start),
-      unit * .18,
-      Paint()..color = colors.outline,
-    );
-    if (trail.isNotEmpty) {
+    canvas
+      ..drawRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6)),
+        Paint()..color = tone.ground,
+      )
+      ..drawCircle(
+        centre(maze.start),
+        unit * .16,
+        Paint()..color = tone.ink.withValues(alpha: .5),
+      );
+    if (trail.length > 1) {
       final path = Path()
         ..moveTo(centre(trail.first).dx, centre(trail.first).dy);
-      for (final cell in [...trail.skip(1), position]) {
+      for (final cell in trail.skip(1)) {
         path.lineTo(centre(cell).dx, centre(cell).dy);
       }
       canvas.drawPath(
         path,
         Paint()
-          ..color = colors.primary.withValues(alpha: .45)
+          ..color = PlayTone.lit.withValues(alpha: .6)
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = unit * .16,
+          ..strokeWidth = unit * .24,
       );
     }
-    final best = route;
-    if (best != null) {
-      final guide = Paint()
-        ..color = colors.tertiary
-        ..strokeWidth = unit * .1
-        ..strokeCap = StrokeCap.round;
-      for (var index = 0; index + 1 < best.length; index++) {
-        final from = centre(best[index]), to = centre(best[index + 1]);
-        canvas.drawLine(from, Offset.lerp(from, to, .55)!, guide);
+    if (route case final route?) {
+      for (var i = 0; i + 1 < route.length; i++) {
+        final from = centre(route[i]), to = centre(route[i + 1]);
+        for (final (color, width) in [
+          (tone.dark ? PlayTone.onVerdict : PlayTone.onFace, unit * .15 + 3),
+          (const Color(0xff2fae68), unit * .15),
+        ]) {
+          canvas.drawLine(
+            Offset.lerp(from, to, .12)!,
+            Offset.lerp(from, to, .55)!,
+            Paint()
+              ..color = color
+              ..strokeWidth = width
+              ..strokeCap = StrokeCap.round,
+          );
+        }
       }
     }
     final wall = Paint()
-      ..color = colors.onSurface
-      ..strokeWidth = (unit * .09).clamp(2, 5)
-      ..strokeCap = StrokeCap.square;
+      ..color = tone.ink
+      ..strokeWidth = (unit * .1).clamp(3, 6)
+      ..strokeCap = StrokeCap.round;
     for (var cell = 0; cell < count * count; cell++) {
       final x = cell % count * unit, y = cell ~/ count * unit;
       if (!maze.open(cell, MazeDirection.up)) {
@@ -340,26 +316,12 @@ class MazePainter extends CustomPainter {
         canvas.drawLine(Offset(x, y + unit), Offset(x + unit, y + unit), wall);
       }
     }
-    canvas.drawCircle(
-      centre(position),
-      unit * .3,
-      Paint()..color = colors.primary,
-    );
-    canvas.drawCircle(
-      centre(position),
-      unit * .3,
-      Paint()
-        ..color = colors.onPrimary
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
   }
 
   @override
-  bool shouldRepaint(MazePainter oldDelegate) =>
-      oldDelegate.maze != maze ||
-      oldDelegate.position != position ||
-      oldDelegate.trail.length != trail.length ||
-      oldDelegate.route != route ||
-      oldDelegate.colors != colors;
+  bool shouldRepaint(MazePainter old) =>
+      old.maze != maze ||
+      old.trail.length != trail.length ||
+      old.route != route ||
+      old.tone != tone;
 }

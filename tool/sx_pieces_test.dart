@@ -64,8 +64,9 @@ Future<void> _saveBoundary(
   await tester.runAsync(() async {
     final image = await render.toImage(pixelRatio: _ratio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('${_outDir().path}/$name.png')
-        .writeAsBytesSync(bytes!.buffer.asUint8List());
+    File(
+      '${_outDir().path}/$name.png',
+    ).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
 }
@@ -75,16 +76,12 @@ Widget _cardShell({
   Color color = Colors.white,
   double radius = 26,
   EdgeInsets? padding,
-}) =>
-    Material(
-      color: color,
-      borderRadius: BorderRadius.circular(radius),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: padding ?? const EdgeInsets.all(18),
-        child: child,
-      ),
-    );
+}) => Material(
+  color: color,
+  borderRadius: BorderRadius.circular(radius),
+  clipBehavior: Clip.antiAlias,
+  child: Padding(padding: padding ?? const EdgeInsets.all(18), child: child),
+);
 
 Future<void> _pumpPiece(
   WidgetTester tester,
@@ -121,10 +118,8 @@ Future<void> _pumpPiece(
             child: SizedBox(
               width: logicalWidth,
               child: Builder(
-                builder: (context) => builder(
-                  context,
-                  AppLocalizations.of(context),
-                ),
+                builder: (context) =>
+                    builder(context, AppLocalizations.of(context)),
               ),
             ),
           ),
@@ -178,7 +173,11 @@ void main() {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xff4f46e5), Color(0xff9333ea), Color(0xffdb2777)],
+                colors: [
+                  Color(0xff4f46e5),
+                  Color(0xff9333ea),
+                  Color(0xffdb2777),
+                ],
               ),
               borderRadius: BorderRadius.circular(28),
             ),
@@ -425,94 +424,88 @@ void main() {
       );
 
       // 3. Memory Grid Tactile Board Card (Slide 3 on warm stone light ground)
-      await _pumpPiece(
-        tester,
-        lang,
-        336,
-        (context, copy) {
-          const active = {0, 1, 5, 6, 8};
-          return _cardShell(
-            color: const Color(0xff1a1d2e),
-            radius: 28,
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      GameDefinition.memory.title(copy),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xffa5b4fc),
-                      ),
+      await _pumpPiece(tester, lang, 336, (context, copy) {
+        const active = {0, 1, 5, 6, 8};
+        return _cardShell(
+          color: const Color(0xff1a1d2e),
+          radius: 28,
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    GameDefinition.memory.title(copy),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xffa5b4fc),
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xff2c3152),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        vi ? 'Lượt 1/5' : 'Round 1 of 5',
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  vi ? 'Ghi nhớ các ô này' : 'Remember these tiles',
-                  style: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
                   ),
-                ),
-                const SizedBox(height: 16),
-                GridView.count(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    for (var i = 0; i < 9; i++)
-                      Container(
-                        decoration: BoxDecoration(
-                          color: active.contains(i)
-                              ? const Color(0xff6366f1)
-                              : const Color(0xff262a42),
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: active.contains(i)
-                            ? const Center(
-                                child: Icon(
-                                  Icons.diamond_rounded,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                              )
-                            : null,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff2c3152),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      vi ? 'Lượt 1/5' : 'Round 1 of 5',
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
-                  ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                vi ? 'Ghi nhớ các ô này' : 'Remember these tiles',
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
                 ),
-              ],
-            ),
-          );
-        },
-        '$lang-memory-tile',
-      );
+              ),
+              const SizedBox(height: 16),
+              GridView.count(
+                crossAxisCount: 3,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  for (var i = 0; i < 9; i++)
+                    Container(
+                      decoration: BoxDecoration(
+                        color: active.contains(i)
+                            ? const Color(0xff6366f1)
+                            : const Color(0xff262a42),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: active.contains(i)
+                          ? const Center(
+                              child: Icon(
+                                Icons.diamond_rounded,
+                                color: Colors.white,
+                                size: 28,
+                              ),
+                            )
+                          : null,
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+      }, '$lang-memory-tile');
 
       // 4. Daily Training 3-Game Plan Card (Slide 4)
       await _pumpPiece(
@@ -602,8 +595,9 @@ void main() {
                                       ),
                                       decoration: BoxDecoration(
                                         color: c.glow,
-                                        borderRadius:
-                                            BorderRadius.circular(999),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -647,114 +641,108 @@ void main() {
       );
 
       // 5. Play Modes Card (Slide 5)
-      await _pumpPiece(
-        tester,
-        lang,
-        348,
-        (context, copy) {
-          final modes = [
-            (
-              copy.zenTitle,
-              copy.zenSummary,
-              Icons.spa_rounded,
-              SkillAxis.language.colors(Brightness.light).glow,
-            ),
-            (
-              copy.timeAttackTitle,
-              copy.timeAttackSummary,
-              Icons.timer_rounded,
-              SkillAxis.attention.colors(Brightness.light).glow,
-            ),
-            (
-              copy.endlessTitle,
-              copy.endlessSummary,
-              Icons.all_inclusive_rounded,
-              SkillAxis.speed.colors(Brightness.light).glow,
-            ),
-            (
-              copy.marathonTitle,
-              copy.marathonSummary,
-              Icons.directions_run_rounded,
-              SkillAxis.spatial.colors(Brightness.light).glow,
-            ),
-          ];
-          return _cardShell(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  copy.modesTitle,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xff17181c),
+      await _pumpPiece(tester, lang, 348, (context, copy) {
+        final modes = [
+          (
+            copy.zenTitle,
+            copy.zenSummary,
+            Icons.spa_rounded,
+            SkillAxis.language.colors(Brightness.light).glow,
+          ),
+          (
+            copy.timeAttackTitle,
+            copy.timeAttackSummary,
+            Icons.timer_rounded,
+            SkillAxis.attention.colors(Brightness.light).glow,
+          ),
+          (
+            copy.endlessTitle,
+            copy.endlessSummary,
+            Icons.all_inclusive_rounded,
+            SkillAxis.speed.colors(Brightness.light).glow,
+          ),
+          (
+            copy.marathonTitle,
+            copy.marathonSummary,
+            Icons.directions_run_rounded,
+            SkillAxis.spatial.colors(Brightness.light).glow,
+          ),
+        ];
+        return _cardShell(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                copy.modesTitle,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xff17181c),
+                ),
+              ),
+              const SizedBox(height: 10),
+              for (final (i, m) in modes.indexed) ...[
+                if (i > 0) const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xfff7f5f0),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: m.$4,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: Icon(m.$3, color: Colors.white, size: 22),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              m.$1,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xff17181c),
+                              ),
+                            ),
+                            Text(
+                              m.$2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: Color(0xff4f5361),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: Color(0xff8e93a2),
+                        size: 20,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 10),
-                for (final (i, m) in modes.indexed) ...[
-                  if (i > 0) const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xfff7f5f0),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: m.$4,
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          child: Icon(m.$3, color: Colors.white, size: 22),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                m.$1,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xff17181c),
-                                ),
-                              ),
-                              Text(
-                                m.$2,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 11.5,
-                                  color: Color(0xff4f5361),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.chevron_right_rounded,
-                          color: Color(0xff8e93a2),
-                          size: 20,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ],
-            ),
-          );
-        },
-        '$lang-modes-card',
-      );
+            ],
+          ),
+        );
+      }, '$lang-modes-card');
 
       // 6. Journey Level & Mind Garden Card (Slide 6)
       await _pumpPiece(
@@ -785,12 +773,11 @@ void main() {
                             strokeWidth: 8,
                             strokeCap: StrokeCap.round,
                             color: const Color(0xffffc800),
-                            backgroundColor:
-                                Colors.white.withValues(alpha: .22),
+                            backgroundColor: Colors.white.withValues(
+                              alpha: .22,
+                            ),
                           ),
-                          Center(
-                            child: BrandArt(levelMedal(5), size: 52),
-                          ),
+                          Center(child: BrandArt(levelMedal(5), size: 52)),
                         ],
                       ),
                     ),

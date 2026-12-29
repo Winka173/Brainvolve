@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'language_seeds.dart';
 
+import 'support/shown.dart';
+
 void main() {
   test('every sentence marks exactly one removable word', () {
     for (final lines in [
@@ -162,8 +164,8 @@ void main() {
     await tester.ensureVisible(word);
     await tester.tap(word);
     await tester.pumpAndSettle();
-    expect(find.text(copy.brevityRight), findsOneWidget);
-    expect(find.text(copy.brevityTrimmed(item.trimmed)), findsOneWidget);
+    expect(shown(copy.brevityRight), findsWidgets);
+    expect(shown(copy.brevityTrimmed(item.trimmed)), findsWidgets);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });

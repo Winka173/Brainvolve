@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
+import '../framework/play/play.dart';
+import '../framework/recall_round.dart';
 import 'object_recall_art.dart';
 import 'object_recall_rules.dart';
 import 'object_recall_session.dart';
@@ -41,7 +41,7 @@ class ObjectRecallScreen extends StatelessWidget {
         );
       },
       practice: () => ObjectRecallRun(ObjectRecallDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeObjectRecall,
         latest: store.latestObjectRecall,
@@ -58,202 +58,106 @@ class ObjectRecallScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ObjectRecallRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final targets = run.puzzle.targets;
-  return switch (run.phase) {
-    ObjectRecallPhase.study => [
-      ChoiceHeading(copy.objectRecallStudy),
-      const SizedBox(height: 8),
-      Text(copy.objectRecallObserveHint),
-      const SizedBox(height: 16),
-      _tray(objects: targets),
-      const SizedBox(height: 20),
-      FilledButton(
-        onPressed: act == null ? null : () => act(ObjectRecallRun.hideAction),
-        child: Text(copy.objectRecallHide),
-      ),
-    ],
-    ObjectRecallPhase.delay => [
-      HiddenStudyInterval(
-        duration: run.deck.delay,
-        heading: copy.objectRecallHidden,
-        waiting: copy.objectRecallWait,
-        ready: copy.objectRecallReady,
-        revealLabel: copy.objectRecallReveal,
-        reveal: act == null ? null : () => act(ObjectRecallRun.revealAction),
-      ),
-    ],
-    ObjectRecallPhase.recognition || ObjectRecallPhase.review => [
-      ChoiceHeading(copy.objectRecallRecognize),
-      const SizedBox(height: 8),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          copy.objectRecallSelection(run.selected.length, targets.length),
-        ),
-      ),
-      const SizedBox(height: 12),
-      _tray(objects: run.puzzle.options, run: run, act: act),
-      const SizedBox(height: 16),
-      if (run.reviewing)
-        Semantics(
-          liveRegion: true,
-          child: Text(copy.objectRecallHits(run.roundHits, targets.length)),
-        )
-      else
-        FilledButton(
-          onPressed: act != null && run.canApply(ObjectRecallRun.submitAction)
-              ? () => act(ObjectRecallRun.submitAction)
-              : null,
-          child: Text(copy.objectRecallCheck),
-        ),
-    ],
-  };
-}
-
-Widget _tray({
-  required List<RecallObject> objects,
-  ObjectRecallRun? run,
-  ValueChanged<String>? act,
-}) => LayoutBuilder(
-  builder: (context, constraints) {
-    final width = constraints.maxWidth;
-    const gap = 8.0;
-    final columns = width >= 490
-        ? 5
-        : width >= 345
-        ? 4
-        : 3;
-    return Wrap(
-      spacing: gap,
-      runSpacing: gap,
-      children: [
-        for (final (index, object) in objects.indexed)
-          SizedBox(
-            width: (width - (columns - 1) * gap) / columns - .1,
-            child: _ObjectCard(
-              object: object,
-              selected: run?.selected.contains(index) ?? false,
-              appeared: run?.reviewing == true
-                  ? run!.puzzle.contains(object)
-                  : null,
-              interactive: run != null && !run.reviewing,
-              action:
-                  act != null && run?.canApply(index.toRadixString(16)) == true
-                  ? () => act(index.toRadixString(16))
-                  : null,
-            ),
-          ),
-      ],
-    );
-  },
-);
-
-class _ObjectCard extends StatelessWidget {
-  const _ObjectCard({
-    required this.object,
-    required this.selected,
-    required this.appeared,
-    required this.interactive,
-    required this.action,
-  });
-
-  final RecallObject object;
-  final bool selected;
-  final bool? appeared;
-  final bool interactive;
-  final VoidCallback? action;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final name = copy.objectRecallFamily(object.family.name);
-    final description = copy.objectRecallDescription(
-      name,
-      copy.objectRecallMark(object.mark.name),
-    );
-    final status = appeared == null
-        ? description
-        : copy.objectRecallReviewed(description, appeared! ? 'seen' : 'new');
-    final wrongSelection = appeared == false && selected;
-    final correctObject = appeared == true;
-    final surface = wrongSelection
-        ? colors.errorContainer
-        : correctObject || selected
-        ? colors.primaryContainer
-        : colors.surfaceContainerLow;
-    final border = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(12),
-    );
-    final artwork = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: RecallObjectArt(object),
-              ),
-              if (correctObject || wrongSelection || selected)
-                PositionedDirectional(
-                  top: 0,
-                  end: 0,
-                  child: Icon(
-                    wrongSelection ? CandyIcons.cross : CandyIcons.check,
-                    size: 14,
-                    color: wrongSelection
-                        ? colors.onErrorContainer
-                        : colors.onPrimaryContainer,
-                  ),
-                ),
-            ],
-          ),
-          Text(
-            name,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.labelMedium,
-          ),
-        ],
-      ),
-    );
-    return Semantics(
-      label: status,
-      excludeSemantics: true,
-      button: interactive,
-      enabled: interactive ? action != null : null,
-      selected: interactive ? selected : null,
-      onTap: action,
-      child: interactive
-          ? OutlinedButton(
-              onPressed: action,
-              style: OutlinedButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(48, 48),
-                backgroundColor: surface,
-                disabledBackgroundColor: surface,
-                side: BorderSide(
-                  color: selected ? colors.primary : colors.outlineVariant,
-                ),
-                shape: border,
-              ),
-              child: artwork,
-            )
-          : Material(
-              color: surface,
-              shape: border.copyWith(
-                side: BorderSide(color: colors.outlineVariant),
-              ),
-              child: artwork,
-            ),
+  final options = run.puzzle.options;
+  final study = PlayAsk(
+    copy.objectRecallStudy,
+    note: copy.objectRecallObserveHint,
+  );
+  final hits = copy.objectRecallHits(run.roundHits, targets.length);
+  final find = PlayAsk(
+    copy.objectRecallRecognize,
+    note: run.reviewing
+        ? hits
+        : copy.objectRecallSelection(run.selected.length, targets.length),
+  );
+  final asks = [
+    study,
+    PlayAsk(
+      copy.objectRecallRecognize,
+      note: copy.objectRecallSelection(targets.length, targets.length),
+    ),
+  ];
+  final answering = run.phase == ObjectRecallPhase.recognition || run.reviewing;
+  final shown = run.phase == ObjectRecallPhase.study;
+  final objects = answering ? options : targets;
+  String describe(RecallObject object) => copy.objectRecallDescription(
+    copy.objectRecallFamily(object.family.name),
+    copy.objectRecallMark(object.mark.name),
+  );
+  final board = RecallGrid(
+    run: run,
+    send: act,
+    count: objects.length,
+    toggles: true,
+    look: (index) => shown
+        ? PieceLook.lit
+        : answering
+        ? markLook(
+            marked: run.selected.contains(index),
+            target: run.puzzle.contains(options[index]),
+            graded: run.reviewing,
+          )
+        : PieceLook.idle,
+    content: (index, look, ink) => !shown && !answering
+        ? null
+        : ArtOnPiece(ink, child: RecallObjectArt(objects[index])),
+    label: (index) => !shown && !answering
+        ? null
+        : run.reviewing
+        ? copy.objectRecallReviewed(
+            describe(objects[index]),
+            run.puzzle.contains(objects[index]) ? 'seen' : 'new',
+          )
+        : describe(objects[index]),
+    action: answering && !run.reviewing
+        ? (index) => run.canApply(index.toRadixString(16))
+              ? index.toRadixString(16)
+              : null
+        : null,
+  );
+  final least = PlayGrid.least(options.length);
+  if (run.phase == ObjectRecallPhase.delay) {
+    return hiddenRound(
+      context,
+      duration: run.deck.delay,
+      heading: copy.objectRecallHidden,
+      waiting: copy.objectRecallWait,
+      ready: copy.objectRecallReady,
+      label: copy.objectRecallReveal,
+      reveal: act == null ? null : () => act(ObjectRecallRun.revealAction),
+      board: board,
+      asks: asks,
+      minBoard: least,
     );
   }
+  return PlayRound(
+    ask: shown ? study : find,
+    asks: [
+      ...asks,
+      PlayAsk(copy.objectRecallHidden, note: copy.objectRecallWait),
+    ],
+    board: board,
+    minBoard: least,
+    said: run.reviewing ? saidVerdict(context, run.correct, hits) : null,
+    action: shown
+        ? FilledButton(
+            onPressed: act == null
+                ? null
+                : () => act(ObjectRecallRun.hideAction),
+            child: Text(copy.objectRecallHide),
+          )
+        : FilledButton(
+            onPressed: act != null && run.canApply(ObjectRecallRun.submitAction)
+                ? () => act(ObjectRecallRun.submitAction)
+                : null,
+            child: Text(copy.objectRecallCheck),
+          ),
+  );
 }

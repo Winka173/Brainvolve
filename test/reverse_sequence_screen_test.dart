@@ -43,7 +43,7 @@ void main() {
       }
       expect(find.text(copy.reverseSequenceEnter), findsOneWidget);
       for (final digit in [5, 2, 4, 2]) {
-        await _tap(tester, find.widgetWithText(OutlinedButton, '$digit'));
+        await _tap(tester, find.byKey(ValueKey('recall-${digit - 1}')));
       }
       await _tap(tester, find.text(copy.reverseSequenceCheck));
       expect(find.text(copy.reverseSequenceGrade(4, 4)), findsOneWidget);

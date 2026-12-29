@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'prime_hunter_rules.dart';
 import 'prime_hunter_session.dart';
 
@@ -41,7 +41,7 @@ class PrimeHunterScreen extends StatelessWidget {
         return copy.primeHunterScope(tier.rounds, tier.cards, tier.ceiling);
       },
       practice: () => PrimeHunterRun(PrimeHunterDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activePrimeHunter,
         latest: store.latestPrimeHunter,
@@ -58,215 +58,147 @@ class PrimeHunterScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   PrimeHunterRun run,
   ValueChanged<String>? act,
 ) {
-  if (run.reviewing) return _panel(context, run);
-  return [
-    BufferedRoundInput(
-      run: run,
-      send: act,
-      builder: (context, queue) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: _panel(context, run, queue),
-      ),
-    ),
-  ];
-}
-
-List<Widget> _panel(
-  BuildContext context,
-  PrimeHunterRun run, [
-  ValueChanged<String>? act,
-]) {
   final copy = AppLocalizations.of(context);
   final panel = run.panel;
   final marked = run.marked;
-  final found = run.reviewing ? panel.primes : const <int>{};
-  return [
-    ChoiceHeading(copy.primeHunterPrompt),
-    const SizedBox(height: 5),
-    Text(
-      run.reviewing
-          ? copy.primeHunterBoardReview(
-              marked.intersection(found).length,
-              found.length,
-              marked.difference(found).length,
-            )
-          : copy.primeHunterRule,
+  final primes = panel.primes;
+  final review = run.reviewing;
+  final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+  final ask = PlayAsk(copy.primeHunterPrompt, note: copy.primeHunterRule);
+  final checked = PlayAsk(
+    copy.primeHunterBoardReview(
+      marked.intersection(primes).length,
+      primes.length,
+      marked.difference(primes).length,
     ),
-    const SizedBox(height: 9),
-    LayoutBuilder(
-      builder: (context, limits) {
-        final columns = limits.maxWidth >= 436 ? 4 : 3;
-        final width = (limits.maxWidth - 6 * (columns - 1)) / columns;
-        return Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final (index, value) in panel.values.indexed)
-              SizedBox(
-                width: width,
-                child: _NumberCard(
-                  value: value,
-                  composite: value == panel.composite,
-                  marked: marked.contains(index),
-                  review: run.reviewing,
-                  isPrime: found.contains(index),
-                  onPressed: act == null || run.reviewing
+  );
+  final columns = panel.values.length > 12 || panel.values.length == 8 ? 4 : 3;
+  return PlayRound(
+    ask: review ? checked : ask,
+    asks: [ask, checked],
+    minBoard:
+        (panel.values.length / columns).ceil() * 52 +
+        (large ? (review ? 330 : 190) : 130),
+    // There is a proof to read.
+    auto: false,
+    action: FilledButton(
+      onPressed: act == null ? null : () => act(PrimeHunterRun.checkAction),
+      child: Text(copy.primeHunterCheck, textAlign: TextAlign.center),
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => Column(
+        children: [
+          Expanded(
+            child: PlayGrid(
+              count: panel.values.length,
+              columns: columns,
+              maxAspect: 1.3,
+              builder: (context, i) {
+                final value = panel.values[i];
+                final mine = marked.contains(i), prime = primes.contains(i);
+                final look = !review
+                    ? (mine ? PieceLook.lit : PieceLook.idle)
+                    : mine
+                    ? (prime ? PieceLook.right : PieceLook.wrong)
+                    : prime
+                    ? PieceLook.missed
+                    : PieceLook.rest;
+                return PlayPiece(
+                  order: i,
+                  look: look,
+                  face: PlayTheme.of(context).face(run.round),
+                  selected: review ? null : mine,
+                  label: switch (look) {
+                    PieceLook.lit => copy.primeHunterMarkedNumber(value),
+                    PieceLook.right => copy.primeHunterFound(value),
+                    PieceLook.missed => copy.primeHunterMissed(value),
+                    PieceLook.wrong => copy.primeHunterExtra(value),
+                    _ => copy.primeHunterNumber(value),
+                  },
+                  onTap: review
                       ? null
-                      : () => act(PrimeHunterRun.cardAction(index)),
-                ),
-              ),
-          ],
-        );
-      },
-    ),
-    const SizedBox(height: 12),
-    if (run.reviewing)
-      _FactorReview(run: run)
-    else ...[
-      Text(copy.primeHunterMarked(marked.length)),
-      const SizedBox(height: 10),
-      ChoiceHeading(copy.primeHunterFactorPrompt(panel.composite)),
-      const SizedBox(height: 5),
-      Wrap(
-        spacing: 6,
-        runSpacing: 5,
-        children: [
-          for (final (index, factor) in panel.factors.indexed)
-            ChoiceChip(
-              label: Semantics(
-                label: copy.primeHunterCandidate(factor),
-                excludeSemantics: true,
-                child: Text('$factor'),
-              ),
-              selected: index == run.factor,
-              onSelected: act == null
-                  ? null
-                  : (_) => act(PrimeHunterRun.factorAction(index)),
-            ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      FilledButton(
-        onPressed: act == null ? null : () => act(PrimeHunterRun.checkAction),
-        child: Text(copy.primeHunterCheck),
-      ),
-    ],
-  ];
-}
-
-class _NumberCard extends StatelessWidget {
-  const _NumberCard({
-    required this.value,
-    required this.composite,
-    required this.marked,
-    required this.review,
-    required this.isPrime,
-    required this.onPressed,
-  });
-
-  final int value;
-  final bool composite;
-  final bool marked;
-  final bool review;
-  final bool isPrime;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final copy = AppLocalizations.of(context);
-    final plain = copy.primeHunterNumber(value);
-    final (label, icon, background, foreground) = switch ((
-      review,
-      marked,
-      isPrime,
-    )) {
-      (false, true, _) => (
-        copy.primeHunterMarkedNumber(value),
-        CandyIcons.check,
-        colors.primaryContainer,
-        colors.onPrimaryContainer,
-      ),
-      (false, false, _) => (
-        plain,
-        null,
-        colors.surfaceContainer,
-        colors.onSurface,
-      ),
-      (true, true, true) => (
-        copy.primeHunterFound(value),
-        CandyIcons.check,
-        colors.primaryContainer,
-        colors.onPrimaryContainer,
-      ),
-      (true, false, true) => (
-        copy.primeHunterMissed(value),
-        Icons.circle_outlined,
-        colors.tertiaryContainer,
-        colors.onTertiaryContainer,
-      ),
-      (true, true, false) => (
-        copy.primeHunterExtra(value),
-        CandyIcons.cross,
-        colors.errorContainer,
-        colors.onErrorContainer,
-      ),
-      (true, false, false) => (
-        plain,
-        null,
-        colors.surfaceContainer,
-        colors.onSurface,
-      ),
-    };
-    final body = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 52),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (icon != null) ...[Icon(icon, size: 17), const SizedBox(width: 3)],
-          Flexible(
-            child: Text(
-              '$value',
-              style: theme.textTheme.titleMedium?.copyWith(color: foreground),
+                      : () => queue(PrimeHunterRun.cardAction(i)),
+                  content: (look, ink) => _Number(value, ink, look),
+                );
+              },
             ),
           ),
+          const SizedBox(height: 10),
+          if (review)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: large ? 290 : 150),
+              child: SingleChildScrollView(child: _FactorReview(run: run)),
+            )
+          else ...[
+            Text(
+              copy.primeHunterFactorPrompt(panel.composite),
+              textAlign: TextAlign.center,
+              style: playText(context, 18, display: true),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 56,
+              child: PlayPad(
+                most: 440,
+                face: PlayTone.plain,
+                rows: [
+                  [
+                    for (final (i, factor) in panel.factors.indexed)
+                      PadKey(
+                        text: '$factor',
+                        label: copy.primeHunterCandidate(factor),
+                        selected: i == run.factor,
+                        face: i == run.factor ? PlayTone.lit : null,
+                        onTap: () => queue(PrimeHunterRun.factorAction(i)),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ],
       ),
-    );
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(12),
-      side: composite ? BorderSide(color: colors.outline) : BorderSide.none,
-    );
-    final content = Semantics(
-      label: label,
-      selected: !review && marked,
-      excludeSemantics: true,
-      child: IconTheme(
-        data: IconThemeData(color: foreground),
-        child: body,
-      ),
-    );
-    if (review) {
-      return Material(color: background, shape: shape, child: content);
-    }
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        backgroundColor: background,
-        foregroundColor: foreground,
-        padding: const EdgeInsets.symmetric(horizontal: 2),
-        side: shape.side,
-        shape: shape,
-      ),
-      child: content,
-    );
-  }
+    ),
+  );
+}
+
+/// The number; small pieces also carry their verdict in the corner.
+class _Number extends StatelessWidget {
+  const _Number(this.value, this.ink, this.look);
+
+  final int value;
+  final Color ink;
+  final PieceLook look;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Stack(
+      fit: StackFit.expand,
+      children: [
+        PieceText('$value', color: ink, size: 44),
+        if (look == PieceLook.missed)
+          PositionedDirectional(
+            top: 6,
+            end: 6,
+            child: Icon(Icons.circle_outlined, color: ink, size: 18),
+          )
+        else if (box.biggest.shortestSide < 64 &&
+            (look == PieceLook.right || look == PieceLook.wrong))
+          PositionedDirectional(
+            top: 4,
+            end: 4,
+            child: VerdictMark(look == PieceLook.right, 1, ink, 16),
+          ),
+      ],
+    ),
+  );
 }
 
 class _FactorReview extends StatelessWidget {
@@ -281,26 +213,20 @@ class _FactorReview extends StatelessWidget {
     final value = panel.composite;
     final guess = run.factor == null ? null : panel.factors[run.factor!];
     final divisor = run.proved ? guess! : primeHunterFactor(value)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ChoiceHeading(copy.primeHunterProof(value, divisor, value ~/ divisor)),
-        if (guess == null)
-          Text(copy.primeHunterNoFactor)
-        else if (!run.proved)
-          Text(copy.primeHunterRemainder(value, guess, value % guess)),
-        if (panel.values.contains(1)) Text(copy.primeHunterOne),
-        if (run.marked.difference(panel.primes).isNotEmpty)
-          for (final index in run.marked.difference(panel.primes))
-            if (primeHunterFactor(panel.values[index]) case final factor?)
-              Text(
-                copy.primeHunterProof(
-                  panel.values[index],
-                  factor,
-                  panel.values[index] ~/ factor,
-                ),
-              ),
-      ],
-    );
+    return PlayLines([
+      copy.primeHunterProof(value, divisor, value ~/ divisor),
+      if (guess == null)
+        copy.primeHunterNoFactor
+      else if (!run.proved)
+        copy.primeHunterRemainder(value, guess, value % guess),
+      if (panel.values.contains(1)) copy.primeHunterOne,
+      for (final index in run.marked.difference(panel.primes))
+        if (primeHunterFactor(panel.values[index]) case final factor?)
+          copy.primeHunterProof(
+            panel.values[index],
+            factor,
+            panel.values[index] ~/ factor,
+          ),
+    ]);
   }
 }

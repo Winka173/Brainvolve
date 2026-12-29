@@ -718,6 +718,14 @@
   "backupRestored": "追加{added}件 · 更新{updated}件",
   "backupLocalKept": "この端末の未完了のセッションはそのまま残りました。",
   "backupExported": "バックアップのエクスポートが完了しました。",
+  "backupUnreadable": "読み取れなかったため除外した項目：{count}件。",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "ファイルが破損しているか、対応していないバックアップ形式です。",
   "backupTooLarge": "バックアップファイルのサイズが上限を超えています。",
   "backupConflict": "同じセッションで保存されている回答が異なります。端末の進捗を上書きする前に、バックアップの内容を確認してください。",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "サービス {name}",
   "controlCenterHelp": "各サービスは一ターンを実行します。",
   "languageContentPrompt": "出題言語を選択",
-  "languageContentReview": "この単語問題は、ネイティブスピーカーによる確認がまだ済んでいません。",
   "synonymMatchTitle": "類義語マッチ",
   "synonymMatchPlay": "意味の同じ言葉を選ぶ",
   "synonymMatchIntro": "各ラウンドには単語が表示されます。日常使いで意味が同じものを選んでください。他の選択肢は異なる意味を持ちます。",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "キッズモード",
   "settingsKidsModeHelp": "正解が表示される前にもう一度挑戦できます。回答の制限時間がなくなり、文字も大きくなります。キッズモードの得点は自己ベストや脳スコアに反映されません。",
   "kidsModeResult": "キッズモード",
-  "kidsTryAgain": "もう一度やってみよう！あと1回チャンスがあるよ。"
+  "kidsTryAgain": "もう一度やってみよう！あと1回チャンスがあるよ。",
+  "welcomeMeetTitle": "Brainvolveへようこそ",
+  "welcomeMeetText": "記憶、論理、数字、ことばなどの短いゲームが楽しめます。",
+  "welcomePlayTitle": "ルールはすぐわかる",
+  "welcomePlayText": "マスを思い出す、仲間はずれを見つける、足し算をする。正解するたびに棚にブロックが並びます。",
+  "welcomeChooseTitle": "{count}ゲーム、10スキル",
+  "welcomeChooseText": "{free}ゲームは無料。残りはPremiumで遊べます。",
+  "welcomeDayTitle": "1日3ゲーム",
+  "welcomeDayText": "毎日のプランが用意されています。1ゲーム終えれば連続記録が続きます。",
+  "welcomeGrowTitle": "遊ぶほど積み重なる",
+  "welcomeGrowText": "遊びながらレベルを上げて、バッジを集めましょう。",
+  "welcomeNext": "次へ",
+  "welcomeStart": "遊ぶ",
+  "settingsWelcome": "紹介を見る"
 }

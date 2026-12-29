@@ -718,6 +718,14 @@
   "backupRestored": "Importados: {added} · Actualizados: {updated}",
   "backupLocalKept": "Se conservó la sesión sin terminar de este dispositivo.",
   "backupExported": "Se exportó la copia de seguridad.",
+  "backupUnreadable": "Omitidos porque no se pudieron leer: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "El archivo está dañado o el formato de la copia de seguridad no es compatible.",
   "backupTooLarge": "La copia de seguridad supera el tamaño máximo permitido.",
   "backupConflict": "La misma sesión tiene respuestas guardadas distintas. Revisa la copia de seguridad antes de reemplazar tu progreso local.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Servicio {name}",
   "controlCenterHelp": "Cada servicio lleva un paso.",
   "languageContentPrompt": "Elige el idioma del contenido",
-  "languageContentReview": "El contenido lingüístico está pendiente de revisión por hablantes nativos.",
   "synonymMatchTitle": "Parejas de sinónimos",
   "synonymMatchPlay": "Elige la palabra con el mismo significado",
   "synonymMatchIntro": "Cada ronda muestra una palabra. Selecciona la opción que significa lo mismo en el uso diario. Las otras opciones vienen de diferentes significados.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Modo infantil",
   "settingsKidsModeHelp": "Tienes un intento más antes de ver la respuesta, sin límite de tiempo y con letra más grande. Las puntuaciones del modo infantil no cuentan para tus récords personales ni para tu puntuación cerebral.",
   "kidsTryAgain": "¡Inténtalo de nuevo! Te queda un intento.",
-  "kidsModeResult": "Modo infantil"
+  "kidsModeResult": "Modo infantil",
+  "welcomeMeetTitle": "Te presentamos Brainvolve",
+  "welcomeMeetText": "Juegos cortos de memoria, lógica, números, palabras y mucho más.",
+  "welcomePlayTitle": "Reglas claras, rondas rápidas",
+  "welcomePlayText": "Encuentra las casillas, descubre la figura distinta, haz la suma. Cada acierto va a tu estante.",
+  "welcomeChooseTitle": "{count} juegos, diez habilidades",
+  "welcomeChooseText": "{free} juegos son gratis. El resto viene con Premium.",
+  "welcomeDayTitle": "Tres juegos al día",
+  "welcomeDayText": "Cada día tienes un plan preparado. Termina un juego para mantener tu racha.",
+  "welcomeGrowTitle": "Cada juego cuenta",
+  "welcomeGrowText": "Sube de nivel y consigue insignias mientras juegas.",
+  "welcomeNext": "Siguiente",
+  "welcomeStart": "A jugar",
+  "settingsWelcome": "Ver la introducción"
 }

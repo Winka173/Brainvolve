@@ -1,5 +1,7 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/logic/river_crossing_rules.dart';
 import 'package:cognivia/games/logic/river_crossing_screen.dart';
+import 'package:cognivia/games/problem_solving/machine_round.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ void main() {
   testWidgets(
     'Vietnamese 200% blocks an unsafe crossing and shows both banks',
     (tester) async {
+      final semantics = tester.ensureSemantics();
       final store = MemorySqlStore(NativeDatabase.memory());
       addTearDown(store.close);
       await tester.binding.setSurfaceSize(const Size(320, 820));
@@ -29,10 +32,7 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
       final loaded = find.widgetWithText(FilledButton, copy.riverCrossingCross);
-      await _tap(
-        tester,
-        find.widgetWithText(OutlinedButton, copy.riverCrossingMoss),
-      );
+      await _tap(tester, find.byKey(actionKey(RiverCrossingRun.toggle(0))));
       expect(tester.widget<FilledButton>(loaded).onPressed, isNull);
       expect(
         find.text(
@@ -43,31 +43,33 @@ void main() {
         ),
         findsOneWidget,
       );
-      await _tap(
-        tester,
-        find.widgetWithText(OutlinedButton, copy.riverCrossingMoss),
-      );
-      await _tap(
-        tester,
-        find.widgetWithText(OutlinedButton, copy.riverCrossingClover),
-      );
+      await _tap(tester, find.byKey(actionKey(RiverCrossingRun.toggle(0))));
+      await _tap(tester, find.byKey(actionKey(RiverCrossingRun.toggle(1))));
       await _tap(tester, loaded);
       expect(
-        find.text(copy.riverCrossingFerry(copy.riverCrossingFar, 0, 1)),
+        find.bySemanticsLabel(
+          copy.riverCrossingFerry(copy.riverCrossingFar, 0, 1),
+        ),
         findsOneWidget,
       );
       expect(
-        find.text(copy.riverCrossingPassengers(copy.riverCrossingClover)),
+        find.bySemanticsLabel(
+          '${copy.riverCrossingFar}. '
+          '${copy.riverCrossingPassengers(copy.riverCrossingClover)}',
+        ),
         findsOneWidget,
       );
-      await _tap(tester, find.text(copy.riverCrossingUndo));
+      await _tap(tester, find.bySemanticsLabel(copy.riverCrossingUndo));
       expect(
-        find.text(copy.riverCrossingFerry(copy.riverCrossingNear, 0, 1)),
+        find.bySemanticsLabel(
+          copy.riverCrossingFerry(copy.riverCrossingNear, 0, 1),
+        ),
         findsOneWidget,
       );
       expect(find.text(copy.riverCrossingEffort(1, 7)), findsOneWidget);
       expect(await store.activeRiverCrossing(), isNull);
       expect(tester.takeException(), isNull);
+      semantics.dispose();
     },
   );
 }

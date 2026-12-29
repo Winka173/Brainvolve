@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text distinguishes opening clues, draft and score feedback',
@@ -30,21 +32,19 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
       expect(
-        find.bySemanticsLabel(
-          copy.codeBreakerClueCode(copy.codeBreakerOpening(1), 'B A D'),
-        ),
+        shown(copy.codeBreakerClueCode(copy.codeBreakerOpening(1), 'B A D')),
         findsOneWidget,
       );
       for (final item in ['B', 'A', 'D']) {
         await _tap(tester, find.bySemanticsLabel(copy.codeBreakerAdd(item)));
       }
-      expect(find.text(copy.codeBreakerDuplicate), findsOneWidget);
-      await _tap(tester, find.text(copy.codeBreakerUndo));
+      expect(shown(copy.codeBreakerDuplicate), findsWidgets);
+      await _tap(tester, find.bySemanticsLabel(copy.codeBreakerUndo));
       await _tap(tester, find.bySemanticsLabel(copy.codeBreakerAdd('C')));
       await _tap(tester, find.text(copy.codeBreakerSubmit));
-      expect(find.text(copy.codeBreakerSolved), findsOneWidget);
-      expect(find.text(copy.codeBreakerRevealed('B A C')), findsOneWidget);
-      expect(find.text(copy.codeBreakerExact(3)), findsOneWidget);
+      expect(shown(copy.codeBreakerSolved), findsWidgets);
+      expect(shown(copy.codeBreakerRevealed('B A C')), findsWidgets);
+      expect(shown(copy.codeBreakerExact(3)), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeCodeBreaker(), isNull);
       expect(tester.takeException(), isNull);

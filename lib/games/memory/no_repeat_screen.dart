@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'no_repeat_rules.dart';
 import 'no_repeat_session.dart';
 
@@ -15,17 +15,6 @@ const _treasures = [
   Icons.key_rounded,
   Icons.music_note_rounded,
   Icons.local_florist_rounded,
-];
-
-const _colours = [
-  Color(0xff0ea5e9),
-  Color(0xfff59e0b),
-  Color(0xffef4444),
-  Color(0xff6366f1),
-  Color(0xffec4899),
-  Color(0xff84cc16),
-  Color(0xff8b5cf6),
-  Color(0xff14b8a6),
 ];
 
 class NoRepeatScreen extends StatelessWidget {
@@ -51,7 +40,7 @@ class NoRepeatScreen extends StatelessWidget {
       tierDescription: (index) =>
           copy.noRepeatScope(NoRepeatTier.values[index].items),
       practice: () => NoRepeatRun(NoRepeatDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNoRepeat,
         latest: store.latestNoRepeat,
@@ -66,58 +55,54 @@ class NoRepeatScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   NoRepeatRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final names = copy.noRepeatTreasures.split('|');
-  final input = run.reviewing ? null : act;
-  return [
-    Semantics(
-      liveRegion: true,
-      child: ChoiceHeading(
-        run.reviewing
-            ? (run.correct ? copy.noRepeatRight : copy.noRepeatWrong)
-            : copy.noRepeatPrompt(run.round + 1, run.roundCount),
+  final layout = run.layout;
+  final prompt = PlayAsk(copy.noRepeatPrompt(run.round + 1, run.roundCount));
+  final verdict = run.correct ? copy.noRepeatRight : copy.noRepeatWrong;
+  return PlayRound(
+    ask: run.reviewing ? PlayAsk(verdict) : prompt,
+    asks: [prompt, PlayAsk(copy.noRepeatRight), PlayAsk(copy.noRepeatWrong)],
+    said: run.reviewing ? verdict : null,
+    hold: 600,
+    minBoard: PlayGrid.least(layout.length),
+    board: RecallGrid(
+      run: run,
+      send: act,
+      count: layout.length,
+      maxAspect: 1,
+      settles: run.pickedSlot,
+      faceOf: (slot) => _faces[layout[slot]],
+      look: (slot) => !run.reviewing
+          ? PieceLook.idle
+          : slot == run.pickedSlot
+          ? placeLook(run.correct)
+          : PieceLook.rest,
+      content: (slot, look, ink) => Padding(
+        padding: const EdgeInsets.all(10),
+        child: FittedBox(
+          child: Icon(_treasures[layout[slot]], color: ink, size: 30),
+        ),
       ),
+      label: (slot) => names[layout[slot]],
+      action: (slot) => run.reviewing ? null : '$slot',
     ),
-    const SizedBox(height: 12),
-    Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 10,
-      runSpacing: 10,
-      children: [
-        for (final (slot, item) in run.layout.indexed)
-          ChoiceMark(
-            reviewing: run.reviewing,
-            answer: run.reviewing && slot == run.pickedSlot && run.correct,
-            chosen: slot == run.pickedSlot,
-            child: Semantics(
-              button: true,
-              label: names[item],
-              excludeSemantics: true,
-              onTap: input == null ? null : () => input('$slot'),
-              child: Material(
-                color: _colours[item].withValues(alpha: .15),
-                borderRadius: BorderRadius.circular(16),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
-                  onTap: input == null ? null : () => input('$slot'),
-                  child: SizedBox.square(
-                    dimension: 76,
-                    child: Icon(
-                      _treasures[item],
-                      size: 40,
-                      color: _colours[item],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    ),
-  ];
+  );
 }
+
+/// Every treasure keeps its own colour, wherever it lies.
+const _faces = [
+  Color(0xff63bdf0),
+  Color(0xffffc93c),
+  Color(0xfff58a7c),
+  Color(0xff9aa5f7),
+  Color(0xfff793c4),
+  Color(0xffa9d957),
+  Color(0xffb79cf2),
+  Color(0xff5ccfc0),
+];

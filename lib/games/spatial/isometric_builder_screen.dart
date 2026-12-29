@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
-import 'block_layer_grid.dart';
-import 'cube_structure_painter.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
+import 'block_board.dart';
 import 'isometric_builder_rules.dart';
 import 'isometric_builder_session.dart';
 
@@ -37,14 +37,7 @@ class IsometricBuilderScreen extends StatelessWidget {
         return copy.isometricBuilderScope(tier.rounds, tier.side, tier.layers);
       },
       practice: () => IsometricBuilderRun(IsometricBuilderDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _BuilderBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeIsometricBuilder,
         latest: store.latestIsometricBuilder,
@@ -61,21 +54,126 @@ class IsometricBuilderScreen extends StatelessWidget {
   }
 }
 
-class _BuilderBoard extends StatelessWidget {
-  const _BuilderBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  IsometricBuilderRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
+  final side = puzzle.side;
+  final face = PlayTheme.of(context).face(run.round);
+  final off = run.mismatched;
+  int sum(List<int> heights) => heights.fold(0, (sum, height) => sum + height);
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.isometricBuilderPrompt,
+    solved: copy.isometricBuilderMatched,
+    failed: copy.isometricBuilderMismatch,
+    note: run.reviewing && !run.correct
+        ? copy.isometricBuilderDiffer(
+            [
+              if (off.top) copy.isometricBuilderTopView,
+              if (off.front) copy.isometricBuilderFrontView,
+              if (off.right) copy.isometricBuilderRightView,
+            ].join(', '),
+          )
+        : null,
+    noteLines: 2,
+    help: run.exhausted
+        ? copy.blockConstructionLimit
+        : copy.isometricBuilderOrientation,
+    helpLines: 3,
+    check: (copy.isometricBuilderCheck, IsometricBuilderRun.checkAction),
+    quiet: [
+      (copy.blockConstructionUndo, IsometricBuilderRun.undoAction),
+      (copy.blockConstructionClear, IsometricBuilderRun.clearAction),
+    ],
+    minBoard: 390,
+    board: (send, press) {
+      final views = _Views(run: run, face: face);
+      final mine = BlockModelWell(
+        title: copy.isometricBuilderBuild,
+        caption: copy.blockConstructionCount(sum(run.built)),
+        side: side,
+        heights: run.built,
+        layers: puzzle.layers,
+        face: face,
+        verdict: run.reviewing ? run.correct : null,
+      );
+      final keys = LayerKeys(
+        layers: puzzle.layers,
+        layer: run.layer,
+        press: press,
+      );
+      final grid = run.reviewing && !run.correct
+          ? BlockModelWell(
+              title: copy.isometricBuilderTarget,
+              caption: copy.blockConstructionCount(sum(puzzle.target)),
+              side: side,
+              heights: puzzle.target,
+              layers: puzzle.layers,
+              face: face,
+              verdict: true,
+            )
+          : LayerGrid(
+              side: side,
+              cell: run.cell,
+              face: face,
+              send: run.reviewing ? null : send,
+            );
+      final editor = Column(
+        spacing: 8,
+        children: [
+          Expanded(
+            child: Row(
+              spacing: 10,
+              children: [
+                Expanded(flex: 4, child: mine),
+                Expanded(flex: 5, child: grid),
+              ],
+            ),
+          ),
+          SizedBox(height: 50, child: keys),
+        ],
+      );
+      return PlayFrame.sideways(context)
+          ? Row(
+              spacing: 12,
+              children: [
+                Expanded(flex: 4, child: views),
+                Expanded(flex: 5, child: editor),
+              ],
+            )
+          : Column(
+              spacing: 10,
+              children: [
+                Expanded(flex: 5, child: views),
+                Expanded(flex: 10, child: editor),
+              ],
+            );
+    },
+  );
+}
+
+/// The three views to fulfil.
+class _Views extends StatelessWidget {
+  const _Views({required this.run, required this.face});
 
   final IsometricBuilderRun run;
-  final ValueChanged<String> submit;
+  final Color face;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     final puzzle = run.puzzle;
     final views = puzzle.views;
     final side = puzzle.side;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
+    final tone = PlayTheme.of(context);
+    final right = views.right.reversed.toList();
+    final off = run.mismatched;
     final top = [
       for (var row = 0; row < side; row++)
         [
@@ -83,308 +181,120 @@ class _BuilderBoard extends StatelessWidget {
             views.top[row * side + column] ? '1' : '0',
         ].join(' '),
     ].join(' · ');
-    final right = views.right.reversed.toList();
-    final blocks = run.built.fold(0, (sum, height) => sum + height);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    Widget view(
+      String title,
+      String label,
+      bool wrong,
+      List<bool> filled,
+      int rows,
+    ) => Expanded(
+      child: ModelWell(
+        title: title,
+        label: label,
+        verdict: run.reviewing ? !wrong : null,
+        child: Center(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Padding(
+              padding: const EdgeInsets.all(3),
+              child: CustomPaint(
+                painter: _ViewPainter(
+                  filled: filled,
+                  columns: side,
+                  rows: rows,
+                  face: face,
+                  tone: tone,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    List<bool> profile(List<int> heights) => [
+      for (var level = puzzle.layers; level > 0; level--)
+        for (final height in heights) height >= level,
+    ];
+    return Row(
+      spacing: 8,
+      textDirection: TextDirection.ltr,
       children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.isometricBuilderPrompt
-              : run.correct
-              ? copy.isometricBuilderMatched
-              : copy.isometricBuilderMismatch,
+        view(
+          copy.isometricBuilderTopView,
+          copy.isometricBuilderTopLabel(top),
+          off.top,
+          views.top,
+          side,
         ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            _View(
-              title: copy.isometricBuilderTopView,
-              label: copy.isometricBuilderTopLabel(top),
-              painter: _TopPainter(side, views.top, colors),
-            ),
-            _View(
-              title: copy.isometricBuilderFrontView,
-              label: copy.isometricBuilderFrontLabel(views.front.join(' ')),
-              painter: _ProfilePainter(views.front, puzzle.layers, colors),
-            ),
-            _View(
-              title: copy.isometricBuilderRightView,
-              label: copy.isometricBuilderRightLabel(right.join(' ')),
-              painter: _ProfilePainter(right, puzzle.layers, colors),
-            ),
-          ],
+        view(
+          copy.isometricBuilderFrontView,
+          copy.isometricBuilderFrontLabel(views.front.join(' ')),
+          off.front,
+          profile(views.front),
+          puzzle.layers,
         ),
-        const SizedBox(height: 6),
-        Text(copy.isometricBuilderOrientation),
-        const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _Model(
-                title: copy.isometricBuilderBuild,
-                caption: copy.blockConstructionCount(blocks),
-                side: side,
-                heights: run.built,
-                layers: puzzle.layers,
-              ),
-            ),
-            if (run.reviewing) ...[
-              const SizedBox(width: 8),
-              Expanded(
-                child: _Model(
-                  title: copy.isometricBuilderTarget,
-                  caption: copy.blockConstructionCount(
-                    puzzle.target.fold(0, (sum, height) => sum + height),
-                  ),
-                  side: side,
-                  heights: puzzle.target,
-                  layers: puzzle.layers,
-                ),
-              ),
-            ],
-          ],
+        view(
+          copy.isometricBuilderRightView,
+          copy.isometricBuilderRightLabel(right.join(' ')),
+          off.right,
+          profile(right),
+          puzzle.layers,
         ),
-        if (run.reviewing && !run.correct) ...[
-          const SizedBox(height: 6),
-          Text(
-            copy.isometricBuilderDiffer(
-              [
-                if (run.mismatched.top) copy.isometricBuilderTopView,
-                if (run.mismatched.front) copy.isometricBuilderFrontView,
-                if (run.mismatched.right) copy.isometricBuilderRightView,
-              ].join(', '),
-            ),
-          ),
-        ],
-        if (!run.reviewing) ...[
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              for (var layer = 1; layer <= puzzle.layers; layer++)
-                ChoiceChip(
-                  label: Text(copy.blockConstructionLayer(layer)),
-                  selected: run.layer == layer,
-                  onSelected: run.layer == layer
-                      ? null
-                      : (_) {
-                          final action = IsometricBuilderRun.layerAction(layer);
-                          if (run.canApply(action)) submit(action);
-                        },
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          BlockLayerGrid(side: side, cell: run.cell, perform: perform),
-          if (run.exhausted) ...[
-            const SizedBox(height: 6),
-            Text(copy.blockConstructionLimit),
-          ],
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            children: [
-              TextButton(
-                onPressed: perform(IsometricBuilderRun.undoAction),
-                child: Text(copy.blockConstructionUndo),
-              ),
-              TextButton(
-                onPressed: perform(IsometricBuilderRun.clearAction),
-                child: Text(copy.blockConstructionClear),
-              ),
-            ],
-          ),
-          FilledButton(
-            onPressed: perform(IsometricBuilderRun.checkAction),
-            child: Text(copy.isometricBuilderCheck),
-          ),
-        ],
       ],
     );
   }
 }
 
-class _View extends StatelessWidget {
-  const _View({
-    required this.title,
-    required this.label,
-    required this.painter,
+/// Blocks seen from one side, standing on the lower edge.
+class _ViewPainter extends CustomPainter {
+  const _ViewPainter({
+    required this.filled,
+    required this.columns,
+    required this.rows,
+    required this.face,
+    required this.tone,
   });
 
-  final String title;
-  final String label;
-  final CustomPainter painter;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    image: true,
-    label: label,
-    excludeSemantics: true,
-    child: SizedBox(
-      width: 96,
-      child: Column(
-        children: [
-          Text(title, textAlign: TextAlign.center),
-          const SizedBox(height: 4),
-          SizedBox.square(dimension: 88, child: CustomPaint(painter: painter)),
-        ],
-      ),
-    ),
-  );
-}
-
-class _TopPainter extends CustomPainter {
-  _TopPainter(this.side, this.cells, this.colors);
-
-  final int side;
-  final List<bool> cells;
-  final ColorScheme colors;
+  final List<bool> filled;
+  final int columns, rows;
+  final Color face;
+  final PlayTone tone;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final unit = size.width / side;
-    for (var index = 0; index < cells.length; index++) {
-      final rect = Rect.fromLTWH(
-        index % side * unit,
-        index ~/ side * unit,
-        unit,
-        unit,
-      ).deflate(1);
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..color = cells[index] ? colors.primary : colors.surfaceContainerLow,
+    final unit = size.width / (columns > rows ? columns : rows);
+    final left = (size.width - unit * columns) / 2;
+    final top = size.height - unit * rows;
+    for (final (i, on) in filled.indexed) {
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          left + i % columns * unit,
+          top + i ~/ columns * unit,
+          unit,
+          unit,
+        ).deflate(1.5),
+        const Radius.circular(4),
       );
-      canvas.drawRect(
+      canvas.drawRRect(rect, Paint()..color = on ? face : tone.ground);
+      if (!on && tone.outline == null) continue;
+      canvas.drawRRect(
         rect,
         Paint()
-          ..color = colors.outline
-          ..style = PaintingStyle.stroke,
+          ..color = on ? PlayTone.onFace : tone.outline!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
       );
     }
+    // The front, as in the drawings of the model.
     canvas.drawLine(
-      Offset(0, size.height),
-      Offset(size.width, size.height),
+      Offset(left, size.height + 2),
+      Offset(size.width - left, size.height + 2),
       Paint()
-        ..color = colors.primary
+        ..color = tone.ink
         ..strokeWidth = 3,
     );
   }
 
   @override
-  bool shouldRepaint(_TopPainter oldDelegate) =>
-      oldDelegate.cells.join() != cells.join() || oldDelegate.colors != colors;
-}
-
-class _ProfilePainter extends CustomPainter {
-  _ProfilePainter(this.heights, this.layers, this.colors);
-
-  final List<int> heights;
-  final int layers;
-  final ColorScheme colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final unit =
-        size.width / (heights.length > layers ? heights.length : layers);
-    final left = (size.width - unit * heights.length) / 2;
-    canvas.drawLine(
-      Offset(0, size.height),
-      Offset(size.width, size.height),
-      Paint()
-        ..color = colors.outline
-        ..strokeWidth = 2,
-    );
-    for (final (index, height) in heights.indexed) {
-      for (var level = 0; level < height; level++) {
-        final rect = Rect.fromLTWH(
-          left + index * unit,
-          size.height - (level + 1) * unit,
-          unit,
-          unit,
-        ).deflate(1);
-        canvas.drawRect(rect, Paint()..color = colors.tertiaryContainer);
-        canvas.drawRect(
-          rect,
-          Paint()
-            ..color = colors.outline
-            ..style = PaintingStyle.stroke,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ProfilePainter oldDelegate) =>
-      oldDelegate.heights.join() != heights.join() ||
-      oldDelegate.colors != colors;
-}
-
-class _Model extends StatelessWidget {
-  const _Model({
-    required this.title,
-    required this.caption,
-    required this.side,
-    required this.heights,
-    required this.layers,
-  });
-
-  final String title;
-  final String caption;
-  final int side;
-  final List<int> heights;
-  final int layers;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final rows = [
-      for (var row = 0; row < side; row++)
-        heights.sublist(row * side, (row + 1) * side).join(' '),
-    ].join(' · ');
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(13),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Semantics(
-          container: true,
-          image: true,
-          label: copy.blockConstructionModel(title, caption, rows),
-          excludeSemantics: true,
-          child: Column(
-            children: [
-              Text(title, textAlign: TextAlign.center),
-              SizedBox(
-                height: 132,
-                width: double.infinity,
-                child: CustomPaint(
-                  painter: CubeStructurePainter.heights(
-                    side,
-                    heights,
-                    0,
-                    colors,
-                    showOrientation: true,
-                    scale: layers,
-                  ),
-                ),
-              ),
-              Text(caption, textAlign: TextAlign.center),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  bool shouldRepaint(_ViewPainter old) => true;
 }

@@ -718,6 +718,14 @@
   "backupRestored": "{added} içe aktarıldı · {updated} güncellendi",
   "backupLocalKept": "Bu cihazdaki yarım kalmış oturum korundu.",
   "backupExported": "Yedek dışa aktarıldı.",
+  "backupUnreadable": "Okunamadığı için atlanan öğeler: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Dosya bozuk veya yedek biçimi desteklenmiyor.",
   "backupTooLarge": "Yedek, dosya boyutu sınırını aşıyor.",
   "backupConflict": "Aynı oturum için farklı yanıtlar kaydedilmiş. Cihazdaki ilerlemeyi değiştirmeden önce yedeği incele.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Bakım yap: {name}",
   "controlCenterHelp": "Her bakımda bir adım ilerlersin.",
   "languageContentPrompt": "İçerik dilini seç",
-  "languageContentReview": "Bu oyunun kelime içeriği, o dili ana dili olarak konuşan birinin incelemesini bekliyor.",
   "synonymMatchTitle": "Eş Anlamlı Kelimeler",
   "synonymMatchPlay": "Aynı anlama gelen kelimeyi seç",
   "synonymMatchIntro": "Her turda bir kelime görürsün. Günlük kullanımda aynı anlama gelen seçeneği seç. Diğer seçeneklerin anlamları farklıdır.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Çocuk modu",
   "settingsKidsModeHelp": "Cevap gösterilmeden önce bir deneme hakkı daha, cevap süresi sınırı yok ve daha büyük yazı. Bu moddaki puanlar rekorlara ve beyin puanına sayılmaz.",
   "kidsTryAgain": "Bir daha dene! Bir hakkın daha var.",
-  "kidsModeResult": "Çocuk modu"
+  "kidsModeResult": "Çocuk modu",
+  "welcomeMeetTitle": "Brainvolve ile tanışın",
+  "welcomeMeetText": "Hafıza, mantık, sayı, kelime ve daha fazlası için kısa oyunlar.",
+  "welcomePlayTitle": "Net kurallar, hızlı turlar",
+  "welcomePlayText": "Kareleri bulun, farklı olanı seçin, toplayın. Her doğru cevap rafınıza yerleşir.",
+  "welcomeChooseTitle": "{count} oyun, on beceri",
+  "welcomeChooseText": "{free} oyun ücretsiz. Diğerleri Premium ile gelir.",
+  "welcomeDayTitle": "Günde üç oyun",
+  "welcomeDayText": "Her gün sizin için hazır bir plan var. Serinizi korumak için bir oyunu bitirin.",
+  "welcomeGrowTitle": "Her oyun sayılır",
+  "welcomeGrowText": "Oynadıkça seviye atlayın ve rozet toplayın.",
+  "welcomeNext": "İleri",
+  "welcomeStart": "Hadi oynayalım",
+  "settingsWelcome": "Tanıtımı izle"
 }

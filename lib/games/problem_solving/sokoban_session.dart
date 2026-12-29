@@ -118,9 +118,16 @@ final class SokobanSession
   @override
   bool get canEdit => completedMs == null;
 
+  static (int, SokobanDeck)? _deck;
+
   @override
   SokobanRun replay() {
-    final run = SokobanRun(SokobanDeck(seed: seed, tier: tier));
+    // Building the levels is a search; every step replays the same ones.
+    var last = _deck;
+    if (last == null || last.$1 != seed || last.$2.tier != tier) {
+      last = _deck = (seed, SokobanDeck(seed: seed, tier: tier));
+    }
+    final run = SokobanRun(last.$2);
     for (var index = 0; index < actions.length; index++) {
       if (!run.apply(actions[index])) {
         throw const FormatException('Invalid Sokoban action history.');

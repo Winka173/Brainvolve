@@ -11,7 +11,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError, expect, sync_playwright
 
 from sequence_recall_smoke import semantic_text
 from training_setup_smoke import reveal
@@ -21,14 +21,40 @@ from web_smoke import QuietHandler, button, capture, enable_semantics, observe_e
 ROOT = Path(__file__).resolve().parents[2]
 TILE = re.compile(r"^Tile (\d+), (\d+) × (circle|triangle|square)(?:, (outline|solid|dotted))?$")
 
+expect.set_options(timeout=20_000)
+# The web build asks for more files at once than the default queue of five.
+ThreadingHTTPServer.request_queue_size = 128
+
+
+def open_game_page(page, label):
+    """Scroll the lazily built list of games on Home to one of them and open it."""
+    size = page.viewport_size
+    page.mouse.move(size["width"] / 2, size["height"] / 2)
+    for _ in range(80):
+        if button(page, label).count():
+            break
+        page.mouse.wheel(0, size["height"] * 0.6)
+        page.wait_for_timeout(120)
+    press(page, label)
+
+
+def tile_labels(page):
+    """Tiles are buttons while they can be chosen and plain labels afterwards."""
+    return page.evaluate(
+        """() => [...document.querySelectorAll('flt-semantics')]
+            .map((node) => (node.getAttribute('aria-label') ||
+                (node.querySelector('flt-semantics') ? '' : node.innerText) || '').trim())"""
+    )
+
 
 def read_board(page, count):
-    controls = button(page, TILE)
-    expect(controls).to_have_count(count)
-    labels = [
-        control.get_attribute("aria-label") or control.inner_text().strip()
-        for control in controls.all()
-    ]
+    labels = []
+    for _ in range(50):
+        labels = list(dict.fromkeys(filter(TILE.fullmatch, tile_labels(page))))
+        if len(labels) == count:
+            break
+        page.wait_for_timeout(100)
+    assert len(labels) == count, (count, labels)
     traits = [TILE.fullmatch(label).groups()[1:] for label in labels]
     return labels, traits
 
@@ -42,6 +68,17 @@ def oracle(traits):
                 candidates.append((index, attribute))
     assert len(candidates) == 1, (candidates, traits)
     return candidates[0]
+
+
+def go_on(page, label):
+    """A right answer moves on by itself; with a screen reader, which is what
+    the semantics tree looks like to the app, or after a miss a button waits."""
+    control = button(page, label)
+    try:
+        control.first.wait_for(state="visible", timeout=2500)
+    except TimeoutError:
+        return
+    press(page, label)
 
 
 def explanation(attribute):
@@ -62,7 +99,7 @@ def transfer(page, browser, url, viewport):
     data = saved.value.path().read_bytes()
     archive = json.loads(data)
     payload = json.loads(archive["payload"])
-    assert archive["version"] == 18 and "LOG04" in payload["games"]
+    assert archive["version"] >= 18 and "LOG04" in payload["games"]
     assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
     row, = payload["sessions"]
     assert row["game"] == "LOG04" and row["completedMs"] and row["activeMs"] > 0
@@ -78,7 +115,7 @@ def transfer(page, browser, url, viewport):
     press(restored, "Merge with local progress")
     expect(restored.get_by_text(re.compile(r"^Imported 1 .* Updated 0$")).last).to_be_visible()
     press(restored, "Back")
-    press(restored, "Play Odd One Out")
+    open_game_page(restored, "Play Odd One Out")
     press(restored, "View last result")
     expect(semantic_text(restored, "In-app score: 90/100")).to_be_visible()
     assert not external and not errors, (external, errors)
@@ -103,7 +140,7 @@ def go(build, evidence):
                     "navigator.serviceWorker.controller?.scriptURL.endsWith('/offline-worker.js')",
                     timeout=20000,
                 )
-                press(page, "Play Odd One Out")
+                open_game_page(page, "Play Odd One Out")
                 advanced = page.get_by_role("checkbox", name="Advanced", exact=True)
                 expect(advanced).to_be_enabled()
                 tile = advanced.bounding_box()
@@ -121,20 +158,22 @@ def go(build, evidence):
                     feedback = (f"Correct. Tile {winning_slot + 1} is the outlier." if choice == winning_slot
                                 else f"You chose tile {choice + 1}. Tile {winning_slot + 1} is the outlier.")
                     expect(semantic_text(page, feedback)).to_be_visible()
-                    expect(semantic_text(page, explanation(attribute))).to_be_visible()
+                    if choice != winning_slot:
+                        # The reason is only given after a miss.
+                        expect(page.get_by_role("heading", name=explanation(attribute), exact=True)).to_be_visible()
                     if index == 1:
                         assert not errors, errors
                         context.set_offline(True)
                         response = page.reload(wait_until="domcontentloaded")
                         assert response and response.from_service_worker
                         enable_semantics(page)
-                        press(page, "Play Odd One Out")
+                        open_game_page(page, "Play Odd One Out")
                         press(page, "Resume")
                         assert read_board(page, 7) == (labels, traits)
                         expect(semantic_text(page, feedback)).to_be_visible()
                         page.wait_for_timeout(400)
                         capture(page, button(page, "Next round"), "web-odd-one-out-recovered-en", evidence)
-                    press(page, "Next round" if index < 10 else "See results")
+                    go_on(page, "Next round" if index < 10 else "See results")
                 expect(semantic_text(page, "In-app score: 90/100")).to_be_visible()
                 page.wait_for_timeout(350)
                 capture(page, button(page, "Set up a new session"), "web-odd-one-out-result-en", evidence)
@@ -154,11 +193,10 @@ def go(build, evidence):
                 press(narrow, "Thử một lượt tập")
                 press(narrow, re.compile(r"^Ô 3, "))
                 expect(semantic_text(narrow, "Đúng. Ô 3 là ô khác biệt.")).to_be_visible()
-                expect(semantic_text(narrow, "Các ô còn lại có cùng hình dạng.")).to_be_visible()
                 narrow.wait_for_timeout(250)
                 capture(narrow, button(narrow, "Kết thúc luyện tập"), "web-odd-one-out-practice-vi-dark", evidence)
                 assert not external and not errors, (external, errors)
-                print(f"Chrome {browser.version}: checked ten unique Advanced outliers, 90/100 with one miss, exact offline review, v18 transfer and Vietnamese practice.")
+                print(f"Chrome {browser.version}: checked ten unique Advanced outliers, 90/100 with one miss, exact offline review, backup transfer and Vietnamese practice.")
         finally:
             server.shutdown()
 
@@ -207,24 +245,28 @@ def android(serial, evidence):
                  for label in screen if (match := TILE.fullmatch(label))]
         cards.sort()
         assert len(cards) == 4
-        position, property_index = oracle([traits for _, _, traits in cards])
-        tile, label, _ = cards[position]
+        position, _ = oracle([traits for _, _, traits in cards])
+        _, label, _ = cards[position]
         tap(label, screen)
-        feedback = f"Correct. Tile {tile} is the outlier."
+        # Without a screen reader a right answer moves on by itself, sooner than
+        # the tree can be read, so only what follows is checked.
+        following = f"Round {round_index + 1} of 6" if round_index < 6 else "In-app score: 100/100"
+        for _ in range(8):
+            if following in nodes():
+                break
+        else:
+            raise AssertionError(f"Not reached: {following}")
         if round_index == 1:
-            assert feedback in nodes()
             open_game()
             tap("Resume")
-            review = nodes()
-            assert feedback in review and explanation(property_index) in review
+            assert following in nodes()
             (evidence / "android-odd-one-out-recovered.png").write_bytes(adb("exec-out", "screencap", "-p"))
-        tap("Next round" if round_index < 6 else "See results")
     assert "In-app score: 100/100" in nodes()
     open_game()
     tap("View last result")
     assert "In-app score: 100/100" in nodes()
     (evidence / "android-odd-one-out-result.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    print("Android emulator: independently solved six outliers at 100/100 and recovered the exact explanation and result after force-stop.")
+    print("Android emulator: independently solved six outliers at 100/100 and recovered the next round and the result after force-stop.")
 
 
 def main():

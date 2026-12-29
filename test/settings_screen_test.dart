@@ -2,6 +2,7 @@ import 'package:cognivia/app/cognivia_app.dart';
 import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/features/welcome/welcome_film.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('the intro plays again from settings and returns there', (
+    tester,
+  ) async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    await _open(tester, store);
+    await _openSettings(tester);
+    await tester.scrollUntilVisible(find.text('Watch the intro'), 150);
+    await _press(tester, 'Watch the intro');
+    expect(find.byType(WelcomeFilm), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('welcome-skip')));
+    await tester.pumpAndSettle();
+    expect(find.byType(WelcomeFilm), findsNothing);
+    expect(find.text('Watch the intro'), findsOneWidget);
+  });
+
   testWidgets('optional sounds preview and stop with the persisted switch', (
     tester,
   ) async {

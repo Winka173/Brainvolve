@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'rapid_sorting_rules.dart';
 import 'rapid_sorting_session.dart';
@@ -58,31 +59,24 @@ class _RapidSortingScreenState extends State<RapidSortingScreen> {
       ),
       practice: () =>
           RapidSortingRun(RapidSortingDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) => [
-        ...timedChoiceBoard<SortItem>(
-          context,
-          run,
-          act,
-          (
-            stimulus: (BuildContext context, SortItem item) => Text(
-              '${item.value}',
-              style: Theme.of(context).textTheme.displayMedium,
-            ),
-            describe: (BuildContext context, SortItem item) =>
-                copy.rapidSortingItem(item.value, ruleName(copy, item.rule)),
-            option: (BuildContext context, SortItem item, int option) => Text(
-              '${option + 1}. ${binName(copy, item.rule, option)}',
-              textAlign: TextAlign.center,
-            ),
-            optionLabel: (BuildContext context, SortItem item, int option) =>
-                copy.colorRushOption(
-                  option + 1,
-                  binName(copy, item.rule, option),
-                ),
+      playRound: (context, run, act) => streamRound<SortItem>(
+        context,
+        run,
+        act,
+        title: (item) => ruleName(copy, item.rule),
+        StreamArt(
+          cue: (context, item) => CuePiece(
+            child: PieceText('${item.value}', color: PlayTone.onFace, size: 96),
           ),
-          subtitle: run.reviewing ? null : ruleName(copy, run.problem.rule),
+          describe: (item) =>
+              copy.rapidSortingItem(item.value, ruleName(copy, item.rule)),
+          option: (item, i) =>
+              (look, ink) => PieceText(binName(copy, item.rule, i), color: ink),
+          optionLabel: (item, i) =>
+              copy.colorRushOption(i + 1, binName(copy, item.rule, i)),
         ),
-      ],
+      ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (

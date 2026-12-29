@@ -718,6 +718,14 @@
   "backupRestored": "Na-import: {added} · Na-update: {updated}",
   "backupLocalKept": "Nanatili ang session na hindi pa tapos sa device na ito.",
   "backupExported": "Na-export na ang backup.",
+  "backupUnreadable": "Nilaktawan dahil hindi mabasa: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Sira ang file na ito o hindi suportado ang format ng backup nito.",
   "backupTooLarge": "Lampas sa limitasyon ang laki ng backup.",
   "backupConflict": "Magkaiba ang mga na-save na sagot para sa iisang session. Suriin ang backup bago palitan ang progreso sa device.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Asikasuhin ang {name}",
   "controlCenterHelp": "Sa bawat pag-asikaso, uusad nang isang hakbang.",
   "languageContentPrompt": "Piliin ang wika ng nilalaman",
-  "languageContentReview": "Susuriin pa ng isang katutubong tagapagsalita ang mga salitang ito.",
   "synonymMatchTitle": "Magkasingkahulugan",
   "synonymMatchPlay": "Piliin ang salitang kapareho ang kahulugan",
   "synonymMatchIntro": "May salitang ipapakita sa bawat round. Piliin ang salitang kapareho nito ang kahulugan sa pang-araw-araw na gamit. Iba ang kahulugan ng mga natitirang pagpipilian.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Para sa mga bata",
   "settingsKidsModeHelp": "Puwede kang sumubok ulit bago ipakita ang sagot. Walang timer sa pagsagot at mas malaki ang teksto. Hindi maaapektuhan ng mga puntos dito ang mga personal mong rekord at marka sa pagsasanay ng utak.",
   "kidsTryAgain": "Subukan ulit! May isa ka pang pagkakataon.",
-  "kidsModeResult": "Para sa mga bata"
+  "kidsModeResult": "Para sa mga bata",
+  "welcomeMeetTitle": "Kilalanin ang Brainvolve",
+  "welcomeMeetText": "Maiikling laro sa memorya, lohika, numero, salita, at iba pa.",
+  "welcomePlayTitle": "Malinaw na tuntunin, mabilis na round",
+  "welcomePlayText": "Hanapin ang mga tile, tukuyin ang naiiba, i-add ang mga numero. Napupunta sa shelf mo ang bawat tamang sagot.",
+  "welcomeChooseTitle": "{count} laro, sampung kasanayan",
+  "welcomeChooseText": "Libre ang {free} laro. Kasama sa Premium ang iba pa.",
+  "welcomeDayTitle": "Tatlong laro bawat araw",
+  "welcomeDayText": "May nakahandang plano araw-araw. Tapusin ang isang laro para ituloy ang streak mo.",
+  "welcomeGrowTitle": "Mahalaga ang bawat laro",
+  "welcomeGrowText": "Tumaas ng level at mangolekta ng badge habang naglalaro.",
+  "welcomeNext": "Susunod",
+  "welcomeStart": "Maglaro na",
+  "settingsWelcome": "Panoorin ang intro"
 }

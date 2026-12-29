@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
-import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../spatial/shape_transformation_screen.dart';
 import '../speed/color_rush_screen.dart';
@@ -42,14 +42,7 @@ class VisualAnalogyScreen extends StatelessWidget {
             : copy.visualAnalogyScopeTurn(tier.rounds);
       },
       practice: () => VisualAnalogyRun(VisualAnalogyDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _AnalogyBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeVisualAnalogy,
         latest: store.latestVisualAnalogy,
@@ -81,148 +74,79 @@ String colourWord(AppLocalizations copy, RushCategory colour) =>
       RushCategory.roseDiamond => copy.flashCompareRose,
     };
 
-class _AnalogyBoard extends StatelessWidget {
-  const _AnalogyBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  VisualAnalogyRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
 
-  final VisualAnalogyRun run;
-  final ValueChanged<String> submit;
+  Widget figure(Figure figure) => CellsPicture.shape(
+    figure.shape.rows,
+    figure.shape.columns,
+    (r, c) => figure.shape.cells.contains((r, c)),
+    ink: rushColors[figure.colour]!,
+    frame: 4,
+  );
+  return pickRound(
+    context,
+    ask: PlayAsk(copy.visualAnalogyPrompt),
+    right: PlayAsk(copy.colorPatternCorrect),
+    wrong: PlayAsk(copy.colorPatternIncorrect),
+    said: copy.shapeTransformationAnswer(puzzle.answerIndex + 1),
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.optionCount,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      action: VisualAnalogyRun.answerAction,
+      painted: true,
+      label: (index) =>
+          '${copy.shapeTransformationOption(index + 1)}. '
+          '${figureText(copy, puzzle.choices[index])}',
 
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    Widget figure(Figure f, double size) => Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(10),
+      content: (index, ink) => figure(puzzle.choices[index]),
+      stimulus: PlayStimulus(
+        aspect: 1.6,
+        least: 150,
+        label: copy.visualAnalogyStatement(
+          figureText(copy, puzzle.a),
+          figureText(copy, puzzle.b),
+          figureText(copy, puzzle.c),
+        ),
+        child: PlayPairs([
+          (_Named('A', figure(puzzle.a)), _Named('B', figure(puzzle.b))),
+          (_Named('C', figure(puzzle.c)), null),
+        ], answer: run.reviewing ? figure(puzzle.answer) : null),
       ),
-      child: GridShapeView(f.shape, rushColors[f.colour]!, size),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.visualAnalogyPrompt
-              : run.correct
-              ? copy.colorPatternCorrect
-              : copy.colorPatternIncorrect,
-        ),
-        const SizedBox(height: 8),
-        Semantics(
-          container: true,
-          label: copy.visualAnalogyStatement(
-            figureText(copy, puzzle.a),
-            figureText(copy, puzzle.b),
-            figureText(copy, puzzle.c),
-          ),
-          excludeSemantics: true,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              figure(puzzle.a, 64),
-              const Icon(Icons.arrow_forward),
-              figure(puzzle.b, 64),
-              Text('::', style: Theme.of(context).textTheme.headlineSmall),
-              figure(puzzle.c, 64),
-              const Icon(Icons.arrow_forward),
-              Container(
-                width: 78,
-                height: 78,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(color: colors.primary, width: 2),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: run.reviewing
-                    ? GridShapeView(
-                        puzzle.answer.shape,
-                        rushColors[puzzle.answer.colour]!,
-                        64,
-                      )
-                    : const Text('?'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final (index, choice) in puzzle.choices.indexed)
-              ChoiceMark(
-                reviewing: run.reviewing,
-                answer: index == puzzle.answerIndex,
-                chosen: index == run.selected,
-                child: _Choice(
-                  run: run,
-                  index: index,
-                  figure: choice,
-                  submit: submit,
-                ),
-              ),
-          ],
-        ),
-        if (run.reviewing) ...[
-          const SizedBox(height: 8),
-          Text(copy.shapeTransformationAnswer(puzzle.answerIndex + 1)),
-        ],
-      ],
-    );
-  }
+    ),
+  );
 }
 
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.run,
-    required this.index,
-    required this.figure,
-    required this.submit,
-  });
+/// The letter the question calls a shape by, in its corner.
+class _Named extends StatelessWidget {
+  const _Named(this.name, this.child);
 
-  final VisualAnalogyRun run;
-  final int index;
-  final Figure figure;
-  final ValueChanged<String> submit;
+  final String name;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final action = VisualAnalogyRun.answerAction(index);
-    final isAnswer = run.reviewing && index == run.puzzle.answerIndex;
-    final isWrong = run.reviewing && index == run.selected && !isAnswer;
-    final title = copy.shapeTransformationOption(index + 1);
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        backgroundColor: isAnswer
-            ? colors.primaryContainer
-            : isWrong
-            ? colors.errorContainer
-            : null,
-      ),
-      onPressed: run.canApply(action) ? () => submit(action) : null,
-      child: Semantics(
-        excludeSemantics: true,
-        label: '$title. ${figureText(copy, figure)}',
-        child: Column(
-          children: [
-            Text(title),
-            const SizedBox(height: 4),
-            GridShapeView(figure.shape, rushColors[figure.colour]!, 64),
-          ],
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    clipBehavior: Clip.none,
+    children: [
+      Padding(padding: const EdgeInsets.only(left: 12, top: 2), child: child),
+      Positioned(
+        left: 0,
+        top: -3,
+        child: Text(
+          name,
+          textScaler: TextScaler.noScaling,
+          style: playText(context, 15, color: PlayTone.onFace),
         ),
       ),
-    );
-  }
+    ],
+  );
 }

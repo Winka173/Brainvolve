@@ -38,12 +38,12 @@ void main() {
   ) async {
     await open(tester);
     await click(tester, find.text('Levels'));
-    expect(find.text('Level 1'), findsWidgets);
+    expect(find.textContaining('Level 1'), findsWidgets);
     expect(find.text('0 of 999 done'), findsOneWidget);
     // Level 1 cannot step back, and level 2 is still locked.
     await click(tester, find.byIcon(Icons.chevron_right_rounded));
     expect(find.text('Level 2'), findsNothing);
-    expect(find.text('Level 1'), findsWidgets);
+    expect(find.textContaining('Level 1'), findsWidgets);
 
     await click(tester, find.text('Start puzzle'));
     final tier = WaterTier.values[puzzleTierIndex(1, WaterTier.values.length)];
@@ -57,13 +57,12 @@ void main() {
     );
     final puzzle = WaterPuzzle.generate(seed: seed, tier: tier);
     // The board matches the level seed exactly.
-    expect(find.text('Level 1'), findsWidgets);
+    expect(find.textContaining('Level 1'), findsWidgets);
     for (final move in puzzle.solution) {
       await click(tester, tube(move.from));
       await click(tester, tube(move.to));
     }
     await tester.pumpAndSettle();
-    await click(tester, find.text('See results'));
     expect(find.text('Next level'), findsOneWidget);
     expect(await store.loadPuzzleLevels(WaterPuzzle.gameId), {1});
     expect(
@@ -73,7 +72,7 @@ void main() {
 
     // Next level starts level 2 with its own seed.
     await click(tester, find.text('Next level'));
-    expect(find.text('Level 2'), findsWidgets);
+    expect(find.textContaining('Level 2'), findsWidgets);
   });
 
   testWidgets('finished levels open the next one in setup', (tester) async {
@@ -82,6 +81,6 @@ void main() {
     await click(tester, find.text('Levels'));
     expect(find.text('1 of 999 done'), findsOneWidget);
     await click(tester, find.byIcon(Icons.chevron_right_rounded));
-    expect(find.text('Level 2'), findsWidgets);
+    expect(find.textContaining('Level 2'), findsWidgets);
   });
 }

@@ -58,6 +58,7 @@ secret = ""
 
 [functions.delete-brainvolve-account]
 enabled = true
-# Only signed-in players call it, so the platform may refuse everyone else
-# first. The function still asks the sign-in service who the caller is.
-verify_jwt = true
+# Off on purpose: the platform's check knows only the legacy secret, and this
+# project signs sessions with ES256, so it would refuse every real player. The
+# function asks the sign-in service who the caller is.
+verify_jwt = false

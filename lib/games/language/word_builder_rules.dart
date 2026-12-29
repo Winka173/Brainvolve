@@ -343,6 +343,11 @@ final class WordRun {
   WordRound? _active;
 
   int get answered => _rounds.length;
+
+  /// Whether each finished tray reached its goal, oldest first.
+  List<bool> get fullRounds => [
+    for (final words in _rounds) words.length >= tier.goal,
+  ];
   int get found => _rounds.fold(0, (count, words) => count + words.length);
   bool get complete => answered == tier.rounds;
   int get points => (100 * found / (tier.rounds * tier.goal)).round();

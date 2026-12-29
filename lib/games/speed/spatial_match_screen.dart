@@ -1,12 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/flash_then_hide.dart';
+import '../framework/play/play.dart';
 import '../math/quick_choice.dart';
-import '../math/quick_choice_board.dart';
 import 'spatial_match_rules.dart';
 import 'spatial_match_session.dart';
 
@@ -46,35 +44,60 @@ class SpatialMatchScreen extends StatelessWidget {
         return copy.spatialMatchScope(tier.rounds, tier.side, tier.side);
       },
       practice: () => QuickChoiceRun(SpatialMatchDeck.practice().questions),
-      buildBoard: (context, run, act) {
+      playRound: (context, run, act) {
         final d = run.puzzle.data;
+        final question = run.puzzle;
         Widget card(int cell, int shape, String label) => Semantics(
           label: label,
           excludeSemantics: true,
-          child: _Grid(side: d[0], cell: cell, shape: shape),
-        );
-        return quickChoiceBoard(
-          context,
-          run,
-          act,
-          heading: copy.spatialMatchPrompt,
-          prompt: FlashThenHide(
-            key: ValueKey('spatial-${run.round}'),
-            showMs: d[1],
-            shown: card(
-              d[2],
-              d[3],
-              copy.spatialMatchFirst(d[2] ~/ d[0] + 1, d[2] % d[0] + 1),
-            ),
-            hidden: card(
-              d[4],
-              d[5],
-              copy.spatialMatchSecond(d[4] ~/ d[0] + 1, d[4] % d[0] + 1),
-            ),
+          child: CuePiece(
+            aspect: 1,
+            most: 290,
+            child: _Grid(side: d[0], cell: cell, shape: shape),
           ),
-          optionLabel: (i, option) => i == SpatialMatchDeck.same
-              ? copy.spatialMatchSame
-              : copy.spatialMatchDifferent,
+        );
+        String label(int i) => i == SpatialMatchDeck.same
+            ? copy.spatialMatchSame
+            : copy.spatialMatchDifferent;
+        return PlayRound(
+          ask: PlayAsk(copy.spatialMatchPrompt),
+          minBoard: 260,
+          hold: 480,
+          said: !run.reviewing
+              ? null
+              : run.correct
+              ? copy.quickChoiceRight
+              : copy.quickChoiceWrong,
+          board: PlayStream(
+            item: run.round,
+            cue: FlashThenHide(
+              key: ValueKey('spatial-${run.round}'),
+              showMs: d[1],
+              shown: card(
+                d[2],
+                d[3],
+                copy.spatialMatchFirst(d[2] ~/ d[0] + 1, d[2] % d[0] + 1),
+              ),
+              hidden: card(
+                d[4],
+                d[5],
+                copy.spatialMatchSecond(d[4] ~/ d[0] + 1, d[4] % d[0] + 1),
+              ),
+            ),
+            count: 2,
+            face: PlayTheme.of(context).face(run.round),
+            option: (i) =>
+                (look, ink) => PieceText(label(i), color: ink),
+            optionLabel: label,
+            look: (i) => gradedLook(
+              i,
+              answer: question.answerIndex,
+              chosen: run.selected,
+            ),
+            settles: run.selected,
+            busy: act == null,
+            onAnswer: run.reviewing ? null : (i) => act?.call('$i'),
+          ),
         );
       },
       actions: (
@@ -93,6 +116,7 @@ class SpatialMatchScreen extends StatelessWidget {
   }
 }
 
+/// The shape in its cell; the others stay as pale places.
 class _Grid extends StatelessWidget {
   const _Grid({required this.side, required this.cell, required this.shape});
 
@@ -101,39 +125,38 @@ class _Grid extends StatelessWidget {
   final int shape;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final size = math.min(constraints.maxWidth, 240.0);
-        return Center(
-          child: SizedBox.square(
-            dimension: size,
-            child: GridView.count(
-              crossAxisCount: side,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              children: [
-                for (var i = 0; i < side * side; i++)
-                  Container(
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var row = 0; row < side; row++)
+        Expanded(
+          child: Row(
+            textDirection: TextDirection.ltr,
+            children: [
+              for (var column = 0; column < side; column++)
+                Expanded(
+                  child: Container(
                     margin: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: scheme.surfaceContainerHigh,
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xffe9e0cc),
+                      borderRadius: BorderRadius.circular(9),
                     ),
-                    child: i == cell
-                        ? Icon(
-                            _shapes[shape],
-                            color: scheme.primary,
-                            size: size / side * .6,
+                    child: row * side + column == cell
+                        ? Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: FittedBox(
+                              child: Icon(
+                                _shapes[shape],
+                                color: PlayTone.onFace,
+                                size: 48,
+                              ),
+                            ),
                           )
-                        : null,
+                        : const SizedBox.expand(),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
-        );
-      },
-    );
-  }
+        ),
+    ],
+  );
 }

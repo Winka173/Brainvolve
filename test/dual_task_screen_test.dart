@@ -165,7 +165,9 @@ Future<void> _click(WidgetTester tester, String label) async {
   await tester.ensureVisible(control);
   await tester.pump();
   await tester.tap(control);
-  await tester.pumpAndSettle();
+  await tester.pump();
+  // The verdict stays; the next pair has not come yet.
+  await tester.pump(const Duration(milliseconds: 600));
 }
 
 class _Store implements DualSessionStore {

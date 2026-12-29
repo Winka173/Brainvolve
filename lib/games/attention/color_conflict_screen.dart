@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -9,10 +7,9 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
@@ -58,10 +55,7 @@ class _ColorConflictScreenState
   late final AppLifecycleListener _lifecycle;
   late final ColorConflictClock _clock;
   late final ActiveTrainingClock _trainingTime;
-  final _scroll = ScrollController();
-  final _remaining = ValueNotifier(1.0);
   Timer? _deadline;
-  Timer? _meter;
   ColorConflictTier _tier = ColorConflictTier.starter;
   late bool _timed = widget.initialTimed;
   bool _shapeCue = false;
@@ -103,17 +97,13 @@ class _ColorConflictScreenState
   @override
   void dispose() {
     _trainingTime.stop();
-    _meter?.cancel();
     _deadline?.cancel();
     _lifecycle.dispose();
-    _remaining.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
   void _show(_Stage stage) {
     setState(() => _stage = stage);
-    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _example() {
@@ -147,7 +137,6 @@ class _ColorConflictScreenState
     _session = null;
     _trainingTime.restore(null);
     _stage = _Stage.setup;
-    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _apply(ColorSession session) {
@@ -164,7 +153,6 @@ class _ColorConflictScreenState
   void _restore(ColorSession session) {
     _apply(session);
     _clock.reset();
-    _remaining.value = 1;
     _feedback = null;
     // A saved prompt may already have been seen before this process started.
     _timingEligible = false;
@@ -214,7 +202,6 @@ class _ColorConflictScreenState
   void _beginPrompt() {
     if (_timed) FeedbackAudio.silenceEnabledGame(context);
     _clock.reset();
-    _remaining.value = 1;
     _timingEligible = true;
     _feedback = null;
     _restored = false;
@@ -237,11 +224,6 @@ class _ColorConflictScreenState
       if (!_timed) return;
       _clock.resume();
       _scheduleDeadline();
-      _meter = Timer.periodic(const Duration(milliseconds: 100), (_) {
-        final ratio =
-            _clock.elapsed.inMicroseconds / _tier.deadline.inMicroseconds;
-        _remaining.value = (1 - ratio).clamp(0, 1);
-      });
     });
   }
 
@@ -259,7 +241,6 @@ class _ColorConflictScreenState
     _answerVisible = false;
     _clock.pause();
     _deadline?.cancel();
-    _meter?.cancel();
   }
 
   void _pick(ColorInk option) {
@@ -392,27 +373,16 @@ class _ColorConflictScreenState
       if (!storageBusy && saveStatus == null) Navigator.pop(context);
       return;
     }
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: copy.quitBody,
+      stay: copy.keepPlaying,
+      go: copy.quit,
     );
     if (!mounted) return;
     _confirming = false;
-    if (confirmed == true) {
+    if (confirmed) {
       Navigator.pop(context);
     } else if (!pausedAlready &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -423,24 +393,14 @@ class _ColorConflictScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardColor(session);
       if (!mounted) return;
@@ -454,117 +414,80 @@ class _ColorConflictScreenState
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.attention,
       canPop:
           !storageBusy &&
           (!_inProgress ||
               (_session != null &&
                   (_stage == _Stage.pause || _session!.activeMs == null))),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmLeave(copy);
+      onLeave: () => _confirmLeave(copy),
+      onPause: _stage == _Stage.prompt || _stage == _Stage.example
+          ? _pause
+          : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy),
+        _Stage.example => _board(copy, example: true),
+        _Stage.prompt => _board(copy, example: false),
+        _Stage.pause => PlayPause(
+          title: copy.colorTitle,
+          message: _restored
+              ? copy.colorRestored(_run!.answered)
+              : copy.pauseHelp,
+          notice: _notice(copy),
+          onResume: storageLocked ? null : _resume,
+          onLeave: storageBusy ? null : () => Navigator.maybePop(context),
+          onDiscard:
+              _session != null &&
+                  _session!.completedMs == null &&
+                  !storageLocked
+              ? () => _discard(copy)
+              : null,
+          rules: [copy.colorIntro],
+        ),
+        _Stage.result => _result(copy),
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.colorTitle),
-          actions: [
-            if (_stage == _Stage.prompt || _stage == _Stage.example)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        body: SafeArea(
-          top: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 626),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(24, 14, 24, 26),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (saveStatus case final status?) _notice(copy, status),
-                    if (storageBusy && _stage == _Stage.setup)
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: copy.loadingSession,
-                        ),
-                      )
-                    else
-                      switch (_stage) {
-                        _Stage.setup => _setup(copy),
-                        _Stage.example => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _board(copy, example: true),
-                        ),
-                        _Stage.prompt => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _board(copy, example: false),
-                        ),
-                        _Stage.pause => _pausePanel(copy),
-                        _Stage.result => _result(copy),
-                      },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: SessionStorageNotice(
-      status: status,
-      busy: storageBusy,
-      reload: _loadCheckpoint,
-      retry: _pending != null
-          ? _saveAnswer
-          : _stage == _Stage.pause
-          ? retryStoredSession
-          : null,
-      retryLabel: _pending != null ? copy.retrySaveAnswer : null,
-    ),
+  Widget? _notice(AppLocalizations copy) => playNotice(
+    status: saveStatus,
+    busy: storageBusy,
+    reload: _loadCheckpoint,
+    retry: _pending != null
+        ? _saveAnswer
+        : _stage == _Stage.pause
+        ? retryStoredSession
+        : null,
+    retryLabel: _pending != null ? copy.retrySaveAnswer : null,
   );
 
   Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final temporary = saveStatus == SessionSaveStatus.unavailable || _temporary;
+    return PlaySetup(
+      title: copy.colorTitle,
+      rule: copy.colorIntro,
+      notice: _notice(copy),
+      locked: storageLocked,
+      temporary: temporary,
+      startLabel: copy.colorStart,
+      tutorialLabel: copy.colorExamples,
+      onStart: () {
+        if (temporary) {
+          _temporary = true;
+          clearStorageNotice();
+        }
+        _start();
+      },
+      onTutorial: storageLocked ? null : _example,
+      onLastResult: switch (_lastResult) {
+        final result? => () {
+          _apply(result);
+          _show(_Stage.result);
+        },
+        null => null,
+      },
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const ExcludeSemantics(
-                  child: Icon(Icons.palette_outlined, size: 31),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  copy.colorIntro,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: colors.onSecondaryContainer,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 18),
         TierPicker(
           values: ColorConflictTier.values,
           selected: _tier,
@@ -594,27 +517,6 @@ class _ColorConflictScreenState
               ? null
               : (value) => setState(() => _shapeCue = value),
         ),
-        const SizedBox(height: 12),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
-          onStart: _start,
-          onTemporary: () {
-            _temporary = true;
-            clearStorageNotice();
-            _start();
-          },
-          onTutorial: _example,
-          onLastResult: switch (_lastResult) {
-            final result? => () {
-              _apply(result);
-              _show(_Stage.result);
-            },
-            null => null,
-          },
-          startLabel: copy.colorStart,
-          tutorialLabel: copy.colorExamples,
-        ),
       ],
     );
   }
@@ -627,121 +529,94 @@ class _ColorConflictScreenState
         : run!.answered - (feedback == null ? 0 : 1);
     final total = example ? _examples.length : run!.deck.prompts.length;
     final prompt = example ? _examples[index] : run!.deck.prompts[index];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          example
-              ? copy.colorExampleRound(index + 1, total)
-              : copy.colorRound(index + 1, total),
-        ),
-        const SizedBox(height: 8),
-        if (!example && _timed) ...[
-          ExcludeSemantics(
-            child: ValueListenableBuilder<double>(
-              valueListenable: _remaining,
-              builder: (context, value, _) =>
-                  LinearProgressIndicator(value: feedback == null ? value : 0),
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
-        ColorConflictBoard(
-          prompt: prompt,
-          palette: example
-              ? const [ColorInk.red, ColorInk.blue, ColorInk.green]
-              : run!.deck.palette,
-          shapeCue: _shapeCue,
-          onAnswer: feedback == null && !storageLocked && _pending == null
-              ? _pick
-              : null,
-          feedback: feedback,
-        ),
-        if (feedback != null) ...[
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: _next,
-            child: Text(
-              example
-                  ? (index + 1 == total ? copy.done : copy.colorNextExample)
-                  : (index + 1 == total
-                        ? copy.colorShowResults
-                        : copy.colorNext),
-            ),
-          ),
-        ],
+    final palette = example
+        ? const [ColorInk.red, ColorInk.blue, ColorInk.green]
+        : run!.deck.palette;
+    final right = prompt.correct.label(copy);
+    final said = feedback == null
+        ? null
+        : feedback.correct
+        ? copy.colorCorrect
+        : feedback.timedOut
+        ? copy.colorTimeout(right)
+        : copy.colorTryOther(right);
+    return PlayFrame(
+      round: (_seed, example, index),
+      hud: PlayHud(
+        onPause: _pause,
+        progress: (index + (feedback == null ? 0 : 1)) / total,
+        figure: '${index + 1}/$total',
+        figureLabel: example
+            ? copy.colorExampleRound(index + 1, total)
+            : copy.colorRound(index + 1, total),
+        time: !example && _timed && feedback == null
+            ? PlayTime(
+                id: (index, _exposure),
+                total: _tier.deadline,
+                left: _tier.deadline - _clock.elapsed,
+                running: _pending == null,
+              )
+            : null,
+      ),
+      ask: PlayAsk(said ?? ColorConflictBoard.rule(copy, prompt.rule)),
+      asks: [
+        for (final rule in ColorConflictRule.values)
+          PlayAsk(ColorConflictBoard.rule(copy, rule)),
+        PlayAsk(copy.colorTryOther(right)),
       ],
+      minBoard: SampleBoard.least(PlayGrid.least(palette.length), height: 130),
+      board: ColorConflictBoard(
+        prompt: prompt,
+        palette: palette,
+        shapeCue: _shapeCue,
+        onAnswer: feedback == null && !storageLocked && _pending == null
+            ? _pick
+            : null,
+        feedback: feedback,
+      ),
+      verdict: feedback?.correct,
+      said: said,
+      marks: example ? const [] : run!.marks,
+      total: example ? 0 : total,
+      hold: 750,
+      next: PlayNext(
+        label: example
+            ? (index + 1 == total ? copy.done : copy.colorNextExample)
+            : (index + 1 == total ? copy.colorShowResults : copy.colorNext),
+        auto: !example,
+        go: _next,
+      ),
+      notice: _notice(copy),
     );
   }
 
-  Widget _pausePanel(AppLocalizations copy) => SessionPausePanel(
-    message: _restored ? copy.colorRestored(_run!.answered) : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null && _session!.completedMs == null
-        ? () => _discard(copy)
-        : null,
-  );
-
   Widget _result(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final run = _run!;
     final median = run.medianCorrect;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.colorResults, style: theme.textTheme.headlineMedium),
-        ),
-        const SizedBox(height: 12),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  copy.colorInAppScore(run.points),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  copy.colorAccuracy(run.correct, run.deck.prompts.length),
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                if (_timed) ...[
-                  const SizedBox(height: 10),
-                  Text(copy.colorTimeouts(run.timeouts)),
-                  Text(
-                    median == null
-                        ? copy.colorNoTime
-                        : copy.colorMedian(median.inMilliseconds),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        if (_temporary) ...[
-          Text(copy.colorResultLocal),
-          const SizedBox(height: 16),
+    final total = run.deck.prompts.length;
+    return PlayResult(
+      title: copy.colorResults,
+      onBack: () => Navigator.maybePop(context),
+      figure: '${run.correct}/$total',
+      figureLabel: '',
+      marks: run.marks,
+      total: total,
+      lines: [
+        copy.colorAccuracy(run.correct, total),
+        copy.colorInAppScore(run.points),
+        if (_timed) ...[
+          copy.colorTimeouts(run.timeouts),
+          median == null
+              ? copy.colorNoTime
+              : copy.colorMedian(median.inMilliseconds),
         ],
+        if (_temporary) copy.colorResultLocal,
+      ],
+      buttons: [
         FilledButton(
           onPressed: storageLocked ? null : () => _start(nextSeed: true),
-          child: Text(copy.colorPlayAgain),
+          child: Text(copy.colorPlayAgain, textAlign: TextAlign.center),
         ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked
               ? null
@@ -749,7 +624,7 @@ class _ColorConflictScreenState
                   _session = null;
                   _show(_Stage.setup);
                 },
-          child: Text(copy.colorSetup),
+          child: Text(copy.colorSetup, textAlign: TextAlign.center),
         ),
       ],
     );

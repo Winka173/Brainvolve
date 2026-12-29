@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'attention_switch_rules.dart';
 import 'attention_switch_session.dart';
 
@@ -53,7 +53,7 @@ class _AttentionSwitchScreenState extends State<AttentionSwitchScreen> {
         AttentionSwitchDeck.practice(),
         AttentionSwitchMode.untimed,
       ),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeAttentionSwitch,
         latest: store.latestAttentionSwitch,
@@ -98,196 +98,146 @@ class _AttentionSwitchScreenState extends State<AttentionSwitchScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   AttentionSwitchRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final cue = run.cue;
-  final arrowTask = cue.task == AttentionTask.arrow;
-  final rule = arrowTask
-      ? copy.attentionSwitchArrowRule
-      : copy.attentionSwitchDotsRule;
-  final card = _TrialCard(cue: cue);
-  return [
-    if (run.round > 0) Text(copy.attentionSwitchChanged),
-    ChoiceHeading(rule),
-    const SizedBox(height: 9),
-    if (run.reviewing) ...[
-      card,
-      const SizedBox(height: 10),
-      Text(copy.attentionSwitchAnswer(_side(copy, cue.answer))),
-      if (run.timedOut) Text(copy.attentionSwitchTimeout),
-      if (run.chosen case final choice? when !run.correct)
-        Text(copy.attentionSwitchPicked(_side(copy, choice))),
-      if (cue.conflicting)
-        Text(
-          copy.attentionSwitchConflictInfo(
+  final changed = run.round > 0 ? copy.attentionSwitchChanged : null;
+  final brief = PlayAsk.tight(context);
+  PlayAsk rule(AttentionTask task) => PlayAsk(
+    task == AttentionTask.arrow
+        ? copy.attentionSwitchArrowRule
+        : copy.attentionSwitchDotsRule,
+    note: brief && run.showing ? null : changed,
+    brief: brief,
+    line: run.showing
+        ? null
+        : run.timed
+        ? copy.attentionSwitchTimedHelp(cue.responseMs / 1000)
+        : copy.attentionSwitchChooseHelp,
+  );
+  final answer = PlayAsk(
+    copy.attentionSwitchAnswer(_side(copy, cue.answer)),
+    note: run.timedOut
+        ? copy.attentionSwitchTimeout
+        : run.reviewing && !run.correct
+        ? copy.attentionSwitchPicked(_side(copy, run.chosen!))
+        : null,
+    line: cue.conflicting
+        ? copy.attentionSwitchConflictInfo(
+            _side(copy, cue.arrow),
+            _side(copy, cue.larger),
+          )
+        : null,
+  );
+  const sides = AttentionSide.values;
+  return PlayRound(
+    ask: run.reviewing ? answer : rule(cue.task),
+    asks: [
+      for (final task in AttentionTask.values) rule(task),
+      if (!brief)
+        PlayAsk(
+          copy.attentionSwitchAnswer(_side(copy, cue.answer)),
+          note: copy.attentionSwitchPicked(_side(copy, cue.answer)),
+          line: copy.attentionSwitchConflictInfo(
             _side(copy, cue.arrow),
             _side(copy, cue.larger),
           ),
         ),
-    ] else if (run.showing)
-      if (run.timed)
-        TimedExposure(
-          key: ValueKey(run.round),
-          duration: Duration(milliseconds: run.remainingMs),
-          visible: _Live(cue: card, act: act),
-          concealed: Text(copy.attentionSwitchTimeout),
-          hide: act == null
-              ? null
-              : () => act(AttentionSwitchRun.timeoutAction),
-        )
-      else
-        _Live(cue: card, act: act)
-    else ...[
-      Text(
-        run.timed
-            ? copy.attentionSwitchTimedHelp(cue.responseMs / 1000)
-            : copy.attentionSwitchChooseHelp,
-      ),
-      const SizedBox(height: 10),
-      FilledButton(
-        onPressed: act == null
-            ? null
-            : () => act(AttentionSwitchRun.showAction),
-        child: Text(copy.attentionSwitchShow),
-      ),
     ],
-  ];
-}
-
-class _Live extends StatelessWidget {
-  const _Live({required this.cue, required this.act});
-
-  final Widget cue;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final answer = act;
-    return CallbackShortcuts(
-      bindings: {
-        if (answer != null) ...{
-          const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-              answer(AttentionSide.left.action),
-          const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-              answer(AttentionSide.right.action),
-        },
-      },
-      child: Focus(
-        autofocus: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            cue,
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(child: _button(copy, AttentionSide.left, answer)),
-                const SizedBox(width: 8),
-                Expanded(child: _button(copy, AttentionSide.right, answer)),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _button(
-    AppLocalizations copy,
-    AttentionSide side,
-    ValueChanged<String>? answer,
-  ) => FilledButton.tonal(
-    onPressed: answer == null ? null : () => answer(side.action),
-    style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-    child: Text(_side(copy, side)),
-  );
-}
-
-class _TrialCard extends StatelessWidget {
-  const _TrialCard({required this.cue});
-
-  final AttentionTrial cue;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              container: true,
-              excludeSemantics: true,
-              label: copy.attentionSwitchArrow(_side(copy, cue.arrow)),
-              child: Center(
-                child: Icon(
-                  cue.arrow == AttentionSide.left
-                      ? Icons.arrow_back_rounded
-                      : Icons.arrow_forward_rounded,
-                  size: 48,
-                  color: colors.onSurface,
-                ),
+    minBoard: 250,
+    hold: 480,
+    time: run.showing && run.timed
+        ? PlayTime(
+            id: run.round,
+            total: Duration(milliseconds: cue.responseMs),
+            left: Duration(milliseconds: run.remainingMs),
+          )
+        : null,
+    action: run.showing || run.reviewing
+        ? null
+        : FilledButton(
+            autofocus: true,
+            onPressed: act == null
+                ? null
+                : () => act(AttentionSwitchRun.showAction),
+            child: Text(copy.attentionSwitchShow, textAlign: TextAlign.center),
+          ),
+    board: PlayStream(
+      item: run.round,
+      live: run.showing || run.reviewing,
+      empty: const CuePiece.empty(aspect: 1.5),
+      // Left stays left in every language.
+      spatial: true,
+      cue: Stack(
+        children: [
+          Semantics(
+            container: true,
+            excludeSemantics: true,
+            label: copy.attentionSwitchArrow(_side(copy, cue.arrow)),
+            child: CuePiece(
+              aspect: 1.5,
+              child: ArrowMark(
+                cue.arrow == AttentionSide.left ? 3 : 1,
+                PlayTone.onFace,
               ),
             ),
-            const SizedBox(height: 9),
-            Row(
-              children: [
-                Expanded(
-                  child: _Dots(side: AttentionSide.left, count: cue.leftDots),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _Dots(side: AttentionSide.right, count: cue.rightDots),
-                ),
-              ],
+          ),
+          for (final side in sides)
+            Semantics(
+              container: true,
+              label: copy.attentionSwitchDotCluster(
+                _side(copy, side),
+                side == AttentionSide.left ? cue.leftDots : cue.rightDots,
+              ),
+              child: const SizedBox.square(dimension: 1),
             ),
-          ],
-        ),
+        ],
       ),
-    );
-  }
-}
-
-class _Dots extends StatelessWidget {
-  const _Dots({required this.side, required this.count});
-
-  final AttentionSide side;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: copy.attentionSwitchDotCluster(_side(copy, side), count),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerLowest,
-          border: Border.all(color: colors.outlineVariant),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: SizedBox(
-          height: 78,
-          child: CustomPaint(painter: _DotsPainter(count, colors.onSurface)),
-        ),
+      count: 2,
+      face: PlayTheme.of(context).face(run.round),
+      option: (i) =>
+          (look, ink) => Column(
+            children: [
+              Expanded(
+                flex: 3,
+                child: CustomPaint(
+                  size: Size.infinite,
+                  painter: _DotsPainter(
+                    sides[i] == AttentionSide.left
+                        ? cue.leftDots
+                        : cue.rightDots,
+                    ink,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: PieceText(_side(copy, sides[i]), color: ink, size: 22),
+              ),
+            ],
+          ),
+      optionLabel: (i) => _side(copy, sides[i]),
+      look: (i) => gradedLook(
+        i,
+        answer: sides.indexOf(cue.answer),
+        chosen: run.chosen == null ? null : sides.indexOf(run.chosen!),
+        graded: run.reviewing,
       ),
-    );
-  }
+      settles: run.chosen == null ? null : sides.indexOf(run.chosen!),
+      keys: {LogicalKeyboardKey.arrowLeft: 0, LogicalKeyboardKey.arrowRight: 1},
+      left: run.showing && run.timed
+          ? Duration(milliseconds: run.remainingMs)
+          : null,
+      onExpire: act == null || !run.showing
+          ? null
+          : () => act(AttentionSwitchRun.timeoutAction),
+      busy: act == null,
+      onAnswer: run.showing ? (i) => act?.call(sides[i].action) : null,
+    ),
+  );
 }
 
 class _DotsPainter extends CustomPainter {
@@ -311,7 +261,7 @@ class _DotsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    final spacing = (size.shortestSide / 4).clamp(4.0, 20.0);
+    final spacing = (size.shortestSide / 3.8).clamp(4.0, 34.0);
     final ink = Paint()..color = color;
     for (final (x, y) in _sites.take(count)) {
       canvas.drawCircle(

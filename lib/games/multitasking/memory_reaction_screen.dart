@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import '../speed/color_rush_screen.dart';
 import 'memory_reaction_rules.dart';
@@ -65,15 +67,16 @@ class _MemoryReactionScreenState extends State<MemoryReactionScreen> {
         MemoryReactionDeck.practice(),
         TimedChoiceMode.untimed,
       ),
-      buildBoard: (context, run, act) => timedChoiceBoard<MemoryReactionItem>(
+      playRound: (context, run, act) => streamRound<MemoryReactionItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, MemoryReactionItem item) =>
-              _Cue(item),
-          describe: (BuildContext context, MemoryReactionItem item) =>
-              item.recall
+        StreamArt(
+          empty: const CuePiece.empty(aspect: 1.7),
+          spatial: true,
+          face: PlayTone.plain,
+          cue: (context, item) => _Cue(item),
+          describe: (item) => item.recall
               ? copy.memoryReactionRecall(item.lag!)
               : copy.memoryReactionReact(
                   item.arrow == 0
@@ -81,31 +84,27 @@ class _MemoryReactionScreenState extends State<MemoryReactionScreen> {
                       : copy.directionRushRight,
                   categoryName(copy, item.symbol!),
                 ),
-          option: (BuildContext context, MemoryReactionItem item, int option) =>
-              item.recall
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('${option + 1}. '),
-                    RushToken(RushCategory.values[option], size: 22),
-                  ],
-                )
-              : Text(
-                  '${option + 1}. ${option == 0 ? copy.directionRushLeft : copy.directionRushRight}',
-                  textAlign: TextAlign.center,
-                ),
-          optionLabel:
-              (BuildContext context, MemoryReactionItem item, int option) =>
-                  copy.colorRushOption(
-                    option + 1,
-                    item.recall
-                        ? categoryName(copy, RushCategory.values[option])
-                        : option == 0
-                        ? copy.directionRushLeft
-                        : copy.directionRushRight,
-                  ),
+          option: (item, i) =>
+              (look, ink) => item.recall
+              ? TokenOption(RushCategory.values[i], ink: ink)
+              : ArrowMark(i == 0 ? 3 : 1, ink),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            item.recall
+                ? categoryName(copy, RushCategory.values[i])
+                : i == 0
+                ? copy.directionRushLeft
+                : copy.directionRushRight,
+          ),
+          keys: (item) => item.recall
+              ? const {}
+              : {
+                  LogicalKeyboardKey.arrowLeft: 0,
+                  LogicalKeyboardKey.arrowRight: 1,
+                },
         ),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (
@@ -133,31 +132,34 @@ class _Cue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     if (item.recall) {
-      return Column(
-        children: [
-          Icon(Icons.history, size: 48, color: colors.tertiary),
-          const SizedBox(height: 6),
-          Text(
-            copy.memoryReactionRecall(item.lag!),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ],
+      return CuePiece(
+        aspect: 1.7,
+        face: PlayTone.lit,
+        child: PieceText(
+          AppLocalizations.of(context).memoryReactionRecall(item.lag!),
+          color: PlayTone.onFace,
+          size: 30,
+        ),
       );
     }
-    return Column(
-      children: [
-        Icon(
-          item.arrow == 0 ? Icons.arrow_back : Icons.arrow_forward,
-          size: 72,
-          color: colors.primary,
-        ),
-        const SizedBox(height: 6),
-        RushToken(item.symbol!, size: 32),
-      ],
+    return CuePiece(
+      aspect: 1.7,
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: ArrowMark(item.arrow == 0 ? 3 : 1, PlayTone.onFace),
+          ),
+          Expanded(
+            flex: 2,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: FittedBox(child: RushToken(item.symbol!, size: 60)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

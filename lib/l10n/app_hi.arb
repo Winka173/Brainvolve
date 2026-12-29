@@ -718,6 +718,14 @@
   "backupRestored": "{added} इंपोर्ट हुए · {updated} अपडेट हुए",
   "backupLocalKept": "इस डिवाइस का अधूरा सत्र बरकरार रखा गया।",
   "backupExported": "बैकअप एक्सपोर्ट हो गया।",
+  "backupUnreadable": "पढ़े न जा सकने के कारण छोड़ी गई प्रविष्टियाँ: {count}।",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "यह फ़ाइल खराब है या इसका बैकअप फ़ॉर्मैट समर्थित नहीं है।",
   "backupTooLarge": "बैकअप तय सीमा से बड़ा है।",
   "backupConflict": "एक ही सत्र के लिए अलग-अलग जवाब सेव हैं। डिवाइस की प्रगति बदलने से पहले बैकअप की जाँच करें।",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} का भार हटाएँ",
   "controlCenterHelp": "हर बार भार हटाने पर एक चरण आगे बढ़ता है।",
   "languageContentPrompt": "सामग्री की भाषा चुनें",
-  "languageContentReview": "इन शब्दों की समीक्षा उस भाषा के किसी मातृभाषी वक्ता ने अभी तक नहीं की है।",
   "synonymMatchTitle": "समानार्थी शब्द",
   "synonymMatchPlay": "उसी अर्थ वाला शब्द चुनें",
   "synonymMatchIntro": "हर राउंड में एक शब्द दिखता है। वह विकल्प चुनें जिसका रोज़मर्रा के इस्तेमाल में वही मतलब हो। बाकी विकल्पों के अर्थ अलग हैं।",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "बच्चों का मोड",
   "settingsKidsModeHelp": "जवाब दिखाने से पहले एक और मौका मिलता है। जवाब देने की कोई समय सीमा नहीं है और टेक्स्ट बड़ा दिखता है। इस मोड के स्कोर आपके सर्वश्रेष्ठ स्कोर और ब्रेन स्कोर में नहीं गिने जाते।",
   "kidsTryAgain": "फिर कोशिश करो! एक मौका और है।",
-  "kidsModeResult": "बच्चों का मोड"
+  "kidsModeResult": "बच्चों का मोड",
+  "welcomeMeetTitle": "Brainvolve से मिलिए",
+  "welcomeMeetText": "याददाश्त, तर्क, संख्या, शब्द और बहुत कुछ के छोटे खेल।",
+  "welcomePlayTitle": "साफ़ नियम, छोटे राउंड",
+  "welcomePlayText": "खाने ढूँढें, अलग चीज़ पहचानें, जोड़ लगाएँ। हर सही जवाब आपकी शेल्फ़ पर आता है।",
+  "welcomeChooseTitle": "{count} खेल, दस कौशल",
+  "welcomeChooseText": "{free} खेल मुफ़्त हैं। बाकी Premium के साथ मिलते हैं।",
+  "welcomeDayTitle": "रोज़ तीन खेल",
+  "welcomeDayText": "हर दिन आपके लिए योजना तैयार रहती है। सिलसिला बनाए रखने के लिए एक खेल पूरा करें।",
+  "welcomeGrowTitle": "हर खेल गिना जाता है",
+  "welcomeGrowText": "खेलते-खेलते लेवल बढ़ाएँ और बैज जुटाएँ।",
+  "welcomeNext": "आगे",
+  "welcomeStart": "चलो खेलें",
+  "settingsWelcome": "परिचय देखें"
 }

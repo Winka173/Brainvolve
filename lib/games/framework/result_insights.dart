@@ -9,7 +9,7 @@ import '../../core/design/motion.dart';
 import '../../core/storage/game_history.dart';
 import '../../core/storage/history_scope.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'board_kit.dart';
+import 'result_widgets.dart';
 import 'game_definition.dart';
 
 /// Result-screen comparison block: a personal-best badge, a sparkline of the

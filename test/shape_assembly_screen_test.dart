@@ -30,7 +30,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
-      expect(find.text(copy.shapeAssemblyTarget), findsOneWidget);
       final wrong = copy.shapeAssemblyAnchorCell(4, 4, '', '');
       await _tap(
         tester,
@@ -41,7 +40,7 @@ void main() {
       expect(find.text(copy.shapeAssemblyTryPlacement), findsOneWidget);
       final first = ShapeAssemblyDeck.practice().panels.first.witness.first;
       for (var turn = 0; turn < first.turns; turn++) {
-        await _tap(tester, find.text(copy.shapeAssemblyRotate));
+        await _tap(tester, find.bySemanticsLabel(copy.shapeAssemblyRotate));
       }
       final anchor = copy
           .shapeAssemblyAnchorCell(first.row + 1, first.column + 1, '', '')

@@ -2,14 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../framework/play/play.dart';
 import 'three_d_rotation_rules.dart';
 
 class RotationModelPainter extends CustomPainter {
-  const RotationModelPainter(this.puzzle, this.rotation, this.colors);
+  const RotationModelPainter(this.puzzle, this.rotation, this.face);
 
   final ThreeDRotationPuzzle puzzle;
   final SpatialRotation rotation;
-  final ColorScheme colors;
+  final Color face;
 
   static final _camera = SpatialRotation.around(
     RotationAxis.y,
@@ -35,7 +36,7 @@ class RotationModelPainter extends CustomPainter {
           return math.sqrt(x * x + y * y + z * z);
         })
         .reduce(math.max);
-    final scale = (size.shortestSide - 28) / (2 * (radius + 1.75));
+    final scale = (size.shortestSide - 12) / (2 * (radius + 1.75));
     final center = size.center(Offset.zero);
     final surfaces = <(Path, double, double)>[];
     for (final (x, y, z) in cells) {
@@ -78,13 +79,13 @@ class RotationModelPainter extends CustomPainter {
     final ink = Paint();
     final edges = Paint()
       ..style = PaintingStyle.stroke
-      ..color = colors.onSurface.withValues(alpha: 0.65)
-      ..strokeWidth = 1.1
+      ..color = PlayTone.onFace
+      ..strokeWidth = 2
       ..strokeJoin = StrokeJoin.round;
     for (final (path, _, light) in surfaces) {
       ink.color = Color.lerp(
-        colors.secondary,
-        colors.tertiaryContainer,
+        PlayTone.edge(face),
+        Color.lerp(face, Colors.white, .35),
         light,
       )!;
       canvas.drawPath(path, ink);
@@ -96,5 +97,5 @@ class RotationModelPainter extends CustomPainter {
   bool shouldRepaint(RotationModelPainter oldDelegate) =>
       puzzle != oldDelegate.puzzle ||
       rotation.distance(oldDelegate.rotation) > 0.00001 ||
-      colors != oldDelegate.colors;
+      face != oldDelegate.face;
 }

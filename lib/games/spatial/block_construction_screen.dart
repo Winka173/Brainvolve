@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
+import 'block_board.dart';
 import 'block_construction_rules.dart';
 import 'block_construction_session.dart';
-import 'block_layer_grid.dart';
-import 'cube_structure_painter.dart';
 
 class BlockConstructionScreen extends StatelessWidget {
   const BlockConstructionScreen({
@@ -37,15 +37,7 @@ class BlockConstructionScreen extends StatelessWidget {
         return copy.blockConstructionScope(tier.rounds, tier.side, tier.layers);
       },
       practice: () => BlockConstructionRun(BlockConstructionDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) =>
-              _ConstructionBoard(run: run, submit: submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeBlockConstruction,
         latest: store.latestBlockConstruction,
@@ -62,196 +54,109 @@ class BlockConstructionScreen extends StatelessWidget {
   }
 }
 
-class _ConstructionBoard extends StatelessWidget {
-  const _ConstructionBoard({required this.run, required this.submit});
-
-  final BlockConstructionRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    final built = run.built;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.blockConstructionPrompt
-              : run.correct
-              ? copy.blockConstructionMatched
-              : copy.blockConstructionMismatch,
+PlayRound _play(
+  BuildContext context,
+  BlockConstructionRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final puzzle = run.puzzle;
+  final built = run.built;
+  final gap = puzzle.target.difference(built);
+  final face = PlayTheme.of(context).face(run.round);
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.blockConstructionPrompt,
+    solved: copy.blockConstructionMatched,
+    failed: copy.blockConstructionMismatch,
+    note: run.reviewing && !run.correct
+        ? copy.blockConstructionReview(gap.missing, gap.extra)
+        : null,
+    noteLines: 1,
+    help: run.exhausted
+        ? copy.blockConstructionLimit
+        : copy.blockConstructionOrientation,
+    helpLines: 3,
+    check: (copy.blockConstructionCheck, BlockConstructionRun.checkAction),
+    quiet: [
+      (copy.blockConstructionUndo, BlockConstructionRun.undoAction),
+      (copy.blockConstructionClear, BlockConstructionRun.clearAction),
+    ],
+    minBoard: 380,
+    board: (send, press) {
+      final target = BlockModelWell(
+        title: copy.blockConstructionTarget,
+        caption: copy.blockConstructionView(run.turn * 90),
+        side: puzzle.side,
+        heights: puzzle.target.heights,
+        layers: puzzle.layers,
+        turn: run.turn,
+        face: face,
+        corner: PadKey(
+          icon: Icons.rotate_90_degrees_cw_outlined,
+          label: copy.blockConstructionTurn,
+          face: PlayTone.plain,
+          tapKey: actionKey(BlockConstructionRun.turnAction),
+          onTap: press(BlockConstructionRun.turnAction),
         ),
-        const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _ModelPanel(
-                model: puzzle.target,
-                turn: run.turn,
-                layers: puzzle.layers,
-                title: copy.blockConstructionTarget,
-                caption: copy.blockConstructionView(run.turn * 90),
-                background: colors.surfaceContainerLow,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _ModelPanel(
-                model: built,
-                turn: 0,
-                layers: puzzle.layers,
-                title: copy.blockConstructionBuild,
-                caption: copy.blockConstructionCount(built.blocks),
-                background: colors.surfaceContainerHighest,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        Text(copy.blockConstructionOrientation),
-        if (run.reviewing) ...[
-          const SizedBox(height: 6),
-          if (!run.correct)
-            Builder(
-              builder: (context) {
-                final gap = puzzle.target.difference(built);
-                return Text(
-                  copy.blockConstructionReview(gap.missing, gap.extra),
-                );
-              },
-            ),
-        ] else ...[
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: perform(BlockConstructionRun.turnAction),
-              icon: const Icon(Icons.rotate_90_degrees_cw_outlined),
-              label: Text(copy.blockConstructionTurn),
+      );
+      final mine = BlockModelWell(
+        title: copy.blockConstructionBuild,
+        caption: copy.blockConstructionCount(built.blocks),
+        side: puzzle.side,
+        heights: built.heights,
+        layers: puzzle.layers,
+        face: face,
+        verdict: run.reviewing ? run.correct : null,
+      );
+      final models = Row(
+        spacing: 10,
+        children: [
+          Expanded(child: target),
+          Expanded(child: mine),
+        ],
+      );
+      final editor = Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 12,
+        children: [
+          Flexible(
+            flex: 7,
+            child: LayerGrid(
+              side: puzzle.side,
+              cell: run.cell,
+              face: face,
+              send: run.reviewing ? null : send,
             ),
           ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              for (var layer = 1; layer <= puzzle.layers; layer++)
-                ChoiceChip(
-                  label: Text(copy.blockConstructionLayer(layer)),
-                  selected: run.layer == layer,
-                  onSelected: run.layer == layer
-                      ? null
-                      : (_) {
-                          final action = BlockConstructionRun.layerAction(
-                            layer,
-                          );
-                          if (run.canApply(action)) submit(action);
-                        },
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          BlockLayerGrid(side: puzzle.side, cell: run.cell, perform: perform),
-          if (run.exhausted) ...[
-            const SizedBox(height: 6),
-            Text(copy.blockConstructionLimit),
-          ],
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              TextButton(
-                onPressed: perform(BlockConstructionRun.undoAction),
-                child: Text(copy.blockConstructionUndo),
-              ),
-              TextButton(
-                onPressed: perform(BlockConstructionRun.clearAction),
-                child: Text(copy.blockConstructionClear),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          FilledButton(
-            onPressed: perform(BlockConstructionRun.checkAction),
-            child: Text(copy.blockConstructionCheck),
+          Flexible(
+            flex: 3,
+            child: LayerKeys(
+              layers: puzzle.layers,
+              layer: run.layer,
+              press: press,
+              upright: true,
+            ),
           ),
         ],
-      ],
-    );
-  }
-}
-
-class _ModelPanel extends StatelessWidget {
-  const _ModelPanel({
-    required this.model,
-    required this.turn,
-    required this.layers,
-    required this.title,
-    required this.caption,
-    required this.background,
-  });
-
-  final BlockModel model;
-  final int turn;
-  final int layers;
-  final String title;
-  final String caption;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final rows = [
-      for (var row = 0; row < model.side; row++)
-        model.heights
-            .sublist(row * model.side, (row + 1) * model.side)
-            .join(' '),
-    ].join(' · ');
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(13),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Semantics(
-          image: true,
-          label: copy.blockConstructionModel(title, caption, rows),
-          excludeSemantics: true,
-          child: Column(
-            children: [
-              Text(title, textAlign: TextAlign.center),
-              LayoutBuilder(
-                builder: (context, limits) => SizedBox(
-                  height: limits.maxWidth >= 180 ? 168 : 136,
-                  width: double.infinity,
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: CubeStructurePainter.heights(
-                        model.side,
-                        model.heights,
-                        turn,
-                        colors,
-                        showOrientation: true,
-                        scale: layers,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Text(caption, textAlign: TextAlign.center),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+      );
+      return PlayFrame.sideways(context)
+          ? Row(
+              spacing: 12,
+              children: [
+                Expanded(child: models),
+                Expanded(child: editor),
+              ],
+            )
+          : Column(
+              spacing: 10,
+              children: [
+                Expanded(flex: 9, child: models),
+                Expanded(flex: 11, child: editor),
+              ],
+            );
+    },
+  );
 }

@@ -718,6 +718,14 @@
   "backupRestored": "Importazioni: {added} · Aggiornamenti: {updated}",
   "backupLocalKept": "La sessione non completata su questo dispositivo è stata mantenuta.",
   "backupExported": "Esportazione del backup completata.",
+  "backupUnreadable": "Elementi non leggibili e quindi tralasciati: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Questo file è danneggiato o utilizza un formato di backup non supportato.",
   "backupTooLarge": "Il file di backup supera le dimensioni consentite.",
   "backupConflict": "Per la stessa sessione sono state salvate risposte diverse. Controlla il backup prima di sostituire i progressi su questo dispositivo.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Intervieni su {name}",
   "controlCenterHelp": "Ogni intervento fa avanzare di un turno.",
   "languageContentPrompt": "Scegli la lingua dei contenuti",
-  "languageContentReview": "I contenuti linguistici sono ancora in attesa di revisione da parte di madrelingua.",
   "synonymMatchTitle": "Abbina i sinonimi",
   "synonymMatchPlay": "Scegli la parola con lo stesso significato",
   "synonymMatchIntro": "Ogni round mostra una parola. Scegli l’unica opzione con lo stesso significato nell’uso comune. Le altre parole hanno significati diversi.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Modalità bambini",
   "settingsKidsModeHelp": "Un tentativo in più prima di vedere la risposta, nessun limite di tempo per rispondere e testo più grande. I punti ottenuti in modalità bambini non contano per i record personali né per il punteggio cerebrale.",
   "kidsTryAgain": "Riprova! Hai ancora un tentativo.",
-  "kidsModeResult": "Modalità bambini"
+  "kidsModeResult": "Modalità bambini",
+  "welcomeMeetTitle": "Ecco Brainvolve",
+  "welcomeMeetText": "Giochi brevi di memoria, logica, numeri, parole e altro ancora.",
+  "welcomePlayTitle": "Regole chiare, partite veloci",
+  "welcomePlayText": "Ritrova le caselle, scopri l'intruso, fai la somma. Ogni risposta giusta finisce sul tuo scaffale.",
+  "welcomeChooseTitle": "{count} giochi, dieci abilità",
+  "welcomeChooseText": "{free} giochi sono gratis. Gli altri sono inclusi in Premium.",
+  "welcomeDayTitle": "Tre giochi al giorno",
+  "welcomeDayText": "Ogni giorno trovi un programma pronto. Finisci un gioco per mantenere la serie.",
+  "welcomeGrowTitle": "Ogni gioco conta",
+  "welcomeGrowText": "Sali di livello e colleziona distintivi giocando.",
+  "welcomeNext": "Avanti",
+  "welcomeStart": "Si gioca",
+  "settingsWelcome": "Guarda l'introduzione"
 }

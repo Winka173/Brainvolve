@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../framework/pick_round.dart';
+import '../framework/play/play.dart';
+import 'cube_pictures.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
-import 'cube_height_diagram.dart';
-import 'cube_structure_painter.dart';
 import 'perspective_match_rules.dart';
 import 'perspective_match_session.dart';
 
@@ -41,17 +41,7 @@ class PerspectiveMatchScreen extends StatelessWidget {
         );
       },
       practice: () => PerspectiveMatchRun(PerspectiveMatchDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: _board(context, run, submit),
-          ),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activePerspectiveMatch,
         latest: store.latestPerspectiveMatch,
@@ -68,14 +58,14 @@ class PerspectiveMatchScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   PerspectiveMatchRun run,
-  ValueChanged<String> act,
+  ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
   final puzzle = run.puzzle;
+
   final object = puzzle.object;
   final view = switch (puzzle.view) {
     ProjectionView.front => copy.perspectiveMatchFront,
@@ -84,218 +74,96 @@ List<Widget> _board(
     ProjectionView.back => copy.perspectiveMatchBack,
     ProjectionView.left => copy.perspectiveMatchLeft,
   };
-  VoidCallback? press(String action) =>
-      run.canApply(action) ? () => act(action) : null;
-  return [
-    ChoiceHeading(copy.perspectiveMatchPrompt(view)),
-    const SizedBox(height: 8),
-    if (run.heights)
-      CubeHeightDiagram(
-        object: object,
-        caption: copy.perspectiveMatchOriginalHeights,
-      )
-    else ...[
-      DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerLow,
-          border: Border.all(color: colors.outlineVariant),
-          borderRadius: BorderRadius.circular(13),
-        ),
-        child: Semantics(
-          image: true,
-          label: copy.perspectiveMatchModel(object.side, run.turn * 90),
-          excludeSemantics: true,
-          child: SizedBox(
-            height: 215,
-            child: CustomPaint(
-              painter: CubeStructurePainter(
-                object,
-                run.turn,
-                colors,
-                showOrientation: true,
+  final prompt = copy.perspectiveMatchPrompt(view);
+  final model = PlayAsk(prompt, note: copy.perspectiveMatchOrientationLegend);
+  final heights = PlayAsk(prompt, note: copy.perspectiveMatchOriginalHeights);
+  final rule = puzzle.view == ProjectionView.top
+      ? copy.perspectiveMatchTopRule
+      : copy.perspectiveMatchSideRule;
+  return pickRound(
+    context,
+    ask: run.heights ? heights : model,
+    asks: [model, heights],
+    right: PlayAsk(prompt, note: rule),
+    wrong: PlayAsk(rule),
+    said: '${copy.perspectiveMatchCorrect(puzzle.answerIndex + 1)}. $rule',
+    board: PlayPick(
+      run: run,
+      send: act,
+      count: puzzle.options.length,
+      answer: puzzle.answerIndex,
+      selected: run.selected,
+      label: (index) {
+        final projection = puzzle.options[index];
+        final tag = run.reviewing && index == puzzle.answerIndex
+            ? copy.perspectiveMatchCorrect(index + 1)
+            : index == run.selected
+            ? copy.perspectiveMatchPicked(index + 1)
+            : copy.perspectiveMatchChoice(index + 1);
+        final squares = projection.visible
+            .map(
+              (cell) => copy.perspectiveMatchCell(
+                cell ~/ projection.size + 1,
+                cell % projection.size + 1,
               ),
-              size: Size.infinite,
-            ),
-          ),
-        ),
-      ),
-      const SizedBox(height: 4),
-      Text(copy.perspectiveMatchOrientationLegend),
-      Text(copy.perspectiveMatchCamera(run.turn * 90)),
-    ],
-    if (!run.reviewing) ...[
-      const SizedBox(height: 6),
-      Wrap(
-        spacing: 6,
-        runSpacing: 5,
-        children: [
-          if (!run.heights)
-            OutlinedButton(
-              onPressed: press(PerspectiveMatchRun.rotateAction),
-              child: Text(copy.perspectiveMatchRotate),
-            ),
-          OutlinedButton(
-            onPressed: press(PerspectiveMatchRun.inspectAction),
-            child: Text(
-              run.heights
-                  ? copy.perspectiveMatchViewModel
-                  : copy.perspectiveMatchInspect,
-            ),
-          ),
-        ],
-      ),
-    ],
-    const SizedBox(height: 10),
-    LayoutBuilder(
-      builder: (context, limits) {
-        final columns = limits.maxWidth >= 470 ? 3 : 2;
-        final width = (limits.maxWidth - 7 * (columns - 1)) / columns;
-        return Wrap(
-          spacing: 7,
-          runSpacing: 7,
-          children: [
-            for (final (index, choice) in puzzle.options.indexed)
-              SizedBox(
-                width: width,
-                child: _ProjectionOption(
-                  projection: choice,
-                  index: index,
-                  success: run.reviewing && index == puzzle.answerIndex,
-                  error:
-                      run.reviewing &&
-                      index == run.selected &&
-                      index != puzzle.answerIndex,
-                  onPressed: press('$index'),
-                ),
-              ),
-          ],
+            )
+            .join(' · ');
+        return '$tag · $squares';
+      },
+      pad: .08,
+      content: (index, ink) {
+        final projection = puzzle.options[index];
+        return CellsPicture(
+          rows: projection.size,
+          columns: projection.size,
+          ink: ink,
+          shade: (r, c) =>
+              projection.visible.contains(r * projection.size + c) ? 1 : 0,
         );
       },
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 8),
-      Text(
-        puzzle.view == ProjectionView.top
-            ? copy.perspectiveMatchTopRule
-            : copy.perspectiveMatchSideRule,
-      ),
-    ],
-  ];
-}
-
-class _ProjectionOption extends StatelessWidget {
-  const _ProjectionOption({
-    required this.projection,
-    required this.index,
-    required this.success,
-    required this.error,
-    required this.onPressed,
-  });
-  final PerspectiveProjection projection;
-  final int index;
-  final bool success;
-  final bool error;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final label = success
-        ? copy.perspectiveMatchCorrect(index + 1)
-        : error
-        ? copy.perspectiveMatchPicked(index + 1)
-        : copy.perspectiveMatchChoice(index + 1);
-    final (background, ink) = success
-        ? (colors.primaryContainer, colors.onPrimaryContainer)
-        : error
-        ? (colors.errorContainer, colors.onErrorContainer)
-        : (colors.surfaceContainerLowest, colors.onSurface);
-    final squares = projection.visible
-        .map(
-          (cell) => copy.perspectiveMatchCell(
-            cell ~/ projection.size + 1,
-            cell % projection.size + 1,
-          ),
-        )
-        .join(' · ');
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        backgroundColor: background,
-        disabledBackgroundColor: background,
-        foregroundColor: ink,
-        disabledForegroundColor: ink,
-        side: BorderSide(
-          color: success
-              ? colors.primary
-              : error
-              ? colors.error
-              : colors.outlineVariant,
-        ),
-      ),
-      child: Semantics(
-        label: '$label · $squares',
-        excludeSemantics: true,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(label, textAlign: TextAlign.center),
-            const SizedBox(height: 5),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 91),
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: CustomPaint(
-                  painter: _ProjectionPainter(
-                    projection,
-                    ink,
-                    colors.outlineVariant,
-                  ),
+      share: .42,
+      stimulus: PlayStimulus(
+        aspect: 1.4,
+        least: 120,
+        label: run.heights
+            ? null
+            : copy.perspectiveMatchModel(object.side, run.turn * 90),
+        live: !run.heights,
+        child: Builder(
+          builder: (context) => run.heights
+              ? CubeHeights(object)
+              : CubePicture(
+                  object,
+                  turn: run.turn,
+                  face: PlayTheme.of(context).face(run.round),
+                  showOrientation: true,
                 ),
-              ),
-            ),
-          ],
         ),
       ),
-    );
-  }
-}
-
-class _ProjectionPainter extends CustomPainter {
-  const _ProjectionPainter(this.projection, this.filled, this.line);
-  final PerspectiveProjection projection;
-  final Color filled;
-  final Color line;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final unit = size.width / projection.size;
-    final ink = Paint()..color = filled;
-    final border = Paint()
-      ..color = line
-      ..strokeWidth = 1;
-    for (final cell in projection.visible) {
-      final startX = (cell % projection.size) * unit;
-      final startY = (cell ~/ projection.size) * unit;
-      canvas.drawRect(
-        Rect.fromLTWH(startX + 1, startY + 1, unit - 2, unit - 2),
-        ink,
-      );
-    }
-    for (var index = 0; index <= projection.size; index++) {
-      final offset = index * unit;
-      canvas.drawLine(Offset(offset, 0), Offset(offset, size.height), border);
-      canvas.drawLine(Offset(0, offset), Offset(size.width, offset), border);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ProjectionPainter oldDelegate) =>
-      oldDelegate.projection.signature != projection.signature ||
-      oldDelegate.projection.size != projection.size ||
-      oldDelegate.filled != filled ||
-      oldDelegate.line != line;
+      tools: (send) {
+        VoidCallback? press(String action) =>
+            send != null && run.canApply(action) ? () => send(action) : null;
+        return PlayTools([
+          PlayTool(
+            icon: Icons.rotate_right_rounded,
+            text: copy.perspectiveMatchRotate,
+            label: copy.perspectiveMatchRotate,
+            onTap: run.heights ? null : press(PerspectiveMatchRun.rotateAction),
+          ),
+          PlayTool(
+            icon: run.heights
+                ? Icons.view_in_ar_rounded
+                : Icons.grid_on_rounded,
+            text: run.heights
+                ? copy.perspectiveMatchViewModel
+                : copy.perspectiveMatchInspect,
+            label: run.heights
+                ? copy.perspectiveMatchViewModel
+                : copy.perspectiveMatchInspect,
+            onTap: press(PerspectiveMatchRun.inspectAction),
+          ),
+        ]);
+      },
+    ),
+  );
 }

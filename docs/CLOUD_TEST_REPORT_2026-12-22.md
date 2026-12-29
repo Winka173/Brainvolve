@@ -50,7 +50,9 @@ it sent the secret key where the tests now expect the publishable one.
    slow free mail relay.
 5. **`verify_jwt`** was off for the delete function. Only signed-in players
    call it (Miyori's is called by a cron job, hence off there). Now on; the
-   function still checks the caller itself.
+   function still checks the caller itself. **Off again 2026-12-23:** the
+   hosted project signs sessions with ES256 and the platform's check accepts
+   only the legacy secret.
 6. **`graphql_public`** was exposed and unused. Removed.
 7. **Function keys:** it read only the legacy `anon` and `service_role` keys,
    which Supabase is retiring in early 2027. It now prefers the new ones and

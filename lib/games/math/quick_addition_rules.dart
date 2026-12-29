@@ -144,6 +144,9 @@ final class AdditionRun {
   AdditionResult? get lastResult => _results.lastOrNull;
   bool get complete => answered == deck.questions.length;
   AdditionQuestion get question => deck.questions[answered];
+
+  /// Whether each answered question was right, oldest first.
+  List<bool> get marks => [for (final result in _results) result.correct];
   int get correct => _results.where((result) => result.correct).length;
   int get skipped => _results.where((result) => result.response == null).length;
   int get points => (100 * correct / deck.questions.length).round();

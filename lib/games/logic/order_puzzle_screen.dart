@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'order_puzzle_rules.dart';
 import 'order_puzzle_session.dart';
-import '../../core/design/finite_motion.dart';
-import '../../core/audio/haptics.dart';
 
 class OrderPuzzleScreen extends StatelessWidget {
   const OrderPuzzleScreen({
@@ -37,7 +36,7 @@ class OrderPuzzleScreen extends StatelessWidget {
         return copy.orderPuzzleScope(tier.rounds, tier.items);
       },
       practice: () => OrderPuzzleRun(const OrderPuzzleDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeOrderPuzzle,
         latest: store.latestOrderPuzzle,
@@ -54,215 +53,108 @@ class OrderPuzzleScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   OrderPuzzleRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
+
   final puzzle = run.puzzle;
-  return [
-    ChoiceHeading(
-      run.reviewing
-          ? copy.orderPuzzleGrade(run.roundHits, puzzle.clues.length)
-          : copy.orderPuzzleArrange,
+  final review = run.reviewing;
+  // The clues scroll by themselves where they are longer than this.
+  final clues = PlayAsk.tight(context)
+      ? 240.0
+      : 24.0 +
+            puzzle.clues.length *
+                (MediaQuery.sizeOf(context).width < 380 ? 44 : 26);
+  final ask = PlayAsk(
+    copy.orderPuzzleArrange,
+    note: copy.orderPuzzleRules,
+    brief: PlayAsk.tight(context),
+  );
+  final wrong = PlayAsk(
+    copy.orderPuzzleGrade(run.roundHits, puzzle.clues.length),
+    note: copy.orderPuzzleExample(
+      puzzle.example.map((item) => _item(copy, item)).join(' / '),
     ),
-    const SizedBox(height: 8),
-    Text(
-      run.reviewing
-          ? (run.correct ? copy.orderPuzzleAccepted : copy.orderPuzzleReview)
-          : copy.orderPuzzleRules,
+    brief: ask.brief,
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, if (review) wrong],
+    said: !review
+        ? null
+        : run.correct
+        ? copy.orderPuzzleAccepted
+        : '${wrong.title}. ${copy.orderPuzzleReview}',
+    minBoard: PlayOrder.least(run.order.length) + clues + 12,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(OrderPuzzleRun.gradeAction)
+          ? () => act(OrderPuzzleRun.gradeAction)
+          : null,
+      child: Text(copy.orderPuzzleCheck, textAlign: TextAlign.center),
     ),
-    const SizedBox(height: 10),
-    for (final clue in puzzle.clues)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          run.reviewing
-              ? (puzzle.satisfies(run.order, clue)
-                    ? copy.orderPuzzleSatisfied(_clue(copy, clue))
-                    : copy.orderPuzzleViolated(_clue(copy, clue)))
-              : _clue(copy, clue),
-        ),
-      ),
-    const SizedBox(height: 10),
-    BufferedRoundInput(
+    board: BufferedRoundInput(
       key: ValueKey(run.round),
       run: run,
       send: act,
-      builder: (context, submit) => _OrderList(
-        order: run.order,
-        editable: !run.reviewing,
-        act: act == null ? null : submit,
-      ),
-    ),
-    if (run.reviewing && !run.correct) ...[
-      const SizedBox(height: 10),
-      Text(
-        copy.orderPuzzleExample(
-          puzzle.example.map((item) => _item(copy, item)).join(' / '),
-        ),
-      ),
-    ],
-    if (!run.reviewing) ...[
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: act == null ? null : () => act(OrderPuzzleRun.gradeAction),
-        child: Text(copy.orderPuzzleCheck),
-      ),
-    ],
-  ];
-}
-
-class _OrderList extends StatelessWidget {
-  const _OrderList({
-    required this.order,
-    required this.editable,
-    required this.act,
-  });
-
-  final List<int> order;
-  final bool editable;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (index, piece) in order.indexed)
-          _DragRow(
-            key: ValueKey(piece),
-            index: index,
-            enabled: editable && act != null,
-            onDrop: (from) {
-              final send = act;
-              if (send == null) return;
-              // Dragging a row is the same as pressing up or down repeatedly.
-              for (var i = from; i != index; i += from < index ? 1 : -1) {
-                send(OrderPuzzleRun.move(i, up: from > index));
-              }
-            },
-            child: Card(
-              margin: const EdgeInsets.only(bottom: 7),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 6, 4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          ExcludeSemantics(child: Icon(_icon(piece), size: 23)),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Semantics(
-                              container: true,
-                              header: true,
-                              excludeSemantics: true,
-                              label: copy.orderPuzzleAt(
-                                index + 1,
-                                _item(copy, piece),
-                              ),
-                              child: Text(
-                                _item(copy, piece),
-                                style: theme.textTheme.titleMedium,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (editable) ...[
-                      _MoveButton(
-                        label: copy.orderPuzzleUp(_item(copy, piece)),
-                        move: act == null || index == 0
-                            ? null
-                            : () => act!(OrderPuzzleRun.move(index, up: true)),
-                        icon: Icons.keyboard_arrow_up_rounded,
-                      ),
-                      _MoveButton(
-                        label: copy.orderPuzzleDown(_item(copy, piece)),
-                        move: act == null || index == order.length - 1
-                            ? null
-                            : () => act!(OrderPuzzleRun.move(index, up: false)),
-                        icon: Icons.keyboard_arrow_down_rounded,
-                      ),
-                    ],
-                  ],
-                ),
+      builder: (context, queue) => Column(
+        spacing: 12,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: PlayFrame.sideways(context) ? 96 : clues,
+            ),
+            child: SingleChildScrollView(
+              child: PlayLines(
+                [for (final clue in puzzle.clues) _clue(copy, clue)],
+                labels: review
+                    ? [
+                        for (final clue in puzzle.clues)
+                          puzzle.satisfies(run.order, clue)
+                              ? copy.orderPuzzleSatisfied(_clue(copy, clue))
+                              : copy.orderPuzzleViolated(_clue(copy, clue)),
+                      ]
+                    : null,
+                marks: review
+                    ? [
+                        for (final clue in puzzle.clues)
+                          puzzle.satisfies(run.order, clue),
+                      ]
+                    : null,
               ),
             ),
           ),
-      ],
-    );
-  }
-}
-
-/// A row that can be dragged onto another row to move it there.
-class _DragRow extends StatelessWidget {
-  const _DragRow({
-    super.key,
-    required this.index,
-    required this.enabled,
-    required this.onDrop,
-    required this.child,
-  });
-
-  final int index;
-  final bool enabled;
-  final ValueChanged<int> onDrop;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DragTarget<int>(
-    onWillAcceptWithDetails: (d) {
-      final ok = enabled && d.data != index;
-      if (ok) Haptics.selection();
-      return ok;
-    },
-    onAcceptWithDetails: (d) => onDrop(d.data),
-    builder: (context, hovering, _) => LongPressDraggable<int>(
-      data: index,
-      maxSimultaneousDrags: enabled ? 1 : 0,
-      feedback: LiftedDrag(child: SizedBox(width: 280, child: child)),
-      childWhenDragging: Opacity(opacity: .35, child: child),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: hovering.isEmpty
-              ? null
-              : Border(
-                  top: BorderSide(
-                    color: Theme.of(context).colorScheme.primary,
-                    width: 3,
+          Expanded(
+            child: PlayOrder(
+              face: PlayTheme.of(context).face(run.round),
+              verdicts: run.correct
+                  ? List.filled(run.order.length, true)
+                  : null,
+              onMove: review
+                  ? null
+                  : (from, to) {
+                      // A drag is the same as pressing an arrow repeatedly.
+                      for (var i = from; i != to; i += from < to ? 1 : -1) {
+                        queue(OrderPuzzleRun.move(i, up: from > to));
+                      }
+                    },
+              items: [
+                for (final (i, item) in run.order.indexed)
+                  (
+                    key: item,
+                    text: _item(copy, item),
+                    icon: _icon(item),
+                    label: copy.orderPuzzleAt(i + 1, _item(copy, item)),
+                    earlier: copy.orderPuzzleUp(_item(copy, item)),
+                    later: copy.orderPuzzleDown(_item(copy, item)),
                   ),
-                ),
-        ),
-        child: child,
+              ],
+            ),
+          ),
+        ],
       ),
-    ),
-  );
-}
-
-class _MoveButton extends StatelessWidget {
-  const _MoveButton({
-    required this.label,
-    required this.icon,
-    required this.move,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback? move;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: label,
-    excludeFromSemantics: true,
-    child: IconButton(
-      onPressed: move,
-      icon: Semantics(label: label, excludeSemantics: true, child: Icon(icon)),
     ),
   );
 }

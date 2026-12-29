@@ -7,7 +7,14 @@ Owner decisions, 2026-12-22: the first release ships with the cloud on, set up
 like Miyori (Supabase Free, sign-in with Google, on iOS also Apple, no mail
 server and so no email codes), and the store id is `com.apps.winka.brainvolve`.
 Apple sign-in is native, so no client secret has to be renewed.
-Status: code and local tests done, **no hosted project exists yet**.
+Status: code and local tests done, hosted project set up 2026-12-23, not yet
+tried with a real account.
+
+Hosted: Supabase project `brainvolve`, ref `tnkmqmvotgaxzgwpeass` (Free,
+Singapore); Google Cloud project `brainvolve-winka`, id
+`tactical-orbit-518519-c2`, sign-in screen in production; both keep-alive
+secrets are in GitHub. Database password and Google client:
+`~/.secrets/brainvolve-supabase-db.txt`, `~/.secrets/brainvolve-google-oauth.env`.
 
 ## Pieces
 - `supabase/migrations/`: apply all three. `…200001` schema `brainvolve_cloud`
@@ -91,7 +98,7 @@ them would contradict the store texts.
    | URL Configuration > Redirect URLs | `brainvolve://auth/callback` only |
    | Rate Limits | leave the defaults |
    | Project Settings > Data API > Exposed schemas | `public` only, never `brainvolve_cloud` |
-   | Edge Functions > delete-brainvolve-account > Verify JWT | on |
+   | Edge Functions > delete-brainvolve-account > Verify JWT with legacy secret | **off** (sessions are signed with ES256; the function checks them) |
 
 5. **GitHub**, repo Settings > Secrets and variables > Actions: add the two
    keep-alive secrets. Then Actions > Supabase keep-alive > Run workflow; it
@@ -176,6 +183,14 @@ without a commit in a public repository.
 - A refused push is resolved without the user in two cases only: the server's
   copy is this device's own upload whose answer never arrived (fingerprint in
   `cloud_unconfirmed.<user>`), or the server has no copy at all.
+- A restore, from the cloud or a file, leaves out entries it cannot read and
+  says how many; before 2026-12-23 one bad entry blocked the whole backup. Its
+  reason for failing is in the device log ("Cloud restore failed: ...").
+  Open: BRAIN38-01, one restore that failed three times on an emulator. Saved
+  sessions of all 185 games, a finished daily exercise, the garden and the
+  settings pass the client, this SQL and a restore (`backup_all_games_test`),
+  so its cause is not known. If it comes back, read that line and the
+  project's API log for `brainvolve_sync_pull` first.
 - Score events: account id + game + tier + share + time only. Sent after each
   backup, oldest first, from a watermark that moves only past accepted batches.
   One session counts once (account, game, time); the newest 2,000 are kept.

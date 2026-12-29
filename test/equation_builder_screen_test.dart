@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets('Vietnamese at 200% assembles and checks two expressions', (
     tester,
@@ -42,7 +44,7 @@ void main() {
       '2',
     );
     expect(find.bySemanticsLabel(selected), findsOneWidget);
-    expect(find.text(copy.equationBuilderChooseOperator), findsOneWidget);
+    expect(shown(copy.equationBuilderChooseOperator), findsWidgets);
     for (final (id, value) in [
       (2, copy.equationBuilderAdd),
       (1, '5'),
@@ -56,7 +58,7 @@ void main() {
       );
     }
     await _tap(tester, find.text(copy.equationBuilderCheck));
-    expect(find.text(copy.equationBuilderValues('7', '7')), findsOneWidget);
+    expect(shown(copy.equationBuilderValues('7', '7')), findsWidgets);
     await _tap(tester, find.text(copy.practiceDone));
     expect(await store.activeEquationBuilder(), isNull);
     expect(tester.takeException(), isNull);

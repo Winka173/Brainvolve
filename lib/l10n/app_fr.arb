@@ -718,6 +718,14 @@
   "backupRestored": "Importés : {added} · Mis à jour : {updated}",
   "backupLocalKept": "La session en cours sur cet appareil a été conservée.",
   "backupExported": "Sauvegarde exportée.",
+  "backupUnreadable": "Éléments illisibles, donc ignorés : {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Ce fichier est endommagé ou utilise un format de sauvegarde non pris en charge.",
   "backupTooLarge": "La sauvegarde dépasse la taille maximale autorisée.",
   "backupConflict": "Les réponses enregistrées pour une même session diffèrent. Vérifie la sauvegarde avant de remplacer ta progression locale.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Le service {name}",
   "controlCenterHelp": "Chaque service fait un pas de temps.",
   "languageContentPrompt": "Choisis la langue du contenu",
-  "languageContentReview": "Le contenu de ce jeu de langue doit encore être relu par des locuteurs natifs.",
   "synonymMatchTitle": "Paires de synonymes",
   "synonymMatchPlay": "Choisis le mot avec le même sens",
   "synonymMatchIntro": "Chaque tour montre un mot. Choisis le choix qui signifie la même chose dans l’utilisation quotidienne. Les autres choix viennent de différents sens.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Mode enfant",
   "settingsKidsModeHelp": "Un essai de plus avant de voir la réponse, sans limite de temps et avec un texte plus grand. Les scores du mode enfant ne comptent ni pour les records personnels ni pour le score cérébral.",
   "kidsTryAgain": "Réessaie ! Il te reste un essai.",
-  "kidsModeResult": "Mode enfant"
+  "kidsModeResult": "Mode enfant",
+  "welcomeMeetTitle": "Voici Brainvolve",
+  "welcomeMeetText": "Des jeux courts de mémoire, de logique, de chiffres, de mots et plus encore.",
+  "welcomePlayTitle": "Règles claires, parties rapides",
+  "welcomePlayText": "Retrouvez les cases, repérez l'intrus, faites la somme. Chaque bonne réponse rejoint votre étagère.",
+  "welcomeChooseTitle": "{count} jeux, dix compétences",
+  "welcomeChooseText": "{free} jeux sont gratuits. Les autres sont inclus dans Premium.",
+  "welcomeDayTitle": "Trois jeux par jour",
+  "welcomeDayText": "Un programme vous attend chaque jour. Terminez un jeu pour garder votre série.",
+  "welcomeGrowTitle": "Chaque jeu compte",
+  "welcomeGrowText": "Gagnez des niveaux et des badges en jouant.",
+  "welcomeNext": "Suivant",
+  "welcomeStart": "C'est parti",
+  "settingsWelcome": "Voir l'introduction"
 }

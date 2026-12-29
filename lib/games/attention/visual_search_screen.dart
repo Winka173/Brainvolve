@@ -1,10 +1,9 @@
 import 'dart:math' as math;
 
-import '../framework/candy_mark.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/answer_feedback.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'visual_search_rules.dart';
 import 'visual_search_session.dart';
@@ -38,7 +37,7 @@ class VisualSearchScreen extends StatelessWidget {
         return copy.focusTargetSize(tier.rounds, tier.tiles);
       },
       practice: () => VisualSearchRun(const VisualSearchDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeVisualSearch,
         latest: store.latestVisualSearch,
@@ -55,147 +54,74 @@ class VisualSearchScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   VisualSearchRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
+
   final puzzle = run.puzzle;
-  return [
-    ChoiceHeading(copy.visualSearchPrompt),
-    const SizedBox(height: 8),
-    Semantics(
+  final ask = PlayAsk(copy.visualSearchPrompt);
+  final verdict = !run.reviewing
+      ? null
+      : run.correct
+      ? copy.visualSearchRight(puzzle.answerIndex + 1)
+      : copy.visualSearchReview(run.selected! + 1, puzzle.answerIndex + 1);
+  final wrong = PlayAsk(
+    copy.visualSearchPrompt,
+    note: copy.visualSearchReview(20, 20),
+  );
+  return PlayRound(
+    ask: run.reviewing && !run.correct
+        ? PlayAsk(copy.visualSearchPrompt, note: verdict)
+        : ask,
+    asks: [ask, wrong],
+    said: verdict,
+    minBoard: SampleBoard.least(
+      (puzzle.options.length / puzzle.columns).ceil() * 57.0 + 24,
+    ),
+    board: SampleBoard(
       label: copy.visualSearchReference(_describe(copy, puzzle.reference)),
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.primaryContainer,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: SizedBox(
-          height: 72,
-          child: Row(
-            children: [
-              const SizedBox(width: 12),
-              Text(copy.focusTargetSample),
-              Expanded(
-                child: _Glyph(
-                  mask: puzzle.reference,
-                  color: colors.onPrimaryContainer,
-                ),
-              ),
-            ],
+      sample: _Glyph(mask: puzzle.reference, color: PlayTone.onFace),
+      board: PlayGrid(
+        count: puzzle.options.length,
+        columns: puzzle.columns,
+        maxAspect: 1.25,
+        builder: (context, i) => PlayPiece(
+          order: i,
+          look: gradedLook(
+            i,
+            answer: puzzle.answerIndex,
+            chosen: run.selected,
+            graded: run.reviewing,
+          ),
+          face: PlayTheme.of(context).face(run.round),
+          settles: i == run.selected,
+          label: copy.visualSearchTile(
+            i + 1,
+            _describe(copy, puzzle.options[i]),
+          ),
+          onTap: act == null || run.reviewing
+              ? null
+              : () => act(i.toRadixString(20)),
+          content: (look, ink) => MarkFace(
+            look,
+            ink,
+            child: Padding(
+              padding: const EdgeInsets.all(5),
+              child: _Glyph(mask: puzzle.options[i], color: ink),
+            ),
           ),
         ),
       ),
     ),
-    const SizedBox(height: 16),
-    LayoutBuilder(
-      builder: (context, constraints) {
-        const gap = 7.0;
-        final columns = puzzle.columns;
-        final width = ((constraints.maxWidth - gap * (columns - 1)) / columns)
-            .floorToDouble();
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final (index, mask) in puzzle.options.indexed)
-              ChoiceMark(
-                reviewing: run.reviewing,
-                answer: index == puzzle.answerIndex,
-                chosen: index == run.selected,
-                child: SizedBox(
-                  width: width,
-                  height: 63,
-                  child: _option(context, copy, run, index, mask, act),
-                ),
-              ),
-          ],
-        );
-      },
-    ),
-    if (run.reviewing) ...[
-      const SizedBox(height: 16),
-      Semantics(
-        liveRegion: true,
-        child: Text(
-          run.correct
-              ? copy.visualSearchRight(puzzle.answerIndex + 1)
-              : copy.visualSearchReview(
-                  run.selected! + 1,
-                  puzzle.answerIndex + 1,
-                ),
-        ),
-      ),
-    ],
-  ];
+  );
 }
 
 String _describe(AppLocalizations copy, int mask) => copy.visualSearchGlyph(
   VisualSearchPuzzle.markedPositions(mask).map((index) => index + 1).join(', '),
 );
-
-Widget _option(
-  BuildContext context,
-  AppLocalizations copy,
-  VisualSearchRun run,
-  int index,
-  int mask,
-  ValueChanged<String>? act,
-) {
-  final colors = Theme.of(context).colorScheme;
-  final right = run.reviewing && index == run.puzzle.answerIndex;
-  final wrong = run.reviewing && index == run.selected && !right;
-  final fill = right
-      ? colors.primaryContainer
-      : wrong
-      ? colors.errorContainer
-      : colors.surfaceContainerLow;
-  final ink = right
-      ? colors.onPrimaryContainer
-      : wrong
-      ? colors.onErrorContainer
-      : colors.onSurface;
-  final description = copy.visualSearchTile(index + 1, _describe(copy, mask));
-  final choose = act == null ? null : () => act(index.toRadixString(20));
-  return Semantics(
-    button: true,
-    label: description,
-    enabled: act != null,
-    onTap: choose,
-    excludeSemantics: true,
-    child: OutlinedButton(
-      onPressed: choose,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.all(4),
-        backgroundColor: fill,
-        disabledBackgroundColor: fill,
-        side: BorderSide(color: colors.outlineVariant),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          _Glyph(mask: mask, color: ink),
-          if (right) const Positioned.fill(child: _Reticle()),
-          if (right || wrong)
-            Positioned(
-              top: 0,
-              right: 0,
-              child: Icon(
-                right ? CandyIcons.check : CandyIcons.cross,
-                size: 14,
-                color: ink,
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
-}
 
 class _Glyph extends StatelessWidget {
   const _Glyph({required this.mask, required this.color});
@@ -244,52 +170,4 @@ class _GlyphPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GlyphPainter oldDelegate) =>
       oldDelegate.mask != mask || oldDelegate.color != color;
-}
-
-/// A targeting ring that closes in on the found tile, once.
-class _Reticle extends StatelessWidget {
-  const _Reticle();
-
-  @override
-  Widget build(BuildContext context) {
-    final colour = Theme.of(context).colorScheme.primary;
-    return IgnorePointer(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(
-          begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0,
-          end: 1,
-        ),
-        duration: const Duration(milliseconds: 420),
-        curve: Curves.easeOutCubic,
-        builder: (context, t, _) =>
-            CustomPaint(painter: _ReticlePainter(t, colour)),
-      ),
-    );
-  }
-}
-
-class _ReticlePainter extends CustomPainter {
-  const _ReticlePainter(this.t, this.colour);
-
-  final double t;
-  final Color colour;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.shortestSide * (.95 - .5 * t);
-    final paint = Paint()
-      ..color = colour.withValues(alpha: .35 + .5 * t)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2;
-    canvas.drawCircle(c, r, paint);
-    for (var i = 0; i < 4; i++) {
-      final a = i * 1.5708;
-      final dir = Offset(math.cos(a), math.sin(a));
-      canvas.drawLine(c + dir * (r - 4), c + dir * (r + 5), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ReticlePainter old) => old.t != t;
 }

@@ -12,6 +12,12 @@ void main() {
   testWidgets('home, library scroll and a game stay smooth', (tester) async {
     app.main();
     await tester.pumpAndSettle(const Duration(seconds: 3));
+    // A new install opens with the welcome film.
+    final skip = find.byKey(const ValueKey('welcome-skip'));
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip);
+      await tester.pumpAndSettle();
+    }
     await binding.traceAction(() async {
       final home = find.byType(Scrollable).first;
       await tester.fling(home, const Offset(0, -900), 2500);

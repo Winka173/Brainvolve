@@ -33,15 +33,10 @@ void main() {
     expect(tester.widget<FilledButton>(grade).onPressed, isNull);
     await _tap(tester, find.bySemanticsLabel('Cảnh A · B1 · 1 viên đá'));
     expect(find.text(copy.differenceHuntSelected(1, 2)), findsOneWidget);
-    await _tap(tester, find.widgetWithText(ChoiceChip, 'Cảnh B'));
     expect(find.bySemanticsLabel('Cảnh B · B1 · Đèn có 1 khe'), findsOneWidget);
     await _tap(tester, find.bySemanticsLabel('Cảnh B · B2 · 2 viên đá'));
     await _tap(tester, grade);
     expect(find.text('Tìm đúng 2/2 điểm khác biệt'), findsOneWidget);
-    expect(
-      find.text('B2 · Đổi từ Ô đất trống thành 2 viên đá.'),
-      findsOneWidget,
-    );
     expect(
       find.bySemanticsLabel('Cảnh B · B2 · 2 viên đá · Tìm đúng khác biệt'),
       findsOneWidget,

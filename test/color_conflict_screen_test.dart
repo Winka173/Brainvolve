@@ -3,6 +3,7 @@ import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_board.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/attention/color_conflict_screen.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -67,24 +68,22 @@ void main() {
       );
       for (final (index, prompt) in deck.prompts.indexed) {
         if (index == 0) {
-          final button = tester.widget<OutlinedButton>(option(prompt.correct));
-          button.onPressed!();
-          button.onPressed!();
+          final piece = tester.widget<PlayPiece>(option(prompt.correct));
+          piece.onTap!();
+          piece.onTap!();
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 200));
+          expect(find.text('1/12'), findsOneWidget);
           await tester.pumpAndSettle();
-          expect(find.text('Card 1 of 12'), findsOneWidget);
         } else {
           await press(tester, option(prompt.correct));
         }
-        await press(
-          tester,
-          find.text(index == 11 ? 'See results' : 'Next card'),
-        );
       }
       expect(find.text('In-app score: 100/100'), findsOneWidget);
       expect(find.text('12 of 12 correct'), findsOneWidget);
       expect(find.textContaining('Median correct response'), findsNothing);
       await press(tester, find.text('Play again'));
-      expect(find.text('Card 1 of 12'), findsOneWidget);
+      expect(find.text('1/12'), findsOneWidget);
     },
   );
 
@@ -108,13 +107,13 @@ void main() {
     await press(tester, find.text('Resume'));
     now += const Duration(milliseconds: 3499);
     await tester.pump(const Duration(milliseconds: 3499));
-    expect(find.byType(OutlinedButton), findsNWidgets(3));
+    expect(find.byType(PlayPiece), findsNWidgets(3));
     now += const Duration(milliseconds: 1);
     await tester.pump(const Duration(milliseconds: 1));
     expect(find.textContaining('Time is up.'), findsOneWidget);
     expect((await store.activeColor())!.activeMs, 5500);
     await press(tester, find.text('Next card'));
-    expect(find.text('Card 2 of 12'), findsOneWidget);
+    expect(find.text('2/12'), findsOneWidget);
   });
 
   testWidgets('a recovered card can score correctly without a fresh latency', (
@@ -130,7 +129,6 @@ void main() {
     );
     now += const Duration(milliseconds: 400);
     await press(tester, option(deck.prompts[0].correct));
-    await press(tester, find.text('Next card'));
     await tester.pumpWidget(const SizedBox.shrink());
     now += const Duration(seconds: 10);
     await load(tester, now: () => now);

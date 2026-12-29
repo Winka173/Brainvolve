@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/puzzle_levels.dart';
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
@@ -39,7 +39,7 @@ class NonogramScreen extends StatelessWidget {
         return copy.gridScope(tier.rounds, tier.size, tier.size);
       },
       practice: () => GridPuzzleRun(NonogramDeck.practice().puzzles),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNonogram,
         latest: store.latestNonogram,
@@ -55,20 +55,14 @@ class NonogramScreen extends StatelessWidget {
 }
 
 final _look = GridLook<NonogramPuzzle>(
-  cell: (context, p, cell, value) => switch (value) {
-    NonogramPuzzle.filled => Container(
-      margin: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface,
-        borderRadius: BorderRadius.circular(3),
-      ),
+  cell: (tone, p, cell, value) => switch (value) {
+    NonogramPuzzle.filled => const PlayCell(face: PlayTone.lit, value: 1),
+    NonogramPuzzle.crossed => PlayCell.given(
+      value: 2,
+      content: (ink) =>
+          CellIcon(Icons.close_rounded, ink.withValues(alpha: .7), size: .55),
     ),
-    NonogramPuzzle.crossed => Icon(
-      CandyIcons.cross,
-      size: 16,
-      color: Theme.of(context).colorScheme.outline,
-    ),
-    _ => const SizedBox.shrink(),
+    _ => const PlayCell(),
   },
   cellLabel: (copy, p, cell, value) =>
       copy.gridCellLabel(cell ~/ p.cols + 1, cell % p.cols + 1, switch (value) {
@@ -85,25 +79,24 @@ final _look = GridLook<NonogramPuzzle>(
       p.rowClue(r).isEmpty ? '0' : p.rowClue(r).join(' '),
   ],
   lineDone: (p, cells, i, {required row}) => p.lineDone(cells, i, row: row),
-  maxCell: 44,
 );
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   NonogramRun run,
   ValueChanged<String>? act,
-) {
-  final copy = AppLocalizations.of(context);
-  return [
-    ...gridPuzzleBoard(context, run, act, _look, prompt: copy.nonogramPrompt),
-    if (run.reviewing && run.correct) ...[
-      const SizedBox(height: 12),
-      _Reveal(art: run.puzzle.picture.art),
-    ],
-  ];
-}
+) => gridPuzzleRound(
+  context,
+  run,
+  act,
+  _look,
+  prompt: AppLocalizations.of(context).nonogramPrompt,
+  solved: run.reviewing && run.correct
+      ? _Reveal(art: run.puzzle.picture.art)
+      : null,
+);
 
-/// After a solve, the illustration the silhouette came from grows into view.
+/// After a solve, the illustration the silhouette came from grows over it.
 class _Reveal extends StatelessWidget {
   const _Reveal({required this.art});
 
@@ -112,28 +105,31 @@ class _Reveal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final image = Semantics(
-      image: true,
-      label: copy.nonogramPicture,
-      child: Image.asset(
-        'assets/art/subjects/$art.webp',
-        height: 140,
-        fit: BoxFit.contain,
-        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    final image = CuePiece(
+      aspect: 1,
+      most: 240,
+      child: Semantics(
+        image: true,
+        label: copy.nonogramPicture,
+        child: Image.asset(
+          'assets/art/subjects/$art.webp',
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
     );
-    if (Motion.still(context)) return Center(child: image);
-    return Center(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: .3, end: 1),
-        duration: Motion.of(context, MotionToken.spatial),
-        curve: MotionToken.spatial.curve,
-        builder: (context, t, child) => Transform.scale(
-          scale: t,
-          child: Opacity(opacity: ((t - .3) / .7).clamp(0, 1), child: child),
-        ),
-        child: image,
-      ),
+    if (Motion.still(context)) return image;
+    // The grid has its own moment first.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1300),
+      builder: (context, t, child) {
+        final p = seg(t * 1300, 900, 1300, Curves.easeOutBack);
+        return p == 0
+            ? const SizedBox()
+            : Transform.scale(scale: .3 + .7 * p, child: child);
+      },
+      child: image,
     );
   }
 }

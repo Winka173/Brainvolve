@@ -32,7 +32,7 @@ void main() {
     await tap(tester, find.text(copy.tutorial));
     await tap(
       tester,
-      find.text(
+      find.bySemanticsLabel(
         copy.kitchenManagerOrder(2, 2, 2, 'A', 5, copy.kitchenManagerLate),
       ),
     );

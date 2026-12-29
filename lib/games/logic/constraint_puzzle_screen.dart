@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'constraint_puzzle_rules.dart';
 import 'constraint_puzzle_session.dart';
@@ -35,7 +37,7 @@ class ConstraintPuzzleScreen extends StatelessWidget {
       },
       practice: () =>
           ConstraintPuzzleRun(const ConstraintPuzzleDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeConstraintPuzzle,
         latest: store.latestConstraintPuzzle,
@@ -52,224 +54,170 @@ class ConstraintPuzzleScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   ConstraintPuzzleRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
-  if (!run.reviewing) {
-    return [_Arrangement(key: ValueKey(run.round), run: run, act: act)];
-  }
-  final positions = List.generate(
-    puzzle.positions.length,
-    (item) => run.placed[item]!,
+  final count = puzzle.positions.length;
+  final review = run.reviewing;
+  final tight = PlayAsk.tight(context);
+  final clues = tight
+      ? 230.0
+      : 24.0 +
+            puzzle.clues.length *
+                (MediaQuery.sizeOf(context).width < 400 ? 44 : 26);
+  final ask = PlayAsk(
+    copy.constraintPuzzleArrange,
+    note: copy.constraintPuzzleHelp,
+    brief: tight,
   );
-  return [
-    ChoiceHeading(
-      copy.constraintPuzzleGrade(run.roundHits, puzzle.positions.length),
+  final solution = [
+    for (var slot = 0; slot < count; slot++)
+      _name(puzzle.positions.indexOf(slot)),
+  ].join(' ');
+  final wrong = PlayAsk(
+    copy.constraintPuzzleGrade(run.roundHits, count),
+    note: '${copy.constraintPuzzleSolution}: $solution',
+    brief: tight,
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, if (review) wrong],
+    said: review ? saidVerdict(context, run.correct, wrong.title) : null,
+    minBoard: clues + 210,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(ConstraintPuzzleRun.gradeAction)
+          ? () => act(ConstraintPuzzleRun.gradeAction)
+          : null,
+      child: Text(copy.constraintPuzzleCheck, textAlign: TextAlign.center),
     ),
-    const SizedBox(height: 10),
-    Text(copy.constraintPuzzleSolution),
-    const SizedBox(height: 8),
-    _Slots(
-      count: puzzle.positions.length,
-      occupied: {
-        for (final (item, slot) in puzzle.positions.indexed) slot: item,
-      },
-    ),
-    const SizedBox(height: 14),
-    for (final clue in puzzle.clues)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: Text(
-          clue.matches(positions)
-              ? copy.constraintPuzzleSatisfied(_description(copy, clue))
-              : copy.constraintPuzzleViolated(_description(copy, clue)),
-        ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => Column(
+        spacing: 14,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: PlayFrame.sideways(context) ? 110 : clues,
+            ),
+            child: SingleChildScrollView(
+              child: PlayLines(
+                [for (final clue in puzzle.clues) _description(copy, clue)],
+                labels: review
+                    ? [
+                        for (final clue in puzzle.clues)
+                          clue.matches([
+                                for (var item = 0; item < count; item++)
+                                  run.placed[item]!,
+                              ])
+                              ? copy.constraintPuzzleSatisfied(
+                                  _description(copy, clue),
+                                )
+                              : copy.constraintPuzzleViolated(
+                                  _description(copy, clue),
+                                ),
+                      ]
+                    : null,
+                marks: review
+                    ? [
+                        for (final clue in puzzle.clues)
+                          clue.matches([
+                            for (var item = 0; item < count; item++)
+                              run.placed[item]!,
+                          ]),
+                      ]
+                    : null,
+              ),
+            ),
+          ),
+          Expanded(
+            child: _Arrangement(
+              key: ValueKey(run.round),
+              run: run,
+              queue: review ? null : queue,
+            ),
+          ),
+        ],
       ),
-  ];
+    ),
+  );
 }
 
+/// A tap picks a piece up, placed or not; a tap on a place puts it there.
+/// Dragging does both at once.
 class _Arrangement extends StatefulWidget {
-  const _Arrangement({super.key, required this.run, required this.act});
+  const _Arrangement({super.key, required this.run, required this.queue});
 
   final ConstraintPuzzleRun run;
-  final ValueChanged<String>? act;
+  final ValueChanged<String>? queue;
 
   @override
   State<_Arrangement> createState() => _ArrangementState();
 }
 
 class _ArrangementState extends State<_Arrangement> {
-  int _selected = 0;
+  int? _held;
+
+  void _place(int item, int slot) =>
+      widget.queue!(ConstraintPuzzleRun.place(item, slot));
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final run = widget.run;
-    final puzzle = run.puzzle;
+    final count = run.puzzle.positions.length;
     final placed = run.placed;
-    final count = puzzle.positions.length;
-    final act = widget.act;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(copy.constraintPuzzleArrange),
-        const SizedBox(height: 8),
-        Text(copy.constraintPuzzleHelp),
-        const SizedBox(height: 12),
-        for (final clue in puzzle.clues)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 7),
-            child: Text(_description(copy, clue)),
-          ),
-        const SizedBox(height: 10),
-        Text(copy.constraintPuzzleProgress(placed.length, count)),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (var item = 0; item < count; item++)
-              ChoiceChip(
-                selected: item == _selected,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 5,
-                  vertical: 10,
-                ),
-                label: Semantics(
-                  label: copy.constraintPuzzleTile(_name(item)),
-                  excludeSemantics: true,
-                  child: Text(_name(item)),
-                ),
-                onSelected: act == null
-                    ? null
-                    : (_) => setState(() => _selected = item),
-              ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Semantics(
-          liveRegion: true,
-          child: Text(copy.constraintPuzzleSelected(_name(_selected))),
-        ),
-        const SizedBox(height: 8),
-        _Slots(
-          count: count,
-          selected: _selected,
-          occupied: {
-            for (final entry in placed.entries) entry.value: entry.key,
-          },
-          onPlace: act == null
-              ? null
-              : (slot) => act(ConstraintPuzzleRun.place(_selected, slot)),
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed:
-              act != null && run.canApply(ConstraintPuzzleRun.gradeAction)
-              ? () => act(ConstraintPuzzleRun.gradeAction)
-              : null,
-          child: Text(copy.constraintPuzzleCheck),
-        ),
-      ],
-    );
-  }
-}
-
-class _Slots extends StatelessWidget {
-  const _Slots({
-    required this.count,
-    required this.occupied,
-    this.selected,
-    this.onPlace,
-  });
-
-  final int count;
-  final Map<int, int> occupied;
-  final int? selected;
-  final ValueChanged<int>? onPlace;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (var slot = 0; slot < count; slot++)
-          Builder(
-            builder: (context) {
-              final item = occupied[slot];
-              final highlighted = item != null && item == selected;
-              final onTap = onPlace != null && !highlighted
-                  ? () => onPlace!(slot)
-                  : null;
-              return Semantics(
-                container: true,
-                excludeSemantics: true,
-                label: item == null
-                    ? copy.constraintPuzzleEmpty(slot + 1)
-                    : copy.constraintPuzzleOccupied(slot + 1, _name(item)),
-                button: onPlace == null ? null : true,
-                enabled: onPlace == null ? null : onTap != null,
-                onTap: onTap,
-                child: Material(
-                  color: item == null
-                      ? colors.surfaceContainerLow
-                      : colors.primaryContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(
-                      color: highlighted
-                          ? colors.primary
-                          : colors.outlineVariant,
-                      width: highlighted ? 2 : 1,
-                    ),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: onTap,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 6,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minWidth: 39,
-                          minHeight: 50,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${slot + 1}',
-                              style: theme.textTheme.labelSmall,
-                            ),
-                            if (item == null)
-                              Icon(
-                                Icons.horizontal_rule_rounded,
-                                color: colors.onSurfaceVariant,
-                              )
-                            else
-                              Text(
-                                _name(item),
-                                style: theme.textTheme.titleLarge,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
+    final at = List<int?>.filled(count, null);
+    for (final entry in placed.entries) {
+      at[entry.value] = entry.key;
+    }
+    final held = _held;
+    final live = widget.queue != null;
+    return PlaySlots(
+      rows: [count],
+      columns: count > 4 ? 3 : null,
+      at: at,
+      size: 44,
+      share: .42,
+      boardLabel: copy.constraintPuzzleProgress(placed.length, count),
+      held: live ? held : null,
+      look: live
+          ? null
+          : (slot) => run.puzzle.positions[at[slot]!] == slot
+                ? PieceLook.right
+                : PieceLook.wrong,
+      slotHint: (slot) => '${slot + 1}',
+      slotLabel: (slot) => copy.constraintPuzzleEmpty(slot + 1),
+      onPiece: live ? (item) => setState(() => _held = item) : null,
+      onSlot: live
+          ? (slot) {
+              final here = at[slot];
+              if (held == null) {
+                if (here != null) setState(() => _held = here);
+                return;
+              }
+              setState(() => _held = null);
+              if (here != held) _place(held, slot);
+            }
+          : null,
+      onDrop: (item, slot) {
+        setState(() => _held = null);
+        if (slot != null) _place(item, slot);
+      },
+      pieces: [
+        for (var item = 0; item < count; item++)
+          SlotPiece(
+            text: _name(item),
+            label: copy.constraintPuzzleTile(_name(item)),
+            placedLabel: copy.constraintPuzzleOccupied(
+              (placed[item] ?? 0) + 1,
+              _name(item),
+            ),
+            face: PlayTone.letter(item),
           ),
       ],
     );

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% supports exact fraction input and independent split fields',
@@ -40,21 +42,19 @@ void main() {
       }
       await tester.pumpAndSettle();
       expect(
-        find.text(copy.ratioPuzzleDraft(copy.ratioPuzzleMissing, '30/4')),
-        findsOneWidget,
+        shown(copy.ratioPuzzleDraft(copy.ratioPuzzleMissing, '30/4')),
+        findsWidgets,
       );
       await _tap(tester, find.text(copy.ratioPuzzleCheck));
       expect(
-        find.text(
-          copy.ratioPuzzleAnswer(copy.ratioPuzzleMissing, '15/2', '30/4'),
-        ),
-        findsOneWidget,
+        shown(copy.ratioPuzzleAnswer(copy.ratioPuzzleMissing, '15/2', '30/4')),
+        findsWidgets,
       );
       await _tap(tester, find.text(copy.sequenceNextRound));
       await _tap(tester, find.text('6'));
       await _tap(
         tester,
-        find.text(
+        find.bySemanticsLabel(
           copy.ratioPuzzleDraft(
             copy.ratioPuzzleSecondShare,
             copy.ratioPuzzleBlank,
@@ -64,14 +64,12 @@ void main() {
       await _tap(tester, find.text('9'));
       await _tap(tester, find.text(copy.ratioPuzzleCheck));
       expect(
-        find.text(copy.ratioPuzzleAnswer(copy.ratioPuzzleFirstShare, '6', '6')),
-        findsOneWidget,
+        shown(copy.ratioPuzzleAnswer(copy.ratioPuzzleFirstShare, '6', '6')),
+        findsWidgets,
       );
       expect(
-        find.text(
-          copy.ratioPuzzleAnswer(copy.ratioPuzzleSecondShare, '9', '9'),
-        ),
-        findsOneWidget,
+        shown(copy.ratioPuzzleAnswer(copy.ratioPuzzleSecondShare, '9', '9')),
+        findsWidgets,
       );
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeRatioPuzzle(), isNull);

@@ -43,7 +43,7 @@ void main() {
       await _tap(tester, find.bySemanticsLabel(copy.numberTowerTile(2, '11')));
       await _tap(tester, find.text(copy.numberTowerCheck));
       expect(
-        find.text(copy.numberTowerCorrection(3, 2, '11', '5')),
+        find.bySemanticsLabel(copy.numberTowerCorrection(3, 2, '11', '5')),
         findsOneWidget,
       );
       expect(find.text(copy.numberTowerCorrect), findsNothing);

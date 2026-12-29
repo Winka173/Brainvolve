@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'limited_moves_rules.dart';
 import 'limited_moves_session.dart';
 
@@ -35,14 +36,7 @@ class LimitedMovesScreen extends StatelessWidget {
         return copy.limitedMovesScope(tier.rounds, tier.size, tier.slack);
       },
       practice: () => LimitedMovesRun(LimitedMovesDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _LightsBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeLimitedMoves,
         latest: store.latestLimitedMoves,
@@ -59,113 +53,100 @@ class LimitedMovesScreen extends StatelessWidget {
   }
 }
 
-class _LightsBoard extends StatelessWidget {
-  const _LightsBoard(this.run, this.submit);
-
-  final LimitedMovesRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final n = run.board.size;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    final on = run.lit.where((l) => l).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+PlayRound _play(
+  BuildContext context,
+  LimitedMovesRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final n = run.board.size;
+  final on = run.lit.where((l) => l).length;
+  final status = copy.limitedMovesStatus(on, run.moves, run.left);
+  final asks = [
+    PlayAsk(copy.limitedMovesPrompt(run.board.budget), note: status),
+    PlayAsk(copy.sokobanCorrect(run.moves), note: status),
+    PlayAsk(copy.sokobanIncorrect, note: status),
+  ];
+  VoidCallback? press(String action) =>
+      act == null || !run.canApply(action) ? null : () => act(action);
+  return PlayRound(
+    ask:
+        asks[!run.reviewing
+            ? 0
+            : run.correct
+            ? 1
+            : 2],
+    asks: asks,
+    minBoard: 280,
+    hold: 1300,
+    action: OutlinedButton(
+      onPressed: press(LimitedMovesRun.undoAction),
+      child: Text(copy.sokobanUndo, textAlign: TextAlign.center),
+    ),
+    extras: Wrap(
+      alignment: WrapAlignment.spaceEvenly,
       children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.limitedMovesPrompt(run.board.budget)
-              : run.correct
-              ? copy.sokobanCorrect(run.moves)
-              : copy.sokobanIncorrect,
+        TextButton(
+          onPressed: press(LimitedMovesRun.restartAction),
+          child: Text(copy.sokobanRestart),
         ),
-        const SizedBox(height: 4),
-        Semantics(
-          liveRegion: true,
-          child: Text(copy.limitedMovesStatus(on, run.moves, run.left)),
+        TextButton(
+          onPressed: press(LimitedMovesRun.giveUpAction),
+          child: Text(copy.sokobanGiveUp),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: Column(
-            children: [
-              for (var r = 0; r < n; r++)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var c = 0; c < n; c++)
-                      Padding(
-                        padding: const EdgeInsets.all(2),
-                        child: SizedBox.square(
-                          dimension: n <= 4 ? 60 : 50,
-                          child: FilledButton(
-                            style: FilledButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              backgroundColor: run.lit[r * n + c]
-                                  ? colors.tertiary
-                                  : colors.surfaceContainerHighest,
-                              foregroundColor: run.lit[r * n + c]
-                                  ? colors.onTertiary
-                                  : colors.onSurfaceVariant,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                            ),
-                            onPressed: run.reviewing
-                                ? null
-                                : perform(
-                                    LimitedMovesRun.pressAction(r * n + c),
-                                  ),
-                            child: Semantics(
-                              excludeSemantics: true,
-                              label: copy.limitedMovesLight(
-                                r + 1,
-                                c + 1,
-                                run.lit[r * n + c]
-                                    ? copy.limitedMovesOn
-                                    : copy.limitedMovesOff,
-                              ),
-                              child: Icon(
-                                run.lit[r * n + c]
-                                    ? Icons.lightbulb
-                                    : Icons.lightbulb_outline,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        if (!run.reviewing) ...[
-          Text(copy.limitedMovesHelp),
-          if (run.left <= 0) Text(copy.limitedMovesOut),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Wrap(
-            spacing: 8,
-            children: [
-              TextButton(
-                onPressed: perform(LimitedMovesRun.undoAction),
-                child: Text(copy.sokobanUndo),
-              ),
-              TextButton(
-                onPressed: perform(LimitedMovesRun.restartAction),
-                child: Text(copy.sokobanRestart),
-              ),
-            ],
-          ),
-          OutlinedButton(
-            onPressed: perform(LimitedMovesRun.giveUpAction),
-            child: Text(copy.sokobanGiveUp),
-          ),
-        ],
       ],
-    );
-  }
+    ),
+    board: Column(
+      children: [
+        Expanded(
+          child: BufferedRoundInput(
+            key: ValueKey(run.round),
+            run: run,
+            send: act,
+            builder: (context, submit) => PlayCells(
+              rows: n,
+              columns: n,
+              most: 104,
+              solved: run.correct,
+              boardLabel: copy.gridBoard(n, n),
+              label: (i) => copy.limitedMovesLight(
+                i ~/ n + 1,
+                i % n + 1,
+                run.lit[i] ? copy.limitedMovesOn : copy.limitedMovesOff,
+              ),
+              onTap: run.reviewing
+                  ? null
+                  : (i) => submit(LimitedMovesRun.pressAction(i)),
+              cell: (i) => LampCell(run.lit[i]),
+            ),
+          ),
+        ),
+        BoardNote(
+          run.reviewing
+              ? null
+              : run.exhausted
+              ? copy.spatialGridLimit
+              : run.left <= 0
+              ? copy.limitedMovesOut
+              : copy.limitedMovesHelp,
+        ),
+      ],
+    ),
+  );
+}
+
+/// A lamp: bright, raised and with rays when on, dark and flat when off.
+class LampCell extends PlayCell {
+  LampCell(bool on)
+    : super(
+        face: on ? PlayTone.pop : const Color(0xff4a5877),
+        sunk: !on,
+        ink: on ? PlayTone.onFace : const Color(0xffc3cde0),
+        value: on,
+        content: (ink) => CellIcon(
+          on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
+          ink,
+          size: .56,
+        ),
+      );
 }

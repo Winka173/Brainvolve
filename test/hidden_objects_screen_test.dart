@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+
 void main() {
   testWidgets(
     'Vietnamese practice hides object coordinates and permits exact placement and undo',
@@ -38,7 +40,7 @@ void main() {
         find.bySemanticsLabel(copy.hiddenObjectsAt(cup, cupCell)),
         findsOneWidget,
       );
-      await _tap(tester, find.text(copy.hiddenObjectsHide));
+      await pressOnly(tester, find.text(copy.hiddenObjectsHide));
       expect(
         find.bySemanticsLabel(copy.hiddenObjectsAt(cup, cupCell)),
         findsNothing,
@@ -50,7 +52,7 @@ void main() {
       expect(tester.widget<FilledButton>(findCells).onPressed, isNull);
       await tester.pump(const Duration(seconds: 1));
       await _tap(tester, findCells);
-      expect(find.text(cup), findsOneWidget);
+      expect(find.bySemanticsLabel(cup), findsOneWidget);
       await _tap(tester, find.bySemanticsLabel(cupCell));
       expect(
         find.bySemanticsLabel(copy.hiddenObjectsAt(cup, cupCell)),

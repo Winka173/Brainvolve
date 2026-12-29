@@ -1,7 +1,95 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import 'bv_kit.dart';
+
+/// Status bar icons that can be read on a [ground] of this brightness. Bars
+/// and pages say nothing about the navigation bar, which keeps its own ground.
+SystemUiOverlayStyle bvSystemBars(Brightness ground) => SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  // iOS is told the ground, Android the icons.
+  statusBarBrightness: ground,
+  statusBarIconBrightness: ground == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark,
+);
+
+/// Labels of buttons: the bold rounded face of the headings, or the reading
+/// face where that is on.
+TextStyle bvButtonLabel(TextTheme text, {double size = 18}) => TextStyle(
+  fontFamily: text.titleLarge?.fontFamily,
+  fontFamilyFallback: _fallback,
+  fontSize: size,
+  fontWeight: FontWeight.w800,
+  fontVariations: const [FontVariation('wght', 800)],
+  height: 1.2,
+  letterSpacing: 0,
+);
+
+/// Labels wrap centred, and stop growing before long words have to break.
+Widget _label(BuildContext context, Set<WidgetState> states, Widget? child) =>
+    MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: DefaultTextStyle.merge(
+        textAlign: TextAlign.center,
+        child: child ?? const SizedBox(),
+      ),
+    );
+
+/// Keyboard focus is a ring, never only a faint tint.
+WidgetStateProperty<BorderSide?> _ring(
+  ColorScheme colors, [
+  BorderSide? rest,
+]) => WidgetStateProperty.resolveWith(
+  (states) => states.contains(WidgetState.focused)
+      ? BorderSide(color: colors.primary, width: 3)
+      : rest,
+);
+
+ButtonStyle bvFilledButton(ColorScheme colors, TextTheme text) =>
+    // The colours are left to the widget: tonal buttons share this style.
+    FilledButton.styleFrom(
+      foregroundBuilder: _label,
+      minimumSize: const Size(48, 54),
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      textStyle: bvButtonLabel(text),
+    ).copyWith(side: _ring(colors));
+
+ButtonStyle bvOutlinedButton(ColorScheme colors, TextTheme text) =>
+    OutlinedButton.styleFrom(
+      foregroundColor: colors.primary,
+      foregroundBuilder: _label,
+      minimumSize: const Size(48, 54),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      textStyle: bvButtonLabel(text),
+    ).copyWith(
+      side: _ring(colors, BorderSide(color: colors.outlineVariant, width: 1.5)),
+    );
+
+ButtonStyle bvTextButton(ColorScheme colors, TextTheme text) =>
+    TextButton.styleFrom(
+      foregroundColor: colors.primary,
+      foregroundBuilder: _label,
+      minimumSize: const Size(48, 48),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      textStyle: bvButtonLabel(text, size: 17),
+    ).copyWith(side: _ring(colors));
+
+const _fallback = [
+  'Nunito',
+  'Roboto',
+  'Noto Sans Thai',
+  'Noto Sans Arabic',
+  'Noto Sans Devanagari',
+  'Noto Sans Bengali',
+  'Noto Sans JP',
+  'Noto Sans KR',
+  'Noto Sans TC',
+];
 
 ThemeData cogniviaTheme(
   Brightness brightness, {
@@ -58,17 +146,7 @@ ThemeData cogniviaTheme(
     // Rounded, playful Nunito everywhere (Lexend when the reading-friendly
     // font is on); Baloo 2 for headings and big numbers, below.
     fontFamily: readable ? 'Lexend' : 'Nunito',
-    fontFamilyFallback: const [
-      'Nunito',
-      'Roboto',
-      'Noto Sans Thai',
-      'Noto Sans Arabic',
-      'Noto Sans Devanagari',
-      'Noto Sans Bengali',
-      'Noto Sans JP',
-      'Noto Sans KR',
-      'Noto Sans TC',
-    ],
+    fontFamilyFallback: _fallback,
     // Transparent: every route sits on BvBackdrop (see BvPageTransitions).
     scaffoldBackgroundColor: Colors.transparent,
     visualDensity: VisualDensity.standard,
@@ -83,10 +161,7 @@ ThemeData cogniviaTheme(
   // Cyrillic and other scripts Baloo 2 lacks via the fallback list).
   TextStyle? display(TextStyle? style) => readable
       ? style
-      : style?.copyWith(
-          fontFamily: 'Baloo 2',
-          fontFamilyFallback: const ['Nunito', 'Roboto'],
-        );
+      : style?.copyWith(fontFamily: 'Baloo 2', fontFamilyFallback: _fallback);
   final typography = base.copyWith(
     displayLarge: display(base.displayLarge),
     displayMedium: display(base.displayMedium),
@@ -120,53 +195,15 @@ ThemeData cogniviaTheme(
         color: colors.onSurfaceVariant,
       ),
     ),
+    // One set of buttons for the whole app, the games included.
     filledButtonTheme: FilledButtonThemeData(
-      style:
-          FilledButton.styleFrom(
-            minimumSize: const Size(48, 54),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-            ),
-            textStyle: typography.labelLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ).copyWith(
-            // Keyboard focus is a ring, never only a faint tint.
-            side: WidgetStateProperty.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? BorderSide(color: colors.primary, width: 3)
-                  : null,
-            ),
-          ),
+      style: bvFilledButton(colors, typography),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(48, 54),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        side: BorderSide(color: colors.outlineVariant, width: 1.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      ),
+      style: bvOutlinedButton(colors, typography),
     ),
     textButtonTheme: TextButtonThemeData(
-      style:
-          TextButton.styleFrom(
-            minimumSize: const Size(48, 48),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            textStyle: typography.labelLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ).copyWith(
-            // Keyboard focus is a ring, never only a faint tint.
-            side: WidgetStateProperty.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? BorderSide(color: colors.primary, width: 3)
-                  : null,
-            ),
-          ),
+      style: bvTextButton(colors, typography),
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
@@ -176,6 +213,9 @@ ThemeData cogniviaTheme(
     ),
     appBarTheme: AppBarThemeData(
       backgroundColor: Colors.transparent,
+      // Judged from the transparent colour above, a bar would always ask for
+      // white status bar icons.
+      systemOverlayStyle: bvSystemBars(brightness),
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       centerTitle: false,

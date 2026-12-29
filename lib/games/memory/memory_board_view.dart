@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import 'memory_grid_rules.dart';
 
 enum MemoryBoardPhase { preview, recall, feedback }
-
-enum _Mark { blank, target, pick, correct, missed, extra }
 
 class MemoryBoardView extends StatelessWidget {
   const MemoryBoardView({
@@ -14,128 +12,78 @@ class MemoryBoardView extends StatelessWidget {
     required this.board,
     required this.selected,
     required this.phase,
+    required this.round,
     required this.onToggle,
   });
 
   final MemoryBoard board;
   final Set<int> selected;
   final MemoryBoardPhase phase;
+
+  /// Which round this is, for the board's colour.
+  final int round;
   final ValueChanged<int>? onToggle;
+
+  PieceLook _look(int index) {
+    final picked = selected.contains(index);
+    final target = board.targets.contains(index);
+    return switch (phase) {
+      MemoryBoardPhase.preview => target ? PieceLook.lit : PieceLook.idle,
+      MemoryBoardPhase.recall => picked ? PieceLook.lit : PieceLook.idle,
+      MemoryBoardPhase.feedback => switch ((picked, target)) {
+        (true, true) => PieceLook.right,
+        (false, true) => PieceLook.missed,
+        (true, false) => PieceLook.wrong,
+        _ => PieceLook.rest,
+      },
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
     final side = board.tier.side;
-    return AspectRatio(
-      aspectRatio: 1,
-      child: GridView.count(
-        padding: EdgeInsets.zero,
-        physics: const NeverScrollableScrollPhysics(),
-        primary: false,
-        crossAxisCount: side,
-        mainAxisSpacing: 7,
-        crossAxisSpacing: 7,
-        children: List.generate(board.size, (index) {
-          final picked = selected.contains(index);
-          final target = board.targets.contains(index);
-          final mark = switch (phase) {
-            MemoryBoardPhase.preview => target ? _Mark.target : _Mark.blank,
-            MemoryBoardPhase.recall => picked ? _Mark.pick : _Mark.blank,
-            MemoryBoardPhase.feedback => switch ((picked, target)) {
-              (true, true) => _Mark.correct,
-              (false, true) => _Mark.missed,
-              (true, false) => _Mark.extra,
-              _ => _Mark.blank,
-            },
-          };
-          final row = index ~/ side + 1;
-          final column = index % side + 1;
-          final label = switch (mark) {
-            _Mark.target => copy.markedCell(row, column),
-            _Mark.correct => copy.correctCell(row, column),
-            _Mark.missed => copy.missedCell(row, column),
-            _Mark.extra => copy.extraCell(row, column),
+    final recall = phase == MemoryBoardPhase.recall;
+    return PlayGrid(
+      count: board.size,
+      columns: side,
+      maxWidth: 440 / side,
+      maxAspect: 1.3,
+      builder: (context, index) {
+        final (row, column) = (index ~/ side + 1, index % side + 1);
+        final look = _look(index);
+        return PlayPiece(
+          look: look,
+          face: PlayTheme.of(context).face(round),
+          stays: true,
+          // Study time starts with the first frame, so marks are there at once.
+          instant: phase == MemoryBoardPhase.preview,
+          wave: phase == MemoryBoardPhase.feedback
+              ? (row + column - 2) * 30.0
+              : 0,
+          settles: look == PieceLook.right && index == selected.last,
+          selected: recall && onToggle != null ? look == PieceLook.lit : null,
+          label: switch (look) {
+            PieceLook.lit when !recall => copy.markedCell(row, column),
+            PieceLook.right => copy.correctCell(row, column),
+            PieceLook.missed => copy.missedCell(row, column),
+            PieceLook.wrong => copy.extraCell(row, column),
             _ => copy.cell(row, column),
-          };
-          final toggle = onToggle;
-          final action = phase == MemoryBoardPhase.recall && toggle != null
-              ? () => toggle(index)
-              : null;
-          final (background, foreground, icon) = switch (mark) {
-            _Mark.blank => (
-              colors.surfaceContainerHighest,
-              colors.outline,
-              Icons.circle,
+          },
+          tapKey: ValueKey('memory-cell-$index'),
+          onTap: recall && onToggle != null ? () => onToggle!(index) : null,
+          content: (shown, ink) => switch (shown) {
+            PieceLook.lit || PieceLook.missed => DiamondMark(
+              ink,
+              hollow: shown == PieceLook.missed,
+              key: phase == MemoryBoardPhase.preview
+                  ? ValueKey('memory-target-$index')
+                  : null,
             ),
-            _Mark.target => (
-              colors.primary,
-              colors.onPrimary,
-              Icons.diamond_outlined,
-            ),
-            _Mark.pick => (
-              colors.secondaryContainer,
-              colors.onSecondaryContainer,
-              CandyIcons.check,
-            ),
-            _Mark.correct => (
-              colors.primary,
-              colors.onPrimary,
-              CandyIcons.check,
-            ),
-            _Mark.missed => (
-              colors.primaryContainer,
-              colors.onPrimaryContainer,
-              Icons.diamond_outlined,
-            ),
-            _Mark.extra => (
-              colors.errorContainer,
-              colors.onErrorContainer,
-              CandyIcons.cross,
-            ),
-          };
-          final shape = RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(13),
-            side: BorderSide(
-              color: mark == _Mark.blank || mark == _Mark.pick
-                  ? colors.outline
-                  : Colors.transparent,
-            ),
-          );
-          return FocusTraversalOrder(
-            order: NumericFocusOrder(index.toDouble()),
-            child: Semantics(
-              label: label,
-              selected: action != null ? picked : null,
-              button: action != null ? true : null,
-              onTap: action,
-              child: ExcludeSemantics(
-                child: Material(
-                  color: background,
-                  shape: shape,
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: ValueKey('memory-cell-$index'),
-                    onTap: action,
-                    focusColor: colors.primary.withValues(alpha: 0.26),
-                    customBorder: shape,
-                    child: Center(
-                      child: Icon(
-                        icon,
-                        key: mark == _Mark.target
-                            ? ValueKey('memory-target-$index')
-                            : null,
-                        size: mark == _Mark.blank ? 5 : 23,
-                        color: foreground,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
+            _ => null,
+          },
+        );
+      },
     );
   }
 }

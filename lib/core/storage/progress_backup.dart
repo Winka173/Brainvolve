@@ -2519,7 +2519,9 @@ final class ProgressBackup {
     return payload;
   }
 
-  static ProgressBackup decode(Uint8List bytes) {
+  /// With [lenient], entries this app cannot read are left out and counted in
+  /// [unreadable] instead of making the whole backup useless.
+  static ProgressBackup decode(Uint8List bytes, {bool lenient = false}) {
     if (bytes.length > maxBytes) throw const BackupTooLarge();
     final envelope = _record(_decodeJson(utf8.decode(bytes)), const {
       'format',
@@ -2539,10 +2541,96 @@ final class ProgressBackup {
     if (sha256.convert(utf8.encode(payload)).toString() != envelope['sha256']) {
       throw const FormatException('Backup checksum mismatch.');
     }
-    return _fromPayload(version, payload, maxSessions);
+    return _fromPayload(version, payload, maxSessions, lenient: lenient);
   }
 
+  /// How many entries of the file this app could not read and left out.
+  int get unreadable => _unreadable;
+  var _unreadable = 0;
+
   static ProgressBackup _fromPayload(
+    int version,
+    String payload,
+    int sessionLimit, {
+    bool lenient = false,
+  }) {
+    try {
+      return _readPayload(version, payload, sessionLimit);
+    } on BackupTooLarge {
+      rethrow;
+    } on Object {
+      final (:kept, :dropped) = lenient
+          ? _readableParts(version, payload)
+          : (kept: null, dropped: 0);
+      if (kept == null) rethrow;
+      return _readPayload(version, kept, sessionLimit).._unreadable = dropped;
+    }
+  }
+
+  /// The payload without the entries that cannot be read on their own, or null
+  /// when that would not help: one bad session must not take the player's
+  /// whole progress with it. The checksum has already shown that the file is
+  /// what the app wrote.
+  static ({String? kept, int dropped}) _readableParts(
+    int version,
+    String payload,
+  ) {
+    const nothing = (kept: null, dropped: 0);
+    if (version < expandedCatalogVersion) return nothing;
+    final Map<String, dynamic> decoded;
+    try {
+      // Without the nesting limit, which is one more thing an entry can break.
+      final value = jsonDecode(payload);
+      if (value is! Map<String, dynamic> || value['sessions'] is! List) {
+        return nothing;
+      }
+      decoded = value;
+    } on FormatException {
+      return nothing;
+    }
+    bool reads(Map<String, Object?> parts) {
+      try {
+        _readPayload(
+          version,
+          jsonEncode({'games': decoded['games'], 'sessions': [], ...parts}),
+          maxSessions,
+        );
+        return true;
+      } on Object {
+        return false;
+      }
+    }
+
+    // The frame itself, such as an unknown game in the list, has to be right.
+    if (!reads(const {})) return nothing;
+    var dropped = 0;
+    final sessions = <Object?>[];
+    for (final row in decoded['sessions'] as List) {
+      if (reads({
+        'sessions': [row],
+      })) {
+        sessions.add(row);
+      } else {
+        dropped++;
+      }
+    }
+    final kept = <String, Object?>{
+      'games': decoded['games'],
+      'sessions': sessions,
+    };
+    for (final MapEntry(:key, :value) in decoded.entries) {
+      if (kept.containsKey(key)) continue;
+      if (reads({key: value})) {
+        kept[key] = value;
+      } else {
+        dropped++;
+      }
+    }
+    if (dropped == 0 || kept.length == 2 && sessions.isEmpty) return nothing;
+    return (kept: jsonEncode(kept), dropped: dropped);
+  }
+
+  static ProgressBackup _readPayload(
     int version,
     String payload,
     int sessionLimit,
@@ -4078,7 +4166,7 @@ final class ProgressBackupSet {
 
   /// Reassembles parts given in any order and verifies the whole set before
   /// returning one backup to restore in a single transaction.
-  static ProgressBackup decode(List<Uint8List> files) {
+  static ProgressBackup decode(List<Uint8List> files, {bool lenient = false}) {
     if (files.isEmpty || files.length > maxParts) {
       throw const FormatException('Unexpected number of backup parts.');
     }
@@ -4166,6 +4254,7 @@ final class ProgressBackupSet {
       version,
       payload,
       ProgressBackup.maxSetSessions,
+      lenient: lenient,
     );
   }
 }

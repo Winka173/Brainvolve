@@ -1,8 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/hidden_study_interval.dart';
 import '../language/word_builder_rules.dart';
 import 'word_recall_rules.dart';
 import 'word_recall_session.dart';
@@ -41,7 +43,7 @@ class WordRecallScreen extends StatelessWidget {
         return copy.wordRecallScope(tier.rounds, tier.words, tier.delaySeconds);
       },
       practice: () => WordRecallRun(WordRecallDeck.practice(language)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeWordRecall,
         latest: store.latestWordRecall,
@@ -59,95 +61,191 @@ class WordRecallScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   WordRecallRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  return switch (run.phase) {
-    WordRecallPhase.read => [
-      ChoiceHeading(copy.wordRecallStudy),
-      const SizedBox(height: 8),
-      Text(copy.wordRecallStudyHelp),
-      const SizedBox(height: 14),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [for (final word in run.words) _WordPill(word)],
+
+  final phase = run.phase;
+  final typing =
+      phase == WordRecallPhase.recall &&
+      MediaQuery.viewInsetsOf(context).bottom > 0;
+  final brief = typing || PlayAsk.tight(context);
+  Widget words(List<String> words, {Color? face}) => PlayFlow(
+    texts: words,
+    size: 38,
+    height: 70,
+    gap: 10,
+    rtl: Directionality.of(context) == TextDirection.rtl,
+    builder: (context, i, font) => PlayPiece(
+      order: i,
+      face: face ?? PlayTheme.of(context).face(run.round),
+      label: words[i],
+      content: (look, ink) => PieceText(
+        words[i],
+        color: ink,
+        size: font,
+        pad: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       ),
-      const SizedBox(height: 18),
-      FilledButton(
+    ),
+  );
+  return switch (phase) {
+    WordRecallPhase.read => PlayRound(
+      ask: PlayAsk(
+        copy.wordRecallStudy,
+        note: copy.wordRecallStudyHelp,
+        brief: brief,
+      ),
+      minBoard: run.words.length * 42.0 + 60,
+      action: FilledButton(
         onPressed: act == null ? null : () => act(WordRecallRun.hideAction),
-        child: Text(copy.wordRecallHide),
+        child: Text(copy.wordRecallHide, textAlign: TextAlign.center),
       ),
-    ],
-    WordRecallPhase.delay => [
-      HiddenStudyInterval(
+      board: words(run.words),
+    ),
+    WordRecallPhase.delay => PlayRound(
+      ask: PlayAsk(copy.wordRecallHidden, brief: brief),
+      minBoard: 260,
+      board: _Delay(
+        key: ValueKey(run.round),
         duration: run.deck.delay,
-        heading: copy.wordRecallHidden,
-        waiting: copy.wordRecallWait,
-        ready: copy.wordRecallReady,
-        revealLabel: copy.wordRecallStart,
-        reveal: act == null ? null : () => act(WordRecallRun.beginAction),
+        begin: act == null ? null : () => act(WordRecallRun.beginAction),
       ),
-    ],
-    WordRecallPhase.recall => [
-      _RecallEntry(key: ValueKey(run.round), run: run, act: act),
-    ],
-    WordRecallPhase.review => [
-      ChoiceHeading(
+    ),
+    WordRecallPhase.recall => PlayRound(
+      ask: PlayAsk(
+        copy.wordRecallEnter,
+        note: copy.wordRecallSlots(run.entered.length, run.words.length),
+        brief: brief,
+      ),
+      minBoard: typing ? 150 : 170 + run.words.length * 42.0,
+      board: _RecallEntry(
+        key: ValueKey(run.round),
+        run: run,
+        act: act,
+        typing: typing,
+        words: words,
+      ),
+    ),
+    WordRecallPhase.review => PlayRound(
+      ask: PlayAsk(
         copy.wordRecallCount(run.recalled.length, run.words.length),
+        brief: brief,
       ),
-      const SizedBox(height: 12),
-      for (final word in run.words)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Text(
-            run.recalled.contains(word)
-                ? copy.wordRecallRecalled(word)
-                : copy.wordRecallMissed(word),
-            style: theme.textTheme.titleMedium,
+      said: copy.wordRecallCount(run.recalled.length, run.words.length),
+      // The words are there to read.
+      auto: false,
+      minBoard: 220,
+      board: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 14,
+            children: [
+              PlayLines(
+                run.words,
+                marks: [
+                  for (final word in run.words) run.recalled.contains(word),
+                ],
+                labels: [
+                  for (final word in run.words)
+                    run.recalled.contains(word)
+                        ? copy.wordRecallRecalled(word)
+                        : copy.wordRecallMissed(word),
+                ],
+              ),
+              PlayTitle(copy.wordRecallSubmitted, size: 19),
+              PlayText(
+                run.entered.isEmpty
+                    ? copy.wordRecallNone
+                    : run.entered.join(' · '),
+              ),
+            ],
           ),
         ),
-      const SizedBox(height: 10),
-      Text(copy.wordRecallSubmitted, style: theme.textTheme.titleSmall),
-      const SizedBox(height: 4),
-      if (run.entered.isEmpty) Text(copy.wordRecallNone),
-      Wrap(
-        spacing: 8,
-        runSpacing: 6,
-        children: [for (final word in run.entered) _WordPill(word)],
       ),
-    ],
+    ),
   };
 }
 
-class _WordPill extends StatelessWidget {
-  const _WordPill(this.word);
+/// The wait between reading and writing. Nothing moves, so it disturbs
+/// nothing.
+class _Delay extends StatefulWidget {
+  const _Delay({super.key, required this.duration, required this.begin});
 
-  final String word;
+  final Duration duration;
+  final VoidCallback? begin;
+
+  @override
+  State<_Delay> createState() => _DelayState();
+}
+
+class _DelayState extends State<_Delay> {
+  late final Timer _timer;
+  var _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(widget.duration, () => setState(() => _ready = true));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Text(word, style: theme.textTheme.titleMedium),
+    final copy = AppLocalizations.of(context);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            Center(
+              child: PlayDot(
+                mood: _ready ? DotMood.watch : DotMood.asleep,
+                size: 92,
+              ),
+            ),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _ready ? copy.wordRecallReady : copy.wordRecallWait,
+                textAlign: TextAlign.center,
+                style: playText(context, 17),
+              ),
+            ),
+            FilledButton(
+              onPressed: _ready ? widget.begin : null,
+              child: Text(copy.wordRecallStart, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _RecallEntry extends StatefulWidget {
-  const _RecallEntry({super.key, required this.run, required this.act});
+  const _RecallEntry({
+    super.key,
+    required this.run,
+    required this.act,
+    required this.typing,
+    required this.words,
+  });
+
+  /// The system keyboard is open: only the field is left.
+  final bool typing;
+  final Widget Function(List<String> words, {Color? face}) words;
 
   final WordRecallRun run;
   final ValueChanged<String>? act;
@@ -208,48 +306,56 @@ class _RecallEntryState extends State<_RecallEntry> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ChoiceHeading(copy.wordRecallEnter),
-        const SizedBox(height: 8),
-        Text(copy.wordRecallSlots(_accepted, run.words.length)),
-        if (!full) ...[
-          const SizedBox(height: 12),
-          TextField(
-            controller: _draft,
-            keyboardType: TextInputType.text,
-            textInputAction: TextInputAction.done,
-            textCapitalization: TextCapitalization.none,
-            autocorrect: false,
-            enableSuggestions: false,
-            smartQuotesType: SmartQuotesType.disabled,
-            onEditingComplete: () {},
-            onSubmitted: (_) => _submit(),
-            onChanged: (_) => setState(() => _error = null),
-            decoration: InputDecoration(
-              labelText: copy.wordRecallField,
-              errorText: _error,
-              errorMaxLines: 3,
-            ),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton(
-            onPressed: widget.act == null ? null : _submit,
-            child: Text(copy.wordRecallAdd),
-          ),
-        ],
-        if (run.entered.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Wrap(
+        if (!full)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
-            runSpacing: 6,
-            children: [for (final word in run.entered) _WordPill(word)],
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _draft,
+                  keyboardType: TextInputType.text,
+                  textInputAction: TextInputAction.done,
+                  textCapitalization: TextCapitalization.none,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  smartQuotesType: SmartQuotesType.disabled,
+                  onEditingComplete: () {},
+                  onSubmitted: (_) => _submit(),
+                  onChanged: (_) => setState(() => _error = null),
+                  decoration: InputDecoration(
+                    labelText: copy.wordRecallField,
+                    errorText: _error,
+                    errorMaxLines: 3,
+                  ),
+                ),
+              ),
+              IconButton.filled(
+                onPressed: widget.act == null ? null : _submit,
+                constraints: const BoxConstraints.tightFor(
+                  width: 56,
+                  height: 56,
+                ),
+                icon: Icon(
+                  Icons.add_rounded,
+                  color: Theme.of(context).colorScheme.onPrimary,
+                  semanticLabel: copy.wordRecallAdd,
+                ),
+              ),
+            ],
           ),
-        ],
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
+        Expanded(
+          child: widget.typing
+              ? const SizedBox()
+              : widget.words(run.entered, face: PlayTone.plain),
+        ),
+        const SizedBox(height: 12),
         FilledButton(
           onPressed: widget.act == null || _draft.text.trim().isNotEmpty
               ? null
               : () => widget.act?.call(WordRecallRun.finishAction),
-          child: Text(copy.wordRecallGrade),
+          child: Text(copy.wordRecallGrade, textAlign: TextAlign.center),
         ),
       ],
     );

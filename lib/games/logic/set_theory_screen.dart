@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import 'set_theory_rules.dart';
 import 'set_theory_session.dart';
 
@@ -37,7 +37,7 @@ class SetTheoryScreen extends StatelessWidget {
         return copy.setTheoryScope(tier.rounds, tier.sets, tier.elements);
       },
       practice: () => SetTheoryRun(const SetTheoryDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeSetTheory,
         latest: store.latestSetTheory,
@@ -52,185 +52,143 @@ class SetTheoryScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SetTheoryRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
-  final colors = theme.colorScheme;
   final puzzle = run.puzzle;
   final selected = puzzle.members(run.selected);
   final target = puzzle.members(puzzle.target);
-  final operations = _operations(puzzle.expression).toSet();
-  return [
-    ChoiceHeading(copy.setTheoryQuestion),
-    const SizedBox(height: 9),
-    DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: colors.primaryContainer,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(13),
-        child: Text(
-          _formula(puzzle.expression),
-          semanticsLabel: copy.setTheoryExpression(
-            _formula(puzzle.expression),
-            _spoken(copy, puzzle.expression),
-          ),
-          style: theme.textTheme.titleLarge?.copyWith(
-            color: colors.onPrimaryContainer,
-            fontFamilyFallback: _symbolFonts,
-            height: 1.4,
-          ),
+  final ask = PlayAsk(
+    copy.setTheoryQuestion,
+    note: copy.setTheorySelectedCount(selected.length),
+  );
+  final right = copy.setTheoryExpected(_notation(copy, target));
+  final review = PlayAsk(
+    right,
+    note: run.correct ? null : copy.setTheoryChosen(_notation(copy, selected)),
+  );
+  final lines = puzzle.sets.length;
+  return PlayRound(
+    ask: run.reviewing ? review : ask,
+    asks: [ask, review],
+    said: run.reviewing ? saidVerdict(context, run.correct, right) : null,
+    hold: 1500,
+    minBoard: SampleBoard.least(200, height: 66 + lines * 30),
+    board: SampleBoard(
+      height: 66 + lines * 30,
+      aspect: 2,
+      share: .4,
+      sample: _Sets(puzzle),
+      board: RecallGrid(
+        run: run,
+        send: act,
+        count: puzzle.elements,
+        toggles: true,
+        instant: true,
+        maxAspect: 1,
+        minAspect: .5,
+        look: (index) => markLook(
+          marked: selected.contains(index + 1),
+          target: target.contains(index + 1),
+          graded: run.reviewing,
         ),
+        content: (index, look, ink) =>
+            PieceText('${index + 1}', color: ink, size: 36),
+        label: (index) {
+          final element = index + 1;
+          if (!run.reviewing) return copy.setTheoryElement(element);
+          return copy.setTheoryFeedback(element, switch ((
+            selected.contains(element),
+            target.contains(element),
+          )) {
+            (true, true) => copy.setTheoryIncluded,
+            (true, false) => copy.setTheoryExtra,
+            (false, true) => copy.setTheoryMissing,
+            (false, false) => copy.setTheoryExcluded,
+          });
+        },
+        action: (index) => act == null || run.reviewing
+            ? null
+            : SetTheoryRun.toggle(index + 1),
       ),
     ),
-    const SizedBox(height: 12),
-    for (final (index, set) in puzzle.sets.indexed)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 5),
-        child: Text('${_set(index)} = ${_notation(copy, puzzle.members(set))}'),
-      ),
-    if (!run.reviewing) ...[
-      ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        title: Text(copy.setTheoryLegend),
-        expandedAlignment: AlignmentDirectional.centerStart,
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(copy.setTheoryUniverse),
-          for (final operation in operations)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                _help(copy, operation),
-                style: const TextStyle(fontFamilyFallback: _symbolFonts),
-              ),
-            ),
-        ],
-      ),
-      const SizedBox(height: 7),
-      ChoiceHeading(copy.setTheorySelection),
-      const SizedBox(height: 5),
-      Text(copy.setTheorySelectedCount(selected.length)),
-    ] else ...[
-      const SizedBox(height: 8),
-      ChoiceHeading(copy.setTheoryExpected(_notation(copy, target))),
-      const SizedBox(height: 5),
-      Text(
-        copy.setTheoryChosen(_notation(copy, selected)),
-        style: const TextStyle(fontFamilyFallback: _symbolFonts),
-      ),
-    ],
-    const SizedBox(height: 8),
-    Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: [
-        for (var element = 1; element <= puzzle.elements; element++)
-          if (run.reviewing)
-            _Verdict(
-              element: element,
-              picked: selected.contains(element),
-              belongs: target.contains(element),
-            )
-          else
-            MergeSemantics(
-              child: Semantics(
-                checked: selected.contains(element),
-                child: OutlinedButton(
-                  onPressed: act == null
-                      ? null
-                      : () => act(SetTheoryRun.toggle(element)),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(57, 48),
-                    padding: const EdgeInsets.symmetric(horizontal: 9),
-                    backgroundColor: selected.contains(element)
-                        ? colors.primaryContainer
-                        : null,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '$element',
-                        semanticsLabel: copy.setTheoryElement(element),
-                      ),
-                      const SizedBox(width: 3),
-                      SizedBox(
-                        width: 14,
-                        child: selected.contains(element)
-                            ? const Icon(CandyIcons.check, size: 14)
-                            : null,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-      ],
+    action: FilledButton(
+      onPressed: act == null ? null : () => act(SetTheoryRun.gradeAction),
+      child: Text(copy.setTheoryCheck, textAlign: TextAlign.center),
     ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 15),
-      FilledButton(
-        onPressed: act == null ? null : () => act(SetTheoryRun.gradeAction),
-        child: Text(copy.setTheoryCheck),
+    extras: Builder(
+      builder: (context) => TextButton.icon(
+        onPressed: () => showPlayNotes(
+          context,
+          title: copy.setTheoryLegend,
+          lines: [
+            copy.setTheoryUniverse,
+            for (final operation in _operations(puzzle.expression).toSet())
+              _help(copy, operation),
+          ],
+        ),
+        icon: const Icon(Icons.menu_book_rounded),
+        label: Text(copy.setTheoryLegend),
       ),
-    ],
-  ];
+    ),
+  );
 }
 
-class _Verdict extends StatelessWidget {
-  const _Verdict({
-    required this.element,
-    required this.picked,
-    required this.belongs,
-  });
+/// The expression, large, over the sets it is made of.
+class _Sets extends StatelessWidget {
+  const _Sets(this.puzzle);
 
-  final int element;
-  final bool picked;
-  final bool belongs;
+  final SetTheoryPuzzle puzzle;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final (status, icon) = switch ((picked, belongs)) {
-      (true, true) => (copy.setTheoryIncluded, CandyIcons.check),
-      (true, false) => (copy.setTheoryExtra, CandyIcons.cross),
-      (false, true) => (copy.setTheoryMissing, Icons.add_rounded),
-      (false, false) => (copy.setTheoryExcluded, null),
-    };
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: copy.setTheoryFeedback(element, status),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(9),
-          color: picked != belongs
-              ? colors.errorContainer
-              : picked
-              ? colors.primaryContainer
-              : colors.surfaceContainerLow,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('$element', style: theme.textTheme.labelLarge),
-              if (icon != null) ...[
-                const SizedBox(width: 4),
-                Icon(icon, size: 16),
-              ],
-            ],
+    final formula = _formula(puzzle.expression);
+    Widget line(String text, double size, {String? label}) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        text,
+        semanticsLabel: label,
+        maxLines: 1,
+        // Formulas read from the left in every language.
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+        style: playText(
+          context,
+          size,
+          display: true,
+          color: PlayTone.onFace,
+        ).copyWith(fontFamilyFallback: _symbolFonts),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Flexible(
+            flex: 3,
+            child: line(
+              formula,
+              38,
+              label: copy.setTheoryExpression(
+                formula,
+                _spoken(copy, puzzle.expression),
+              ),
+            ),
           ),
-        ),
+          for (final (index, set) in puzzle.sets.indexed)
+            Flexible(
+              flex: 2,
+              child: line(
+                '${_set(index)} = ${_notation(copy, puzzle.members(set))}',
+                21,
+              ),
+            ),
+        ],
       ),
     );
   }

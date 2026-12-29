@@ -28,7 +28,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    await tap(tester, find.text(copy.gearPuzzleInput(8)));
+    await tap(
+      tester,
+      find.bySemanticsLabel(RegExp(RegExp.escape(copy.gearPuzzleInput(8)))),
+    );
     expect(
       find.text(
         copy.gearPuzzleNow(

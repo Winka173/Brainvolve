@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import '../framework/timed_exposure.dart';
+import '../framework/play/play.dart';
 import 'signal_watch_rules.dart';
 import 'signal_watch_session.dart';
 
@@ -46,7 +46,7 @@ class _SignalWatchScreenState extends State<SignalWatchScreen> {
       setupExtra: _modePicker,
       practice: () =>
           SignalWatchRun(SignalWatchDeck.practice(), SignalWatchMode.stepped),
-      buildBoard: _board,
+      playRound: _play,
       advanceLabel: (copy, _) => copy.signalWatchNextBlock,
       showRoundProgress: false,
       actions: (
@@ -93,155 +93,121 @@ class _SignalWatchScreenState extends State<SignalWatchScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   SignalWatchRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final colors = Theme.of(context).colorScheme;
-  return [
-    ChoiceHeading(copy.signalWatchBlock(run.round + 1, run.roundCount)),
-    const SizedBox(height: 9),
-    if (run.reviewing)
-      _Review(run: run)
-    else ...[
-      _Beacon(mark: SignalMark.doubleBeacon, reference: true),
-      const SizedBox(height: 12),
-      if (run.showing)
-        if (run.timed)
-          TimedExposure(
-            key: ValueKey((run.cueIndex, run.marked)),
-            duration: Duration(milliseconds: run.remainingMs),
-            visible: _LiveCue(run: run, act: act),
-            concealed: SizedBox(
-              height: 90,
-              child: ColoredBox(color: colors.surfaceContainerLow),
+  final total = run.stream.length;
+  final brief = PlayAsk.tight(context);
+  if (run.reviewing) {
+    final outcomes = run.outcomes;
+    int count(SignalOutcome of) => outcomes.where((item) => item == of).length;
+    final summary = copy.signalWatchSummary(
+      count(SignalOutcome.detected),
+      count(SignalOutcome.missed),
+      count(SignalOutcome.interference),
+    );
+    return PlayRound(
+      ask: PlayAsk(summary),
+      said: saidVerdict(context, run.correct, summary),
+      auto: false,
+      figure: '$total/$total',
+      progress: 1,
+      board: RecallReview([
+        for (final (index, outcome) in outcomes.indexed)
+          if (_reviewLabel(copy, outcome) case final label?)
+            (
+              right: outcome == SignalOutcome.detected,
+              lead: CustomPaint(
+                painter: _MarkPainter(run.stream[index].mark, PlayTone.onFace),
+              ),
+              title: null,
+              chosen: null,
+              answer: copy.signalWatchReviewCue(
+                index + 1,
+                _name(copy, run.stream[index].mark),
+                label,
+              ),
+              reason: null,
             ),
-            hide: act == null ? null : () => act(SignalWatchRun.endCueAction),
-          )
-        else
-          _LiveCue(run: run, act: act)
-      else ...[
-        Text(run.timed ? copy.signalWatchTimedHelp : copy.signalWatchStepHelp),
-        const SizedBox(height: 9),
-        FilledButton(
-          onPressed: act == null ? null : () => act(SignalWatchRun.showAction),
-          child: Text(copy.signalWatchStart),
-        ),
-      ],
-    ],
-  ];
-}
-
-class _LiveCue extends StatelessWidget {
-  const _LiveCue({required this.run, required this.act});
-
-  final SignalWatchRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final mark = act == null || run.marked
+      ]),
+    );
+  }
+  final ask = PlayAsk(
+    copy.signalWatchBlock(run.round + 1, run.roundCount),
+    brief: brief,
+    note: run.showing && brief
         ? null
-        : () => act!(SignalWatchRun.markAction);
-    final advance = act == null
+        : run.timed
+        ? copy.signalWatchTimedHelp
+        : copy.signalWatchStepHelp,
+  );
+  Widget mark(SignalMark mark) => CustomPaint(
+    size: Size.infinite,
+    painter: _MarkPainter(mark, PlayTone.onFace),
+  );
+  return PlayRound(
+    ask: ask,
+    minBoard: 290,
+    figure: '${run.cueIndex + 1}/$total',
+    figureLabel: copy.signalWatchPosition(run.cueIndex + 1, total),
+    progress: run.cueIndex / total,
+    action: run.showing
         ? null
-        : () => act!(SignalWatchRun.endCueAction);
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyD): ?mark,
-        if (!run.timed)
-          const SingleActivator(LogicalKeyboardKey.keyN): ?advance,
+        : FilledButton(
+            autofocus: true,
+            onPressed: act == null
+                ? null
+                : () => act(SignalWatchRun.showAction),
+            child: Text(copy.signalWatchStart, textAlign: TextAlign.center),
+          ),
+    board: PlayStream(
+      item: (run.round, run.cueIndex),
+      live: run.showing,
+      pinned: PinnedTarget(
+        title: copy.signalWatchTarget('').replaceAll(RegExp(r'[\s:：·]+$'), ''),
+        label: copy.signalWatchTarget(_name(copy, SignalMark.doubleBeacon)),
+        child: mark(SignalMark.doubleBeacon),
+      ),
+      cue: CuePiece(aspect: 1.35, child: mark(run.cue.mark)),
+      cueLabel: copy.signalWatchCue(_name(copy, run.cue.mark)),
+      empty: const CuePiece.empty(aspect: 1.35),
+      count: run.timed ? 1 : 2,
+      face: PlayTheme.of(context).face(run.round),
+      option: (i) =>
+          (look, ink) => PieceText(
+            i == 1
+                ? copy.signalWatchNextCue
+                : run.marked
+                ? copy.signalWatchMarked
+                : copy.signalWatchMark,
+            color: ink,
+            size: 28,
+          ),
+      optionLabel: (i) => i == 1
+          ? copy.signalWatchNextCue
+          : run.marked
+          ? copy.signalWatchMarked
+          : copy.signalWatchMark,
+      look: (i) => i == 0 && run.marked ? PieceLook.lit : PieceLook.idle,
+      keys: {
+        LogicalKeyboardKey.keyD: 0,
+        if (!run.timed) LogicalKeyboardKey.keyN: 1,
       },
-      child: Focus(
-        autofocus: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(copy.signalWatchPosition(run.cueIndex + 1, run.stream.length)),
-            const SizedBox(height: 6),
-            _Beacon(mark: run.cue.mark),
-            const SizedBox(height: 10),
-            FilledButton(
-              onPressed: mark,
-              child: Text(
-                run.marked ? copy.signalWatchMarked : copy.signalWatchMark,
-              ),
-            ),
-            if (!run.timed)
-              OutlinedButton(
-                onPressed: advance,
-                child: Text(copy.signalWatchNextCue),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Beacon extends StatelessWidget {
-  const _Beacon({required this.mark, this.reference = false});
-
-  final SignalMark mark;
-  final bool reference;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final name = _name(copy, mark);
-    final label = reference
-        ? copy.signalWatchTarget(name)
-        : copy.signalWatchCue(name);
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: label,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: reference
-              ? colors.primaryContainer
-              : colors.surfaceContainerLow,
-          border: Border.all(
-            color: reference ? colors.primary : colors.outlineVariant,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          child: Row(
-            children: [
-              SizedBox(
-                width: reference ? 62 : 85,
-                height: reference ? 44 : 64,
-                child: CustomPaint(
-                  painter: _MarkPainter(
-                    mark,
-                    reference ? colors.onPrimaryContainer : colors.onSurface,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  label,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: reference
-                        ? colors.onPrimaryContainer
-                        : colors.onSurface,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+      left: run.timed ? Duration(milliseconds: run.remainingMs) : null,
+      onExpire: act == null ? null : () => act(SignalWatchRun.endCueAction),
+      busy: act == null,
+      onAnswer: (i) {
+        if (i == 1) {
+          act?.call(SignalWatchRun.endCueAction);
+        } else if (!run.marked) {
+          act?.call(SignalWatchRun.markAction);
+        }
+      },
+    ),
+  );
 }
 
 class _MarkPainter extends CustomPainter {
@@ -304,45 +270,6 @@ class _MarkPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MarkPainter oldDelegate) =>
       oldDelegate.mark != mark || oldDelegate.color != color;
-}
-
-class _Review extends StatelessWidget {
-  const _Review({required this.run});
-
-  final SignalWatchRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final outcomes = run.outcomes;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          copy.signalWatchSummary(
-            outcomes.where((item) => item == SignalOutcome.detected).length,
-            outcomes.where((item) => item == SignalOutcome.missed).length,
-            outcomes.where((item) => item == SignalOutcome.interference).length,
-          ),
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: 9),
-        for (final (index, item) in outcomes.indexed)
-          if (_reviewLabel(copy, item) case final label?)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 5),
-              child: Text(
-                copy.signalWatchReviewCue(
-                  index + 1,
-                  _name(copy, run.stream[index].mark),
-                  label,
-                ),
-              ),
-            ),
-      ],
-    );
-  }
 }
 
 String? _reviewLabel(AppLocalizations copy, SignalOutcome outcome) =>

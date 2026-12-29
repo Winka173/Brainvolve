@@ -116,6 +116,21 @@ class _CloudScreenState extends State<CloudScreen> {
     };
     final message = problem ?? _message;
     final failed = problem != null || _failed;
+    // The answer to "Back up" and "Restore" stands under those buttons, not
+    // below the account deletion.
+    final nearButtons = account.signedIn && !_deleting;
+    final said = [
+      if (message != null) ...[
+        const SizedBox(height: 12),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            message,
+            style: failed ? TextStyle(color: theme.colorScheme.error) : null,
+          ),
+        ),
+      ],
+    ];
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -205,8 +220,14 @@ class _CloudScreenState extends State<CloudScreen> {
                     await _run(() async {
                       final outcome = await account.sync!.restore();
                       return switch (outcome) {
-                        CloudSyncRestored(:final report) => (
-                          copy.cloudRestoreDone(report.added + report.updated),
+                        CloudSyncRestored(:final report, :final unreadable) => (
+                          [
+                            copy.cloudRestoreDone(
+                              report.added + report.updated,
+                            ),
+                            if (unreadable > 0)
+                              copy.backupUnreadable(unreadable),
+                          ].join('\n'),
                           false,
                         ),
                         CloudSyncEmpty() => (copy.cloudRestoreEmpty, false),
@@ -217,6 +238,7 @@ class _CloudScreenState extends State<CloudScreen> {
             icon: const Icon(Icons.cloud_download_outlined),
             label: Text(copy.cloudRestoreTitle),
           ),
+          if (nearButtons) ...said,
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: _busy
@@ -242,16 +264,7 @@ class _CloudScreenState extends State<CloudScreen> {
               ),
             ),
         ],
-        if (message != null) ...[
-          const SizedBox(height: 12),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              message,
-              style: failed ? TextStyle(color: theme.colorScheme.error) : null,
-            ),
-          ),
-        ],
+        if (!nearButtons) ...said,
         const SizedBox(height: 16),
         Align(
           child: TextButton(

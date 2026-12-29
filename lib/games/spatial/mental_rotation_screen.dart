@@ -1,20 +1,16 @@
 import 'dart:math' as math;
 
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
+import '../../core/design/motion.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
-import '../framework/session_score_card.dart';
-import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
@@ -260,27 +256,16 @@ class _MentalRotationScreenState
       if (saveStatus == null) Navigator.pop(context);
       return;
     }
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.quitTitle,
+      body: copy.quitBody,
+      stay: copy.keepPlaying,
+      go: copy.quit,
     );
     if (!mounted) return;
     _confirming = false;
-    if (leave == true) {
+    if (confirmed) {
       Navigator.pop(context);
     } else if (!wasPaused &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -291,24 +276,14 @@ class _MentalRotationScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
     if (session == null || storageLocked) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (!mounted || confirmed != true) return;
+    if (!mounted || !confirmed) return;
     await storeSession(() async {
       await widget.store.discardRotation(session);
       if (!mounted) return;
@@ -321,421 +296,196 @@ class _MentalRotationScreenState
     });
   }
 
-  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
-    outcome: switch (_grade) {
-      final g? => g.correct ? RoundOutcome.right : RoundOutcome.wrong,
-      null => null,
-    },
-    title: switch (_grade) {
-      final g? => g.correct ? copy.praise1 : copy.miss1,
-      null => null,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: _next,
-      child: Text(
-        _practice
-            ? copy.practiceDone
-            : _run!.complete
-            ? copy.viewResults
-            : copy.next,
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.spatial,
       canPop:
           !storageLocked &&
           (!_inProgress ||
               (_session != null &&
                   (_stage == _Stage.paused || _session!.activeMs == null))),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmLeave(copy);
+      onLeave: () => _confirmLeave(copy),
+      onPause: _stage == _Stage.puzzle ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => _setup(copy),
+        _Stage.puzzle => _board(copy),
+        _Stage.paused => PlayPause(
+          title: copy.rotationTitle,
+          message: _restored
+              ? copy.rotationRestored(_run!.answered)
+              : copy.pauseHelp,
+          notice: _notice(copy),
+          onResume: storageLocked ? null : _resume,
+          onLeave: storageLocked ? null : () => Navigator.maybePop(context),
+          onDiscard:
+              _session != null &&
+                  _session!.completedMs == null &&
+                  !storageLocked
+              ? () => _discard(copy)
+              : null,
+          rules: [copy.rotationIntro],
+        ),
+        _Stage.result => _result(copy),
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.rotationTitle),
-          actions: [
-            if (_stage == _Stage.puzzle)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: _pause,
-                icon: const Icon(Icons.pause_rounded),
-              ),
-          ],
-        ),
-        bottomNavigationBar: _stage == _Stage.puzzle && _grade != null
-            ? _reviewAction(copy)
-            : null,
-        body: SafeArea(
-          top: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 648),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 26),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (saveStatus case final status?) _notice(copy, status),
-                    if (storageBusy && _stage == _Stage.setup)
-                      Center(
-                        child: CircularProgressIndicator(
-                          semanticsLabel: copy.loadingSession,
-                        ),
-                      )
-                    else
-                      switch (_stage) {
-                        _Stage.setup => _setup(copy),
-                        _Stage.puzzle => BoardSkin(
-                          feel: true,
-                          skill: GameSkillScope.maybeOf(context),
-                          child: _board(copy),
-                        ),
-                        _Stage.paused => _paused(copy),
-                        _Stage.result => _result(copy),
-                      },
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: SessionStorageNotice(
-      status: status,
-      busy: storageBusy,
-      reload: _load,
-      retry: _pendingSelection != null
-          ? _saveSelection
-          : _stage == _Stage.paused
-          ? retryStoredSession
-          : null,
-      retryLabel: _pendingSelection != null ? copy.retrySaveAnswer : null,
-    ),
+  Widget? _notice(AppLocalizations copy) => playNotice(
+    status: saveStatus,
+    busy: storageBusy,
+    reload: _load,
+    retry: _pendingSelection != null
+        ? _saveSelection
+        : _stage == _Stage.paused
+        ? retryStoredSession
+        : null,
+    retryLabel: _pendingSelection != null ? copy.retrySaveAnswer : null,
   );
 
   Widget _setup(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final temporary = saveStatus == SessionSaveStatus.unavailable || _temporary;
+    return PlaySetup(
+      title: copy.rotationTitle,
+      rule: copy.rotationIntro,
+      notice: _notice(copy),
+      locked: storageLocked,
+      temporary: temporary,
+      onStart: () {
+        if (temporary) {
+          _temporary = true;
+          clearStorageNotice();
+        }
+        _start();
+      },
+      onTutorial: storageLocked ? null : () => _start(practice: true),
+      onLastResult: switch (_lastResult) {
+        final result? => () => setState(() {
+          _apply(result);
+          _stage = _Stage.result;
+        }),
+        null => null,
+      },
       children: [
-        Container(
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ExcludeSemantics(
-                child: Icon(Icons.rotate_right_rounded, size: 36),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                copy.rotationIntro,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
         TierPicker(
           values: RotationTier.values,
           selected: _tier,
           locked: storageLocked,
           onSelected: (tier) => setState(() => _tier = tier),
         ),
-        const SizedBox(height: 6),
-        Text(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
-        const SizedBox(height: 16),
-        SessionStartActions(
-          locked: storageLocked,
-          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
-          onStart: _start,
-          onTemporary: () {
-            _temporary = true;
-            clearStorageNotice();
-            _start();
-          },
-          onTutorial: () => _start(practice: true),
-          onLastResult: switch (_lastResult) {
-            final result? => () => setState(() {
-              _apply(result);
-              _stage = _Stage.result;
-            }),
-            null => null,
-          },
-        ),
+        const SizedBox(height: 8),
+        PlayText(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
       ],
     );
   }
 
   Widget _board(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final grade = _grade;
     final puzzle = grade?.puzzle ?? _run?.puzzle ?? _example;
     final options = puzzle.options;
-    final units = [
-      puzzle.reference,
-      ...options,
-    ].map((shape) => math.max(shape.width, shape.height)).reduce(math.max);
-    final round = _practice
-        ? copy.practice
-        : copy.roundLabel(
-            _run!.answered + (grade == null ? 1 : 0),
-            _tier.rounds,
-          );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(round, style: theme.textTheme.labelLarge),
-        const SizedBox(height: 8),
-        _reference(copy, puzzle, units, grade != null),
-        const SizedBox(height: 14),
-        if (grade == null)
-          Text(copy.rotationChoose, style: theme.textTheme.titleMedium)
-        else
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              grade.correct
-                  ? copy.rotationCorrect
-                  : copy.rotationWrong(_letter(puzzle.answerIndex)),
-              style: theme.textTheme.titleMedium,
-            ),
-          ),
-        const SizedBox(height: 9),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final columns = constraints.maxWidth >= 500 && options.length == 3
-                ? 3
-                : MediaQuery.textScalerOf(context).scale(16) > 25 ||
-                      constraints.maxWidth < 250
-                ? 1
-                : 2;
-            final width = (constraints.maxWidth - 10 * (columns - 1)) / columns;
-            return Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final (index, option) in options.indexed)
-                  SizedBox(
-                    width: width,
-                    child: _option(copy, puzzle, option, index, units, colors),
-                  ),
-              ],
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _reference(
-    AppLocalizations copy,
-    RotationPuzzle puzzle,
-    int units,
-    bool reveal,
-  ) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final figure = RotationDiagram(
-      shape: puzzle.reference,
-      units: units,
-      color: colors.onSecondaryContainer,
-    );
+    final units = math.max(puzzle.reference.width, puzzle.reference.height);
+    final rounds = _practice ? 1 : _run!.tier.rounds;
+    final round = _practice ? 1 : _run!.answered + (grade == null ? 1 : 0);
     final turn = puzzle.turns == 3 ? -1 : puzzle.turns;
-    final finalShape = puzzle.options[puzzle.answerIndex];
-    final heading = reveal
-        ? copy.rotationTurned(
-            turn.abs() * 90,
-            turn < 0 ? copy.rotationCounterclockwise : copy.rotationClockwise,
-          )
-        : copy.rotationReference;
-    final description = describeRotationShape(
-      copy,
-      reveal ? finalShape : puzzle.reference,
+    final turned = copy.rotationTurned(
+      turn.abs() * 90,
+      turn < 0 ? copy.rotationCounterclockwise : copy.rotationClockwise,
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.secondaryContainer,
-        borderRadius: BorderRadius.circular(22),
+    final answer = copy.rotationWrong(_letter(puzzle.answerIndex));
+    final open = grade == null && !storageLocked && _pendingSelection == null;
+    final ask = PlayAsk(copy.rotationChoose);
+    final board = PlayPick(
+      run: PlayTurn(round: round, can: (_) => _grade == null),
+      send: open ? (action) => _choose(int.parse(action)) : null,
+      count: options.length,
+      answer: puzzle.answerIndex,
+      selected: grade?.selection,
+      label: (index) =>
+          '${copy.rotationOption(_letter(index))}. '
+          '${describeRotationShape(copy, options[index])}',
+      content: (index, ink) => RotationDiagram(
+        shape: options[index],
+        columns: options.map((shape) => shape.width).reduce(math.max),
+        rows: options.map((shape) => shape.height).reduce(math.max),
+        color: ink,
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              label: '$heading. $description',
-              child: ExcludeSemantics(
-                child: Text(
-                  heading,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: colors.onSecondaryContainer,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 122,
-              child: reveal && !MediaQuery.disableAnimationsOf(context)
-                  ? TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: turn * math.pi / 2),
-                      duration: const Duration(milliseconds: 360),
-                      curve: Curves.easeInOutCubic,
-                      child: figure,
-                      // The piece lifts and tips towards the viewer while it
-                      // turns, then sets down flat.
-                      builder: (context, angle, child) {
-                        final full = turn * math.pi / 2;
-                        final p = full == 0
-                            ? 1.0
-                            : (angle / full).clamp(0.0, 1.0);
-                        final lift = math.sin(p * math.pi);
-                        return Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, .002)
-                            ..rotateX(.5 * lift)
-                            ..rotateZ(angle)
-                            ..scaleByDouble(
-                              1 + .12 * lift,
-                              1 + .12 * lift,
-                              1,
-                              1,
-                            ),
-                          child: child,
-                        );
-                      },
-                    )
-                  : reveal
-                  ? RotationDiagram(
-                      shape: finalShape,
-                      units: units,
-                      color: colors.onSecondaryContainer,
-                    )
-                  : figure,
-            ),
-          ],
+      stimulus: PlayStimulus(
+        aspect: 1.7,
+        label: grade == null
+            ? '${copy.rotationReference}. '
+                  '${describeRotationShape(copy, puzzle.reference)}'
+            : '$turned. '
+                  '${describeRotationShape(copy, options[puzzle.answerIndex])}',
+        child: _Reference(
+          puzzle: puzzle,
+          units: units,
+          turn: grade == null ? 0 : turn,
         ),
       ),
     );
-  }
-
-  Widget _option(
-    AppLocalizations copy,
-    RotationPuzzle puzzle,
-    RotationShape shape,
-    int index,
-    int units,
-    ColorScheme colors,
-  ) {
-    final grade = _grade;
-    final caption = copy.rotationOption(_letter(index));
-    final correct = grade != null && index == puzzle.answerIndex;
-    final chosenWrong = grade != null && index == grade.selection && !correct;
-    final status = correct
-        ? copy.rotationMatch
-        : chosenWrong
-        ? copy.rotationSelected
-        : '';
-    final background = correct
-        ? colors.primaryContainer
-        : chosenWrong
-        ? colors.errorContainer
-        : colors.surfaceContainerLow;
-    final foreground = correct
-        ? colors.onPrimaryContainer
-        : chosenWrong
-        ? colors.onErrorContainer
-        : colors.onSurface;
-    return OutlinedButton(
-      key: ValueKey('rotation-option-$index'),
-      onPressed: grade == null && !storageLocked && _pendingSelection == null
-          ? () => _choose(index)
-          : null,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
-        backgroundColor: background,
-        foregroundColor: foreground,
-        disabledBackgroundColor: background,
-        disabledForegroundColor: foreground,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    return PlayFrame(
+      round: (_seed, _practice, round),
+      hud: PlayHud(
+        onPause: _pause,
+        progress: _practice ? 0 : _run!.answered / rounds,
+        figure: _practice ? copy.practice : '$round/$rounds',
+        figureLabel: _practice ? null : copy.roundLabel(round, rounds),
       ),
-      child: Semantics(
-        label: '$caption. ${describeRotationShape(copy, shape)} $status'.trim(),
-        child: ExcludeSemantics(
-          child: Column(
-            children: [
-              RotationDiagram(shape: shape, units: units, color: foreground),
-              const SizedBox(height: 4),
-              Text(
-                status.isEmpty ? caption : '$caption · $status',
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
+      ask: grade == null
+          ? ask
+          : PlayAsk(turned, note: grade.correct ? copy.rotationCorrect : null),
+      asks: [
+        ask,
+        PlayAsk(turned, note: copy.rotationCorrect),
+      ],
+      minBoard: board.least(context),
+      board: board,
+      verdict: grade?.correct,
+      said: grade == null
+          ? null
+          : saidVerdict(
+              context,
+              grade.correct,
+              '${grade.correct ? copy.rotationCorrect : answer} $turned',
+            ),
+      marks: _practice ? const [] : _run!.marks,
+      total: _practice ? 0 : rounds,
+      hold: 1500,
+      next: PlayNext(
+        label: _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+        auto: !_practice,
+        go: _next,
       ),
+      notice: _notice(copy),
     );
   }
 
   String _letter(int index) => String.fromCharCode(65 + index);
 
-  Widget _paused(AppLocalizations copy) => SessionPausePanel(
-    message: _restored ? copy.rotationRestored(_run!.answered) : copy.pauseHelp,
-    locked: storageLocked,
-    onResume: _resume,
-    onDiscard: _session != null && _session!.completedMs == null
-        ? () => _discard(copy)
-        : null,
-  );
-
   Widget _result(AppLocalizations copy) {
-    final theme = Theme.of(context);
     final run = _run!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(copy.summary, style: theme.textTheme.headlineMedium),
-        ),
-        const SizedBox(height: 12),
-        SessionScoreCard(
-          points: run.points,
-          tone: ScoreCardTone.secondary,
-          details: [Text(copy.rotationScore(run.correct, _tier.rounds))],
-        ),
-        const SizedBox(height: 14),
-        if (_temporary) ...[
-          Text(copy.sessionOnlyResult),
-          const SizedBox(height: 14),
-        ],
+    return PlayResult(
+      title: copy.summary,
+      onBack: () => Navigator.maybePop(context),
+      figure: '${run.correct}/${run.tier.rounds}',
+      figureLabel: '',
+      marks: run.marks,
+      total: run.tier.rounds,
+      lines: [
+        copy.rotationScore(run.correct, run.tier.rounds),
+        copy.colorInAppScore(run.points),
+        if (_temporary) copy.sessionOnlyResult,
+      ],
+      buttons: [
         FilledButton(
           onPressed: storageLocked ? null : () => _start(freshSeed: true),
-          child: Text(copy.playAnotherSession),
+          child: Text(copy.playAnotherSession, textAlign: TextAlign.center),
         ),
-        const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked
               ? null
@@ -743,9 +493,50 @@ class _MentalRotationScreenState
                   _session = null;
                   _stage = _Stage.setup;
                 }),
-          child: Text(copy.changeDifficulty),
+          child: Text(copy.changeDifficulty, textAlign: TextAlign.center),
         ),
       ],
+    );
+  }
+}
+
+/// The shape to match. Once the round is judged it turns by [turn] quarters
+/// into the right answer.
+class _Reference extends StatelessWidget {
+  const _Reference({
+    required this.puzzle,
+    required this.units,
+    required this.turn,
+  });
+
+  final RotationPuzzle puzzle;
+  final int units, turn;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = PlayTheme.of(context).ink;
+    if (turn != 0 && Motion.still(context)) {
+      return RotationDiagram(
+        shape: puzzle.options[puzzle.answerIndex],
+        columns: units,
+        rows: units,
+        color: ink,
+      );
+    }
+    final figure = RotationDiagram(
+      shape: puzzle.reference,
+      columns: units,
+      rows: units,
+      color: ink,
+    );
+    if (turn == 0) return figure;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: turn * math.pi / 2),
+      duration: const Duration(milliseconds: 520),
+      curve: Curves.easeInOutCubic,
+      builder: (context, angle, child) =>
+          Transform.rotate(angle: angle, child: child),
+      child: figure,
     );
   }
 }

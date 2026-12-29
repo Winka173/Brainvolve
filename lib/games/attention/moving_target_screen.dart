@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'moving_target_rules.dart';
 import 'moving_target_session.dart';
 
@@ -57,7 +59,7 @@ class _MovingTargetScreenState extends State<MovingTargetScreen> {
       },
       setupExtra: _modePicker,
       practice: () => MovingTargetRun(MovingTargetDeck.practice(), _mode),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeMovingTarget,
         latest: store.latestMovingTarget,
@@ -104,356 +106,469 @@ class _MovingTargetScreenState extends State<MovingTargetScreen> {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   MovingTargetRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
-  final marked = puzzle.marked.toList()..sort();
-  return switch (run.phase) {
-    MovingTargetPhase.mark => [
-      ChoiceHeading(copy.movingTargetStudy),
-      const SizedBox(height: 6),
-      Text(copy.movingTargetMarked(_locations(puzzle, marked))),
-      const SizedBox(height: 9),
-      _Field(puzzle: puzzle, progress: 0, marked: puzzle.marked),
-      const SizedBox(height: 13),
-      FilledButton(
-        onPressed: act == null ? null : () => act(MovingTargetRun.startAction),
-        child: Text(copy.movingTargetStart),
-      ),
-    ],
-    MovingTargetPhase.track when run.mode == MovingTargetMode.motion => [
-      _MotionStage(
-        key: ValueKey(run.round),
-        puzzle: puzzle,
-        continueToSelection: act == null
-            ? null
-            : () => act(MovingTargetRun.selectAction),
-      ),
-    ],
-    MovingTargetPhase.track => [
-      ChoiceHeading(
-        copy.movingTargetSwapHeading(run.segment, puzzle.swaps.length),
-      ),
-      const SizedBox(height: 7),
-      if (run.segment > 0)
-        for (final swap in puzzle.swaps[run.segment - 1])
-          Text(
-            copy.movingTargetSwapped(
-              _slot(puzzle, swap.first),
-              _slot(puzzle, swap.second),
-            ),
-          ),
-      if (run.segment == 0) Text(copy.movingTargetStepHelp),
-      const SizedBox(height: 9),
-      _Field(puzzle: puzzle, progress: run.segment.toDouble()),
-      const SizedBox(height: 13),
-      FilledButton(
-        onPressed: act == null
-            ? null
-            : () => act(
-                run.segment < puzzle.swaps.length
-                    ? MovingTargetRun.nextSwapAction
-                    : MovingTargetRun.selectAction,
-              ),
-        child: Text(
-          run.segment < puzzle.swaps.length
-              ? copy.movingTargetNextSwap
-              : copy.movingTargetChoose,
-        ),
-      ),
-    ],
-    MovingTargetPhase.select || MovingTargetPhase.review => [
-      ChoiceHeading(
-        run.reviewing
-            ? copy.movingTargetGrade(run.matches, puzzle.marked.length)
-            : copy.movingTargetChoose,
-      ),
-      const SizedBox(height: 7),
-      Text(
-        run.reviewing
-            ? copy.movingTargetAnswer(
-                _locations(puzzle, puzzle.targetSlots.toList()..sort()),
-              )
-            : copy.movingTargetSelected(
-                run.picked.length,
-                puzzle.marked.length,
-              ),
-      ),
-      const SizedBox(height: 9),
-      _SelectionBoard(run: run, act: act),
-      if (!run.reviewing) ...[
-        const SizedBox(height: 13),
-        FilledButton(
-          onPressed: act == null || !run.canApply(MovingTargetRun.gradeAction)
-              ? null
-              : () => act(MovingTargetRun.gradeAction),
-          child: Text(copy.movingTargetCheck),
-        ),
-      ],
-    ],
+  final steps = run.mode == MovingTargetMode.stepByStep;
+  final swapped = steps && run.segment > 0
+      ? puzzle.swaps[run.segment - 1]
+      : const <MovingSwap>[];
+  final marked = PlayAsk(
+    copy.movingTargetStudy,
+    note: copy.movingTargetMarked(
+      _locations(puzzle, puzzle.marked.toList()..sort()),
+    ),
+  );
+  final choose = PlayAsk(
+    copy.movingTargetChoose,
+    note: copy.movingTargetSelected(run.picked.length, puzzle.marked.length),
+  );
+  final graded = PlayAsk(
+    copy.movingTargetGrade(run.matches, puzzle.marked.length),
+    note: copy.movingTargetAnswer(
+      _locations(puzzle, puzzle.targetSlots.toList()..sort()),
+    ),
+  );
+  final ask = switch (run.phase) {
+    MovingTargetPhase.mark => marked,
+    MovingTargetPhase.track when !steps => PlayAsk(copy.movingTargetTrack),
+    MovingTargetPhase.track => PlayAsk(
+      copy.movingTargetSwapHeading(run.segment, puzzle.swaps.length),
+      note: run.segment == 0
+          ? copy.movingTargetStepHelp
+          : [
+              for (final swap in swapped)
+                copy.movingTargetSwapped(
+                  _slot(puzzle, swap.first),
+                  _slot(puzzle, swap.second),
+                ),
+            ].join('\n'),
+    ),
+    MovingTargetPhase.select => choose,
+    MovingTargetPhase.review => graded,
   };
+  final (text, action) = switch (run.phase) {
+    MovingTargetPhase.mark => (
+      copy.movingTargetStart,
+      MovingTargetRun.startAction,
+    ),
+    MovingTargetPhase.track when steps && run.segment < puzzle.swaps.length => (
+      copy.movingTargetNextSwap,
+      MovingTargetRun.nextSwapAction,
+    ),
+    MovingTargetPhase.track => (
+      copy.movingTargetChoose,
+      MovingTargetRun.selectAction,
+    ),
+    _ => (copy.movingTargetCheck, MovingTargetRun.gradeAction),
+  };
+  // While things move there is nothing to press; the choice opens by itself
+  // when they stop.
+  final moving = run.phase == MovingTargetPhase.track && !steps;
+  return PlayRound(
+    ask: ask,
+    asks: [
+      marked,
+      choose,
+      graded,
+      if (steps)
+        PlayAsk(copy.movingTargetChoose, note: copy.movingTargetStepHelp),
+    ],
+    said: run.reviewing
+        ? saidVerdict(context, run.correct, graded.title)
+        : null,
+    minBoard: puzzle.tier.rows * 62 + 16,
+    hold: 1300,
+    action: FilledButton(
+      onPressed: act == null || moving || !run.canApply(action)
+          ? null
+          : () => act(action),
+      child: Text(text, textAlign: TextAlign.center),
+    ),
+    board: BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, queue) => _Field(
+        run: run,
+        swapped: run.phase == MovingTargetPhase.track ? swapped : const [],
+        send: queue,
+      ),
+    ),
+  );
 }
 
-class _MotionStage extends StatefulWidget {
-  const _MotionStage({
-    required super.key,
-    required this.puzzle,
-    required this.continueToSelection,
-  });
+/// The field through every step of a round. While the discs move, only their
+/// layer is painted again.
+class _Field extends StatefulWidget {
+  const _Field({required this.run, required this.swapped, required this.send});
 
-  final MovingTargetPuzzle puzzle;
-  final VoidCallback? continueToSelection;
+  final MovingTargetRun run;
+  final List<MovingSwap> swapped;
+  final ValueChanged<String> send;
 
   @override
-  State<_MotionStage> createState() => _MotionStageState();
+  State<_Field> createState() => _FieldState();
 }
 
-class _MotionStageState extends State<_MotionStage>
-    with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(
-    vsync: this,
-    duration: Duration(
-      milliseconds: widget.puzzle.swaps.length * widget.puzzle.tier.segmentMs,
-    ),
-    animationBehavior: AnimationBehavior.preserve,
-  );
-  var _settled = false;
+class _FieldState extends State<_Field> with SingleTickerProviderStateMixin {
+  late final MovingTargetPuzzle _puzzle = widget.run.puzzle;
+  late final _motion =
+      AnimationController(
+        vsync: this,
+        duration: Duration(
+          milliseconds: _puzzle.swaps.length * _puzzle.tier.segmentMs,
+        ),
+        // The player chose to watch things move, so they do.
+        animationBehavior: AnimationBehavior.preserve,
+      )..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          widget.send(MovingTargetRun.selectAction);
+        }
+      });
+
+  bool get _moves =>
+      widget.run.mode == MovingTargetMode.motion &&
+      widget.run.phase == MovingTargetPhase.track;
 
   @override
   void initState() {
     super.initState();
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed) setState(() => _settled = true);
-    });
-    _controller.forward();
+    if (_moves) _motion.forward();
+  }
+
+  @override
+  void didUpdateWidget(_Field old) {
+    super.didUpdateWidget(old);
+    if (_moves && _motion.isDismissed) _motion.forward();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _motion.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          _settled ? copy.movingTargetSettled : copy.movingTargetTrack,
+    final run = widget.run;
+    final tier = _puzzle.tier;
+    final open = run.phase == MovingTargetPhase.select;
+    final settled = open || run.reviewing;
+    final named = run.mode == MovingTargetMode.stepByStep || settled;
+    return LayoutBuilder(
+      builder: (context, box) => PlayScene(
+        // Taller than wide places, to use the screen.
+        aspect:
+            tier.columns /
+            (tier.rows *
+                (box.maxHeight / tier.rows / (box.maxWidth / tier.columns))
+                    .clamp(1.0, 1.5)),
+        most: 560,
+        painter: (size, tone) => _GroundPainter(
+          puzzle: _puzzle,
+          tone: tone,
+          style: playText(context, 15),
+          named: named,
         ),
-        const SizedBox(height: 8),
-        AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) => _Field(
-            puzzle: widget.puzzle,
-            progress: _controller.value * widget.puzzle.swaps.length,
-          ),
-        ),
-        const SizedBox(height: 13),
-        FilledButton(
-          onPressed: _settled ? widget.continueToSelection : null,
-          child: Text(copy.movingTargetChoose),
-        ),
-      ],
+        layers: (size) => [
+          if (!settled)
+            Positioned.fill(
+              child: ExcludeSemantics(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _DiscPainter(
+                      puzzle: _puzzle,
+                      motion: _motion,
+                      segment: _moves ? null : run.segment,
+                      marked: run.phase == MovingTargetPhase.mark
+                          ? _puzzle.marked
+                          : const {},
+                      swapped: widget.swapped,
+                      outline: PlayTheme.of(context).outline,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+        spots: (size) => [
+          if (settled)
+            for (var slot = 0; slot < _puzzle.slots; slot++)
+              SceneSpot(
+                at: Rect.fromLTWH(
+                  slot % tier.columns * size.width / tier.columns,
+                  slot ~/ tier.columns * size.height / tier.rows,
+                  size.width / tier.columns,
+                  size.height / tier.rows,
+                ).deflate(1),
+                tapKey: actionKey(MovingTargetRun.pick(slot)),
+                label: open
+                    ? copy.movingTargetSlot(_slot(_puzzle, slot))
+                    : copy.movingTargetReviewedSlot(
+                        _slot(_puzzle, slot),
+                        _status(copy, slot),
+                      ),
+                selected: open ? run.picked.contains(slot) : null,
+                onTap: open && run.canApply(MovingTargetRun.pick(slot))
+                    ? () => widget.send(MovingTargetRun.pick(slot))
+                    : null,
+                child: _Disc(
+                  size: _disc(size, _puzzle),
+                  picked: run.picked.contains(slot),
+                  target: run.reviewing
+                      ? _puzzle.targetSlots.contains(slot)
+                      : null,
+                ),
+              ),
+        ],
+      ),
     );
+  }
+
+  String _status(AppLocalizations copy, int slot) {
+    final picked = widget.run.picked.contains(slot);
+    return _puzzle.targetSlots.contains(slot)
+        ? picked
+              ? copy.movingTargetMatched
+              : copy.movingTargetMissed
+        : picked
+        ? copy.movingTargetExtra
+        : copy.movingTargetIgnored;
   }
 }
 
-class _Field extends StatelessWidget {
-  const _Field({
-    required this.puzzle,
-    required this.progress,
-    this.marked = const {},
-  });
+/// Width of a disc.
+double _disc(Size size, MovingTargetPuzzle puzzle) =>
+    size.width / puzzle.tier.columns * .58;
 
-  final MovingTargetPuzzle puzzle;
-  final double progress;
-  final Set<int> marked;
+/// A disc that has stopped, to choose or judged ([target] is then set).
+class _Disc extends StatelessWidget {
+  const _Disc({required this.size, required this.picked, required this.target});
+
+  final double size;
+  final bool picked;
+  final bool? target;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return _frame(
-      puzzle,
-      colors,
-      ExcludeSemantics(
-        child: RepaintBoundary(
-          child: CustomPaint(
-            painter: _TrailPainter(puzzle, progress, marked, colors),
-          ),
+    final target = this.target;
+    final missed = target == true && !picked;
+    final face = target == null
+        ? (picked ? PlayTone.lit : PlayTone.plain)
+        : picked
+        ? (target ? PlayTone.right : PlayTone.wrong)
+        : PlayTone.plain;
+    return Center(
+      child: Opacity(
+        opacity: target == false && !picked ? .5 : 1,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox.square(
+              dimension: size,
+              child: CustomPaint(
+                painter: _OneDisc(face, PlayTheme.of(context).outline),
+                child: Center(
+                  child: target == null && !picked
+                      ? null
+                      : target == false && !picked
+                      ? null
+                      : VerdictMark(
+                          target ?? true,
+                          1,
+                          missed
+                              ? PlayTone.right
+                              : target == null
+                              ? PlayTone.onFace
+                              : PlayTone.onVerdict,
+                          size * .42,
+                        ),
+                ),
+              ),
+            ),
+            if (missed)
+              IgnorePointer(
+                child: SizedBox.square(
+                  dimension: size + 8,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: PlayTone.right, width: 5),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
 }
 
-Widget _frame(MovingTargetPuzzle puzzle, ColorScheme colors, Widget board) =>
-    Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: AspectRatio(
-          aspectRatio: puzzle.tier.columns / puzzle.tier.rows,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.outlineVariant),
-              color: colors.surfaceContainerLow,
-            ),
-            child: board,
-          ),
-        ),
-      ),
+/// The same disc whether it moves or not.
+void _paintDisc(Canvas canvas, Offset c, double r, Color face, Color? outline) {
+  canvas
+    ..drawCircle(
+      c + const Offset(0, 3),
+      r,
+      Paint()..color = PlayTone.edge(face),
+    )
+    ..drawCircle(c - const Offset(0, 2), r, Paint()..color = face);
+  if (outline != null) {
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..color = outline
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
     );
+  }
+}
 
-class _TrailPainter extends CustomPainter {
-  const _TrailPainter(this.puzzle, this.progress, this.marked, this.colors);
+class _OneDisc extends CustomPainter {
+  const _OneDisc(this.face, this.outline);
+
+  final Color face;
+  final Color? outline;
+
+  @override
+  void paint(Canvas canvas, Size size) => _paintDisc(
+    canvas,
+    size.center(Offset.zero),
+    size.width / 2,
+    face,
+    outline,
+  );
+
+  @override
+  bool shouldRepaint(_OneDisc old) =>
+      old.face != face || old.outline != outline;
+}
+
+class _GroundPainter extends CustomPainter {
+  const _GroundPainter({
+    required this.puzzle,
+    required this.tone,
+    required this.style,
+    required this.named,
+  });
 
   final MovingTargetPuzzle puzzle;
-  final double progress;
-  final Set<int> marked;
-  final ColorScheme colors;
+  final PlayTone tone;
+  final TextStyle style;
+
+  /// Writes the name of each place into its corner.
+  final bool named;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.width / puzzle.tier.columns;
-    final origin = (size.height - puzzle.tier.rows * scale) / 2;
-    final guide = Paint()..color = colors.outlineVariant;
+    final tier = puzzle.tier;
+    final w = size.width / tier.columns, h = size.height / tier.rows;
     for (var slot = 0; slot < puzzle.slots; slot++) {
-      final point = puzzle.center(slot);
-      canvas.drawCircle(
-        Offset(point.x * scale, origin + point.y * scale),
-        2,
-        guide,
+      final at = Rect.fromLTWH(
+        slot % tier.columns * w,
+        slot ~/ tier.columns * h,
+        w,
+        h,
       );
-    }
-    final dot = Paint()..color = colors.primary;
-    final ring = Paint()
-      ..color = colors.tertiary
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3;
-    for (var identity = 0; identity < puzzle.slots; identity++) {
-      final point = puzzle.position(identity, progress);
-      final center = Offset(point.x * scale, origin + point.y * scale);
-      canvas.drawCircle(center, scale * .19, dot);
-      if (marked.contains(identity)) {
-        canvas.drawCircle(center, scale * .24, ring);
-        canvas.drawCircle(
-          center,
-          scale * .06,
-          Paint()..color = colors.onPrimary,
+      canvas.drawCircle(at.center, w * .33, Paint()..color = tone.ground);
+      if (named) {
+        paintLabel(
+          canvas,
+          at.topLeft + const Offset(14, 11),
+          _slot(puzzle, slot),
+          style,
         );
       }
     }
   }
 
   @override
-  bool shouldRepaint(_TrailPainter old) =>
-      old.progress != progress ||
-      old.puzzle != puzzle ||
-      old.marked != marked ||
-      old.colors != colors;
+  bool shouldRepaint(_GroundPainter old) =>
+      old.puzzle != puzzle || old.tone != tone || old.named != named;
 }
 
-class _SelectionBoard extends StatelessWidget {
-  const _SelectionBoard({required this.run, required this.act});
+class _DiscPainter extends CustomPainter {
+  _DiscPainter({
+    required this.puzzle,
+    required this.motion,
+    required this.segment,
+    required this.marked,
+    required this.swapped,
+    required this.outline,
+  }) : super(repaint: segment == null ? motion : null);
 
-  final MovingTargetRun run;
-  final ValueChanged<String>? act;
+  final MovingTargetPuzzle puzzle;
+  final Animation<double> motion;
+
+  /// Null while [motion] says where everything is.
+  final int? segment;
+  final Set<int> marked;
+  final List<MovingSwap> swapped;
+  final Color? outline;
 
   @override
-  Widget build(BuildContext context) {
-    final puzzle = run.puzzle;
-    final tier = puzzle.tier;
-    final colors = Theme.of(context).colorScheme;
-    return _frame(
-      puzzle,
-      colors,
-      Column(
-        children: [
-          for (var row = 0; row < tier.rows; row++)
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var column = 0; column < tier.columns; column++)
-                    Expanded(
-                      child: _slotCell(context, row * tier.columns + column),
-                    ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final w = size.width / puzzle.tier.columns;
+    final h = size.height / puzzle.tier.rows;
+    Offset at(MovingPoint p) => Offset(p.x * w, p.y * h);
+    final r = _disc(size, puzzle) / 2;
+    final progress = segment?.toDouble() ?? motion.value * puzzle.swaps.length;
+    for (var piece = 0; piece < puzzle.slots; piece++) {
+      final c = at(puzzle.position(piece, progress));
+      final lit = marked.contains(piece);
+      _paintDisc(canvas, c, r, lit ? PlayTone.lit : PlayTone.plain, outline);
+      if (lit) {
+        // A diamond, as in the memory games.
+        final d = r * .5, o = c - const Offset(0, 2);
+        canvas.drawPath(
+          Path()..addPolygon([
+            o - Offset(0, d),
+            o + Offset(d, 0),
+            o + Offset(0, d),
+            o - Offset(d, 0),
+          ], true),
+          Paint()..color = PlayTone.onFace,
+        );
+      }
+    }
+    // Step by step: which two have just changed places.
+    for (final swap in swapped) {
+      final a = at(puzzle.center(swap.first));
+      final b = at(puzzle.center(swap.second));
+      final along = (b - a) / (b - a).distance;
+      final side = Offset(-along.dy, along.dx);
+      final from = a + along * (r * .55), to = b - along * (r * .55);
+      final pen = Paint()
+        ..color = PlayTone.onFace
+        ..strokeWidth = 4
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(
+        from,
+        to,
+        Paint()
+          ..color = PlayTone.lit
+          ..strokeWidth = 12
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawLine(from, to, pen);
+      for (final (tip, way) in [(from, along), (to, -along)]) {
+        canvas
+          ..drawLine(tip, tip + (way + side) * 9, pen)
+          ..drawLine(tip, tip + (way - side) * 9, pen);
+      }
+    }
   }
 
-  Widget _slotCell(BuildContext context, int slot) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final selected = run.picked.contains(slot);
-    final expected = run.puzzle.targetSlots.contains(slot);
-    final location = _slot(run.puzzle, slot);
-    final action = MovingTargetRun.pick(slot);
-    final label = copy.movingTargetSlot(location);
-    final onPressed = act != null && run.canApply(action)
-        ? () => act!(action)
-        : null;
-    final icon = selected ? CandyIcons.check : Icons.circle_outlined;
-    if (run.reviewing) {
-      final status = expected
-          ? selected
-                ? copy.movingTargetMatched
-                : copy.movingTargetMissed
-          : selected
-          ? copy.movingTargetExtra
-          : copy.movingTargetIgnored;
-      return Semantics(
-        label: copy.movingTargetReviewedSlot(location, status),
-        excludeSemantics: true,
-        container: true,
-        child: Center(
-          child: Icon(
-            expected
-                ? selected
-                      ? CandyIcons.check
-                      : Icons.add_circle_outline
-                : selected
-                ? Icons.cancel_outlined
-                : Icons.circle_outlined,
-            color: expected && selected
-                ? colors.primary
-                : selected || expected
-                ? colors.error
-                : colors.outline,
-          ),
-        ),
-      );
-    }
-    return MergeSemantics(
-      child: Semantics(
-        checked: selected,
-        child: TextButton(
-          onPressed: onPressed,
-          style: TextButton.styleFrom(
-            padding: EdgeInsets.zero,
-            minimumSize: Size.zero,
-          ),
-          child: Semantics(
-            excludeSemantics: true,
-            label: label,
-            child: Icon(icon, size: 30),
-          ),
-        ),
-      ),
-    );
-  }
+  @override
+  bool shouldRepaint(_DiscPainter old) => true;
 }
 
 String _slot(MovingTargetPuzzle puzzle, int slot) =>

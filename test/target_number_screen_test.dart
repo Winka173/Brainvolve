@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese at 200% identifies the target, operand order and exact alternative',
@@ -29,7 +31,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
-      expect(find.text(copy.targetNumberGoal('9')), findsOneWidget);
+      expect(shown(copy.targetNumberGoal('9')), findsWidgets);
       await _tap(
         tester,
         find.bySemanticsLabel(copy.targetNumberOperand(2, '8')),
@@ -44,10 +46,7 @@ void main() {
         tester,
         find.bySemanticsLabel(copy.targetNumberOperand(1, '3')),
       );
-      expect(
-        find.text(copy.targetNumberChooseOperation('8', '3')),
-        findsOneWidget,
-      );
+      expect(shown(copy.targetNumberChooseOperation('8', '3')), findsWidgets);
       await _tap(tester, find.bySemanticsLabel(copy.targetNumberAdd));
       await _tap(
         tester,
@@ -68,8 +67,8 @@ void main() {
       );
       await _tap(tester, find.bySemanticsLabel(copy.targetNumberSubtract));
       await _tap(tester, find.text(copy.targetNumberCheck));
-      expect(find.text(copy.targetNumberHit('9')), findsOneWidget);
-      expect(find.text('((8 + 3) − (4 − 2)) = 9'), findsOneWidget);
+      expect(shown(copy.targetNumberHit('9')), findsWidgets);
+      expect(shown('((8 + 3) − (4 − 2)) = 9'), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeTargetNumber(), isNull);
       expect(tester.takeException(), isNull);

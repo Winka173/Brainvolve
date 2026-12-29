@@ -31,11 +31,19 @@ void main() {
     final off = copy.circuitPuzzleOff;
     final on = copy.circuitPuzzleOn;
     expect(
-      find.text(copy.circuitPuzzleGate('G1', copy.circuitPuzzleAnd('A', 'B'))),
+      find.bySemanticsLabel(
+        copy.circuitPuzzleGate('G1', copy.circuitPuzzleAnd('A', 'B')),
+      ),
       findsOneWidget,
     );
-    await tap(tester, find.text(copy.circuitPuzzleSwitch('A', off)));
-    await tap(tester, find.text(copy.circuitPuzzleSwitch('B', off)));
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.circuitPuzzleSwitch('A', off)),
+    );
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.circuitPuzzleSwitch('B', off)),
+    );
     expect(
       find.bySemanticsLabel(copy.circuitPuzzleLamp(1, 'G1', on, on)),
       findsOneWidget,

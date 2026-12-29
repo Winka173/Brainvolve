@@ -26,3 +26,5 @@ All 22 assets are transparent RGBA PNGs. The set follows the flat candy palette 
 | `streak/cold.png` | 128 × 128 | 28 px | Small grey-blue flame with a snow sparkle. |
 | `streak/warm.png` | 128 × 128 | 28 px | Bold orange flame with a yellow centre. |
 | `streak/hot.png` | 128 × 128 | 28 px | Layered red, orange and yellow flame with sparks. |
+
+`welcome/film/` holds the moving parts of the welcome film: the logo's head without its blocks, the blocks, a spark, the star of `welcome/levelup.png` and the three flames at three times their size. They are cut from the files above with `python tools/asset_pipeline/cut_welcome_film.py`; nothing in them is new art.

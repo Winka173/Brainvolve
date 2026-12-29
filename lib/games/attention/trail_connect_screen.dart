@@ -1,8 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'trail_connect_rules.dart';
 import 'trail_connect_session.dart';
 
@@ -35,7 +36,7 @@ class TrailConnectScreen extends StatelessWidget {
         return copy.trailConnectScope(tier.rounds, tier.targets, tier.decoys);
       },
       practice: () => TrailConnectRun(TrailConnectDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeTrailConnect,
         latest: store.latestTrailConnect,
@@ -52,222 +53,175 @@ class TrailConnectScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   TrailConnectRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final puzzle = run.board;
-  final last = _label(puzzle.nodes[puzzle.path.last]!);
+  final board = run.board;
+  final side = board.tier.side;
   final path = run.path;
-  return [
-    ChoiceHeading(
-      puzzle.tier.alternating
-          ? copy.trailConnectAlternating(last)
-          : copy.trailConnectNumeric(last),
-    ),
-    const SizedBox(height: 8),
-    Text(copy.trailConnectProgress(path.length, puzzle.path.length)),
-    const SizedBox(height: 10),
-    _TrailBoard(run: run, act: act),
-    const SizedBox(height: 10),
-    if (run.reviewing)
-      Text(copy.trailConnectReview(run.roundMistakes))
-    else if (run.wrong case final wrong?)
-      Text(copy.trailConnectWrong(_label(puzzle.nodes[wrong]!))),
-    if (path.isNotEmpty)
-      Text(copy.trailConnectLast(_label(puzzle.nodes[path.last]!))),
-  ];
-}
-
-class _TrailBoard extends StatelessWidget {
-  const _TrailBoard({required this.run, required this.act});
-
-  final TrailConnectRun run;
-  final ValueChanged<String>? act;
-
-  @override
-  Widget build(BuildContext context) {
-    final board = run.board;
-    final side = board.tier.side;
-    final path = run.path;
-    final nodes = board.nodes.entries.toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 450),
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              border: Border.all(color: colors.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: LayoutBuilder(
-                builder: (context, limits) {
-                  final step = limits.maxWidth / side;
-                  return Stack(
-                    children: [
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: _Links(
-                            side: side,
-                            path: path,
-                            line: colors.primary,
-                            dot: colors.outlineVariant,
-                          ),
-                        ),
-                      ),
-                      for (final MapEntry(key: cell, value: label) in nodes)
-                        Positioned(
-                          left: (cell % side) * step,
-                          top: (cell ~/ side) * step,
-                          width: step,
-                          height: step,
-                          child: _Node(
-                            cell: cell,
-                            label: label,
-                            run: run,
-                            act: act,
-                          ),
-                        ),
-                    ],
-                  );
-                },
+  final last = _label(board.nodes[board.path.last]!);
+  final wrong = run.wrong;
+  final nodes = board.nodes.entries.toList()
+    ..sort((a, b) => a.key.compareTo(b.key));
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: board.tier.alternating
+        ? copy.trailConnectAlternating(last)
+        : copy.trailConnectNumeric(last),
+    solved: copy.trailConnectReview(run.roundMistakes),
+    failed: copy.trailConnectReview(run.roundMistakes),
+    note: copy.trailConnectProgress(path.length, board.path.length),
+    help: wrong != null
+        ? copy.trailConnectWrong(_label(board.nodes[wrong]!))
+        : path.isEmpty
+        ? ''
+        : copy.trailConnectLast(_label(board.nodes[path.last]!)),
+    minBoard: side * 48 + 40,
+    board: (send, press) => PlayScene(
+      pad: 6,
+      painter: (size, tone) => _TrailPainter(run: run, tone: tone),
+      spots: (size) => [
+        for (final MapEntry(key: cell, value: label) in nodes)
+          () {
+            final step = size.width / side;
+            final linked = run.linked(cell), rejected = run.rejected(cell);
+            final name = _label(label);
+            return SceneSpot(
+              at: Rect.fromLTWH(
+                cell % side * step,
+                cell ~/ side * step,
+                step,
+                step,
               ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+              radius: step / 2,
+              tapKey: actionKey(TrailConnectRun.select(cell)),
+              label: linked
+                  ? copy.trailConnectNodeLinked(name)
+                  : rejected
+                  ? copy.trailConnectNodeRejected(name)
+                  : copy.trailConnectNode(name),
+              onTap: press(TrailConnectRun.select(cell)),
+              child: Padding(
+                padding: EdgeInsets.all(step * .07),
+                child: _Node(
+                  name: name,
+                  face: rejected
+                      ? PlayTone.wrong
+                      : run.reviewing && linked
+                      ? PlayTone.right
+                      : linked && path.last == cell
+                      ? PlayTone.lit
+                      : linked
+                      ? PlayTone.pop
+                      : PlayTone.plain,
+                  mark: rejected ? false : (linked ? true : null),
+                ),
+              ),
+            );
+          }(),
+      ],
+    ),
+  );
 }
 
 class _Node extends StatelessWidget {
-  const _Node({
-    required this.cell,
-    required this.label,
-    required this.run,
-    required this.act,
-  });
+  const _Node({required this.name, required this.face, required this.mark});
 
-  final int cell;
-  final TrailLabel label;
-  final TrailConnectRun run;
-  final ValueChanged<String>? act;
+  final String name;
+  final Color face;
+  final bool? mark;
 
   @override
   Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final action = TrailConnectRun.select(cell);
-    final linked = run.linked(cell);
-    final wrong = run.rejected(cell);
-    final enabled = !run.reviewing && run.canApply(action) && act != null;
-    final background = switch ((linked, wrong)) {
-      (true, _) => colors.primaryContainer,
-      (_, true) => colors.errorContainer,
-      _ => colors.surfaceContainerLowest,
-    };
-    final ink = switch ((linked, wrong)) {
-      (true, _) => colors.onPrimaryContainer,
-      (_, true) => colors.onErrorContainer,
-      _ => colors.onSurface,
-    };
-    final outline = switch ((linked, wrong)) {
-      (true, _) => colors.primary,
-      (_, true) => colors.error,
-      _ => colors.outline,
-    };
-    final name = _label(label);
-    final hint = linked
-        ? copy.trailConnectNodeLinked(name)
-        : wrong
-        ? copy.trailConnectNodeRejected(name)
-        : copy.trailConnectNode(name);
-    return Padding(
-      padding: const EdgeInsets.all(2),
-      child: Tooltip(
-        message: hint,
-        excludeFromSemantics: true,
-        child: OutlinedButton(
-          onPressed: enabled ? () => act!(action) : null,
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.all(5),
-            minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            foregroundColor: ink,
-            disabledForegroundColor: ink,
-            backgroundColor: background,
-            disabledBackgroundColor: background,
-            side: BorderSide(color: outline, width: linked || wrong ? 2 : 1),
-            shape: const CircleBorder(),
+    final judged = face == PlayTone.right || face == PlayTone.wrong;
+    final ink = judged ? PlayTone.onVerdict : PlayTone.onFace;
+    return LayoutBuilder(
+      builder: (context, box) => Stack(
+        clipBehavior: Clip.none,
+        fit: StackFit.expand,
+        children: [
+          SceneSlab(
+            round: true,
+            face: face,
+            child: CellText(name, ink, size: .58),
           ),
-          child: Semantics(
-            label: hint,
-            excludeSemantics: true,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                name,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
+          if (mark case final mark?)
+            Positioned(
+              right: -2,
+              top: -2,
+              width: box.maxWidth * .36,
+              height: box.maxWidth * .36,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PlayTone.onFace,
+                  border: Border.all(color: PlayTone.onVerdict, width: 1.5),
+                ),
+                child: Center(
+                  child: VerdictMark(
+                    mark,
+                    1,
+                    PlayTone.onVerdict,
+                    box.maxWidth * .17,
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class _Links extends CustomPainter {
-  const _Links({
-    required this.side,
-    required this.path,
-    required this.line,
-    required this.dot,
-  });
+class _TrailPainter extends CustomPainter {
+  const _TrailPainter({required this.run, required this.tone});
 
-  final int side;
-  final List<int> path;
-  final Color line;
-  final Color dot;
+  final TrailConnectRun run;
+  final PlayTone tone;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final side = run.board.tier.side;
     final step = size.width / side;
-    Offset center(int cell) =>
-        Offset((cell % side + 0.5) * step, (cell ~/ side + 0.5) * step);
-    final marker = Paint()..color = dot;
+    Offset middle(int cell) =>
+        Offset((cell % side + .5) * step, (cell ~/ side + .5) * step);
     for (var cell = 0; cell < side * side; cell++) {
-      canvas.drawCircle(center(cell), 2, marker);
+      if (run.board.nodes.containsKey(cell)) continue;
+      canvas.drawCircle(
+        middle(cell),
+        3,
+        Paint()..color = tone.ink.withValues(alpha: .28),
+      );
     }
+    final path = run.path;
     if (path.length < 2) return;
-    final stroke = Paint()
-      ..color = line
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    for (var index = 1; index < path.length; index++) {
-      canvas.drawLine(center(path[index - 1]), center(path[index]), stroke);
+    final line = Path()..moveTo(middle(path.first).dx, middle(path.first).dy);
+    for (final cell in path.skip(1)) {
+      line.lineTo(middle(cell).dx, middle(cell).dy);
+    }
+    for (final (color, width) in [
+      (PlayTone.onFace, step * .2),
+      (PlayTone.lit, step * .2 - 4),
+    ]) {
+      canvas.drawPath(
+        line,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_Links previous) =>
-      previous.side != side ||
-      previous.line != line ||
-      previous.dot != dot ||
-      !listEquals(previous.path, path);
+  bool shouldRepaint(_TrailPainter old) => true;
 }
 
 String _label(TrailLabel label) =>

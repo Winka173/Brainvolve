@@ -76,8 +76,8 @@ class GameSkillScope extends InheritedWidget {
 /// Gives every screen under it the skill's colours in the app bar and
 /// progress bars, so each game feels like its own room.
 /// Games on the "Candy Pop" look (full-screen skill background, candy
-/// tiles). Prototype set reviewed with the owner before rollout.
-const candyPopGameIds = {'LOG04', 'LAN03', 'PRB16'};
+/// tiles). Being replaced by the play frame in lib/games/framework/play/.
+const candyPopGameIds = {'LAN03', 'PRB16'};
 
 class SkillTheme extends StatelessWidget {
   const SkillTheme({super.key, required this.skill, required this.child});
@@ -114,7 +114,9 @@ class SkillTheme extends StatelessWidget {
           linearTrackColor: c.glow.withValues(alpha: .18),
         ),
       ),
-      child: child,
+      // A quiet ground from the instructions on: the shapes behind the app's
+      // pages stop at the door of a game.
+      child: ColoredBox(color: base.colorScheme.surface, child: child),
     );
   }
 }

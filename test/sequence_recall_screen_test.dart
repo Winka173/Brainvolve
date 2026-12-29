@@ -13,7 +13,7 @@ void main() {
   tearDown(() => store.close());
 
   Future<void> press(WidgetTester tester, String label) async {
-    final button = find.text(label);
+    final button = find.text(label).last;
     await tester.ensureVisible(button);
     await tester.pump();
     await tester.tap(button);
@@ -92,11 +92,11 @@ void main() {
         find.text('Your saved rounds will be available when you return.'),
         findsOneWidget,
       );
-      expect(find.widgetWithText(FilledButton, 'Stay'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Stay'), findsOneWidget);
       await press(tester, 'Stay');
       expect(cue, findsOneWidget);
 
-      await tester.tap(find.byType(BackButton));
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await press(tester, 'Leave');
       expect(find.text('Open game'), findsOneWidget);

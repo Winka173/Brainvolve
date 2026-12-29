@@ -95,6 +95,11 @@ final class MemoryRun {
   final List<MemoryRoundResult> _results = [];
 
   int get completedRounds => _results.length;
+
+  /// Whether each finished round was perfect, oldest first.
+  List<bool> get perfectRounds => [
+    for (final result in _results) result.points == 100,
+  ];
   bool get isComplete => completedRounds == roundCount;
   int get score => _results.fold(0, (total, result) => total + result.points);
   int get hits => _results.fold(0, (total, result) => total + result.hits);

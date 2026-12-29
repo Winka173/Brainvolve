@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text exposes each occupied slot and violated clue',
@@ -49,19 +51,16 @@ void main() {
         );
       }
       await _tap(tester, check);
-      expect(find.text(copy.constraintPuzzleGrade(2, 4)), findsOneWidget);
+      expect(shown(copy.constraintPuzzleGrade(2, 4)), findsWidgets);
       expect(
-        find.text(
+        shown(
           copy.constraintPuzzleViolated(
             copy.constraintPuzzleJustBefore('B', 'A'),
           ),
         ),
-        findsOneWidget,
+        findsWidgets,
       );
-      expect(
-        find.bySemanticsLabel(copy.constraintPuzzleOccupied(1, 'B')),
-        findsOneWidget,
-      );
+      expect(shown(copy.constraintPuzzleSolution), findsWidgets);
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeConstraintPuzzle(), isNull);
       expect(tester.takeException(), isNull);

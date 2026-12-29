@@ -7,6 +7,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/recall_games.dart';
+
 void main() {
   late MemorySqlStore store;
   setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
@@ -23,7 +25,7 @@ void main() {
       final copy = lookupAppLocalizations(const Locale('vi'));
       await _tap(tester, find.text(copy.tutorial));
       expect(find.bySemanticsLabel('Đèn lồng có hai vạch'), findsOneWidget);
-      await _tap(tester, find.text(copy.objectRecallHide));
+      await pressOnly(tester, find.text(copy.objectRecallHide));
       expect(find.bySemanticsLabel('Đèn lồng có hai vạch'), findsNothing);
       expect(
         tester.widget<FilledButton>(_button(copy.objectRecallReveal)).onPressed,
@@ -67,12 +69,12 @@ void main() {
         copy.objectRecallMark(target.mark.name),
       );
       expect(find.bySemanticsLabel(label), findsOneWidget);
-      await _tap(tester, find.text(copy.objectRecallHide));
+      await pressOnly(tester, find.text(copy.objectRecallHide));
       final hidden = (await store.activeObjectRecall())!;
       expect(hidden.replay().phase, ObjectRecallPhase.delay);
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(tester, store, locale);
-      await _tap(tester, find.text(copy.resume));
+      await pressOnly(tester, find.text(copy.resume));
       expect(find.bySemanticsLabel(label), findsNothing);
       expect(
         tester.widget<FilledButton>(_button(copy.objectRecallReveal)).onPressed,

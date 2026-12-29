@@ -202,6 +202,9 @@ final class RotationRun {
 
   int get answered => _results.length;
   bool get complete => answered == tier.rounds;
+
+  /// Whether each answered round was right, oldest first.
+  List<bool> get marks => [for (final result in _results) result.correct];
   int get correct => _results.where((result) => result.correct).length;
   int get points => (100 * correct / tier.rounds).round();
 

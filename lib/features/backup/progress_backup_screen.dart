@@ -165,7 +165,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
     final part = ProgressBackupSet.peek(bytes);
     if (part == null) {
       _parts.clear();
-      setState(() => _preview = ProgressBackup.decode(bytes));
+      setState(() => _preview = ProgressBackup.decode(bytes, lenient: true));
       return;
     }
     if (_parts.isNotEmpty &&
@@ -179,7 +179,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
       setState(() {});
       return;
     }
-    final backup = ProgressBackupSet.decode(List.of(_parts));
+    final backup = ProgressBackupSet.decode(List.of(_parts), lenient: true);
     _parts.clear();
     setState(() => _preview = backup);
   });
@@ -330,6 +330,10 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                               style: theme.textTheme.titleLarge,
                             ),
                           ),
+                          if (backup.unreadable > 0) ...[
+                            const SizedBox(height: 8),
+                            Text(copy.backupUnreadable(backup.unreadable)),
+                          ],
                           const SizedBox(height: 8),
                           Text(copy.backupCompleted(backup.completedCount)),
                           if (backup.activeCount == 1)

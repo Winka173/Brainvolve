@@ -31,12 +31,15 @@ void main() {
     await tap(tester, find.text(copy.tutorial));
     await tap(
       tester,
-      find.textContaining(
-        '${copy.unblockBlocker(1)}: ${copy.unblockDown(4, 2, 3)}',
+      find.bySemanticsLabel(
+        RegExp('${copy.unblockBlocker(1)}: ${copy.unblockDown(4, 2, 3)}'),
       ),
     );
-    await tap(tester, find.text(copy.unblockSlide(copy.directionRushUp)));
-    await tap(tester, find.textContaining('${copy.unblockTarget}: '));
+    await tap(
+      tester,
+      find.bySemanticsLabel(copy.unblockSlide(copy.directionRushUp)),
+    );
+    await tap(tester, find.bySemanticsLabel(RegExp('${copy.unblockTarget}: ')));
     for (var i = 0; i < 4; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pumpAndSettle();

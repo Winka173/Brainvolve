@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'number_sorting_rules.dart';
 import 'number_sorting_session.dart';
@@ -34,7 +36,7 @@ class NumberSortingScreen extends StatelessWidget {
         return copy.numberSortingScope(tier.rounds, tier.cards);
       },
       practice: () => NumberSortingRun(const NumberSortingDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNumberSorting,
         latest: store.latestNumberSorting,
@@ -51,154 +53,86 @@ class NumberSortingScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   NumberSortingRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final touchLayout = switch (Theme.of(context).platform) {
+
+  final touch = switch (Theme.of(context).platform) {
     TargetPlatform.android ||
     TargetPlatform.iOS ||
     TargetPlatform.fuchsia => true,
     _ => false,
   };
   final separator = copy.localeName.startsWith('vi') ? ',' : '.';
-  String display(SortValue value) => value.label(separator);
   final order = run.order;
-  void move(int from, int to) {
-    final action = NumberSortingRun.moveAction(from, to);
-    if (run.canApply(action)) act?.call(action);
-  }
-
-  if (run.reviewing) {
-    final sorted = run.board.indexed.toList()
-      ..sort((first, second) {
-        final comparison = first.$2.compareValue(second.$2);
-        return comparison == 0 ? first.$1.compareTo(second.$1) : comparison;
-      });
-    return [
-      ChoiceHeading(
-        run.correct
-            ? copy.numberSortingCorrect
-            : copy.numberSortingInversions(run.inversions),
-      ),
-      const SizedBox(height: 10),
-      _OrderReview(
-        label: copy.numberSortingPicked,
-        values: run.orderedValues.map(display),
-      ),
-      if (!run.correct) ...[
-        const SizedBox(height: 10),
-        _OrderReview(
-          label: copy.numberSortingSolution,
-          values: sorted.map((entry) => display(entry.$2)),
-        ),
-      ],
-      const SizedBox(height: 8),
-      Text(copy.numberSortingTies),
-    ];
-  }
-  return [
-    ChoiceHeading(copy.numberSortingPrompt),
-    const SizedBox(height: 5),
-    Text(
-      touchLayout
-          ? copy.numberSortingTouchControls
-          : copy.numberSortingControls,
+  final review = run.reviewing;
+  final sorted = [...run.board]..sort((a, b) => a.compareValue(b));
+  final ask = PlayAsk(
+    copy.numberSortingPrompt,
+    note: copy.numberSortingTies,
+    line: touch ? copy.numberSortingTouchControls : copy.numberSortingControls,
+    brief: PlayAsk.tight(context),
+  );
+  final wrong = PlayAsk(
+    copy.numberSortingInversions(run.inversions),
+    note:
+        '${copy.numberSortingSolution}: '
+        '${sorted.map((value) => value.label(separator)).join(' · ')}',
+    brief: ask.brief,
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, if (review) wrong],
+    said: !review
+        ? null
+        : run.correct
+        ? copy.numberSortingCorrect
+        : wrong.title,
+    minBoard: PlayOrder.least(order.length),
+    action: FilledButton(
+      onPressed: act != null && run.canApply(NumberSortingRun.checkAction)
+          ? () => act(NumberSortingRun.checkAction)
+          : null,
+      child: Text(copy.numberSortingCheck, textAlign: TextAlign.center),
     ),
-    Text(copy.numberSortingTies),
-    const SizedBox(height: 8),
-    ReorderableListView.builder(
-      shrinkWrap: true,
-      primary: false,
-      physics: const NeverScrollableScrollPhysics(),
-      buildDefaultDragHandles: false,
-      itemCount: order.length,
-      onReorderItem: move,
-      itemBuilder: (context, index) {
-        final value = display(run.board[order[index]]);
-        final label = copy.numberSortingCard(index + 1, value);
-        return Card(
-          key: ValueKey((run.round, order[index])),
-          margin: const EdgeInsets.only(bottom: 4),
-          child: Row(
-            children: [
-              if (touchLayout)
-                ReorderableDelayedDragStartListener(
-                  index: index,
-                  enabled: act != null,
-                  child: _handle,
-                )
-              else
-                ReorderableDragStartListener(
-                  index: index,
-                  enabled: act != null,
-                  child: _handle,
-                ),
-              Expanded(
-                child: Semantics(
-                  label: label,
-                  child: ExcludeSemantics(
-                    child: Text(
-                      value,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.keyboard_arrow_up),
-                tooltip: copy.numberSortingEarlier(value),
-                onPressed: act != null && index > 0
-                    ? () => move(index, index - 1)
-                    : null,
-              ),
-              IconButton(
-                icon: const Icon(Icons.keyboard_arrow_down),
-                tooltip: copy.numberSortingLater(value),
-                onPressed: act != null && index + 1 < order.length
-                    ? () => move(index, index + 1)
-                    : null,
-              ),
-            ],
-          ),
-        );
-      },
-    ),
-    const SizedBox(height: 7),
-    FilledButton(
-      onPressed: act == null ? null : () => act(NumberSortingRun.checkAction),
-      child: Text(copy.numberSortingCheck),
-    ),
-  ];
-}
-
-const _handle = ColoredBox(
-  color: Colors.transparent,
-  child: Padding(
-    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    child: ExcludeSemantics(child: Icon(Icons.drag_indicator)),
-  ),
-);
-
-class _OrderReview extends StatelessWidget {
-  const _OrderReview({required this.label, required this.values});
-
-  final String label;
-  final Iterable<String> values;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: Theme.of(context).textTheme.titleSmall),
-      const SizedBox(height: 5),
-      Wrap(
-        spacing: 5,
-        runSpacing: 4,
-        children: [for (final value in values) Chip(label: Text(value))],
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => PlayOrder(
+        face: PlayTheme.of(context).face(run.round),
+        direction: TextDirection.ltr,
+        verdicts: review
+            ? [
+                for (final (i, card) in order.indexed)
+                  run.board[card].compareValue(sorted[i]) == 0,
+              ]
+            : null,
+        onMove: review
+            ? null
+            : (from, to) => queue(NumberSortingRun.moveAction(from, to)),
+        items: [
+          for (final (i, card) in order.indexed)
+            _item(copy, run, i, card, run.board[card].label(separator)),
+        ],
       ),
-    ],
+    ),
   );
 }
+
+OrderItem _item(
+  AppLocalizations copy,
+  NumberSortingRun run,
+  int place,
+  int card,
+  String value,
+) => (
+  key: (run.round, card),
+  text: value,
+  icon: null,
+  label: copy.numberSortingCard(place + 1, value),
+  earlier: copy.numberSortingEarlier(value),
+  later: copy.numberSortingLater(value),
+);

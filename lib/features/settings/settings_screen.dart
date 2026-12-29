@@ -14,6 +14,7 @@ import '../../core/design/bv_kit.dart';
 import '../../core/design/motion.dart';
 import '../../core/audio/game_music.dart';
 import '../../core/design/finite_motion.dart';
+import '../welcome/welcome_film.dart';
 import 'credits_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -325,6 +326,19 @@ class SettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                    BvSheetOption(
+                      icon: Icons.movie_outlined,
+                      label: copy.settingsWelcome,
+                      color: Theme.of(context).colorScheme.primary,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          fullscreenDialog: true,
+                          builder: (film) => WelcomeFilm(
+                            onDone: () => Navigator.of(film).pop(),
+                          ),
+                        ),
+                      ),
+                    ),
                     BvSheetOption(
                       icon: Icons.favorite_outline_rounded,
                       label: copy.settingsCredits,

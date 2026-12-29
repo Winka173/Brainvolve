@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import '../spatial/shape_transformation_screen.dart';
 import 'symbol_sprint_rules.dart';
@@ -59,56 +60,53 @@ class _SymbolSprintScreenState extends State<SymbolSprintScreen> {
       ),
       practice: () =>
           SymbolSprintRun(SymbolSprintDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) {
-        final colors = Theme.of(context).colorScheme;
-        final targets = run.problem.targets;
-        return timedChoiceBoard<SymbolItem>(
-          context,
-          run,
-          act,
-          (
-            stimulus: (BuildContext context, SymbolItem item) =>
-                GridShapeView(item.symbol, colors.secondary, 128),
-            describe: (BuildContext context, SymbolItem item) =>
-                copy.symbolSprintItem(shapeRows(item.symbol)),
-            option: (BuildContext context, SymbolItem item, int option) => Text(
-              '${option + 1}. ${option == 0 ? copy.symbolSprintMatch : copy.symbolSprintNoMatch}',
-              textAlign: TextAlign.center,
-            ),
-            optionLabel: (BuildContext context, SymbolItem item, int option) =>
-                copy.colorRushOption(
-                  option + 1,
-                  option == 0
-                      ? copy.symbolSprintMatch
-                      : copy.symbolSprintNoMatch,
-                ),
-          ),
-          header: Semantics(
+      playRound: (context, run, act) => streamRound<SymbolItem>(
+        context,
+        run,
+        act,
+        title: (_) => copy.symbolSprintTargetTitle,
+        StreamArt(
+          pinned: (context, item) => Semantics(
             container: true,
-            label: copy.symbolSprintTargets(targets.map(shapeRows).join(' / ')),
+            label: copy.symbolSprintTargets(
+              item.targets.map(shapeRows).join(' / '),
+            ),
             excludeSemantics: true,
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 12,
               children: [
-                Text(copy.symbolSprintTargetTitle),
-                for (final target in targets)
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: colors.primary, width: 2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: GridShapeView(target, colors.primary, 56),
+                for (final target in item.targets)
+                  Flexible(
+                    child: CuePiece(
+                      aspect: 1,
+                      face: PlayTone.lit,
+                      child: FittedBox(
+                        child: GridShapeView(target, PlayTone.onFace, 56),
+                      ),
                     ),
                   ),
               ],
             ),
           ),
-        );
-      },
+          cue: (context, item) => CuePiece(
+            child: FittedBox(
+              child: GridShapeView(item.symbol, PlayTone.onFace, 128),
+            ),
+          ),
+          describe: (item) => copy.symbolSprintItem(shapeRows(item.symbol)),
+          option: (item, i) =>
+              (look, ink) => PieceText(
+                i == 0 ? copy.symbolSprintMatch : copy.symbolSprintNoMatch,
+                color: ink,
+              ),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            i == 0 ? copy.symbolSprintMatch : copy.symbolSprintNoMatch,
+          ),
+        ),
+      ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (

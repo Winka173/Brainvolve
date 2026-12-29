@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/spatial/mental_rotation_rules.dart';
 import 'package:cognivia/games/spatial/mental_rotation_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -45,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder option(int index) => find.byKey(ValueKey('rotation-option-$index'));
+  Finder option(int index) => find.byKey(ValueKey('pick-$index'));
 
   testWidgets(
     'measures decisions across pause and restart and excludes feedback',
@@ -78,13 +79,8 @@ void main() {
         final index = run.puzzle.answerIndex;
         run.submit(index);
         await tap(tester, option(index));
-        elapsed += 4000;
-        await tap(
-          tester,
-          find.text(run.complete ? 'See results' : 'Next round'),
-        );
       }
-      expect(find.text('100 / 100'), findsOneWidget);
+      expect(find.text('8/8'), findsOneWidget);
       expect((await store.latestRotationResult())!.activeMs, 3100);
     },
   );
@@ -103,12 +99,21 @@ void main() {
             shape.rotationClass == puzzle.reference.reflected().rotationClass,
       );
       await tap(tester, option(mirror));
-      expect(find.textContaining('matches the reference.'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('matches the reference')),
+        findsOneWidget,
+      );
       expect(find.textContaining('°'), findsOneWidget);
-      expect(find.byType(TweenAnimationBuilder<double>), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(PlayStimulus),
+          matching: find.byType(TweenAnimationBuilder<double>),
+        ),
+        findsNothing,
+      );
       await tap(tester, find.text('Done with practice'));
       await tap(tester, find.text('Start session'));
-      expect(find.text('Round 1 of 8'), findsOneWidget);
+      expect(find.text('1/8'), findsOneWidget);
     },
   );
 
@@ -126,21 +131,19 @@ void main() {
         final index = run.puzzle.answerIndex;
         run.submit(index);
         if (run.answered == 1) {
-          final button = tester.widget<OutlinedButton>(option(index));
-          button.onPressed!();
-          button.onPressed!();
-          await tester.pumpAndSettle();
+          final button = tester.widget<PlayPiece>(option(index));
+          button.onTap!();
+          button.onTap!();
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 200));
           expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
-          expect(find.text('Round 1 of 8'), findsOneWidget);
+          expect(find.text('1/8'), findsOneWidget);
+          await tester.pumpAndSettle();
         } else {
           await tap(tester, option(index));
         }
-        await tap(
-          tester,
-          find.text(run.complete ? 'See results' : 'Next round'),
-        );
       }
-      expect(find.text('100 / 100'), findsOneWidget);
+      expect(find.text('8/8'), findsOneWidget);
       expect(find.text('8 of 8 shapes matched'), findsOneWidget);
     },
   );

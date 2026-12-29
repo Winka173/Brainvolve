@@ -57,7 +57,7 @@ void main() {
       await click(tester, tube(first.from));
       elapsed += 400;
       await click(tester, tube(illegal));
-      expect(find.text('Pours: 0'), findsOneWidget);
+      expect(find.textContaining('Pours: 0'), findsWidgets);
       expect(
         find.text(
           'Choose an empty tube or one with a matching top layer and room.',
@@ -65,9 +65,9 @@ void main() {
         findsOneWidget,
       );
       await click(tester, tube(first.to));
-      expect(find.text('Pours: 1'), findsOneWidget);
+      expect(find.textContaining('Pours: 1'), findsWidgets);
       await click(tester, find.text('Undo pour'));
-      expect(find.text('Pours: 1'), findsOneWidget);
+      expect(find.textContaining('Pours: 1'), findsWidgets);
       elapsed += 700;
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
@@ -83,7 +83,6 @@ void main() {
         await click(tester, tube(move.to));
       }
       elapsed += 6000;
-      await click(tester, find.text('See results'));
       expect(find.text('98 / 100'), findsOneWidget);
       expect(
         (await store.latestWaterResult())!.activeMs,

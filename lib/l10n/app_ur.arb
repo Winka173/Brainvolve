@@ -718,6 +718,14 @@
   "backupRestored": "{added} شامل ہوئے · {updated} اپ ڈیٹ ہوئے",
   "backupLocalKept": "اس ڈیوائس کا ادھورا سیشن محفوظ رہا۔",
   "backupExported": "بیک اپ ایکسپورٹ ہو گیا۔",
+  "backupUnreadable": "وہ اندراجات جو پڑھے نہ جا سکے اور چھوڑ دیے گئے: {count}۔",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "یہ فائل خراب ہے یا اس کا بیک اپ فارمیٹ اس ایپ میں نہیں چلتا۔",
   "backupTooLarge": "بیک اپ کا سائز مقررہ حد سے زیادہ ہے۔",
   "backupConflict": "ایک ہی سیشن کے محفوظ جوابات مختلف ہیں۔ آلے کی پیش رفت بدلنے سے پہلے بیک اپ کا جائزہ لیں۔",
@@ -2944,7 +2952,7 @@
   "bridgeBuilderCheck": "پل چیک کریں",
   "circuitPuzzleTitle": "سرکٹ کی پہیلی",
   "circuitPuzzlePlay": "سوئچ ایسے سیٹ کریں کہ ہر بتی مطلوبہ حالت میں ہو",
-  "circuitPuzzleIntro": "سوئچ لاجک گیٹوں کے ایک سادہ فرضی سرکٹ کو سگنل دیتے ہیں۔ AND تب آن ہوتا ہے جب دونوں ان پٹ آن ہوں، OR جب کم از کم ایک آن ہو، اور XOR جب صرف ایک آن ہو۔ NOT اپنے ان پٹ کو الٹ دیتا ہے۔ سوئچ ایسے سیٹ کریں کہ ہر بتی ہدایت کے مطابق آن یا آف ہو۔",
+  "circuitPuzzleIntro": "سوئچ لاجک گیٹوں کے ایک سادہ فرضی سرکٹ کو سگنل دیتے ہیں۔ «اور» تب آن ہوتا ہے جب دونوں ان پٹ آن ہوں، «یا» جب کم از کم ایک آن ہو، اور «صرف ایک» جب صرف ایک آن ہو۔ «نہیں» اپنے ان پٹ کو الٹ دیتا ہے۔ سوئچ ایسے سیٹ کریں کہ ہر بتی ہدایت کے مطابق آن یا آف ہو۔",
   "circuitPuzzleResult": "سرکٹ کی پہیلی مکمل",
   "circuitPuzzleSummary": "{rounds} میں سے {correct} سرکٹ درست سیٹ ہوئے",
   "circuitPuzzleScope": "{rounds} سرکٹ · {switches} سوئچ · {gates} گیٹ · {lamps} بتیاں",
@@ -2954,10 +2962,10 @@
   "circuitPuzzleGatesTitle": "گیٹ",
   "circuitPuzzleLampsTitle": "بتیاں",
   "circuitPuzzleGate": "{name} = {expression}",
-  "circuitPuzzleAnd": "{a} AND {b}",
-  "circuitPuzzleOr": "{a} OR {b}",
-  "circuitPuzzleXor": "{a} XOR {b}",
-  "circuitPuzzleNot": "NOT {a}",
+  "circuitPuzzleAnd": "{a} اور {b}",
+  "circuitPuzzleOr": "{a} یا {b}",
+  "circuitPuzzleXor": "{a} صرف ایک {b}",
+  "circuitPuzzleNot": "نہیں {a}",
   "circuitPuzzleLamp": "بتی {index}، سگنل {wire}، مطلوبہ حالت {target}، موجودہ حالت {now}",
   "circuitPuzzleOn": "آن",
   "circuitPuzzleOff": "آف",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} کی دیکھ بھال کریں",
   "controlCenterHelp": "دیکھ بھال کے ہر عمل سے ایک مرحلہ آگے بڑھتا ہے۔",
   "languageContentPrompt": "مواد کی زبان چنیں",
-  "languageContentReview": "اس زبان کے کسی مادری بولنے والے نے ابھی ان الفاظ کا جائزہ نہیں لیا۔",
   "synonymMatchTitle": "ہم معنی الفاظ",
   "synonymMatchPlay": "اسی معنی والا لفظ چنیں",
   "synonymMatchIntro": "ہر راؤنڈ میں ایک لفظ دکھایا جاتا ہے۔ وہ لفظ چنیں جس کا روزمرہ استعمال میں وہی معنی ہو۔ باقی لفظوں کے معنی الگ ہیں۔",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "بچوں کا موڈ",
   "settingsKidsModeHelp": "جواب دکھانے سے پہلے ایک اور کوشش، جواب کے لیے وقت کی کوئی حد نہیں اور بڑا متن۔ اس موڈ کے اسکور ریکارڈز اور دماغی اسکور میں شامل نہیں ہوتے۔",
   "kidsTryAgain": "دوبارہ کوشش کرو! تمہارے پاس ایک اور موقع ہے۔",
-  "kidsModeResult": "بچوں کا موڈ"
+  "kidsModeResult": "بچوں کا موڈ",
+  "welcomeMeetTitle": "Brainvolve سے ملیے",
+  "welcomeMeetText": "یادداشت، منطق، اعداد، الفاظ اور بہت کچھ کے مختصر کھیل۔",
+  "welcomePlayTitle": "واضح اصول، مختصر راؤنڈ",
+  "welcomePlayText": "خانے ڈھونڈیں، الگ چیز پہچانیں، جمع کریں۔ ہر درست جواب آپ کے شیلف پر آ جاتا ہے۔",
+  "welcomeChooseTitle": "{count} کھیل، دس مہارتیں",
+  "welcomeChooseText": "{free} کھیل مفت ہیں۔ باقی Premium کے ساتھ ملتے ہیں۔",
+  "welcomeDayTitle": "روزانہ تین کھیل",
+  "welcomeDayText": "ہر دن آپ کے لیے منصوبہ تیار ہے۔ اپنا سلسلہ برقرار رکھنے کے لیے ایک کھیل مکمل کریں۔",
+  "welcomeGrowTitle": "ہر کھیل شمار ہوتا ہے",
+  "welcomeGrowText": "کھیلتے ہوئے لیول بڑھائیں اور بیجز جمع کریں۔",
+  "welcomeNext": "آگے",
+  "welcomeStart": "چلیں کھیلیں",
+  "settingsWelcome": "تعارف دیکھیں"
 }

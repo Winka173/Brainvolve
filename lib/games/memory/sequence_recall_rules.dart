@@ -83,6 +83,7 @@ final class SequenceRun {
   int _lastCorrect = 0;
   int _totalCorrect = 0;
   int _perfectRounds = 0;
+  final _marks = <bool>[];
 
   SequencePhase get phase => _phase;
   int get round => _round;
@@ -90,6 +91,9 @@ final class SequenceRun {
   int get currentCue => sequence[_cue];
   int get lastCorrect => _lastCorrect;
   int get perfectRounds => _perfectRounds;
+
+  /// Whether each answered round was fully right, oldest first.
+  List<bool> get marks => List.unmodifiable(_marks);
   int get opportunities =>
       deck.sequences.fold(0, (sum, cues) => sum + cues.length);
   int get points => (100 * _totalCorrect / opportunities).round();
@@ -133,6 +137,7 @@ final class SequenceRun {
             .length;
         _totalCorrect += _lastCorrect;
         if (_lastCorrect == sequence.length) _perfectRounds++;
+        _marks.add(_lastCorrect == sequence.length);
         _phase = _round == deck.sequences.length - 1
             ? SequencePhase.complete
             : SequencePhase.review;

@@ -718,6 +718,14 @@
   "backupRestored": "Đã nhập {added} · Đã cập nhật {updated}",
   "backupLocalKept": "Đã giữ lại lượt chơi chưa hoàn thành trên thiết bị.",
   "backupExported": "Đã xuất bản sao lưu.",
+  "backupUnreadable": "Số mục không đọc được nên đã bỏ qua: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Tệp bị hỏng hoặc dùng định dạng sao lưu chưa được hỗ trợ.",
   "backupTooLarge": "Bản sao lưu vượt quá dung lượng được hỗ trợ.",
   "backupConflict": "Cùng một lượt chơi nhưng các câu trả lời đã lưu khác nhau. Hãy kiểm tra bản sao lưu trước khi thay thế tiến độ trên thiết bị.",
@@ -2944,7 +2952,7 @@
   "bridgeBuilderCheck": "Kiểm tra cầu",
   "circuitPuzzleTitle": "Mạch logic",
   "circuitPuzzlePlay": "Bật tắt công tắc để mỗi đèn đúng yêu cầu",
-  "circuitPuzzleIntro": "Các công tắc đi vào một mạch trừu tượng gồm các cổng. AND bật khi cả hai đầu vào bật, OR khi có ít nhất một, XOR khi đúng một, còn NOT đảo đầu vào. Hãy đặt công tắc để mỗi đèn bật hoặc tắt như yêu cầu.",
+  "circuitPuzzleIntro": "Các công tắc đi vào một mạch trừu tượng gồm các cổng. VÀ bật khi cả hai đầu vào bật, HOẶC khi có ít nhất một, XOR khi đúng một, còn KHÔNG đảo đầu vào. Hãy đặt công tắc để mỗi đèn bật hoặc tắt như yêu cầu.",
   "circuitPuzzleResult": "Đã hoàn thành lượt mạch logic",
   "circuitPuzzleSummary": "Đặt đúng {correct}/{rounds} mạch",
   "circuitPuzzleScope": "{rounds} mạch · {switches} công tắc · {gates} cổng · {lamps} đèn",
@@ -2954,10 +2962,10 @@
   "circuitPuzzleGatesTitle": "Các cổng",
   "circuitPuzzleLampsTitle": "Các đèn",
   "circuitPuzzleGate": "{name} = {expression}",
-  "circuitPuzzleAnd": "{a} AND {b}",
-  "circuitPuzzleOr": "{a} OR {b}",
+  "circuitPuzzleAnd": "{a} VÀ {b}",
+  "circuitPuzzleOr": "{a} HOẶC {b}",
   "circuitPuzzleXor": "{a} XOR {b}",
-  "circuitPuzzleNot": "NOT {a}",
+  "circuitPuzzleNot": "KHÔNG {a}",
   "circuitPuzzleLamp": "Đèn {index} theo {wire}, cần {target}, đang {now}",
   "circuitPuzzleOn": "bật",
   "circuitPuzzleOff": "tắt",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "Bảo trì {name}",
   "controlCenterHelp": "Mỗi lần bảo trì chạy một nhịp.",
   "languageContentPrompt": "Chọn ngôn ngữ nội dung",
-  "languageContentReview": "Nội dung này đang chờ người bản ngữ duyệt.",
   "synonymMatchTitle": "Ghép từ đồng nghĩa",
   "synonymMatchPlay": "Chọn từ có cùng nghĩa",
   "synonymMatchIntro": "Mỗi lượt hiện một từ. Hãy chọn phương án có cùng nghĩa trong cách dùng hằng ngày. Các phương án khác mang nghĩa khác.",
@@ -4060,5 +4067,18 @@
   "settingsKidsMode": "Chế độ trẻ em",
   "settingsKidsModeHelp": "Được thử thêm một lần trước khi hiện đáp án, không đếm giờ trả lời, chữ to hơn. Điểm ở chế độ này không tính vào kỷ lục và Điểm não.",
   "kidsTryAgain": "Thử lại nào! Con còn một lượt nữa.",
-  "kidsModeResult": "Chế độ trẻ em"
+  "kidsModeResult": "Chế độ trẻ em",
+  "welcomeMeetTitle": "Làm quen với Brainvolve",
+  "welcomeMeetText": "Những trò chơi ngắn về trí nhớ, logic, con số, từ ngữ và nhiều hơn nữa.",
+  "welcomePlayTitle": "Luật rõ ràng, lượt chơi nhanh",
+  "welcomePlayText": "Tìm lại các ô, chỉ ra hình khác biệt, cộng cho đúng. Mỗi câu đúng thêm một khối vào kệ của bạn.",
+  "welcomeChooseTitle": "{count} trò chơi, mười kỹ năng",
+  "welcomeChooseText": "{free} trò miễn phí. Các trò còn lại có trong Premium.",
+  "welcomeDayTitle": "Mỗi ngày ba trò",
+  "welcomeDayText": "Ngày nào cũng có sẵn kế hoạch cho bạn. Chơi xong một trò là giữ được chuỗi ngày.",
+  "welcomeGrowTitle": "Trò nào cũng được tính",
+  "welcomeGrowText": "Vừa chơi vừa lên cấp và sưu tầm huy hiệu.",
+  "welcomeNext": "Tiếp",
+  "welcomeStart": "Chơi thôi",
+  "settingsWelcome": "Xem lại phần giới thiệu"
 }

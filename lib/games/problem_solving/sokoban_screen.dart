@@ -1,14 +1,15 @@
 import 'dart:math' as math;
 
-import '../framework/candy_mark.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/puzzle_levels.dart';
+import 'machine_round.dart';
 import 'sokoban_rules.dart';
 import 'sokoban_session.dart';
 import '../../core/design/motion.dart';
@@ -47,7 +48,6 @@ class SokobanScreen extends StatelessWidget {
                 l.boxes.length * 10 +
                 (l.size * l.size - l.walls.length) / 4,
           ),
-      ruleLine: (copy) => copy.ruleSokoban,
       title: copy.sokobanTitle,
       introduction: copy.sokobanIntro,
       resultTitle: copy.sokobanResult,
@@ -58,14 +58,7 @@ class SokobanScreen extends StatelessWidget {
         return copy.sokobanScope(tier.rounds, tier.boxes, tier.size - 2);
       },
       practice: () => SokobanRun(SokobanDeck.practice()),
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey(run.round),
-          run: run,
-          send: act,
-          builder: (context, submit) => _SokobanBoard(run, submit),
-        ),
-      ],
+      playRound: _play,
       actions: (
         active: store.activeSokoban,
         latest: store.latestSokoban,
@@ -102,218 +95,213 @@ String boardText(AppLocalizations copy, SokobanRun run) {
   );
 }
 
-class _SokobanBoard extends StatelessWidget {
-  const _SokobanBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  SokobanRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
+  final level = run.level;
+  const moves = [Move.up, Move.right, Move.down, Move.left];
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.sokobanPrompt,
+    solved: copy.sokobanCorrect(run.moves),
+    failed: copy.sokobanIncorrect,
+    note: copy.sokobanProgress(
+      run.boxes.where(level.goals.contains).length,
+      level.goals.length,
+      run.moves,
+    ),
+    help: MediaQuery.sizeOf(context).shortestSide < 600 && !run.exhausted
+        ? null
+        : copy.sokobanHelp,
+    exhausted: run.exhausted,
+    undo: (copy.sokobanUndo, SokobanRun.undoAction),
+    quiet: [
+      (copy.sokobanRestart, SokobanRun.restartAction),
+      (copy.sokobanGiveUp, SokobanRun.giveUpAction),
+    ],
+    minBoard: 340,
+    board: (send, press) => ArrowKeys(
+      onMove: (move) => press(SokobanRun.moveAction(move))?.call(),
+      child: BoardAndPad(
+        padHeight: 58,
+        pad: (_) => ArrowPad(
+          label: copy.sokobanMove,
+          // They stay up beside a wall too: keys that rise and sink with
+          // every step would only distract.
+          press: (direction) => run.reviewing
+              ? null
+              : () => press(SokobanRun.moveAction(moves[direction]))?.call(),
+        ),
+        board: _Yard(run: run, press: press),
+      ),
+    ),
+  );
+}
+
+/// The yard seen from above: walls, goals, crates and the player.
+class _Yard extends StatefulWidget {
+  const _Yard({required this.run, required this.press});
 
   final SokobanRun run;
-  final ValueChanged<String> submit;
+  final MachinePress press;
+
+  @override
+  State<_Yard> createState() => _YardState();
+}
+
+class _YardState extends State<_Yard> {
+  /// The crates in an order of their own, so each slides from its last place.
+  late final _crates = widget.run.boxes.toList();
+
+  @override
+  void didUpdateWidget(_Yard old) {
+    super.didUpdateWidget(old);
+    final now = widget.run.boxes;
+    final fresh = now.difference(_crates.toSet()).toList();
+    for (var i = 0; i < _crates.length; i++) {
+      if (!now.contains(_crates[i]) && fresh.isNotEmpty) {
+        _crates[i] = fresh.removeAt(0);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final run = widget.run, press = widget.press;
     final level = run.level;
     final n = level.size;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    return ArrowKeys(
-      onMove: (move) => perform(SokobanRun.moveAction(move))?.call(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ChoiceHeading(
-            !run.reviewing
-                ? copy.sokobanPrompt
-                : run.correct
-                ? copy.sokobanCorrect(run.moves)
-                : copy.sokobanIncorrect,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            copy.sokobanProgress(
-              run.boxes.where(level.goals.contains).length,
-              level.goals.length,
-              run.moves,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: SwipeMoves(
-              onMove: (move) => perform(SokobanRun.moveAction(move))?.call(),
-              child: Semantics(
-                container: true,
-                liveRegion: true,
-                label: boardText(copy, run),
-                excludeSemantics: true,
-                child: Column(
-                  children: [
-                    for (var r = 0; r < n; r++)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (var c = 0; c < n; c++)
-                            _Square(run: run, cell: r * n + c, colors: colors),
-                        ],
-                      ),
-                  ],
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: boardText(copy, run),
+      excludeSemantics: true,
+      child: PlayScene(
+        pad: 0,
+        tray: false,
+        wrap: (size, scene) => SwipeMoves(
+          onMove: (move) => press(SokobanRun.moveAction(move))?.call(),
+          child: scene,
+        ),
+        painter: (size, tone) => _YardPainter(level, tone),
+        layers: (size) {
+          final cell = size.width / n;
+          Rect at(int i, double inset) => Rect.fromLTWH(
+            (i % n) * cell,
+            (i ~/ n) * cell,
+            cell,
+            cell,
+          ).deflate(cell * inset);
+          return [
+            for (final (i, box) in _crates.indexed)
+              SceneMove(
+                key: ValueKey('crate-$i'),
+                rect: at(box, .08),
+                child: _Crate(level.goals.contains(box)),
+              ),
+            SceneMove(
+              key: const ValueKey('player'),
+              rect: at(run.player, .1),
+              child: SceneSlab(
+                face: PlayTone.letter(1),
+                round: true,
+                child: Icon(
+                  Icons.person_rounded,
+                  color: PlayTone.onFace,
+                  size: cell * .54,
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 10),
-          if (!run.reviewing) ...[
-            Center(
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                alignment: WrapAlignment.center,
-                children: [
-                  for (final (move, icon, label) in [
-                    (Move.up, Icons.arrow_upward, copy.directionRushUp),
-                    (Move.left, Icons.arrow_back, copy.directionRushLeft),
-                    (Move.down, Icons.arrow_downward, copy.directionRushDown),
-                    (Move.right, Icons.arrow_forward, copy.directionRushRight),
-                  ])
-                    OutlinedButton.icon(
-                      onPressed: perform(SokobanRun.moveAction(move)),
-                      icon: Icon(icon),
-                      label: Text(copy.sokobanMove(label)),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(copy.sokobanHelp),
-            if (run.exhausted) Text(copy.spatialGridLimit),
-            Wrap(
-              spacing: 8,
-              children: [
-                TextButton(
-                  onPressed: perform(SokobanRun.undoAction),
-                  child: Text(copy.sokobanUndo),
-                ),
-                TextButton(
-                  onPressed: perform(SokobanRun.restartAction),
-                  child: Text(copy.sokobanRestart),
-                ),
-              ],
-            ),
-            OutlinedButton(
-              onPressed: perform(SokobanRun.giveUpAction),
-              child: Text(copy.sokobanGiveUp),
-            ),
-          ],
-        ],
+          ];
+        },
       ),
     );
   }
 }
 
-class _Square extends StatelessWidget {
-  const _Square({required this.run, required this.cell, required this.colors});
+/// A crate; on its goal it is lit and carries a tick.
+class _Crate extends StatelessWidget {
+  const _Crate(this.home);
 
-  final SokobanRun run;
-  final int cell;
-  final ColorScheme colors;
+  final bool home;
 
   @override
-  Widget build(BuildContext context) {
-    final level = run.level;
-    final wall = level.walls.contains(cell);
-    final goal = level.goals.contains(cell);
-    final box = run.boxes.contains(cell);
-    // Materials: brick walls, tiled floor, wooden crates; a crate on a
-    // goal turns gold and glows.
-    return Container(
-      width: 40,
-      height: 40,
-      margin: const EdgeInsets.all(.5),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        gradient: wall
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xffb45f3c), Color(0xff7c3a22)],
-              )
-            : LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colors.surfaceContainerLow,
-                  colors.surfaceContainerHigh,
-                ],
-              ),
-        border: goal
-            ? Border.all(color: colors.tertiary, width: 3)
-            : wall
-            ? const Border(
-                top: BorderSide(color: Color(0xffd9a07f), width: 1.5),
-                bottom: BorderSide(color: Color(0xff5a2614), width: 2),
-              )
-            : null,
-      ),
-      child: box
-          ? Container(
-              width: 30,
-              height: 30,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: goal
-                      ? const [Color(0xffffe066), Color(0xfff59e0b)]
-                      : const [Color(0xffe8b87a), Color(0xffb07a3c)],
-                ),
-                border: Border.all(
-                  color: goal
-                      ? const Color(0xffb45309)
-                      : const Color(0xff7a4f1d),
-                  width: 1.5,
-                ),
-                borderRadius: BorderRadius.circular(5),
-                boxShadow: [
-                  BoxShadow(
-                    color: goal
-                        ? const Color(0x99f59e0b)
-                        : const Color(0x40000000),
-                    blurRadius: goal ? 10 : 3,
-                    offset: Offset(0, goal ? 0 : 2),
-                  ),
-                ],
-              ),
-              child: Icon(
-                goal ? CandyIcons.check : Icons.inventory_2_outlined,
-                size: 18,
-                color: goal ? const Color(0xff5c3a00) : const Color(0xff4a2e0c),
-              ),
-            )
-          : cell == run.player
-          ? Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  center: const Alignment(-.3, -.4),
-                  colors: [
-                    Color.lerp(colors.primary, Colors.white, .4)!,
-                    colors.primary,
-                  ],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.primary.withValues(alpha: .4),
-                    blurRadius: 6,
-                  ),
-                ],
-              ),
-              child: Icon(Icons.person, color: colors.onPrimary, size: 20),
-            )
-          : null,
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => SceneSlab(
+      face: home ? PlayTone.pop : const Color(0xffe0a365),
+      child: home
+          ? VerdictMark(true, 1, PlayTone.onFace, box.maxWidth * .4)
+          : Icon(
+              Icons.inventory_2_outlined,
+              color: PlayTone.onFace,
+              size: box.maxWidth * .56,
+            ),
+    ),
+  );
+}
+
+class _YardPainter extends CustomPainter {
+  const _YardPainter(this.level, this.tone);
+
+  final SokobanLevel level;
+  final PlayTone tone;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = level.size;
+    final cell = size.width / n;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(18)),
+      Paint()..color = tone.well,
     );
+    final wall = Color.lerp(tone.well, tone.ink, tone.dark ? .34 : .5)!;
+    for (var i = 0; i < n * n; i++) {
+      final rect = Rect.fromLTWH(
+        (i % n) * cell,
+        (i ~/ n) * cell,
+        cell,
+        cell,
+      ).deflate(1.5);
+      final round = RRect.fromRectAndRadius(rect, Radius.circular(cell * .16));
+      if (level.walls.contains(i)) {
+        canvas
+          ..drawRRect(round, Paint()..color = PlayTone.edge(wall))
+          ..drawRRect(
+            RRect.fromLTRBR(
+              rect.left,
+              rect.top,
+              rect.right,
+              rect.bottom - cell * .1,
+              Radius.circular(cell * .16),
+            ),
+            Paint()..color = wall,
+          );
+        continue;
+      }
+      canvas.drawRRect(round, Paint()..color = tone.ground);
+      if (level.goals.contains(i)) {
+        canvas
+          ..drawCircle(
+            rect.center,
+            cell * .27,
+            Paint()
+              ..color = tone.ink
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * .08,
+          )
+          ..drawCircle(rect.center, cell * .09, Paint()..color = tone.ink);
+      }
+    }
   }
+
+  @override
+  bool shouldRepaint(_YardPainter old) =>
+      old.level != level || old.tone != tone;
 }
 
 /// Arrow keys move while the board is shown, whichever control has focus, so
@@ -377,7 +365,13 @@ class _SwipeMovesState extends State<SwipeMoves>
     with SingleTickerProviderStateMixin {
   var _delta = Offset.zero;
   var _axis = Offset.zero;
-  late final _pull = AnimationController.unbounded(vsync: this);
+  late final AnimationController _pull;
+
+  @override
+  void initState() {
+    super.initState();
+    _pull = AnimationController.unbounded(vsync: this);
+  }
 
   /// The board leans a little toward the finger (at most 14 px), then
   /// springs back carrying the release velocity, so the swipe feels physical.
@@ -425,21 +419,28 @@ class _SwipeMovesState extends State<SwipeMoves>
   @override
   Widget build(BuildContext context) {
     final still = Motion.still(context);
-    return GestureDetector(
+    return RawGestureDetector(
       behavior: HitTestBehavior.opaque,
-      onPanStart: (_) {
-        _delta = Offset.zero;
-        _pull.stop();
+      excludeFromSemantics: true,
+      gestures: {
+        _FirstPan: GestureRecognizerFactoryWithHandlers<_FirstPan>(
+          _FirstPan.new,
+          (pan) => pan
+            ..onStart = (_) {
+              _delta = Offset.zero;
+              _pull.stop();
+            }
+            ..onUpdate = (details) {
+              _delta += details.delta;
+              if (still) return;
+              _axis = _delta.dx.abs() > _delta.dy.abs()
+                  ? Offset(_delta.dx.sign, 0)
+                  : Offset(0, _delta.dy.sign);
+              _pull.value = (_delta.distance * .25).clamp(0, 14);
+            }
+            ..onEnd = _end,
+        ),
       },
-      onPanUpdate: (details) {
-        _delta += details.delta;
-        if (still) return;
-        _axis = _delta.dx.abs() > _delta.dy.abs()
-            ? Offset(_delta.dx.sign, 0)
-            : Offset(0, _delta.dy.sign);
-        _pull.value = (_delta.distance * .25).clamp(0, 14);
-      },
-      onPanEnd: _end,
       child: AnimatedBuilder(
         animation: _pull,
         builder: (context, child) =>
@@ -448,4 +449,13 @@ class _SwipeMovesState extends State<SwipeMoves>
       ),
     );
   }
+}
+
+/// Takes a swipe before the page can scroll away with it.
+class _FirstPan extends PanGestureRecognizer {
+  @override
+  bool hasSufficientGlobalDistanceToAccept(
+    PointerDeviceKind pointerDeviceKind,
+    double? deviceTouchSlop,
+  ) => globalDistanceMoved.abs() > 9;
 }

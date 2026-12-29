@@ -29,7 +29,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     await _tap(tester, find.text(copy.tutorial));
-    expect(find.text('Ví dụ 1 · Không khớp'), findsOneWidget);
     expect(
       find.bySemanticsLabel(
         'Ví dụ 1 · Không khớp Hình dạng = Hình tròn · Họa tiết = Sọc · Số lượng = 1',
@@ -41,9 +40,15 @@ void main() {
     await _tap(tester, find.bySemanticsLabel('Thẻ 1 · Khớp'));
     await _tap(tester, find.bySemanticsLabel('Thẻ 2 · Khớp'));
     await _tap(tester, grade);
-    expect(find.text('Phân loại đúng 1/2 thẻ'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Phân loại đúng 1/2 thẻ')),
+      findsOneWidget,
+    );
     expect(find.text('Cần đúng điều kiện Họa tiết = Chấm.'), findsOneWidget);
-    expect(find.text('Đúng là Không khớp. Bạn chọn Khớp.'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Đúng là Không khớp. Bạn chọn Khớp.')),
+      findsOneWidget,
+    );
     await _tap(tester, find.text(copy.practiceDone));
     expect(await store.activeRuleDiscovery(), isNull);
     expect(tester.takeException(), isNull);

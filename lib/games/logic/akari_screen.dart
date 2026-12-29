@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/puzzle_levels.dart';
 import 'akari_rules.dart';
 import 'akari_session.dart';
@@ -42,7 +43,7 @@ class AkariScreen extends StatelessWidget {
         return copy.gridScope(tier.rounds, tier.size, tier.size);
       },
       practice: () => GridPuzzleRun(AkariDeck.practice().puzzles),
-      buildBoard: (context, run, act) => gridPuzzleBoard(
+      playRound: (context, run, act) => gridPuzzleRound(
         context,
         run,
         act,
@@ -65,43 +66,29 @@ class AkariScreen extends StatelessWidget {
 
 /// The look depends on the bulbs placed, so lit cells can glow.
 GridLook<AkariPuzzle> _lookFor(AkariRun run) => GridLook<AkariPuzzle>(
-  cell: (context, p, cell, value) {
-    final wall = p.walls[cell];
-    if (wall != null) {
-      return Container(
-        color: const Color(0xff1f2937),
-        alignment: Alignment.center,
-        child: Text(
-          wall < 0 ? '' : '$wall',
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w900,
-            fontSize: 18,
-          ),
-        ),
+  cell: (tone, p, cell, value) {
+    if (p.walls[cell] case final wall?) {
+      return PlayCell.given(
+        face: const Color(0xff33405c),
+        ink: PlayTone.onVerdict,
+        content: wall < 0 ? null : (ink) => CellText('$wall', ink),
       );
     }
-    final lit = p.lit(run.cells, cell);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      color: lit ? const Color(0x66fde047) : Colors.transparent,
-      alignment: Alignment.center,
-      child: switch (value) {
-        AkariPuzzle.bulb => const Icon(
+    return PlayCell(
+      face: p.lit(run.cells, cell) ? PlayTone.pop : PlayTone.plain,
+      value: value,
+      content: switch (value) {
+        AkariPuzzle.bulb => (ink) => CellIcon(
           Icons.lightbulb_rounded,
-          color: Color(0xffca8a04),
+          ink,
+          size: .74,
         ),
-        AkariPuzzle.dot => Icon(
-          Icons.circle,
-          size: 7,
-          color: Theme.of(context).colorScheme.outline,
-        ),
+        AkariPuzzle.dot => (ink) => CellIcon(Icons.circle, ink, size: .24),
         _ => null,
       },
     );
   },
   cellLabel: akariLabel,
-  maxCell: 50,
 );
 
 String akariLabel(AppLocalizations copy, AkariPuzzle p, int cell, int value) {

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../design/kids_mode.dart';
 import '../storage/game_history.dart';
@@ -26,8 +27,11 @@ final class CloudSyncPushed implements CloudSyncOutcome {
 final class CloudSyncConflict implements CloudSyncOutcome {}
 
 final class CloudSyncRestored implements CloudSyncOutcome {
-  const CloudSyncRestored(this.report);
+  const CloudSyncRestored(this.report, {this.unreadable = 0});
   final RestoreReport report;
+
+  /// Entries of the backup this app could not read.
+  final int unreadable;
 }
 
 final class CloudSyncEmpty implements CloudSyncOutcome {}
@@ -100,8 +104,8 @@ class CloudSync {
       final kids = payload['kids'];
       return (
         backup: files.length == 1 && ProgressBackupSet.peek(files.first) == null
-            ? ProgressBackup.decode(files.first)
-            : ProgressBackupSet.decode(files),
+            ? ProgressBackup.decode(files.first, lenient: true)
+            : ProgressBackupSet.decode(files, lenient: true),
         kids: {if (kids is List) ...kids.whereType<String>()},
       );
     }
@@ -256,8 +260,14 @@ class CloudSync {
           }
           final report = await store.restoreProgress(backup, mode);
           await account.adoptRevision(snapshot.revision);
-          return CloudSyncRestored(report);
+          return CloudSyncRestored(report, unreadable: backup.unreadable);
         } on Object catch (error) {
+          // The screen says only that it failed; the log says why. The kind of
+          // error and our own messages hold nothing about the player.
+          debugPrint(
+            'Cloud restore failed: ${error.runtimeType}'
+            '${error is FormatException ? ' ${error.message}' : ''}',
+          );
           return CloudSyncFailed(error);
         }
       });

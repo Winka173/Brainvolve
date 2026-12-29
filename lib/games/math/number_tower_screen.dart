@@ -1,7 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
+import '../problem_solving/machine_round.dart';
 import 'number_tower_rules.dart';
 import 'number_tower_session.dart';
 
@@ -38,7 +42,7 @@ class NumberTowerScreen extends StatelessWidget {
         return copy.numberTowerScope(tier.rounds, tier.height, tier.holes);
       },
       practice: () => NumberTowerRun(NumberTowerDeck.practice()),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeNumberTower,
         latest: store.latestNumberTower,
@@ -55,7 +59,7 @@ class NumberTowerScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   NumberTowerRun run,
   ValueChanged<String>? act,
@@ -63,256 +67,178 @@ List<Widget> _board(
   final copy = AppLocalizations.of(context);
   final panel = run.panel;
   final filled = run.filled;
-  VoidCallback? press(String action) =>
-      act != null && run.canApply(action) ? () => act(action) : null;
-  return [
-    ChoiceHeading(copy.numberTowerPrompt),
-    const SizedBox(height: 5),
-    Text(copy.numberTowerRule),
-    const SizedBox(height: 10),
-    _Tower(run: run, press: press),
-    const SizedBox(height: 12),
-    if (run.reviewing) ...[
-      if (run.correct) Text(copy.numberTowerCorrect),
-      for (var row = 0; row < panel.tier.height; row++)
-        for (var column = 0; column <= row; column++)
-          if (panel.holes.contains(towerCell(row, column)) &&
-              run.picked(towerCell(row, column)) !=
-                  panel.solution[towerCell(row, column)])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 5),
-              child: Text(
-                copy.numberTowerCorrection(
-                  row + 1,
-                  column + 1,
-                  _number(run.picked(towerCell(row, column))!),
-                  _number(panel.solution[towerCell(row, column)]),
-                ),
-              ),
-            ),
-    ] else ...[
-      Text(copy.numberTowerProgress(filled.length, panel.holes.length)),
-      const SizedBox(height: 7),
-      Wrap(
-        spacing: 6,
-        runSpacing: 5,
-        children: [
-          for (final (index, value) in panel.tiles.indexed)
-            _TileOption(
-              value: _number(value),
-              label: copy.numberTowerTile(index + 1, _number(value)),
-              placed: filled.containsValue(index),
-              choose: press(NumberTowerRun.tileAction(index)),
-            ),
+  final across = panel.tiles.length <= 4 ? panel.tiles.length : 4;
+  final rows = (panel.tiles.length / across).ceil();
+  return machineRound(
+    context,
+    run: run,
+    act: act,
+    prompt: copy.numberTowerPrompt,
+    solved: copy.numberTowerCorrect,
+    failed: copy.numberTowerPrompt,
+    note: copy.numberTowerRule,
+    check: (copy.numberTowerCheck, NumberTowerRun.checkAction),
+    quiet: [(copy.numberTowerClear, NumberTowerRun.clearAction)],
+    minBoard: panel.tier.height * 44 + rows * 53 + 12,
+    board: (send, press) => BoardAndPad(
+      padHeight: rows * 55,
+      pad: (_) => PlayPad(
+        size: 24,
+        most: 460,
+        rows: [
+          for (var at = 0; at < panel.tiles.length; at += across)
+            [
+              for (var i = at; i < at + across && i < panel.tiles.length; i++)
+                () {
+                  final value = _number(panel.tiles[i]);
+                  final label = copy.numberTowerTile(i + 1, value);
+                  final placed = filled.containsValue(i);
+                  return PadKey(
+                    text: value,
+                    label: placed ? copy.numberTowerPlaced(label) : label,
+                    face: placed ? PlayCell.fixed : null,
+                    tapKey: actionKey(NumberTowerRun.tileAction(i)),
+                    onTap: press(NumberTowerRun.tileAction(i)),
+                  );
+                }(),
+            ],
         ],
       ),
-      const SizedBox(height: 7),
-      TextButton(
-        onPressed: press(NumberTowerRun.clearAction),
-        child: Text(copy.numberTowerClear),
-      ),
-      FilledButton(
-        onPressed: press(NumberTowerRun.checkAction),
-        child: Text(copy.numberTowerCheck),
-      ),
-    ],
-  ];
+      board: _Tower(run: run, press: press),
+    ),
+  );
 }
 
+/// Blocks on each other's shoulders: given ones lie flat, the places to fill
+/// are raised, and the one that takes the next number is lit.
 class _Tower extends StatelessWidget {
   const _Tower({required this.run, required this.press});
 
   final NumberTowerRun run;
-  final VoidCallback? Function(String) press;
+  final MachinePress press;
 
   @override
   Widget build(BuildContext context) {
     final height = run.panel.tier.height;
     return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = ((constraints.maxWidth - 4 * (height - 1)) / height)
-            .clamp(0.0, 82.0);
-        return Column(
-          children: [
-            for (var row = 0; row < height; row++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (var column = 0; column <= row; column++) ...[
-                      if (column > 0) const SizedBox(width: 4),
-                      SizedBox(
-                        width: width,
-                        height: 50,
-                        child: _TowerCell(
-                          run: run,
-                          row: row,
-                          column: column,
-                          choose: press(
-                            NumberTowerRun.cellAction(towerCell(row, column)),
-                          ),
-                        ),
+      builder: (context, box) {
+        final width = math.min(box.maxWidth, height * 128.0);
+        final low = (box.maxHeight / width).clamp(.4, .8);
+        return PlayScene(
+          tray: false,
+          pad: 0,
+          most: width,
+          aspect: 1 / low,
+          layers: (size) {
+            final w = size.width / height, h = size.height / height;
+            return [
+              for (var row = 0; row < height; row++)
+                for (var column = 0; column <= row; column++)
+                  Positioned.fromRect(
+                    rect: Rect.fromLTWH(
+                      size.width / 2 + (column - (row + 1) / 2) * w,
+                      row * h,
+                      w,
+                      h,
+                    ).deflate(3),
+                    child: _Block(
+                      run: run,
+                      row: row,
+                      column: column,
+                      onTap: press(
+                        NumberTowerRun.cellAction(towerCell(row, column)),
                       ),
-                    ],
-                  ],
-                ),
-              ),
-          ],
+                    ),
+                  ),
+            ];
+          },
         );
       },
     );
   }
 }
 
-class _TowerCell extends StatelessWidget {
-  const _TowerCell({
+class _Block extends StatelessWidget {
+  const _Block({
     required this.run,
     required this.row,
     required this.column,
-    required this.choose,
+    required this.onTap,
   });
 
   final NumberTowerRun run;
-  final int row;
-  final int column;
-  final VoidCallback? choose;
+  final int row, column;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final cell = towerCell(row, column);
     final expected = run.panel.solution[cell];
-    final isHole = run.panel.holes.contains(cell);
-    final value = isHole ? run.picked(cell) : expected;
+    final hole = run.panel.holes.contains(cell);
+    final value = hole ? run.picked(cell) : expected;
     final label = copy.numberTowerCell(
       row + 1,
       column + 1,
       value == null ? copy.numberTowerBlank : _number(value),
     );
-    final token = FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(
-        value == null ? '?' : _number(value),
-        style: theme.textTheme.titleMedium,
-      ),
-    );
-    if (!isHole) {
+    if (!hole) {
       return Semantics(
         container: true,
         excludeSemantics: true,
         label: label,
-        // Given numbers are carved blocks: a bevelled top edge and a darker
-        // base, so the pyramid reads as a stacked tower.
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color.lerp(colors.surfaceContainerHighest, Colors.white, .35)!,
-                colors.surfaceContainerHighest,
-                Color.lerp(colors.surfaceContainerHighest, colors.shadow, .12)!,
-              ],
-              stops: const [0, .55, 1],
-            ),
-            borderRadius: BorderRadius.circular(7),
-            border: Border(
-              bottom: BorderSide(
-                color: colors.outline.withValues(alpha: .6),
-                width: 3,
-              ),
-            ),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x22000000),
-                blurRadius: 3,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: Center(child: token),
-          ),
+        child: SceneSlab(
+          flat: true,
+          face: PlayCell.fixed,
+          child: CellText(_number(expected), PlayTone.onFace, size: .5),
         ),
       );
     }
-    final current = !run.reviewing && run.active == cell;
-    final (background, foreground, outline) = switch ((
-      run.reviewing,
-      value == expected,
-      current,
-    )) {
-      (true, false, _) => (
-        colors.errorContainer,
-        colors.onErrorContainer,
-        colors.error,
-      ),
-      (true, true, _) || (_, _, true) => (
-        colors.primaryContainer,
-        colors.onPrimaryContainer,
-        colors.primary,
-      ),
-      _ => (colors.surfaceContainerLowest, colors.onSurface, colors.outline),
-    };
-    return OutlinedButton(
-      onPressed: choose,
-      style: OutlinedButton.styleFrom(
-        minimumSize: Size.zero,
-        padding: const EdgeInsets.all(4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
-        side: BorderSide(
-          color: outline,
-          width: current || run.reviewing ? 2 : 1,
-        ),
-        backgroundColor: background,
-        disabledBackgroundColor: background,
-        foregroundColor: foreground,
-        disabledForegroundColor: foreground,
-      ),
-      child: Semantics(
-        label: label,
-        selected: current,
-        excludeSemantics: true,
-        child: token,
-      ),
-    );
-  }
-}
-
-class _TileOption extends StatelessWidget {
-  const _TileOption({
-    required this.value,
-    required this.label,
-    required this.placed,
-    required this.choose,
-  });
-
-  final String value;
-  final String label;
-  final bool placed;
-  final VoidCallback? choose;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(54, 48),
-        backgroundColor: placed
-            ? colors.secondaryContainer
-            : colors.surfaceContainerLowest,
-      ),
-      onPressed: choose,
-      child: Semantics(
-        label: placed ? copy.numberTowerPlaced(label) : label,
-        excludeSemantics: true,
-        child: Text(value),
-      ),
+    final wrong = run.reviewing && value != expected;
+    final active = !run.reviewing && run.active == cell;
+    return PlayPiece(
+      quick: true,
+      steady: true,
+      face: PlayTone.plain,
+      look: wrong
+          ? PieceLook.wrong
+          : run.reviewing
+          ? PieceLook.right
+          : active
+          ? PieceLook.lit
+          : PieceLook.idle,
+      selected: active,
+      label: wrong
+          ? copy.numberTowerCorrection(
+              row + 1,
+              column + 1,
+              _number(value!),
+              _number(expected),
+            )
+          : label,
+      tapKey: actionKey(NumberTowerRun.cellAction(cell)),
+      onTap: onTap,
+      content: (look, ink) => wrong
+          // What was put here, struck out, over what belongs here.
+          ? Column(
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CellText(_number(value!), ink, size: .86),
+                      Container(width: 30, height: 2, color: ink),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  flex: 6,
+                  child: CellText(_number(expected), ink, size: .86),
+                ),
+              ],
+            )
+          : CellText(value == null ? '?' : _number(value), ink, size: .52),
     );
   }
 }

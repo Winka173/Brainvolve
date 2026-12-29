@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'number_rush_rules.dart';
 import 'number_rush_session.dart';
@@ -59,25 +60,32 @@ class _NumberRushScreenState extends State<NumberRushScreen> {
       ),
       practice: () =>
           NumberRushRun(NumberRushDeck.practice(), TimedChoiceMode.untimed),
-      buildBoard: (context, run, act) =>
-          timedChoiceBoard<RushField>(context, run, act, (
-            stimulus: (BuildContext context, RushField field) => Text(
+      playRound: (context, run, act) => streamRound<RushField>(
+        context,
+        run,
+        act,
+        StreamArt(
+          empty: const CuePiece.empty(aspect: 1.7),
+          cue: (context, field) => CuePiece(
+            aspect: 1.7,
+            child: PieceText(
               criterionText(copy, field.criterion),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall,
+              color: PlayTone.onFace,
+              size: 40,
             ),
-            describe: (BuildContext context, RushField field) =>
-                copy.numberRushItem(
-                  criterionText(copy, field.criterion),
-                  field.numbers.join(', '),
-                ),
-            option: (BuildContext context, RushField field, int option) => Text(
-              '${field.numbers[option]}',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            optionLabel: (BuildContext context, RushField field, int option) =>
-                copy.colorRushOption(option + 1, '${field.numbers[option]}'),
-          )),
+          ),
+          describe: (field) => copy.numberRushItem(
+            criterionText(copy, field.criterion),
+            field.numbers.join(', '),
+          ),
+          option: (field, i) =>
+              (look, ink) =>
+                  PieceText('${field.numbers[i]}', color: ink, size: 52),
+          optionLabel: (field, i) =>
+              copy.colorRushOption(i + 1, '${field.numbers[i]}'),
+        ),
+      ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (

@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets('Vietnamese 200% exposes pip targets and spatial placement', (
     tester,
@@ -43,7 +45,7 @@ void main() {
       await _tap(tester, find.bySemanticsLabel(second));
     }
     await _tap(tester, grade);
-    expect(find.text('Khớp 10/10 manh mối'), findsOneWidget);
+    expect(shown('Khớp 10/10 manh mối'), findsWidgets);
     expect(find.bySemanticsLabel('A1 · Đích 1 · Số chấm 1'), findsOneWidget);
     await _tap(tester, find.text(copy.practiceDone));
     expect(await store.activeDominoLogic(), isNull);

@@ -2959,6 +2959,14 @@
   },
   "backupLocalKept": "The unfinished session on this device was kept.",
   "backupExported": "Backup export complete.",
+  "backupUnreadable": "Left out because they could not be read: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "This file is damaged or uses an unsupported backup format.",
   "backupTooLarge": "The backup exceeds the supported size.",
   "backupConflict": "The same session has different saved answers. Review the backup before replacing your local progress.",
@@ -13734,7 +13742,6 @@
   },
   "controlCenterHelp": "Each service runs one tick.",
   "languageContentPrompt": "Choose the content language",
-  "languageContentReview": "This word content is still awaiting native-speaker review.",
   "synonymMatchTitle": "Synonym Match",
   "synonymMatchPlay": "Pick the word with the same meaning",
   "synonymMatchIntro": "Each round shows a word. Pick the one choice that means the same in everyday use. The other choices come from different meanings.",
@@ -16704,5 +16711,20 @@
   "settingsKidsMode": "Kids mode",
   "settingsKidsModeHelp": "One more try before the answer shows, no answer timer and larger text. Kids-mode scores stay out of personal bests and the brain score.",
   "kidsTryAgain": "Try again! You have one more go.",
-  "kidsModeResult": "Kids mode"
+  "kidsModeResult": "Kids mode",
+  "welcomeMeetTitle": "Meet Brainvolve",
+  "welcomeMeetText": "Short games for memory, logic, numbers, words and more.",
+  "welcomePlayTitle": "Easy to pick up",
+  "welcomePlayText": "Find the tiles, spot the odd one out, add it up. Every right answer lands on your shelf.",
+  "welcomeChooseTitle": "{count} games, ten skills",
+  "@welcomeChooseTitle": {"placeholders": {"count": {"type": "int"}}},
+  "welcomeChooseText": "{free} games are free. The rest come with Premium.",
+  "@welcomeChooseText": {"placeholders": {"free": {"type": "int"}}},
+  "welcomeDayTitle": "Three games a day",
+  "welcomeDayText": "A plan is ready for you every day. Finish one game to keep your streak.",
+  "welcomeGrowTitle": "Every game counts",
+  "welcomeGrowText": "Go up levels and collect badges as you play.",
+  "welcomeNext": "Next",
+  "welcomeStart": "Let's play",
+  "settingsWelcome": "Watch the intro"
 }

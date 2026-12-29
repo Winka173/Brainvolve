@@ -47,10 +47,9 @@ void main() {
       await _tap(tester, check);
       expect(find.text(copy.truthLiesGrade(2, 3)), findsOneWidget);
       expect(
-        find.text(copy.truthLiesYourRole(copy.truthLiesHonest)),
-        findsOneWidget,
+        find.bySemanticsLabel(RegExp(copy.truthLiesStatementFalse)),
+        findsNWidgets(2),
       );
-      expect(find.text(copy.truthLiesStatementFalse), findsNWidgets(2));
       await _tap(tester, find.text(copy.practiceDone));
       expect(await store.activeTruthLies(), isNull);
       expect(tester.takeException(), isNull);

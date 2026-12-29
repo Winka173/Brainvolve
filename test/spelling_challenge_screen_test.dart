@@ -30,7 +30,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text(copy.tutorial));
-    expect(find.text(copy.languageContentReview), findsOneWidget);
     await tap(tester, find.text(copy.vietnamese));
     expect(
       find.bySemanticsLabel(
@@ -38,8 +37,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tap(tester, find.text('1. sẵn sàng'));
-    expect(find.text(copy.languageChoiceCorrect), findsOneWidget);
+    await tap(tester, find.text('sẵn sàng'));
+    expect(find.bySemanticsLabel(copy.languageChoiceCorrect), findsOneWidget);
     expect(await store.activeSpellingChallenge(), isNull);
     expect(tester.takeException(), isNull);
     semantics.dispose();

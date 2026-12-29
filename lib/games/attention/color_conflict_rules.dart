@@ -123,6 +123,9 @@ final class ColorConflictRun {
   ColorRoundResult? get lastResult => _results.lastOrNull;
   bool get complete => answered == deck.prompts.length;
   ColorPrompt get prompt => deck.prompts[answered];
+
+  /// Whether each answered card was right, oldest first.
+  List<bool> get marks => [for (final result in _results) result.correct];
   int get correct => _results.where((result) => result.correct).length;
   int get points => (100 * correct / deck.prompts.length).round();
   int get timeouts => _results.where((result) => result.timedOut).length;

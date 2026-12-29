@@ -30,7 +30,9 @@ void main() {
     await tap(tester, find.text(copy.tutorial));
     await tap(
       tester,
-      find.text(copy.trainDispatcherSwitch(1, copy.directionRushLeft)),
+      find.bySemanticsLabel(
+        copy.trainDispatcherSwitch(1, copy.directionRushLeft),
+      ),
     );
     await tap(tester, find.text(copy.trainDispatcherDispatch));
     expect(find.text(copy.trainDispatcherCorrect), findsOneWidget);

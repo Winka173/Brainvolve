@@ -3,7 +3,17 @@ import 'package:flutter/material.dart';
 import 'symbol_recall_rules.dart';
 
 class RecallGlyphArt extends StatelessWidget {
-  const RecallGlyphArt(this.glyph, {super.key, required this.size});
+  const RecallGlyphArt(this.glyph, {super.key, required this.size})
+    : ink = null;
+
+  const RecallGlyphArt.ink(
+    this.glyph, {
+    super.key,
+    required this.size,
+    required Color this.ink,
+  });
+
+  final Color? ink;
 
   final RecallGlyph glyph;
   final double size;
@@ -13,7 +23,7 @@ class RecallGlyphArt extends StatelessWidget {
     size: Size.square(size),
     painter: _GlyphPainter(
       glyph,
-      Theme.of(context).colorScheme.onPrimaryContainer,
+      ink ?? Theme.of(context).colorScheme.onPrimaryContainer,
     ),
   );
 }

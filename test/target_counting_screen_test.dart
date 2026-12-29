@@ -39,7 +39,10 @@ void main() {
     expect(firstPatch, findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
     await tester.pumpAndSettle();
-    expect(find.text(copy.targetCountingDraft('7')), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(copy.targetCountingDraft('7')),
+      findsOneWidget,
+    );
     await _tap(tester, find.text(copy.targetCountingCheck));
     expect(find.text(copy.targetCountingCorrect(6)), findsOneWidget);
     expect(find.text(copy.targetCountingPicked('7')), findsOneWidget);

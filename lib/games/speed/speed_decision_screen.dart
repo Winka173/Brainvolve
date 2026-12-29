@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/play/play.dart';
 import '../framework/timed_choice_board.dart';
 import 'speed_decision_rules.dart';
 import 'speed_decision_session.dart';
@@ -60,29 +61,29 @@ class _SpeedDecisionScreenState extends State<SpeedDecisionScreen> {
         SpeedDecisionDeck.practice(),
         TimedChoiceMode.untimed,
       ),
-      buildBoard: (context, run, act) => timedChoiceBoard<DecisionItem>(
+      playRound: (context, run, act) => streamRound<DecisionItem>(
         context,
         run,
         act,
-        (
-          stimulus: (BuildContext context, DecisionItem item) => Text(
-            '${item.value}',
-            style: Theme.of(context).textTheme.displayMedium,
+        title: (item) => ruleText(copy, item.rule),
+        StreamArt(
+          cue: (context, item) => CuePiece(
+            child: PieceText('${item.value}', color: PlayTone.onFace, size: 96),
           ),
-          describe: (BuildContext context, DecisionItem item) =>
+          describe: (item) =>
               copy.speedDecisionItem(item.value, ruleText(copy, item.rule)),
-          option: (BuildContext context, DecisionItem item, int option) => Text(
-            '${option + 1}. ${option == 0 ? copy.speedDecisionYes : copy.speedDecisionNo}',
-            textAlign: TextAlign.center,
-          ),
-          optionLabel: (BuildContext context, DecisionItem item, int option) =>
-              copy.colorRushOption(
-                option + 1,
-                option == 0 ? copy.speedDecisionYes : copy.speedDecisionNo,
+          option: (item, i) =>
+              (look, ink) => PieceText(
+                i == 0 ? copy.speedDecisionYes : copy.speedDecisionNo,
+                color: ink,
               ),
+          optionLabel: (item, i) => copy.colorRushOption(
+            i + 1,
+            i == 0 ? copy.speedDecisionYes : copy.speedDecisionNo,
+          ),
         ),
-        subtitle: run.reviewing ? null : ruleText(copy, run.problem.rule),
       ),
+      itemMarks: (run) => streamMarks(run.responses),
       advanceLabel: (copy, _) => copy.timedChoiceNext,
       showRoundProgress: false,
       actions: (

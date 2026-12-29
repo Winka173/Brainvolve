@@ -718,6 +718,14 @@
   "backupRestored": "นำเข้า {added} · อัปเดต {updated}",
   "backupLocalKept": "เก็บรอบที่เล่นค้างอยู่บนอุปกรณ์นี้ไว้แล้ว",
   "backupExported": "ส่งออกไฟล์สำรองแล้ว",
+  "backupUnreadable": "รายการที่อ่านไม่ได้และถูกข้าม: {count}",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "ไฟล์นี้เสียหายหรือเป็นไฟล์สำรองรูปแบบที่ไม่รองรับ",
   "backupTooLarge": "ไฟล์สำรองมีขนาดเกินขีดจำกัด",
   "backupConflict": "รอบเดียวกันมีคำตอบที่บันทึกไว้ต่างกัน ตรวจสอบไฟล์สำรองก่อนแทนที่ความคืบหน้าบนอุปกรณ์",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "ดูแล {name}",
   "controlCenterHelp": "ดูแลระบบหนึ่งครั้งเพื่อเดินหน้าหนึ่งจังหวะ",
   "languageContentPrompt": "เลือกภาษาของเนื้อหา",
-  "languageContentReview": "เนื้อหาคำศัพท์นี้ยังรอเจ้าของภาษาตรวจทาน",
   "synonymMatchTitle": "จับคู่คำความหมายเหมือน",
   "synonymMatchPlay": "เลือกคำที่มีความหมายเหมือนกัน",
   "synonymMatchIntro": "แต่ละรอบจะแสดงคำหนึ่งคำ เลือกคำที่มีความหมายเหมือนกันในการใช้ทั่วไป มีเพียงคำตอบเดียว",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "โหมดเด็ก",
   "settingsKidsModeHelp": "ลองได้อีกหนึ่งครั้งก่อนเฉลย ไม่จับเวลาตอบ และตัวอักษรใหญ่ขึ้น คะแนนในโหมดนี้ไม่นับรวมในสถิติสูงสุดและคะแนนสมอง",
   "kidsTryAgain": "ลองอีกครั้งนะ! ยังเหลืออีกหนึ่งโอกาส",
-  "kidsModeResult": "โหมดเด็ก"
+  "kidsModeResult": "โหมดเด็ก",
+  "welcomeMeetTitle": "รู้จักกับ Brainvolve",
+  "welcomeMeetText": "เกมสั้น ๆ ฝึกความจำ ตรรกะ ตัวเลข คำศัพท์ และอีกมากมาย",
+  "welcomePlayTitle": "กติกาชัด เล่นจบไว",
+  "welcomePlayText": "หาช่องให้เจอ ชี้ตัวที่ไม่เข้าพวก บวกเลขให้ถูก ทุกคำตอบที่ถูกจะไปอยู่บนชั้นของคุณ",
+  "welcomeChooseTitle": "{count} เกม สิบทักษะ",
+  "welcomeChooseText": "เล่นฟรี {free} เกม ที่เหลืออยู่ใน Premium",
+  "welcomeDayTitle": "วันละสามเกม",
+  "welcomeDayText": "มีแผนพร้อมให้คุณทุกวัน เล่นจบหนึ่งเกมเพื่อรักษาสถิติต่อเนื่อง",
+  "welcomeGrowTitle": "ทุกเกมมีความหมาย",
+  "welcomeGrowText": "เลื่อนระดับและสะสมเหรียญตราไปพร้อมกับการเล่น",
+  "welcomeNext": "ถัดไป",
+  "welcomeStart": "เล่นเลย",
+  "settingsWelcome": "ดูแนะนำแอป"
 }

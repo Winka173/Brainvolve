@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/play/play.dart';
 
-class WaterTube extends StatelessWidget {
+/// A tube of coloured layers, each a small block with a shape of its own, so
+/// colours are told apart without their colour. A full tube of one colour
+/// carries a tick.
+class WaterTube extends StatefulWidget {
   const WaterTube({
     super.key,
     required this.index,
@@ -38,181 +43,171 @@ class WaterTube extends StatelessWidget {
   static Color pigment(int color) => _pigments[color % _pigments.length];
 
   static const _pigments = [
-    Color(0xff9f314a),
-    Color(0xff245f9a),
-    Color(0xff276246),
-    Color(0xff764b9d),
-    Color(0xff994914),
+    Color(0xffff927e),
+    Color(0xff74c8ff),
+    Color(0xff74d693),
+    Color(0xffffd33d),
+    Color(0xffbba2ff),
   ];
+
+  @override
+  State<WaterTube> createState() => _WaterTubeState();
+}
+
+class _WaterTubeState extends State<WaterTube> {
+  var _focus = false;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
+    final tone = PlayTheme.of(context);
+    final volume = widget.volume, capacity = widget.capacity;
     final contents = volume.isEmpty
         ? copy.waterEmpty
-        : volume.map((color) => shapeName(copy, color)).join(', ');
-    final label = copy.waterTubeLabel(index + 1, contents);
-    final active = selected
-        ? colors.primaryContainer
-        : colors.surfaceContainerLow;
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 160);
-    // A full tube of one colour is finished: it gets a cap and glows.
+        : volume.map((color) => WaterTube.shapeName(copy, color)).join(', ');
     final sealed =
         volume.length == capacity &&
         volume.every((color) => color == volume.first);
-    final sealColor = sealed ? _pigments[volume.first] : null;
+    final still = Motion.still(context);
     return AnimatedSlide(
-      duration: duration,
+      duration: still ? Duration.zero : const Duration(milliseconds: 160),
       curve: Curves.easeOutBack,
-      offset: Offset(0, selected ? -.06 : 0),
+      offset: Offset(0, widget.selected ? -.06 : 0),
       child: Semantics(
-        selected: selected,
-        child: OutlinedButton(
-          onPressed: onPress,
-          style: OutlinedButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-            ),
-            side: BorderSide(
-              color: selected ? colors.primary : colors.outlineVariant,
-              width: selected ? 2 : 1,
-            ),
-            padding: EdgeInsets.zero,
-            minimumSize: const Size(64, 88),
-          ),
-          child: Semantics(
-            label: label,
-            child: ExcludeSemantics(
-              child: AnimatedContainer(
-                duration: duration,
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(10, 12, 10, 7),
-                decoration: BoxDecoration(
-                  color: active,
-                  borderRadius: BorderRadius.circular(17),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AnimatedContainer(
-                      duration: duration * 2,
-                      curve: Curves.easeOutBack,
-                      width: sealed ? 40 : 0,
-                      height: 6,
-                      margin: const EdgeInsets.only(bottom: 2),
-                      decoration: BoxDecoration(
-                        color: sealColor ?? Colors.transparent,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                    AnimatedContainer(
-                      duration: duration * 2,
-                      constraints: const BoxConstraints(maxWidth: 48),
-                      foregroundDecoration: BoxDecoration(
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(15),
-                          top: Radius.circular(5),
-                        ),
-                        // Glass: a bright streak down the left side.
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.white.withValues(alpha: 0),
-                            Colors.white.withValues(alpha: .38),
-                            Colors.white.withValues(alpha: 0),
-                            Colors.white.withValues(alpha: 0),
-                          ],
-                          stops: const [.08, .2, .34, 1],
-                        ),
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: sealColor ?? colors.outline,
-                          width: sealed ? 2 : 1.5,
-                        ),
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(15),
-                          top: Radius.circular(5),
-                        ),
-                        boxShadow: sealColor == null
-                            ? const []
-                            : [
-                                BoxShadow(
-                                  color: sealColor.withValues(alpha: .55),
-                                  blurRadius: 14,
-                                ),
-                              ],
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        children: [
-                          for (var level = capacity - 1; level >= 0; level--)
-                            AnimatedContainer(
-                              duration: duration,
-                              height: 25,
-                              width: 46,
-                              decoration: BoxDecoration(
-                                color: level < volume.length
-                                    ? _pigments[volume[level]]
-                                    : colors.surface,
-                                // Rounded liquid: lighter in the middle.
-                                gradient: level < volume.length
-                                    ? LinearGradient(
-                                        colors: [
-                                          Color.lerp(
-                                            _pigments[volume[level]],
-                                            Colors.black,
-                                            .18,
-                                          )!,
-                                          Color.lerp(
-                                            _pigments[volume[level]],
-                                            Colors.white,
-                                            .22,
-                                          )!,
-                                          _pigments[volume[level]],
-                                          Color.lerp(
-                                            _pigments[volume[level]],
-                                            Colors.black,
-                                            .25,
-                                          )!,
-                                        ],
-                                        stops: const [0, .3, .6, 1],
-                                      )
-                                    : null,
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: level < volume.length
-                                        ? Colors.white24
-                                        : colors.outlineVariant,
-                                    width: 0.6,
-                                  ),
-                                ),
-                              ),
-                              child: level < volume.length
-                                  ? Icon(
-                                      _icons[volume[level]],
-                                      size: 15,
-                                      color: Colors.white,
-                                    )
-                                  : null,
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${index + 1}',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                  ],
-                ),
-              ),
+        button: true,
+        enabled: widget.onPress != null,
+        selected: widget.selected,
+        label: copy.waterTubeLabel(widget.index + 1, contents),
+        onTap: widget.onPress,
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: widget.onPress,
+            splashFactory: NoSplash.splashFactory,
+            hoverColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onFocusChange: (focus) => setState(() => _focus = focus),
+            child: LayoutBuilder(
+              builder: (context, box) => _glass(tone, box.biggest, sealed),
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget _glass(PlayTone tone, Size size, bool sealed) {
+    final capacity = widget.capacity, volume = widget.volume;
+    final top = size.height * .13;
+    final pad = size.width * .1;
+    final layer = (size.height - top - pad * .8) / capacity;
+    final radius = Radius.circular(size.width * .3);
+    final focused =
+        _focus &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tone.well,
+              border: widget.selected || focused || tone.outline != null
+                  ? Border.all(
+                      color: focused
+                          ? tone.focus
+                          : widget.selected
+                          ? tone.ink
+                          : tone.outline!,
+                      width: widget.selected || focused ? 3.5 : 2,
+                    )
+                  : null,
+              borderRadius: BorderRadius.vertical(
+                top: const Radius.circular(12),
+                bottom: radius,
+              ),
+            ),
+          ),
+        ),
+        // The number, or a tick once the tube is finished.
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: top,
+          child: Center(
+            child: sealed
+                ? VerdictMark(true, 1, tone.ink, top * .5)
+                : Text(
+                    '${widget.index + 1}',
+                    textScaler: TextScaler.noScaling,
+                    style: playText(context, top * .52, height: 1),
+                  ),
+          ),
+        ),
+        for (final (level, color) in volume.indexed)
+          Positioned(
+            left: pad,
+            right: pad,
+            bottom: pad * .8 + level * layer,
+            height: layer,
+            child: CustomPaint(
+              painter: _Layer(
+                WaterTube.pigment(color),
+                last: level == 0,
+                outline: tone.outline,
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: layer * .1),
+                child: Icon(
+                  WaterTube._icons[color],
+                  size: layer * .5,
+                  color: PlayTone.onFace,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One thick layer; the lowest follows the round bottom of the tube.
+class _Layer extends CustomPainter {
+  const _Layer(this.color, {required this.last, required this.outline});
+
+  final Color color;
+  final bool last;
+  final Color? outline;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final depth = size.height * .12;
+    RRect shape(double top, double bottom) => RRect.fromRectAndCorners(
+      Rect.fromLTRB(0, top, size.width, bottom),
+      topLeft: Radius.circular(size.width * .13),
+      topRight: Radius.circular(size.width * .13),
+      bottomLeft: Radius.circular(size.width * (last ? .27 : .13)),
+      bottomRight: Radius.circular(size.width * (last ? .27 : .13)),
+    );
+    canvas
+      ..drawRRect(
+        shape(depth, size.height - 2),
+        Paint()..color = PlayTone.edge(color),
+      )
+      ..drawRRect(shape(1, size.height - depth), Paint()..color = color);
+    if (outline case final line?) {
+      canvas.drawRRect(
+        shape(1, size.height - 2).deflate(1),
+        Paint()
+          ..color = line
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Layer old) => old.color != color || old.last != last;
 }

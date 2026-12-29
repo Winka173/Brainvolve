@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
-import 'language_choice.dart';
 import 'sentence_order_rules.dart';
 import 'sentence_order_session.dart';
-import '../../core/design/finite_motion.dart';
+import '../framework/play/play.dart';
+import 'word_answer_round.dart';
 
 class SentenceOrderScreen extends StatelessWidget {
   const SentenceOrderScreen({
@@ -35,16 +34,9 @@ class SentenceOrderScreen extends StatelessWidget {
       tierDescription: (index) =>
           copy.sentenceOrderScope(SentenceOrderTier.values[index].rounds),
       practice: SentenceOrderRun.practice,
-      buildBoard: (context, run, act) => [
-        BufferedRoundInput(
-          key: ValueKey('${run.language}-${run.round}'),
-          run: run,
-          send: act,
-          builder: (context, submit) => run.language == null
-              ? ContentLanguagePicker(onPick: (l) => submit(l.action))
-              : _OrderBoard(run, submit),
-        ),
-      ],
+      playRound: (context, run, act) => run.language == null
+          ? contentLanguageRound(context, act)
+          : _play(context, run, act),
       actions: (
         active: store.activeSentenceOrder,
         latest: store.latestSentenceOrder,
@@ -61,108 +53,81 @@ class SentenceOrderScreen extends StatelessWidget {
   }
 }
 
-class _OrderBoard extends StatelessWidget {
-  const _OrderBoard(this.run, this.submit);
+PlayRound _play(
+  BuildContext context,
+  SentenceOrderRun run,
+  ValueChanged<String>? act,
+) {
+  final copy = AppLocalizations.of(context);
 
-  final SentenceOrderRun run;
-  final ValueChanged<String> submit;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final puzzle = run.puzzle;
-    VoidCallback? perform(String action) =>
-        run.canApply(action) ? () => submit(action) : null;
-    final built = run.sentence.join(' ');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          !run.reviewing
-              ? copy.sentenceOrderPrompt
-              : run.correct
-              ? copy.languageChoiceCorrect
-              : copy.languageChoiceIncorrect,
-        ),
-        const SizedBox(height: 8),
-        // Fragments can also be dragged onto the sentence; taps still work.
-        DragTarget<int>(
-          onAcceptWithDetails: (d) =>
-              perform(SentenceOrderRun.pieceAction(d.data))?.call(),
-          builder: (context, hovering, _) => Container(
-            padding: const EdgeInsets.all(12),
-            constraints: const BoxConstraints(minHeight: 56),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: hovering.isEmpty ? colors.outline : colors.primary,
-                width: hovering.isEmpty ? 1 : 2,
+  final puzzle = run.puzzle;
+  final review = run.reviewing;
+  final built = run.sentence.join(' ');
+  final accepted = copy.sentenceOrderAccepted(
+    puzzle.item.orders.map((order) => order.join(' ')).join(' | '),
+  );
+  final ask = PlayAsk(
+    copy.sentenceOrderPrompt,
+    note: run.exhausted ? copy.spatialGridLimit : copy.sentenceOrderHelp,
+    brief: PlayAsk.tight(context),
+  );
+  final wrong = PlayAsk(
+    copy.sentenceOrderPrompt,
+    note: accepted,
+    brief: ask.brief,
+  );
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, wrong],
+    said: !review
+        ? null
+        : run.correct
+        ? copy.languageChoiceCorrect
+        : '${copy.languageChoiceIncorrect} $accepted',
+    minBoard: 300,
+    hold: 1300,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(SentenceOrderRun.checkAction)
+          ? () => act(SentenceOrderRun.checkAction)
+          : null,
+      child: Text(copy.sentenceOrderCheck, textAlign: TextAlign.center),
+    ),
+    extras: Center(
+      child: TextButton(
+        onPressed: act != null && run.canApply(SentenceOrderRun.undoAction)
+            ? () => act(SentenceOrderRun.undoAction)
+            : null,
+        child: Text(copy.sentenceOrderUndo, textAlign: TextAlign.center),
+      ),
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => PlaySlots.line(
+        boardLabel: built.isEmpty
+            ? copy.sentenceOrderEmpty
+            : copy.sentenceOrderBuilt(built),
+        at: run.placed,
+        face: PlayTheme.of(context).face(run.round),
+        look: review
+            ? (_) => run.correct ? PieceLook.right : PieceLook.wrong
+            : null,
+        // A placed fragment comes back with Undo, the last one first.
+        onPiece: review
+            ? null
+            : (i) => queue(
+                run.placed.lastOrNull == i
+                    ? SentenceOrderRun.undoAction
+                    : SentenceOrderRun.pieceAction(i),
               ),
-              borderRadius: BorderRadius.circular(10),
+        pieces: [
+          for (final piece in puzzle.shuffled)
+            SlotPiece(
+              text: copy.sentenceOrderPiece(piece),
+              label: copy.sentenceOrderPiece(piece),
             ),
-            child: Semantics(
-              liveRegion: true,
-              child: Text(
-                built.isEmpty
-                    ? copy.sentenceOrderEmpty
-                    : copy.sentenceOrderBuilt(built),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        if (!run.reviewing) ...[
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final (i, piece) in puzzle.shuffled.indexed)
-                if (!run.placed.contains(i))
-                  Draggable<int>(
-                    data: i,
-                    maxSimultaneousDrags:
-                        perform(SentenceOrderRun.pieceAction(i)) == null
-                        ? 0
-                        : 1,
-                    feedback: LiftedDrag(
-                      child: Chip(label: Text(copy.sentenceOrderPiece(piece))),
-                    ),
-                    childWhenDragging: Opacity(
-                      opacity: .35,
-                      child: OutlinedButton(
-                        onPressed: null,
-                        child: Text(copy.sentenceOrderPiece(piece)),
-                      ),
-                    ),
-                    child: OutlinedButton(
-                      onPressed: perform(SentenceOrderRun.pieceAction(i)),
-                      child: Text(copy.sentenceOrderPiece(piece)),
-                    ),
-                  ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(copy.sentenceOrderHelp),
-          if (run.exhausted) Text(copy.spatialGridLimit),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: perform(SentenceOrderRun.undoAction),
-              child: Text(copy.sentenceOrderUndo),
-            ),
-          ),
-          FilledButton(
-            onPressed: perform(SentenceOrderRun.checkAction),
-            child: Text(copy.sentenceOrderCheck),
-          ),
-        ] else
-          Text(
-            copy.sentenceOrderAccepted(
-              puzzle.item.orders.map((o) => o.join(' ')).join(' | '),
-            ),
-          ),
-      ],
-    );
-  }
+        ],
+      ),
+    ),
+  );
 }

@@ -1,4 +1,5 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/framework/play/play.dart';
 import 'package:cognivia/games/logic/logic_gates_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -53,10 +54,17 @@ void main() {
 }
 
 Future<void> _tap(WidgetTester tester, String label) async {
-  final control = find.ancestor(
-    of: find.text(label),
-    matching: find.byWidgetPredicate((widget) => widget is ButtonStyleButton),
-  );
+  final control =
+      find
+          .byWidgetPredicate(
+            (widget) => widget is PlayPiece && widget.label == label,
+          )
+          .evaluate()
+          .isEmpty
+      ? find.text(label)
+      : find.byWidgetPredicate(
+          (widget) => widget is PlayPiece && widget.label == label,
+        );
   await tester.ensureVisible(control);
   await tester.tap(control);
   await tester.pumpAndSettle();

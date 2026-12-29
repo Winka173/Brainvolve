@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/play/play.dart';
 import '../framework/choice_training_screen.dart';
 import 'anagram_rules.dart';
 import 'anagram_session.dart';
@@ -40,7 +42,7 @@ class AnagramScreen extends StatelessWidget {
             : copy.anagramScope(tier.rounds, shortest, longest);
       },
       practice: () => AnagramRun(AnagramDeck.practice(language)),
-      buildBoard: _board,
+      playRound: _play,
       actions: (
         active: store.activeAnagram,
         latest: store.latestAnagram,
@@ -58,137 +60,76 @@ class AnagramScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _board(
+PlayRound _play(
   BuildContext context,
   AnagramRun run,
   ValueChanged<String>? act,
 ) {
   final copy = AppLocalizations.of(context);
-  final theme = Theme.of(context);
+
   final tiles = run.puzzle.tiles;
   final picked = run.selected;
+  final review = run.reviewing;
   final language = switch (run.deck.language) {
     WordLanguage.english => copy.anagramEnglish,
     WordLanguage.vietnamese => copy.anagramVietnamese,
     final other => other.nativeName,
   };
-  return [
-    Text(language),
-    const SizedBox(height: 4),
-    ChoiceHeading(copy.anagramYourWord),
-    const SizedBox(height: 8),
-    Semantics(
-      liveRegion: true,
-      child: Text(
-        picked.isEmpty ? copy.anagramEmpty : copy.anagramWord(run.word),
-      ),
+  final answers = copy.anagramAnswers(
+    (run.puzzle.answers.toList()..sort()).join(' · ').toUpperCase(),
+  );
+  final ask = PlayAsk(copy.anagramYourWord, note: language);
+  final wrong = PlayAsk(copy.anagramWrong, note: answers);
+  return PlayRound(
+    ask: review && !run.correct ? wrong : ask,
+    asks: [ask, wrong],
+    said: !review
+        ? null
+        : '${run.correct ? copy.anagramRight : copy.anagramWrong} $answers',
+    minBoard: tiles.length > 6 ? 270 : 240,
+    action: FilledButton(
+      onPressed: act != null && run.canApply(AnagramRun.submitAction)
+          ? () => act(AnagramRun.submitAction)
+          : null,
+      child: Text(copy.anagramCheck, textAlign: TextAlign.center),
     ),
-    const SizedBox(height: 8),
-    Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (var slot = 0; slot < tiles.length; slot++)
-          if (slot < picked.length)
-            _letter(
-              context,
-              tiles[picked[slot]],
-              copy.anagramRemove(slot + 1, tiles[picked[slot]]),
-              placed: true,
-              onPressed: act == null
-                  ? null
-                  : () => act(picked[slot].toString()),
-            )
-          else
-            ExcludeSemantics(
-              child: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: theme.colorScheme.outlineVariant),
-                ),
-              ),
-            ),
-      ],
-    ),
-    if (!run.reviewing) ...[
-      const SizedBox(height: 16),
-      ChoiceHeading(copy.anagramAvailable),
-      const SizedBox(height: 8),
-      Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        children: [
-          for (final (index, letter) in tiles.indexed)
-            if (!picked.contains(index))
-              _letter(
-                context,
-                letter,
-                copy.anagramSelect(index + 1, letter),
-                onPressed: act == null ? null : () => act(index.toString()),
-              )
-            else
-              const SizedBox(width: 48, height: 48),
-        ],
-      ),
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: act != null && run.canApply(AnagramRun.submitAction)
-            ? () => act(AnagramRun.submitAction)
-            : null,
-        child: Text(copy.anagramCheck),
-      ),
-      TextButton(
+    extras: Center(
+      child: TextButton(
         onPressed: act != null && run.canApply(AnagramRun.clearAction)
             ? () => act(AnagramRun.clearAction)
             : null,
-        child: Text(copy.anagramClear),
+        child: Text(copy.anagramClear, textAlign: TextAlign.center),
       ),
-    ] else ...[
-      const SizedBox(height: 16),
-      Semantics(
-        liveRegion: true,
-        child: Text(run.correct ? copy.anagramRight : copy.anagramWrong),
+    ),
+    board: BufferedRoundInput(
+      run: run,
+      send: act,
+      builder: (context, queue) => PlaySlots(
+        rtl: run.deck.language.script == LanguageScript.arabic,
+        boardLabel: picked.isEmpty
+            ? copy.anagramEmpty
+            : copy.anagramWord(run.word),
+        rows: [tiles.length],
+        columns: tiles.length <= 6 ? 3 : 4,
+        size: 56,
+        at: [
+          for (var i = 0; i < tiles.length; i++)
+            i < picked.length ? picked[i] : null,
+        ],
+        look: review
+            ? (_) => run.correct ? PieceLook.right : PieceLook.wrong
+            : null,
+        onPiece: review ? null : (i) => queue('$i'),
+        pieces: [
+          for (final (i, letter) in tiles.indexed)
+            SlotPiece(
+              text: letter.toUpperCase(),
+              label: copy.anagramSelect(i + 1, letter),
+              placedLabel: copy.anagramRemove(picked.indexOf(i) + 1, letter),
+              face: PlayTone.letter(i),
+            ),
+        ],
       ),
-      const SizedBox(height: 8),
-      Text(
-        copy.anagramAnswers((run.puzzle.answers.toList()..sort()).join(' · ')),
-      ),
-    ],
-  ];
-}
-
-Widget _letter(
-  BuildContext context,
-  String letter,
-  String label, {
-  required VoidCallback? onPressed,
-  bool placed = false,
-}) {
-  final theme = Theme.of(context);
-  final style = OutlinedButton.styleFrom(
-    minimumSize: const Size(48, 48),
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-    textStyle: theme.textTheme.titleMedium,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    backgroundColor: placed ? theme.colorScheme.primaryContainer : null,
-    foregroundColor: placed ? theme.colorScheme.onPrimaryContainer : null,
-    disabledBackgroundColor: placed
-        ? theme.colorScheme.surfaceContainerHighest
-        : null,
-  );
-  return Semantics(
-    button: true,
-    label: label,
-    enabled: onPressed != null,
-    onTap: onPressed,
-    excludeSemantics: true,
-    child: OutlinedButton(
-      onPressed: onPressed,
-      style: style,
-      child: Text(letter.toUpperCase()),
     ),
   );
 }

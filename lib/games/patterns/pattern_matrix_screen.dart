@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../framework/candy_mark.dart';
-import '../../core/design/skill_palette.dart';
-import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
-import '../framework/session_pause_panel.dart';
-import '../framework/session_storage_notice.dart';
+import '../framework/game_definition.dart';
+import '../framework/play/play.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/tier_picker.dart';
 import 'pattern_matrix_board.dart';
 import 'pattern_matrix_rules.dart';
 import 'pattern_matrix_session.dart';
@@ -41,7 +38,7 @@ class _PatternMatrixScreenState
     tier: PatternTier.starter,
   );
 
-  final _scroll = ScrollController();
+  final _boardKey = GlobalKey();
   late final AppLifecycleListener _lifecycle;
   late final _trainingTime = ActiveTrainingClock(
     elapsedMilliseconds: widget.elapsedMilliseconds,
@@ -54,7 +51,6 @@ class _PatternMatrixScreenState
   PatternSession? _latest;
   PatternResult? _grade;
   bool _restored = false;
-  bool _showRules = false;
   bool _leaving = false;
 
   @override
@@ -68,7 +64,6 @@ class _PatternMatrixScreenState
   void dispose() {
     _lifecycle.dispose();
     _trainingTime.stop();
-    _scroll.dispose();
     super.dispose();
   }
 
@@ -92,22 +87,20 @@ class _PatternMatrixScreenState
         _seed = active.seed;
       }
     });
-    _top();
   }, opening: true);
-
-  void _top() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
-  }
 
   void _practice() {
     setState(() {
       _trainingTime.restore(null);
       _run = null;
       _grade = null;
-      _showRules = true;
       _stage = _Stage.puzzle;
     });
-    _top();
+    // A practice round begins with what to look for.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final board = _boardKey.currentContext;
+      if (mounted && board != null) _rules(board, _practiceBoard);
+    });
   }
 
   Future<void> _start() => _write(() async {
@@ -129,11 +122,9 @@ class _PatternMatrixScreenState
       _trainingTime.restore(session.activeMs);
       _run = session.replay();
       _grade = null;
-      _showRules = false;
       _stage = _restored ? _Stage.paused : _Stage.puzzle;
       _startPuzzleTime();
     });
-    _top();
   });
 
   void _select(int selection) {
@@ -172,7 +163,6 @@ class _PatternMatrixScreenState
       _stage = stage;
       _startPuzzleTime();
     });
-    _top();
   }
 
   Future<void> _pause() async {
@@ -226,24 +216,14 @@ class _PatternMatrixScreenState
   Future<void> _discard(AppLocalizations copy) async {
     final active = _active;
     if (active == null) return;
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(copy.discardTitle),
-        content: Text(copy.quitBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ),
+    final confirmed = await confirmPlay(
+      context,
+      title: copy.discardTitle,
+      body: copy.quitBody,
+      stay: MaterialLocalizations.of(context).cancelButtonLabel,
+      go: copy.discardSession,
     );
-    if (confirm != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     await _write(() async {
       await widget.store.discardPattern(active);
       if (!mounted) return;
@@ -255,413 +235,191 @@ class _PatternMatrixScreenState
     });
   }
 
-  Widget _reviewAction(AppLocalizations copy, bool locked) => RoundReviewAction(
-    outcome: switch (_grade) {
-      final g? => g.correct ? RoundOutcome.right : RoundOutcome.wrong,
-      null => null,
-    },
-    title: switch (_grade) {
-      final g? => g.correct ? copy.praise1 : copy.miss1,
-      null => null,
-    },
-    button: FilledButton(
-      // Enter or Space carries on from the feedback sheet.
-      autofocus: true,
-      onPressed: locked ? null : _advance,
-      child: Text(
-        _run == null
-            ? copy.practiceDone
-            : _run!.complete
-            ? copy.viewResults
-            : copy.next,
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
-    return PopScope<void>(
+    return PlayStages(
+      skill: SkillAxis.patterns,
       canPop: !locked && (_stage != _Stage.puzzle || _active?.activeMs == null),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(copy.patternTitle),
-          actions: [
-            if (_stage == _Stage.puzzle)
-              IconButton(
-                tooltip: copy.pause,
-                onPressed: locked ? null : _pause,
-                icon: const Icon(Icons.pause_circle_outline),
-              ),
+      onLeave: _leave,
+      onPause: _stage == _Stage.puzzle && !locked ? _pause : null,
+      child: switch (_stage) {
+        _Stage.setup => PlaySetup(
+          title: copy.patternTitle,
+          rule: copy.patternIntro,
+          notice: _notice(),
+          locked: locked,
+          startLabel: copy.patternStart,
+          tutorialLabel: copy.practice,
+          onStart: _start,
+          onTutorial: locked ? null : _practice,
+          onLastResult: _latest == null
+              ? null
+              : () {
+                  _run = _latest!.replay();
+                  _move(_Stage.result);
+                },
+          children: [
+            TierPicker(
+              values: PatternTier.values,
+              selected: _tier,
+              locked: locked,
+              onSelected: (tier) => setState(() => _tier = tier),
+            ),
+            const SizedBox(height: 8),
+            PlayText(copy.patternTier(_tier.rounds, _tier.attributes)),
           ],
         ),
-        bottomNavigationBar: _stage == _Stage.puzzle && _grade != null
-            ? _reviewAction(copy, locked)
-            : null,
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 890),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      LinearProgressIndicator(
-                        semanticsLabel: copy.loadingSession,
-                      ),
-                    if (saveStatus case final status?)
-                      _panel(
-                        SessionStorageNotice(
-                          status: status,
-                          reload: _load,
-                          retry: retryStoredSession,
-                        ),
-                      ),
-                    switch (_stage) {
-                      _Stage.setup => _setup(copy, locked),
-                      _Stage.puzzle => BoardSkin(
-                        feel: true,
-                        skill: GameSkillScope.maybeOf(context),
-                        child: _puzzle(copy, locked),
-                      ),
-                      _Stage.paused => _paused(copy, locked),
-                      _Stage.result => _result(copy),
-                    },
-                  ],
-                ),
-              ),
-            ),
-          ),
+        _Stage.puzzle => _puzzle(copy, locked),
+        _Stage.paused => PlayPause(
+          title: copy.patternTitle,
+          message: _restored
+              ? copy.patternRestored(_run!.answered)
+              : copy.pauseHelp,
+          notice: _notice(),
+          onResume: locked ? null : _resume,
+          onLeave: locked ? null : () => Navigator.maybePop(context),
+          onDiscard: _active != null && !locked ? () => _discard(copy) : null,
+          rules: [copy.patternIntro],
         ),
-      ),
+        _Stage.result => _result(copy),
+      },
     );
   }
 
-  Widget _heading(String text) => Semantics(
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.headlineSmall),
-  );
+  Widget? _notice() =>
+      playNotice(status: saveStatus, reload: _load, retry: retryStoredSession);
 
-  Widget _panel(Widget child) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: child,
+  void _rules(BuildContext context, PatternPuzzle puzzle) {
+    final copy = AppLocalizations.of(context);
+    showPlayNotes(
+      context,
+      title: copy.patternRules,
+      lines: [
+        copy.patternSymbolCycle,
+        copy.patternCountCycle,
+        if (puzzle.usesMark) copy.patternMarkCycle,
+        for (final rule in puzzle.tier.operators) _rule(copy, rule),
+        if (puzzle.tier == PatternTier.advanced) copy.patternNumberNote,
+      ],
     );
   }
-
-  Widget _setup(AppLocalizations copy, bool locked) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 540),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            copy.patternIntro,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 22),
-          _panel(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _heading(copy.difficulty),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final tier in PatternTier.values)
-                      ChoiceChip(
-                        label: Text(switch (tier) {
-                          PatternTier.starter => copy.starter,
-                          PatternTier.standard => copy.standard,
-                          PatternTier.advanced => copy.advanced,
-                        }),
-                        selected: tier == _tier,
-                        onSelected: locked
-                            ? null
-                            : (_) => setState(() => _tier = tier),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(copy.patternTier(_tier.rounds, _tier.attributes)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: locked ? null : _start,
-            child: Text(copy.patternStart),
-          ),
-          OutlinedButton(
-            onPressed: locked ? null : _practice,
-            child: Text(copy.practice),
-          ),
-          if (_latest != null)
-            TextButton(
-              onPressed: locked
-                  ? null
-                  : () {
-                      _run = _latest!.replay();
-                      _move(_Stage.result);
-                    },
-              child: Text(copy.lastResult),
-            ),
-        ],
-      ),
-    ),
-  );
 
   Widget _puzzle(AppLocalizations copy, bool locked) {
     final grade = _grade;
-    final puzzle = grade?.puzzle ?? _run?.puzzle ?? _practiceBoard;
-    final round = _run == null ? 1 : _run!.answered + (grade == null ? 1 : 0);
-    final board = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 430),
-      child: PatternBoard(puzzle: puzzle, reveal: grade != null),
-    );
-    final answers = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _options(copy, puzzle, grade, locked),
-        if (grade != null) ...[
-          const SizedBox(height: 12),
-          _feedback(copy, grade),
-        ],
-      ],
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          _run == null
-              ? copy.practiceNote
-              : copy.roundLabel(round, _tier.rounds),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        const SizedBox(height: 5),
-        _heading(copy.patternChoose),
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (context, constraints) => constraints.maxWidth >= 690
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: board),
-                    const SizedBox(width: 24),
-                    Expanded(child: answers),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(child: board),
-                    const SizedBox(height: 16),
-                    answers,
-                  ],
-                ),
-        ),
-        const SizedBox(height: 12),
-        if (grade == null) ...[
-          TextButton.icon(
-            onPressed: () => setState(() => _showRules = !_showRules),
-            icon: Icon(_showRules ? Icons.expand_less : Icons.expand_more),
-            label: Text(copy.patternRules),
-          ),
-          if (_showRules)
-            _panel(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(copy.patternSymbolCycle),
-                  Text(copy.patternCountCycle),
-                  if (puzzle.usesMark) Text(copy.patternMarkCycle),
-                  const SizedBox(height: 9),
-                  for (final rule in puzzle.tier.operators)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text(_rule(copy, rule)),
-                    ),
-                  if (puzzle.tier == PatternTier.advanced) ...[
-                    const SizedBox(height: 8),
-                    Text(copy.patternNumberNote),
-                  ],
-                ],
-              ),
-            ),
-        ],
-      ],
-    );
-  }
-
-  Widget _options(
-    AppLocalizations copy,
-    PatternPuzzle puzzle,
-    PatternResult? grade,
-    bool locked,
-  ) => LayoutBuilder(
-    builder: (context, constraints) {
-      final colors = Theme.of(context).colorScheme;
-      final width = (constraints.maxWidth - 8) / 2;
-      return Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final (index, tile) in puzzle.options.indexed)
-            SizedBox(
-              width: width,
-              child: OutlinedButton(
-                key: ValueKey('pattern-option-$index'),
-                onPressed: locked || grade != null
-                    ? null
-                    : () => _select(index),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(6),
-                  disabledBackgroundColor: grade == null
-                      ? null
-                      : index == puzzle.answerIndex
-                      ? colors.primaryContainer
-                      : index == grade.selection
-                      ? colors.errorContainer
-                      : colors.surfaceContainerLow,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: Semantics(
-                  label: copy.patternOption(
-                    _letter(index),
-                    describePatternTile(copy, tile, puzzle.usesMark),
-                  ),
-                  excludeSemantics: true,
-                  child: Row(
-                    children: [
-                      Flexible(
-                        flex: 2,
-                        child: Text(
-                          _letter(index),
-                          style: TextStyle(color: colors.onSurface),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 5,
-                        child: SizedBox(
-                          height: 42,
-                          child: PatternGlyphs(
-                            tile: tile,
-                            color: colors.onSurface,
-                            usesMark: puzzle.usesMark,
-                          ),
-                        ),
-                      ),
-                      if (grade != null && index == puzzle.answerIndex)
-                        Icon(
-                          CandyIcons.check,
-                          size: 18,
-                          color: colors.onSurface,
-                        )
-                      else if (grade != null && index == grade.selection)
-                        Icon(
-                          CandyIcons.cross,
-                          size: 18,
-                          color: colors.onSurface,
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
-      );
-    },
-  );
-
-  Widget _feedback(AppLocalizations copy, PatternResult grade) {
+    final run = _run;
+    final puzzle = grade?.puzzle ?? run?.puzzle ?? _practiceBoard;
+    final rounds = run?.tier.rounds ?? 1;
+    final round = run == null ? 1 : run.answered + (grade == null ? 1 : 0);
     final names = [copy.patternSymbol, copy.patternCount, copy.patternMark];
-    return _panel(
-      Semantics(
-        liveRegion: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              grade.correct
-                  ? copy.patternCorrect
-                  : copy.patternAnswer(_letter(grade.puzzle.answerIndex)),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 6),
-            Text(grade.puzzle.columns ? copy.patternDown : copy.patternAcross),
-            for (final (index, rule) in grade.puzzle.operators.indexed)
-              Text(copy.patternRuleLine(names[index], _rule(copy, rule))),
-          ],
+    final ask = PlayAsk(
+      copy.patternChoose,
+      note: run == null ? copy.practiceNote : null,
+    );
+    final reason = PlayAsk(
+      puzzle.columns ? copy.patternDown : copy.patternAcross,
+      note: [
+        for (final (index, rule) in puzzle.operators.indexed)
+          copy.patternRuleLine(names[index], _rule(copy, rule)),
+      ].join('\n'),
+    );
+    final said = grade == null
+        ? null
+        : grade.correct
+        ? copy.patternCorrect
+        : copy.patternAnswer(_letter(puzzle.answerIndex));
+    final board = PlayPick(
+      run: PlayTurn(round: round, can: (_) => _grade == null),
+      send: locked || grade != null
+          ? null
+          : (action) => _select(int.parse(action)),
+      count: puzzle.options.length,
+      answer: puzzle.answerIndex,
+      selected: grade?.selection,
+      share: .56,
+      maxAspect: .8,
+      minAspect: .4,
+      label: (index) => copy.patternOption(
+        _letter(index),
+        describePatternTile(copy, puzzle.options[index], puzzle.usesMark),
+      ),
+      content: (index, ink) => PatternGlyphs(
+        tile: puzzle.options[index],
+        color: ink,
+        usesMark: puzzle.usesMark,
+        fill: true,
+      ),
+      stimulus: PlayStimulus(
+        aspect: 1.25,
+        least: 190,
+        child: PatternBoard(puzzle: puzzle, reveal: grade != null),
+      ),
+    );
+    return PlayFrame(
+      key: _boardKey,
+      round: (_seed, run == null, round),
+      hud: PlayHud(
+        onPause: locked ? null : _pause,
+        progress: run == null ? 0 : run.answered / rounds,
+        figure: run == null ? copy.practice : '$round/$rounds',
+        figureLabel: run == null ? null : copy.roundLabel(round, rounds),
+      ),
+      ask: grade == null ? ask : reason,
+      asks: [ask, reason],
+      minBoard: board.least(context),
+      board: board,
+      verdict: grade?.correct,
+      said: said == null
+          ? null
+          : saidVerdict(context, grade!.correct, '$said ${reason.note}'),
+      marks: run?.marks ?? const [],
+      total: run == null ? 0 : rounds,
+      hold: 1500,
+      extras: Builder(
+        builder: (context) => TextButton.icon(
+          onPressed: () => _rules(context, puzzle),
+          icon: const Icon(Icons.menu_book_rounded),
+          label: Text(copy.patternRules),
         ),
       ),
+      next: PlayNext(
+        label: run == null
+            ? copy.practiceDone
+            : run.complete
+            ? copy.viewResults
+            : copy.next,
+        auto: run != null,
+        go: locked ? null : _advance,
+      ),
+      notice: _notice(),
     );
   }
 
-  Widget _paused(AppLocalizations copy, bool locked) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 460),
-      child: SessionPausePanel(
-        message: _restored
-            ? copy.patternRestored(_run!.answered)
-            : copy.pauseHelp,
-        locked: locked,
-        onResume: _resume,
-        onDiscard: _active != null ? () => _discard(copy) : null,
-      ),
-    ),
-  );
-
-  Widget _result(AppLocalizations copy) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 460),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _heading(copy.summary),
-          const SizedBox(height: 16),
-          _panel(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(copy.sessionScore),
-                Text(
-                  copy.scoreCount(_run!.points, 100),
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                Text(copy.patternScore(_run!.correct, _run!.tier.rounds)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: () {
-              _seed = (_seed - 1 + 95917) % PatternPuzzle.maxSeed + 1;
-              _move(_Stage.setup);
-            },
-            child: Text(copy.repeat),
-          ),
-        ],
-      ),
-    ),
-  );
+  Widget _result(AppLocalizations copy) {
+    final run = _run!;
+    return PlayResult(
+      title: copy.summary,
+      onBack: () => Navigator.maybePop(context),
+      figure: '${run.correct}/${run.tier.rounds}',
+      figureLabel: '',
+      marks: run.marks,
+      total: run.tier.rounds,
+      lines: [
+        copy.patternScore(run.correct, run.tier.rounds),
+        copy.colorInAppScore(run.points),
+      ],
+      buttons: [
+        FilledButton(
+          onPressed: () {
+            _seed = (_seed - 1 + 95917) % PatternPuzzle.maxSeed + 1;
+            _move(_Stage.setup);
+          },
+          child: Text(copy.repeat, textAlign: TextAlign.center),
+        ),
+      ],
+    );
+  }
 
   String _letter(int index) => String.fromCharCode(65 + index);
 

@@ -8,17 +8,20 @@ class GardenSceneIcon extends StatelessWidget {
   final SceneTile tile;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: const Size.square(52),
-    painter: _GardenScenePainter(tile, Theme.of(context).colorScheme),
-  );
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.infinite, painter: _GardenScenePainter(tile));
 }
 
 class _GardenScenePainter extends CustomPainter {
-  const _GardenScenePainter(this.tile, this.colors);
+  const _GardenScenePainter(this.tile);
+
+  static const _ink = Color(0xff14213d);
+  static const _leaf = Color(0xff2f9c86);
+  static const _accent = Color(0xfff07b2a);
+  static const _shade = Color(0xffd3dbe6);
+  static const _light = Color(0xfffbf6ea);
 
   final SceneTile tile;
-  final ColorScheme colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -30,13 +33,13 @@ class _GardenScenePainter extends CustomPainter {
     );
     canvas.scale(scale);
     final outline = Paint()
-      ..color = colors.onSurfaceVariant
-      ..strokeWidth = 1.6
+      ..color = _ink
+      ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
-    final leaf = Paint()..color = colors.primary;
-    final accent = Paint()..color = colors.tertiary;
-    final shadow = Paint()..color = colors.secondaryContainer;
+    final leaf = Paint()..color = _leaf;
+    final accent = Paint()..color = _accent;
+    final shadow = Paint()..color = _shade;
     canvas.drawOval(const Rect.fromLTWH(8, 42, 40, 9), shadow);
     switch (tile.item) {
       case GardenDetail.empty:
@@ -137,7 +140,7 @@ class _GardenScenePainter extends CustomPainter {
             Offset(x, 33),
             Offset(x + 3, 30),
             Paint()
-              ..color = colors.surface
+              ..color = _light
               ..strokeWidth = 1.4,
           );
         }
@@ -148,6 +151,5 @@ class _GardenScenePainter extends CustomPainter {
   double _spread(int index, int count) => 28 + (index - (count - 1) / 2) * 12;
 
   @override
-  bool shouldRepaint(covariant _GardenScenePainter old) =>
-      old.tile != tile || old.colors != colors;
+  bool shouldRepaint(covariant _GardenScenePainter old) => old.tile != tile;
 }

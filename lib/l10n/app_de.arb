@@ -718,6 +718,14 @@
   "backupRestored": "Importiert {added} · Aktualisiert {updated}",
   "backupLocalKept": "Die offene Einheit auf diesem Gerät blieb erhalten.",
   "backupExported": "Sicherung exportiert.",
+  "backupUnreadable": "Nicht lesbar und deshalb ausgelassen: {count}.",
+  "@backupUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupInvalid": "Die Datei ist beschädigt oder hat ein nicht unterstütztes Sicherungsformat.",
   "backupTooLarge": "Die Sicherung überschreitet die zulässige Größe.",
   "backupConflict": "Für dieselbe Einheit sind unterschiedliche Antworten gespeichert. Prüfe die Sicherung, bevor du deinen lokalen Fortschritt ersetzt.",
@@ -3143,7 +3151,6 @@
   "controlCenterService": "{name} warten",
   "controlCenterHelp": "Jede Wartung führt einen Zeitschritt aus.",
   "languageContentPrompt": "Wähle die Sprache der Inhalte",
-  "languageContentReview": "Die Wortinhalte wurden noch nicht muttersprachlich geprüft.",
   "synonymMatchTitle": "Synonymsuche",
   "synonymMatchPlay": "Wähle das Wort mit derselben Bedeutung",
   "synonymMatchIntro": "Jede Runde zeigt ein Wort. Wähle das Wort, das im Alltag dasselbe bedeutet. Die anderen Wörter haben eine andere Bedeutung.",
@@ -3956,5 +3963,18 @@
   "settingsKidsMode": "Kindermodus",
   "settingsKidsModeHelp": "Du hast einen zusätzlichen Versuch, bevor die Lösung erscheint. Du hast unbegrenzt Zeit und der Text ist größer. Ergebnisse im Kindermodus zählen weder für deine persönlichen Rekorde noch für deinen Gehirnscore.",
   "kidsTryAgain": "Versuch’s noch mal! Du hast noch einen Versuch.",
-  "kidsModeResult": "Kindermodus"
+  "kidsModeResult": "Kindermodus",
+  "welcomeMeetTitle": "Das ist Brainvolve",
+  "welcomeMeetText": "Kurze Spiele für Gedächtnis, Logik, Zahlen, Wörter und mehr.",
+  "welcomePlayTitle": "Klare Regeln, kurze Runden",
+  "welcomePlayText": "Felder wiederfinden, den Ausreißer entdecken, richtig addieren. Jede richtige Antwort landet auf deinem Regal.",
+  "welcomeChooseTitle": "{count} Spiele, zehn Fähigkeiten",
+  "welcomeChooseText": "{free} Spiele sind kostenlos. Die übrigen gehören zu Premium.",
+  "welcomeDayTitle": "Drei Spiele am Tag",
+  "welcomeDayText": "Jeden Tag wartet ein fertiger Plan. Ein beendetes Spiel hält deine Serie am Leben.",
+  "welcomeGrowTitle": "Jedes Spiel zählt",
+  "welcomeGrowText": "Steige beim Spielen Level auf und sammle Abzeichen.",
+  "welcomeNext": "Weiter",
+  "welcomeStart": "Los geht's",
+  "settingsWelcome": "Einführung ansehen"
 }

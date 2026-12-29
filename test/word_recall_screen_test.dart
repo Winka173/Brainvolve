@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/shown.dart';
+
 void main() {
   testWidgets(
     'Vietnamese large text preserves accents through entry and review',
@@ -28,7 +30,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _tap(tester, copy.tutorial);
-      expect(find.text('thuyền'), findsOneWidget);
+      expect(shown('thuyền'), findsWidgets);
       await _tap(tester, copy.wordRecallHide);
       expect(find.text('thuyền'), findsNothing);
       final begin = find.widgetWithText(FilledButton, copy.wordRecallStart);
@@ -40,22 +42,22 @@ void main() {
       await tester.enterText(field, 'me\u0300o');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      expect(find.text(copy.wordRecallSlots(1, 3)), findsOneWidget);
+      expect(shown(copy.wordRecallSlots(1, 3)), findsWidgets);
       await tester.enterText(field, 'mèo');
       await _tap(tester, copy.wordRecallAdd);
-      expect(find.text(copy.wordRecallDuplicate), findsOneWidget);
+      expect(shown(copy.wordRecallDuplicate), findsWidgets);
       await tester.enterText(field, 'hai từ');
       await _tap(tester, copy.wordRecallAdd);
-      expect(find.text(copy.wordRecallInvalid), findsOneWidget);
+      expect(shown(copy.wordRecallInvalid), findsWidgets);
       await tester.enterText(field, 'lua');
       await _tap(tester, copy.wordRecallAdd);
       await tester.enterText(field, 'thuyền');
       await _tap(tester, copy.wordRecallAdd);
-      expect(find.text(copy.wordRecallSlots(3, 3)), findsOneWidget);
+      expect(shown(copy.wordRecallSlots(3, 3)), findsWidgets);
       await _tap(tester, copy.wordRecallGrade);
-      expect(find.text(copy.wordRecallCount(2, 3)), findsOneWidget);
-      expect(find.text(copy.wordRecallMissed('lúa')), findsOneWidget);
-      expect(find.text(copy.wordRecallRecalled('mèo')), findsOneWidget);
+      expect(shown(copy.wordRecallCount(2, 3)), findsWidgets);
+      expect(shown(copy.wordRecallMissed('lúa')), findsWidgets);
+      expect(shown(copy.wordRecallRecalled('mèo')), findsWidgets);
       await _tap(tester, copy.practiceDone);
       expect(await store.activeWordRecall(), isNull);
       expect(tester.takeException(), isNull);
@@ -64,7 +66,8 @@ void main() {
 }
 
 Future<void> _tap(WidgetTester tester, String label) async {
-  final control = find.text(label);
+  final text = find.text(label);
+  final control = text.evaluate().isEmpty ? find.bySemanticsLabel(label) : text;
   await tester.ensureVisible(control);
   await tester.tap(control);
   await tester.pumpAndSettle();
