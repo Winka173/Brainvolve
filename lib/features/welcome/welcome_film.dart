@@ -303,6 +303,10 @@ class WelcomeFilmState extends State<WelcomeFilm>
         SkillAxis.memory,
         SkillAxis.patterns,
         SkillAxis.attention,
+        SkillAxis.logic,
+        SkillAxis.language,
+        SkillAxis.math,
+        SkillAxis.problemSolving,
         SkillAxis.patterns,
       ])
         PlayTone.of(skill, theme.brightness, highContrast: contrast),
@@ -772,17 +776,15 @@ class _Captions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final free = GameDefinition.values
-        .where((game) => game.access == GameAccess.free)
-        .length;
     final words = [
       (copy.welcomeMeetTitle, copy.welcomeMeetText),
       (copy.welcomePlayTitle, copy.welcomePlayText),
-      (
-        copy.welcomeChooseTitle(GameDefinition.values.length),
-        copy.welcomeChooseText(free),
-      ),
-      (copy.welcomeDayTitle, copy.welcomeDayText),
+      (copy.welcomeChooseTitle, copy.welcomeChooseText),
+      (copy.dailyTitle, copy.welcomeDayText),
+      (copy.welcomeClimbTitle, copy.welcomeClimbText),
+      (copy.welcomeModesTitle, copy.welcomeModesText),
+      (copy.welcomeScoreTitle, copy.welcomeScoreText),
+      (copy.gardenTitle, copy.welcomeGardenText),
       (copy.welcomeGrowTitle, copy.welcomeGrowText),
     ];
     final align = start ? TextAlign.start : TextAlign.center;
@@ -792,9 +794,9 @@ class _Captions extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(
+          child: _WholeWords(
             words[i].$1,
-            textAlign: align,
+            align: align,
             style: playText(
               context,
               sizes.$1,
@@ -862,4 +864,43 @@ class _Captions extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A headline whose longest word always fits its line: it grows less than the
+/// text under it, and gets smaller before a word would break.
+class _WholeWords extends StatelessWidget {
+  const _WholeWords(this.text, {required this.align, required this.style});
+
+  final String text;
+  final TextAlign align;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.5,
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final painter = TextPainter(
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        );
+        var widest = 1.0;
+        for (final word in text.split(' ')) {
+          // Languages without spaces break anywhere.
+          if (word.runes.any((r) => r > 0x0e00 && r < 0xe000)) continue;
+          painter
+            ..text = TextSpan(text: word, style: style)
+            ..layout();
+          widest = math.max(widest, painter.width + 1);
+        }
+        painter.dispose();
+        final fit = math.min(1.0, box.maxWidth / widest);
+        return Text(
+          text,
+          textAlign: align,
+          style: style.copyWith(fontSize: style.fontSize! * fit),
+        );
+      },
+    ),
+  );
 }

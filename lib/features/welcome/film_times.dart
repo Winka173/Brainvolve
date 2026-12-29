@@ -7,13 +7,33 @@ import '../../games/framework/play/play_motion.dart';
 /// The clock of the welcome film in milliseconds, and where its hero, the
 /// orange block of the app icon, is at any moment.
 abstract final class FilmTimes {
-  static const double total = 26200;
+  static const double total = 44400;
 
   /// When each chapter begins.
-  static const starts = <double>[0, 3600, 11300, 15800, 21300];
+  static const starts = <double>[
+    0, // meet
+    3600, // three games
+    11300, // choose
+    15800, // the day
+    21300, // climb
+    25700, // ways to play
+    30500, // how it goes
+    34900, // garden
+    39500, // home
+  ];
 
   /// A finished picture of each chapter, for reduced motion.
-  static const stills = <double>[3400, 10700, 15500, 21000, total];
+  static const stills = <double>[
+    3400,
+    10700,
+    15500,
+    21000,
+    25500,
+    30300,
+    34700,
+    39300,
+    total,
+  ];
 
   static int get chapters => starts.length;
 
@@ -39,10 +59,21 @@ abstract final class FilmTimes {
   static const cardHits = <double>[16800, 17400, 18000];
   static const double ignite = 18450;
 
+  // The steps, the ways to play, the bars and the garden ---------------------
+
+  static const stepHits = <double>[22000, 22650, 23300, 23950];
+  static const passes = <double>[26500, 27150, 27800, 28450];
+  static const double choice = 29200;
+  static const barHits = <double>[31300, 31800, 32300, 32800];
+  static const plotHits = <double>[35600, 36200, 36800, 37400, 38050];
+
   // The end ----------------------------------------------------------------
 
-  static const medalHits = <double>[22350, 22670, 22990, 23310, 23630];
-  static const double home = 24300;
+  static const medalHits = <double>[40550, 40870, 41190, 41510, 41830];
+
+  /// Dot gets off the block.
+  static const double off = 41900;
+  static const double home = 42500;
 }
 
 /// The film's stage. The picture is laid out in these units and scaled.
@@ -66,6 +97,26 @@ Offset looseBlock(Rect head) =>
     head.center + const Offset(147, -210) * (head.width / 664);
 Offset looseSpark(Rect head) =>
     head.center + const Offset(234, -276) * (head.width / 664);
+
+/// Steps of the climb: the top of step [i] and its middle.
+double stepX(int i) => 51.0 + 86 * i;
+double stepTop(int i) => 318.0 - 58 * i;
+
+/// The two players between whom the block flies, and the mode board.
+const playerAt = [Offset(60, 214), Offset(300, 214)];
+const boardAt = Offset(180, 206);
+
+/// Bars of the score; the block uses some of them as stairs.
+const barTall = <double>[62, 104, 84, 146, 126, 206];
+const barSteps = [0, 1, 3, 5];
+double barX(int i) => 45.0 + 54 * i;
+const barFoot = 378.0;
+
+/// Plots of the garden.
+const plotSize = 74.0;
+Offset plotAt(int column, int row) =>
+    Offset(66.0 + column * 76, 168.0 + row * 76);
+const plotPath = [(0, 0), (1, 1), (2, 0), (3, 1), (2, 2)];
 
 const cardY = 290.0;
 double cardX(int i) => 66.0 + 114 * i;
@@ -136,9 +187,58 @@ final _leaps = <_Leap>[
     arc: 116,
     turns: -1,
   ),
+  for (final (i, hit) in FilmTimes.stepHits.indexed)
+    _Leap(
+      hit - (i == 0 ? 640 : 460),
+      hit,
+      Offset(stepX(i), stepTop(i) - 22),
+      46,
+      arc: i == 0 ? 80 : 46,
+      turns: i == 0 ? 0 : .25,
+      squash: 1.1,
+    ),
+  // There and back between the players.
+  for (final (i, hit) in FilmTimes.passes.indexed)
+    _Leap(
+      hit - (i == 0 ? 740 : 560),
+      hit,
+      playerAt[i % 2] - const Offset(0, 66),
+      46,
+      arc: i == 0 ? 60 : 84,
+      turns: i.isEven ? -.5 : .5,
+      squash: 1.2,
+    ),
+  _Leap(
+    28680,
+    FilmTimes.choice,
+    boardAt - const Offset(0, 86),
+    50,
+    arc: 70,
+    turns: -.5,
+    squash: 1.2,
+  ),
+  for (final (i, hit) in FilmTimes.barHits.indexed)
+    _Leap(
+      hit - (i == 0 ? 720 : 400),
+      hit,
+      Offset(barX(barSteps[i]), barFoot - barTall[barSteps[i]] - 21),
+      44,
+      arc: i == 0 ? 70 : 40,
+      turns: i == 0 ? 0 : .25,
+    ),
+  for (final (i, hit) in FilmTimes.plotHits.indexed)
+    _Leap(
+      hit - (i == 0 ? 640 : 480),
+      hit,
+      plotAt(plotPath[i].$1, plotPath[i].$2) - const Offset(0, 12),
+      44,
+      arc: i == 0 ? 60 : 58,
+      turns: i == 0 ? 0 : .25,
+      squash: 1.2,
+    ),
   for (final (i, hit) in FilmTimes.medalHits.indexed)
     _Leap(
-      hit - (i == 0 ? 460 : 290),
+      hit - (i == 0 ? 560 : 290),
       hit,
       medalAt(i) - const Offset(0, medalSize / 2 + 15),
       36,
@@ -147,7 +247,7 @@ final _leaps = <_Leap>[
       squash: .7,
     ),
   _Leap(
-    23760,
+    41960,
     FilmTimes.home,
     headCell(headLast, 2),
     110 * 230 / 664,

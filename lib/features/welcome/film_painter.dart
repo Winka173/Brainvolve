@@ -18,7 +18,7 @@ const _disc = Color(0xff6358dc);
 const _film = 'assets/art/brand/welcome/film';
 const _brand = 'assets/art/brand';
 
-/// The games on the wall, by place; one place stays behind the number.
+/// The games on the wall, by place; one place stays behind the skills.
 const _wall = <GameDefinition?>[
   GameDefinition.water,
   GameDefinition.memory,
@@ -77,6 +77,31 @@ const _levels = [
   '$_brand/levels/tier-5.png',
 ];
 
+/// The ten skills, by their own pictures.
+const _skills = SkillAxis.values;
+
+/// The ways to play, with the marks they have in the app.
+const _modes = <(IconData, Color)>[
+  (Icons.today_rounded, Color(0xff9ad8ff)),
+  (Icons.all_inclusive_rounded, Color(0xffa5ece6)),
+  (Icons.flag_rounded, Color(0xffffab5c)),
+  (Icons.center_focus_strong_rounded, Color(0xffd9b8ff)),
+  (Icons.people_rounded, PlayTone.pop),
+];
+
+const _garden = 'assets/art/garden';
+
+/// What comes up in the garden: where, how large, what, from which hit on.
+const _plants = <(Offset, double, String, int)>[
+  (Offset(0, 0), 60, 'fern', 0),
+  (Offset(1, 1), 62, 'flowers', 1),
+  (Offset(2, 0), 64, 'stone', 2),
+  (Offset(3, 1), 60, 'fern', 3),
+  (Offset(.5, 2), 140, 'pond_wide', 4),
+  (Offset(3, 0), 62, 'flowers', 4),
+  (Offset(3, 2), 62, 'stone', 4),
+];
+
 /// Everything the film draws.
 final filmArt = <String>{
   for (final name in [
@@ -93,6 +118,10 @@ final filmArt = <String>{
   ])
     '$_film/$name.webp',
   ..._levels,
+  '$_brand/badges/hard.png',
+  for (final skill in _skills) GameThumbnail.skillArt(skill),
+  for (final name in ['fern', 'flowers', 'stone', 'pond_wide'])
+    '$_garden/$name.webp',
   for (final game in [..._wall.nonNulls, ..._wallBack.nonNulls, ...filmDay])
     _subject(game),
 };
@@ -183,6 +212,14 @@ class FilmPainter extends CustomPainter {
       case 3:
         _day(t);
       case 4:
+        _climb(t);
+      case 5:
+        _ways(t);
+      case 6:
+        _score(t);
+      case 7:
+        _plots(t);
+      case 8:
         _grow(t);
     }
     canvas.restore();
@@ -211,6 +248,14 @@ class FilmPainter extends CustomPainter {
           _choose(t);
         case 4:
           _day(t);
+        case 5:
+          _climb(t);
+        case 6:
+          _ways(t);
+        case 7:
+          _score(t);
+        case 8:
+          _plots(t);
       }
       // The new ground spreads from the block.
       _canvas.drawCircle(
@@ -675,21 +720,37 @@ class FilmPainter extends CustomPainter {
     final up = seg(t, start + 250, start + 560, Curves.easeOutBack);
     if (up > 0) {
       final land = squashOf(t, start + 500, 1);
-      final count = seg(t, start + 480, start + 1500, Curves.easeOutCubic);
+      // One skill after another rolls through the block's stand.
+      final roll =
+          seg(t, start + 700, end - 700, Curves.easeInOutSine) *
+          (_skills.length - 1);
       _piece(
-        const Offset(180, 216),
-        const Size(176, 104),
-        PlayTone.pop,
+        const Offset(180, 224),
+        const Size(124, 120),
+        PlayTone.plain,
         scale: up,
         squash: land,
         sink: math.max(0, land) * .5,
         tone: tones[2],
-        inside: (c) => _text(
-          '${(GameDefinition.values.length * count).round()}',
-          c,
-          66,
-          PlayTone.onFace,
-        ),
+        inside: (c) {
+          final window = Rect.fromCenter(center: c, width: 100, height: 92);
+          _canvas
+            ..save()
+            ..clipRRect(
+              RRect.fromRectAndRadius(window, const Radius.circular(16)),
+            );
+          final first = roll.floor();
+          // Each stops for a moment in the middle.
+          final slide = Curves.easeInOutCubic.transform(roll - first);
+          for (var k = 0; k < 2 && first + k < _skills.length; k++) {
+            _sprite(
+              GameThumbnail.skillArt(_skills[first + k]),
+              c + Offset(0, (k - slide) * 100),
+              100.5,
+            );
+          }
+          _canvas.restore();
+        },
       );
     }
     if (t < end) {
@@ -836,10 +897,309 @@ class FilmPainter extends CustomPainter {
     );
   }
 
+  // Steps that grow with the player.
+
+  void _climb(double t) {
+    final start = FilmTimes.starts[4], end = FilmTimes.starts[5];
+    final tone = tones[4];
+    // What waits at the top.
+    final flag = seg(t, 24050, 24500, Curves.easeOutBack);
+    if (flag > 0) {
+      _sprite(
+        '$_brand/badges/hard.png',
+        const Offset(98, 112),
+        136 * flag,
+        angle: (1 - flag) * -.6,
+        squash: squashOf(t, 24500, .8),
+      );
+      _burst(t, 24180, const Offset(98, 112), 9, 130);
+    }
+    for (var i = 0; i < 4; i++) {
+      final come = seg(
+        t,
+        start + 220 + i * 130,
+        start + 640 + i * 130,
+        Curves.easeOutBack,
+      );
+      if (come <= 0) continue;
+      final top = stepTop(i), hit = FilmTimes.stepHits[i];
+      final size = Size(80, 396 - top);
+      final done = seg(t, hit + 40, hit + 420);
+      _piece(
+        Offset(stepX(i), top + size.height / 2 + (1 - come) * 90),
+        size,
+        tone.faces[i % 2],
+        scale: come.clamp(.05, 1.1),
+        squash: squashOf(t, hit, .35),
+        tone: tone,
+        // The same board, larger on every step.
+        inside: (c) {
+          final n = i + 1;
+          final cell = 58 / n;
+          for (var k = 0; k < n * n; k++) {
+            final at = Offset(
+              size.width / 2 + (k % n - (n - 1) / 2) * cell,
+              40 + (k ~/ n - (n - 1) / 2) * cell,
+            );
+            final marked = (k * 7 + i * 3) % 5 < 2 || n == 1;
+            final on = marked && done * n * n > k;
+            _canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromCenter(
+                  center: at,
+                  width: cell - (n > 2 ? 3 : 5),
+                  height: cell - (n > 2 ? 3 : 5),
+                ),
+                Radius.circular(cell * .22),
+              ),
+              Paint()
+                ..color = on
+                    ? PlayTone.right
+                    : PlayTone.onFace.withValues(alpha: .2),
+            );
+            if (on && n < 3) {
+              paintMark(_canvas, at, cell * .52, true, PlayTone.onVerdict);
+            }
+          }
+        },
+      );
+      _burst(t, hit, Offset(stepX(i), top - 6), 5, 62);
+    }
+    if (t < end) {
+      _hero(t);
+      _dot(t);
+    }
+  }
+
+  // Two players and every other way to play.
+
+  void _ways(double t) {
+    final start = FilmTimes.starts[5], end = FilmTimes.starts[6];
+    final tone = tones[5];
+    final passes = FilmTimes.passes;
+    for (var i = 0; i < 2; i++) {
+      final come = seg(
+        t,
+        start + 240 + i * 120,
+        start + 640 + i * 120,
+        Curves.easeOutBack,
+      );
+      if (come <= 0) continue;
+      final hits = [passes[i], passes[i + 2]];
+      final color = i == 0 ? const Color(0xffffab5c) : const Color(0xff9ad8ff);
+      final shake = hits.fold(0.0, (a, hit) => a + squashOf(t, hit, 1.1));
+      _piece(
+        playerAt[i],
+        const Size(92, 86),
+        color,
+        scale: come,
+        squash: shake,
+        tone: tone,
+        inside: (c) => _shape(c, i == 0 ? 1 : 3, 24, PlayTone.onFace),
+      );
+      // Every catch is a point.
+      final points = hits.where((hit) => t >= hit).length;
+      final last = points == 0 ? 0.0 : hits[points - 1];
+      final flip = points == 0 ? 1.0 : seg(t, last + 20, last + 260);
+      _piece(
+        playerAt[i] + const Offset(0, 74),
+        const Size(58, 44),
+        PlayTone.plain,
+        scale: come,
+        flip: flip,
+        lift: points == 0 ? 0 : math.sin(flip * math.pi) * 8,
+        tone: tone,
+        inside: (c) =>
+            _text('${flip < .5 ? points - 1 : points}', c, 27, PlayTone.onFace),
+      );
+      for (final hit in hits) {
+        _burst(t, hit, playerAt[i] - const Offset(0, 48), 6, 74);
+      }
+    }
+    // The board between them turns from one way to the next.
+    double turnsAt(int i) => i == 0 ? start + 420 : 26200.0 + i * 640;
+    final shown = _modes.indexed.lastWhere(
+      (m) => t >= turnsAt(m.$1),
+      orElse: () => (-1, _modes.first),
+    );
+    if (shown.$1 >= 0) {
+      final at = turnsAt(shown.$1);
+      final flip = shown.$1 == 0 ? 1.0 : seg(t, at, at + 320, Curves.easeInOut);
+      final face = flip < .5 ? _modes[shown.$1 - 1] : shown.$2;
+      _piece(
+        boardAt,
+        const Size(118, 122),
+        face.$2,
+        scale: seg(t, start + 420, start + 820, Curves.easeOutBack),
+        flip: flip,
+        lift: math.sin(flip * math.pi) * 10,
+        squash: squashOf(t, FilmTimes.choice, 1.2),
+        tone: tone,
+        inside: (c) => _icon(face.$1, c, 68, PlayTone.onFace),
+      );
+    }
+    for (var i = 0; i < _modes.length; i++) {
+      final at = turnsAt(i) + 160;
+      final come = seg(t, at, at + 380, Curves.easeOutBack);
+      if (come <= 0) continue;
+      _piece(
+        Offset(180 + (i - 2) * 64.0, 352),
+        const Size(54, 54),
+        _modes[i].$2,
+        scale: come,
+        lift: hopOf(t - FilmTimes.choice - 120 - i * 80, 16),
+        tone: tone,
+        inside: (c) => _icon(_modes[i].$1, c, 30, PlayTone.onFace),
+      );
+    }
+    _burst(t, FilmTimes.choice, boardAt - const Offset(0, 60), 9, 130);
+    if (t < end) {
+      _hero(t);
+      _dot(t);
+    }
+  }
+
+  // Bars of the score, climbed.
+
+  void _score(double t) {
+    final start = FilmTimes.starts[6], end = FilmTimes.starts[7];
+    final tone = tones[6];
+    for (var i = 0; i < barTall.length; i++) {
+      final come = seg(
+        t,
+        start + 200 + i * 90,
+        start + 660 + i * 90,
+        Curves.easeOutBack,
+      );
+      if (come <= 0) continue;
+      final step = barSteps.indexOf(i);
+      final hit = step < 0 ? 1e9 : FilmTimes.barHits[step];
+      final size = Size(46, math.max(20, barTall[i] * come));
+      _piece(
+        Offset(barX(i), barFoot - size.height / 2),
+        size,
+        t >= hit ? PlayTone.pop : tone.faces[1],
+        squash: squashOf(t, hit, .4),
+        tone: tone,
+      );
+      if (step >= 0) {
+        _burst(t, hit, Offset(barX(i), barFoot - barTall[i]), 4, 54);
+      }
+    }
+    // The score counts up with every hop.
+    final up = seg(t, start + 480, start + 860, Curves.easeOutBack);
+    if (up > 0) {
+      var score = 0.0;
+      for (final hit in FilmTimes.barHits) {
+        score += 160 * seg(t, hit, hit + 380, Curves.easeOutCubic);
+      }
+      _piece(
+        const Offset(100, 92),
+        const Size(150, 86),
+        PlayTone.plain,
+        scale: up,
+        squash: FilmTimes.barHits.fold(
+          0.0,
+          (a, hit) => a + squashOf(t, hit + 60, .5),
+        ),
+        tone: tone,
+        inside: (c) => _text('${score.round()}', c, 50, PlayTone.onFace),
+      );
+      final star = seg(t, 32900, 33300, Curves.easeOutBack);
+      if (star > 0) {
+        _sprite(
+          '$_film/star.webp',
+          const Offset(172, 54),
+          46 * star,
+          angle: (1 - star) * 3 + .15,
+        );
+        _burst(t, 32950, const Offset(172, 54), 6, 80);
+      }
+    }
+    if (t < end) {
+      _hero(t);
+      _dot(t);
+    }
+  }
+
+  // The garden wakes up under the block.
+
+  void _plots(double t) {
+    final start = FilmTimes.starts[7], end = FilmTimes.starts[8];
+    final tone = tones[7];
+    final hits = FilmTimes.plotHits;
+    final open = seg(t, start + 200, start + 620, Curves.easeOutBack);
+    if (open > 0) {
+      final bed = Rect.fromCenter(
+        center: const Offset(180, 244),
+        width: 320 * open,
+        height: 244 * open,
+      );
+      _canvas.drawRRect(
+        RRect.fromRectAndRadius(bed, const Radius.circular(28)),
+        Paint()
+          ..color = tone.dark
+              ? const Color(0xff25392d)
+              : const Color(0xffa9cf8f),
+      );
+    }
+    for (var i = 0; i < 12; i++) {
+      final column = i % 4, row = i ~/ 4;
+      final come = seg(
+        t,
+        start + 320 + (column + row) * 60,
+        start + 700 + (column + row) * 60,
+        Curves.easeOutBack,
+      );
+      if (come <= 0) continue;
+      final press = plotPath.indexOf((column, row));
+      final squash = press < 0 ? 0.0 : squashOf(t, hits[press], 1);
+      final light = (column + row).isEven;
+      _canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: plotAt(column, row) + Offset(0, squash * 3),
+            width: (plotSize - 4) * come,
+            height: (plotSize - 4) * come,
+          ),
+          const Radius.circular(16),
+        ),
+        Paint()
+          ..color = tone.dark
+              ? (light ? const Color(0xff3f5a44) : const Color(0xff36503c))
+              : (light ? const Color(0xffe5eed6) : const Color(0xffd3e4bf)),
+      );
+    }
+    for (final (i, (at, size, name, from)) in _plants.indexed) {
+      // Up as the block leaves; the last ones after its last landing.
+      final when = from < 4 ? hits[from] + 200 : hits[4] + 180 + (i - 4) * 170;
+      final grown = seg(t, when, when + 460, Curves.easeOutBack);
+      if (grown <= 0) continue;
+      final middle = Offset(66 + at.dx * 76, 168 + at.dy * 76);
+      final image = images['$_garden/$name.webp'];
+      final tall = image == null ? size : size * image.height / image.width;
+      final sway =
+          math.sin(t / 420 + i * 1.9) * .025 * seg(t, when, when + 900);
+      _canvas
+        ..save()
+        // It stands on its plot and grows from there.
+        ..translate(middle.dx, middle.dy + tall / 2)
+        ..rotate(name == 'fern' || name == 'flowers' ? sway : 0)
+        ..scale(.5 + .5 * grown, grown);
+      _sprite('$_garden/$name.webp', Offset(0, -tall / 2), size);
+      _canvas.restore();
+      _burst(t, when + 60, middle, 5, 62);
+    }
+    if (t < end) {
+      _hero(t);
+      _dot(t);
+    }
+  }
+
   // Home again.
 
   void _grow(double t) {
-    final start = FilmTimes.starts[4];
+    final start = FilmTimes.starts[8];
     final rise = seg(t, start + 240, start + 760, Curves.easeOutBack);
     if (rise > 0) {
       _canvas
@@ -941,12 +1301,17 @@ class FilmPainter extends CustomPainter {
       11800.0,
       ...FilmTimes.cardHits,
       18760.0,
+      ...FilmTimes.stepHits,
+      ...FilmTimes.passes,
+      FilmTimes.choice,
+      ...FilmTimes.barHits,
+      ...FilmTimes.plotHits,
       ...FilmTimes.medalHits.take(4),
     ]) {
       feet -= Offset(0, hopOf(t - hit + 20, 13));
       squash += squashOf(t, hit + 330, .7);
     }
-    const off = 23700.0, floor = Offset(296, 392);
+    const off = FilmTimes.off, floor = Offset(296, 392);
     final down = seg(t, off, off + 520);
     if (down > 0) {
       feet =
@@ -968,7 +1333,7 @@ class FilmPainter extends CustomPainter {
       mood: DotMood.happy,
       squash: squash,
       // Indigo on indigo: at the end it stands out like a sticker.
-      outline: t >= FilmTimes.starts[4] ? Colors.white : null,
+      outline: t >= FilmTimes.starts[8] ? Colors.white : null,
       tilt: jump >= 1 && down <= 0
           ? ((now.dx - feet.dx) * .02).clamp(-.35, .35)
           : 0,
@@ -1095,6 +1460,25 @@ class FilmPainter extends CustomPainter {
       ..scale(fit);
     painter.paint(_canvas, Offset(-painter.width / 2, -painter.height / 2));
     _canvas.restore();
+  }
+
+  /// One of the app's own flat marks.
+  void _icon(IconData icon, Offset c, double size, Color color) {
+    final glyph = String.fromCharCode(icon.codePoint);
+    final painter = _texts[(glyph, size, color)] ??= TextPainter(
+      text: TextSpan(
+        text: glyph,
+        style: TextStyle(
+          fontFamily: icon.fontFamily,
+          package: icon.fontPackage,
+          fontSize: size,
+          height: 1,
+          color: color,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    painter.paint(_canvas, c - Offset(painter.width / 2, painter.height / 2));
   }
 
   void _sprite(

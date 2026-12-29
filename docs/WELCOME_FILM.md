@@ -1,6 +1,6 @@
 # Welcome film: design contract
 
-A film of about 26 seconds before the first Home, and again from Settings > Watch the intro. The player does nothing in it: no try-it, no choice, no form. Code: `lib/features/welcome/`. Parts of the logo: `tools/asset_pipeline/cut_welcome_film.py`.
+A film of about 44 seconds before the first Home, and again from Settings > Watch the intro. It plays by itself; Next and Skip make it as short as the player wants. The player does nothing in it: no try-it, no choice, no form. Second version of 29/12/2026: the owner found the first one showed too few features. Code: `lib/features/welcome/`. Parts of the logo: `tools/asset_pipeline/cut_welcome_film.py`.
 
 **Job:** show a stranger what playing here feels like. **Primary action:** Next, and Let's play on the last chapter, which only opens Home. **Signature:** one hero, the orange block that sits loose in the head of the app icon. Everything unfolds from it, and it ends back in its place.
 
@@ -8,12 +8,18 @@ A film of about 26 seconds before the first Home, and again from Settings > Watc
 | --- | --- | --- |
 | Meet | The other blocks fly into the empty head; the hero lands, pops out again and the app icon is complete | The logo's own art, taken apart |
 | Play | Becomes a tile of Memory Grid, then the odd one out, then a sum; each right answer throws a block on the shelf and the row locks into ×3 | The in-game pieces, tones and shelf of `lib/games/framework/play/` |
-| Choose | Bursts into a wall of game cards and lands on the number of games; the cards turn over to other games | Game count and free count come from `GameDefinition` |
-| Every day | Hops over the day's three games and lights the streak flame | Three games a day (`DailyTrainingPlan.activityCount`), one finished game keeps the streak |
-| Grow | Climbs level medals and badges, then drops into the head | Level tiers and achievement badges |
+| Choose | Bursts into a wall of game cards; the ten skills roll through its stand and the cards turn over to other games | Library, favourites, Skill Focus; the skills' own pictures |
+| Daily Training | Hops over the day's games and lights the streak flame | A day's plan (`DailyTrainingPlan.activityCount`), one finished game keeps the streak |
+| Climb | Up four steps, each with a larger board, to the summit badge | Adaptive difficulty, Campaign |
+| Ways to play | Flies between two players who score, while the board turns through the modes | Daily puzzles and challenge, Endless, Campaign, Skill Focus, Local Duel, with their icons from Modes |
+| Score | Climbs the bars, the score counts up | Brain Score, activity, personal records |
+| Garden | Hops from plot to plot and something comes up behind it | Mind Garden with its own painted things |
+| Grow | Climbs level medals and badges, then drops into the head | Level tiers, achievements, offline play |
 
 ## Rules
 
+- No number of games, skills or items, and nothing about Premium: the film must stay true when more is added.
+- Marks of features are the app's own flat icons; painted art is for things large enough to look at.
 - No claim that playing improves the brain. No feature that does not exist.
 - The picture is a function of one clock (`FilmTimes`), so pause, Next, tests and reduced motion all show true frames. Nothing loops; the last frame rests.
 - Painted art for pictures; the only drawn pieces are the ones the games themselves draw.

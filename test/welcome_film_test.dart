@@ -82,6 +82,31 @@ void main() {
     }
   });
 
+  testWidgets('no counts, no Premium, in any language', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final copy = await AppLocalizations.delegate.load(locale);
+      for (final text in [
+        copy.welcomeMeetText,
+        copy.welcomeChooseTitle,
+        copy.welcomeChooseText,
+        copy.dailyTitle,
+        copy.welcomeDayText,
+        copy.welcomeClimbTitle,
+        copy.welcomeClimbText,
+        copy.welcomeModesTitle,
+        copy.welcomeModesText,
+        copy.welcomeScoreTitle,
+        copy.welcomeScoreText,
+        copy.gardenTitle,
+        copy.welcomeGardenText,
+        copy.welcomeGrowText,
+      ]) {
+        expect(text.toLowerCase(), isNot(contains('premium')));
+        expect(RegExp(r'\d{2,}').hasMatch(text), isFalse, reason: text);
+      }
+    }
+  });
+
   testWidgets('every picture is in the bundle', (tester) async {
     await tester.runAsync(() async {
       for (final art in filmArt) {
@@ -96,7 +121,7 @@ void main() {
     var done = 0;
     final film = await _start(tester, _app(WelcomeFilm(onDone: () => done++)));
     expect(_words('Meet Brainvolve'), findsOneWidget);
-    for (var i = 0; i < 280; i++) {
+    for (var i = 0; i < FilmTimes.total / 100 + 20; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(_ms(film), FilmTimes.total);
