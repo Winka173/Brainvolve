@@ -727,7 +727,7 @@ class _SproutState extends State<_Sprout> {
                 ? Alignment.bottomCenter
                 : widget.turned
                 ? Alignment(0, widget.half == 0 ? 1 : -1)
-                : Alignment(widget.half == 0 ? 1 : -1, 0),
+                : AlignmentDirectional(widget.half == 0 ? 1 : -1, 0),
             child: GardenArt(
               decor: widget.decor,
               turned: widget.turned,

@@ -43,7 +43,11 @@ class GardenArt extends StatelessWidget {
       errorBuilder: (_, _, _) => const SizedBox.expand(),
     );
     if (decor == GardenDecor.pond && half != null) {
-      final along = half == 0 ? -1.0 : 1.0;
+      // The board runs right to left in Arabic and Urdu, and the picture
+      // does not: there the anchor's plot holds the right half.
+      final mirrored =
+          !turned && Directionality.of(context) == TextDirection.rtl;
+      final along = (half == 0) == mirrored ? 1.0 : -1.0;
       return LayoutBuilder(
         builder: (context, box) {
           final long = box.maxWidth * 2 + gap;

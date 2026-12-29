@@ -164,15 +164,16 @@ class _ChartPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.fill;
     final n = series.length;
+    final width = size.width / (n + 2) / 1.2;
     for (var i = 0; i < n; i++) {
-      final x = n == 1 ? size.width / 2 : xAt(i) * size.width;
       final h = (series[i].$2 / 1000).clamp(0.05, 1.0) * (size.height - 8) + 4;
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(
-            (x - (size.width / (n + 2)) / 2.2).clamp(0.0, size.width - 6),
+            // The first and the last bar end at the card's edges.
+            xAt(i) * (size.width - width),
             size.height - h,
-            size.width / (n + 2) / 1.2,
+            width,
             h,
           ),
           const Radius.circular(3),
