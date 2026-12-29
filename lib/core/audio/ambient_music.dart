@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Optional quiet background loop for Zen. Off by default; it plays only
-/// while this switch's screen is open and stops when it closes.
+/// while this switch's screen is open and in view: it pauses when the app is
+/// hidden and stops when the screen closes.
 class AmbientMusicSwitch extends StatefulWidget {
   const AmbientMusicSwitch({super.key});
 
@@ -23,6 +24,23 @@ class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
   AudioPlayer? _player;
   var _on = false;
   var _track = 0;
+  var _hidden = false;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        _hidden = true;
+        _player?.pause().ignore();
+      },
+      onShow: () {
+        _hidden = false;
+        if (_on) _player?.resume().ignore();
+      },
+    );
+  }
 
   Future<void> _set(bool on) async {
     setState(() => _on = on);
@@ -32,6 +50,8 @@ class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
         await player.setReleaseMode(ReleaseMode.loop);
         await player.setVolume(.35);
         await player.play(AssetSource(AmbientMusicSwitch.tracks[_track]));
+        // The app was hidden while the track was loading.
+        if (_hidden) await player.pause();
       } else {
         await _player?.stop();
       }
@@ -42,6 +62,7 @@ class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _player?.dispose();
     super.dispose();
   }

@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:rive/rive.dart';
 
 import 'motion.dart';
+import 'when_seen.dart';
 
 /// True once the Rive runtime has started (set in main). Tests and devices
 /// where it cannot start keep the code-drawn fallbacks.
@@ -56,6 +57,10 @@ final _files = RiveFiles<FileLoader>(
 /// A bundled Rive animation (CC BY 4.0, credited in Settings > Credits)
 /// with a code-drawn [fallback] used while loading, if loading fails, when
 /// the runtime is unavailable, and whenever motion is reduced or off.
+///
+/// It stands still while it is out of view. On Android each picture Rive draws
+/// makes the engine ask for one more frame, even in a hidden app, and that
+/// frame draws Rive again: without the pause it never stops.
 class RiveArt extends StatefulWidget {
   const RiveArt({
     super.key,
@@ -84,6 +89,12 @@ class _RiveArtState extends State<RiveArt> {
   late final _file = _files.of(widget.asset);
   RiveWidgetController? _controller;
   ViewModelInstance? _model;
+  var _seen = true;
+
+  void _onSeen(bool seen) {
+    _seen = seen;
+    _controller?.active = seen;
+  }
 
   void _apply() {
     final model = _model;
@@ -108,28 +119,32 @@ class _RiveArtState extends State<RiveArt> {
     builder: (context, ready, _) {
       if (!ready || Motion.still(context)) return widget.fallback;
       final name = widget.stateMachine;
-      return RiveWidgetBuilder(
-        fileLoader: _file,
-        stateMachineSelector: name == null
-            ? StateMachineSelector.byDefault()
-            : StateMachineSelector.byName(name),
-        builder: (context, state) => switch (state) {
-          RiveLoaded(:final controller) => () {
-            if (!identical(_controller, controller)) {
-              _controller = controller;
-              if (widget.numbers.isNotEmpty || widget.booleans.isNotEmpty) {
-                try {
-                  _model = controller.dataBind(DataBind.auto());
-                } on Object {
-                  _model = null;
+      return WhenSeen(
+        onChanged: _onSeen,
+        child: RiveWidgetBuilder(
+          fileLoader: _file,
+          stateMachineSelector: name == null
+              ? StateMachineSelector.byDefault()
+              : StateMachineSelector.byName(name),
+          builder: (context, state) => switch (state) {
+            RiveLoaded(:final controller) => () {
+              if (!identical(_controller, controller)) {
+                _controller = controller;
+                if (!_seen) controller.active = false;
+                if (widget.numbers.isNotEmpty || widget.booleans.isNotEmpty) {
+                  try {
+                    _model = controller.dataBind(DataBind.auto());
+                  } on Object {
+                    _model = null;
+                  }
                 }
+                _apply();
               }
-              _apply();
-            }
-            return RiveWidget(controller: controller, fit: Fit.contain);
-          }(),
-          _ => widget.fallback,
-        },
+              return RiveWidget(controller: controller, fit: Fit.contain);
+            }(),
+            _ => widget.fallback,
+          },
+        ),
       );
     },
   );
