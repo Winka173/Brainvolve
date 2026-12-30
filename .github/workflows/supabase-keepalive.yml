@@ -1,12 +1,14 @@
 # Keeps the Free-plan Supabase project from pausing after 7 idle days: one
-# read-only anonymous query every second day. Repository secrets (both values
+# read-only anonymous query every day, six times over. Repository secrets (both values
 # also ship in the app, the secrets only keep them out of the source):
 #   BRAINVOLVE_SUPABASE_URL              https://<project-ref>.supabase.co
 #   BRAINVOLVE_SUPABASE_PUBLISHABLE_KEY  sb_publishable_...
+# Daily and repeated since 30/12/2026: one query every second day did not
+# stop the Brainvolve project from being paused.
 name: Supabase keep-alive
 on:
   schedule:
-    - cron: "43 3 */2 * *"
+    - cron: "43 3 * * *"
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -23,8 +25,11 @@ jobs:
             echo "::warning::The two BRAINVOLVE_SUPABASE_ secrets are not set. Nothing was queried."
             exit 0
           fi
-          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 -X POST \
-            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' \
-            "$URL/rest/v1/rpc/brainvolve_ping")
-          echo "HTTP $code"
-          test "$code" = 200
+          for n in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 -X POST \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' \
+              "$URL/rest/v1/rpc/brainvolve_ping")
+            echo "HTTP $code"
+            test "$code" = 200
+            sleep 20
+          done
