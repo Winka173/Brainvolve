@@ -53,8 +53,8 @@ Copy `brainvolve.cloud.example.json` to `brainvolve.cloud.json` (git-ignored),
 fill in the project URL and the **publishable** key, never the secret one, and
 build with it:
 ```
-flutter build appbundle --release --dart-define-from-file=brainvolve.cloud.json
-flutter build ipa --release --dart-define-from-file=brainvolve.cloud.json
+flutter build appbundle --release --split-debug-info=build/symbols --dart-define-from-file=brainvolve.cloud.json
+flutter build ipa --release --split-debug-info=build/symbols --dart-define-from-file=brainvolve.cloud.json
 ```
 Without the two values `brainvolveCloudConfigured` is a constant `false` and
 the compiler removes the account screen and the client. A store build without

@@ -677,7 +677,7 @@
     {
       "id": "art.skill.attention",
       "path": "assets/art/skills/attention.webp",
-      "sha256": "f0f7d92fea74bbe6e0a1a934df8d659532013895b994b2de28d6d86e0383eb8b",
+      "sha256": "991bd9d39702a577b726c9854a6733828f8061a8ce0a78bf0c48666e3571ce23",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -690,7 +690,7 @@
     {
       "id": "art.skill.language",
       "path": "assets/art/skills/language.webp",
-      "sha256": "aa2d0d3164e7ab8a3e6d03ee61f813c43ac457e0e2ae00538b3c3cb9a8a050cb",
+      "sha256": "cece96acecc2e50ae0242b30fb8d20e409bdf95648c294be8bb0b2021248ea2b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -716,7 +716,7 @@
     {
       "id": "art.skill.math",
       "path": "assets/art/skills/math.webp",
-      "sha256": "f10c9070932672cdbbbff82bcec46ea20e0fb71c28032267ce438cddb218a92f",
+      "sha256": "5c501d1f45a3b0cbd5ddf99454e8e480f40b664bd9310493bae5273355a4b8c1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -742,7 +742,7 @@
     {
       "id": "art.skill.multitasking",
       "path": "assets/art/skills/multitasking.webp",
-      "sha256": "104be94df5252a7ab4afa291aa739df470d6049663981aeba6aa37df4540302a",
+      "sha256": "4cf9f04de251a6d549898ca4b098ad26b1d956ce88101fb14e6820b942934e6c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -755,7 +755,7 @@
     {
       "id": "art.skill.patterns",
       "path": "assets/art/skills/patterns.webp",
-      "sha256": "5333d2ecc2f9cc8eca7ef55747ea420e8f32f9c19a8de812d71deff41e92372f",
+      "sha256": "80d5daccc31c459de13814bb93dd9e07ee84dc70826766d4ff472eaeb0980a75",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -768,7 +768,7 @@
     {
       "id": "art.skill.problem_solving",
       "path": "assets/art/skills/problem_solving.webp",
-      "sha256": "1b0e347bd8d71f8fa0c1825af334fdcca2139b3c80cf6a37b4cc308539c55d72",
+      "sha256": "e761c6c0cf37785f029022825a4a5e9a48bb75c3ce179f0a9082f46d53accfdc",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -781,7 +781,7 @@
     {
       "id": "art.skill.spatial",
       "path": "assets/art/skills/spatial.webp",
-      "sha256": "c3d1de8aeb33422aec8d5b4e30de99c8be26bb114e09e6bc7dcbfc45c98dbe5c",
+      "sha256": "03ba5fb7cfcec148a649327a4d3c37c7f8e845106aa5861c85630a9f2ff71622",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -794,7 +794,7 @@
     {
       "id": "art.skill.speed",
       "path": "assets/art/skills/speed.webp",
-      "sha256": "2ad424480cedcb7e35131a6326bfc70e3c3e4cd024dc5cbf65ec2e7b77b955d5",
+      "sha256": "085ab03419e8bae6cfda8c8f3e3f2d4cf45feef10c2afd5ee7995fdf5f82af5f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -846,7 +846,7 @@
     {
       "id": "art.game.anagram",
       "path": "assets/art/games/anagram.webp",
-      "sha256": "6d706ae95631a980badcc31a611ec58c8328191f9bdcaf46cba49a013e5c3362",
+      "sha256": "a3611d1cee2970e6be89bed66c4ede35ea8efa19d28e54ae813f3d0eab23baa0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -859,7 +859,7 @@
     {
       "id": "art.game.antonymMatch",
       "path": "assets/art/games/antonymMatch.webp",
-      "sha256": "e75709f9ac4ad3794d20411552e56267e540aedf51ba2f3599b4d23ac1149c83",
+      "sha256": "cbad1f0bb22a2604eb1ec79b266066180251bc29f85960beabf53079521eb667",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -872,7 +872,7 @@
     {
       "id": "art.game.arithmeticPath",
       "path": "assets/art/games/arithmeticPath.webp",
-      "sha256": "1845ba296f5b79affa693313995e5316a237c1f124406fd79e2c24b00e468ee0",
+      "sha256": "0900e941e6a2171f34cfe9d16ff722525f986cd4c3afe798b630a52269765563",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -885,7 +885,7 @@
     {
       "id": "art.game.attentionSwitch",
       "path": "assets/art/games/attentionSwitch.webp",
-      "sha256": "d45b21d6576ee6284b65d30ae31c91a4aba40d548df2f9f922a97b4d8c28c99f",
+      "sha256": "e36e5cc2fa49e2df12f89820be66441486ef6bc2c612d157299cb7d477dc783b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -898,7 +898,7 @@
     {
       "id": "art.game.balanceLogic",
       "path": "assets/art/games/balanceLogic.webp",
-      "sha256": "3dc8cbc6a7f97ad62292b6ecca411088d0f2ca103485d9787d2621bd66460711",
+      "sha256": "a4af5418a0cf0f9e08992a9b758cafd53f1fb919f18e03f9663e627f120f8369",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -911,7 +911,7 @@
     {
       "id": "art.game.blockConstruction",
       "path": "assets/art/games/blockConstruction.webp",
-      "sha256": "4fa075965f4012dcd6440380e0ff178f3a44d2c85a5b3fd3811c1de4650f0da5",
+      "sha256": "b568407b21e921c3536a0a7fcc18d416cdfecedb0f603d4b1aaf21c32e9447eb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -924,7 +924,7 @@
     {
       "id": "art.game.booleanChallenge",
       "path": "assets/art/games/booleanChallenge.webp",
-      "sha256": "a33291992b41ff64b94f73a4f168501edce385ac518117f07b4dfbc0c35d02a1",
+      "sha256": "1286b9d81ae93361d50f4c6c803f85250b83a816b96ca25cdd592977320aa816",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -937,7 +937,7 @@
     {
       "id": "art.game.brevity",
       "path": "assets/art/games/brevity.webp",
-      "sha256": "c37a512ffe61e11625a0e52775eda31daae92d7972f40c411e38ee6c015826c5",
+      "sha256": "7baa259b33517fe26fb640a63745a49ca6ee57382943445028bda51bfdb29b62",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -950,7 +950,7 @@
     {
       "id": "art.game.bridgeBuilder",
       "path": "assets/art/games/bridgeBuilder.webp",
-      "sha256": "121aa5aab2bc29a191aa41dd2d43a3107a29170bb46a9b661c683014c2e7b409",
+      "sha256": "db3ee44176a6b3dac2f63904b2c4c0231030815714d67daa0a23608f61d319c5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -963,7 +963,7 @@
     {
       "id": "art.game.cardMatch",
       "path": "assets/art/games/cardMatch.webp",
-      "sha256": "e034beee75ae955c67a3e956a590c681e5af1d554f6972e4c1ab6e492542e393",
+      "sha256": "36c252a077078985e2f327dbe166ac610fc1f10fd6a4137171dcaab4581027a9",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -976,7 +976,7 @@
     {
       "id": "art.game.chainReaction",
       "path": "assets/art/games/chainReaction.webp",
-      "sha256": "19d2ac96f387e934546a7c3ac076ff415a55df73b97ba74254e763171caba808",
+      "sha256": "23743f416ca0f38475ccb3fefa9dbe8336d72c497a0cfedcbcb43e2d5f33be66",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1015,7 +1015,7 @@
     {
       "id": "art.game.color",
       "path": "assets/art/games/color.webp",
-      "sha256": "c057672c02f011c512c5a5016efc050e4baeed720400ef4283afb289c29bca8b",
+      "sha256": "beae1c9567fdb72b781e96d1b1be03b7136c2ebeb26f8da44b9a8465f78db29c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1041,7 +1041,7 @@
     {
       "id": "art.game.colorRecall",
       "path": "assets/art/games/colorRecall.webp",
-      "sha256": "482770c109f4ee7bf5675150ff4bc8eac506264661becaee6413028d16e3c4d6",
+      "sha256": "9be3275c956d42dcb52ad2957211091b6e9382b7018577db418c2e2d760271f1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1054,7 +1054,7 @@
     {
       "id": "art.game.colorRush",
       "path": "assets/art/games/colorRush.webp",
-      "sha256": "101bc659c7a271729f6b767a766cc72395fa6a3f8fd7a6fefe029b626aca5b35",
+      "sha256": "b8c9f0e029c92d0d6f227542b942a9311aa496494a3ff52e8923556f4e6e9683",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1106,7 +1106,7 @@
     {
       "id": "art.game.cubeCounting",
       "path": "assets/art/games/cubeCounting.webp",
-      "sha256": "df8f8258db6518a480203b0357e5d6cbbac77c6f3d20e0afc95213d3a4b98e0a",
+      "sha256": "c0b2f9e84ce51e1f73a2931d87eb75e891d21261dae9c83dacee32312b4d4f4f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1119,7 +1119,7 @@
     {
       "id": "art.game.deductionCards",
       "path": "assets/art/games/deductionCards.webp",
-      "sha256": "a2f74f6ffe85cfadd099ab57830928398fe4d742ff78be73adc27dca51d3a468",
+      "sha256": "472905fca15d56fe8c6522c194535a4a6195c83e9ea0e48b0c6a2729961464c3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1158,7 +1158,7 @@
     {
       "id": "art.game.directionRush",
       "path": "assets/art/games/directionRush.webp",
-      "sha256": "b65f6ae068ab5dd7e0f63e6de346ab894712e0d3f6e36c266b165ae1514c74ee",
+      "sha256": "0fa396469f89a865e0f39555e70a736bb1483b45ef3059e32cb2bd40acb249be",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1184,7 +1184,7 @@
     {
       "id": "art.game.dominoLogic",
       "path": "assets/art/games/dominoLogic.webp",
-      "sha256": "5deb776d511d62232405053e04e7d4c88689fbc71d6a930df7ec0d122327be09",
+      "sha256": "bd19b1aac6bd56fe0711c07aa39d0d90f5d31a0a74cc1790deb0b7d73d7a683d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1197,7 +1197,7 @@
     {
       "id": "art.game.dotEstimate",
       "path": "assets/art/games/dotEstimate.webp",
-      "sha256": "b4270c6aa15f27f503248f735d3f8836dcab49d9256e0a5e6542c5e80e1367df",
+      "sha256": "dc5c15f7f480491b041d25e940fd8a6e67b43e0c81148e9784eef3ef43acc84d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1223,7 +1223,7 @@
     {
       "id": "art.game.dual",
       "path": "assets/art/games/dual.webp",
-      "sha256": "b6d1dd7e4f810841375baab9e44b5434f2f8479dc7ec5dcfc1dd898dd35aff19",
+      "sha256": "4ec9a9d098f0fae96440a9e9fc48af69221ed55ce4632e63a6833c6672be21fe",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1249,7 +1249,7 @@
     {
       "id": "art.game.dualMemory",
       "path": "assets/art/games/dualMemory.webp",
-      "sha256": "9ef4a0cbcba19b9edb6837a45588660cce418e253b7b38cc93ec01fcd1c00097",
+      "sha256": "4bc6eaec2cfa40fba9c532c91b8e7e546eb105ecb9bcd64b3a442c531d0d6e35",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1262,7 +1262,7 @@
     {
       "id": "art.game.equationBuilder",
       "path": "assets/art/games/equationBuilder.webp",
-      "sha256": "c12fb56474e2f55d187ba67f9eea35afaccee13758c604fafe7c5e087fb89761",
+      "sha256": "63aca80dc7ffbc9730dcc167846ec8c981f79fe5634fdd2db61a455538a5e638",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1301,7 +1301,7 @@
     {
       "id": "art.game.financialMath",
       "path": "assets/art/games/financialMath.webp",
-      "sha256": "5153fb10c15f59215f69b02487db7eb83c2805794bd3819f689aecd4facc233a",
+      "sha256": "4d363be803a13b41459ddc1d380fe8632af5add2b2145b6792e1bbf9dd136136",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1314,7 +1314,7 @@
     {
       "id": "art.game.flashCompare",
       "path": "assets/art/games/flashCompare.webp",
-      "sha256": "193a796b3d288f805ee9c83061fd200a5f1fca2e0569954ff31d8cd5dcc57ed3",
+      "sha256": "79d70a77fa68ccc78ba13cd09132db54afc3f9c97f603d0378ee253b51bc0af6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1327,7 +1327,7 @@
     {
       "id": "art.game.flashMemory",
       "path": "assets/art/games/flashMemory.webp",
-      "sha256": "138c7a5159f2eb749d70f8916a7f4fcb00d9c28fe05c20a1d5da29af37eb0a7e",
+      "sha256": "a1b1a682117cfdc83221a6f3030e1d8d9924abf07059de20ffbdd5ad7b8c0768",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1340,7 +1340,7 @@
     {
       "id": "art.game.flightPath",
       "path": "assets/art/games/flightPath.webp",
-      "sha256": "6d59e104dc110b100416da17b98e128ab337074e0bac1c7d74fa7d9bf07dc8b0",
+      "sha256": "47e6de946656d61f74731ec4a5e98a8b04174ba2c00a3b8899c74bf836943bac",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1353,7 +1353,7 @@
     {
       "id": "art.game.flowNetwork",
       "path": "assets/art/games/flowNetwork.webp",
-      "sha256": "d1341b7919b2dd214d0adfb6ff68bf13448d3a3645da44c5edd826c2d391d9d6",
+      "sha256": "c1a7b2a05de01d6e16ad49547a862c345b3b70c0de1a0695bd01d1a39412f094",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1366,7 +1366,7 @@
     {
       "id": "art.game.focusShift",
       "path": "assets/art/games/focusShift.webp",
-      "sha256": "bfead5670a2cbf62bac60282b84435a268c788c1b279e2345ab93a810e8c44cf",
+      "sha256": "db4d85ff8c81afb2840c8cebe2f4a59fdeb9cae70ffb873501d75a5abbad4eee",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1405,7 +1405,7 @@
     {
       "id": "art.game.fractalPattern",
       "path": "assets/art/games/fractalPattern.webp",
-      "sha256": "c0832b51af98e843b863e7afb87e129bcc3c6bb64da9236063fd239b9f40a46f",
+      "sha256": "55333fbbf6df2ceec2ea88013265dab8b331cd6d5010e0cb2e33737f3dc282d6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1418,7 +1418,7 @@
     {
       "id": "art.game.fractionMatch",
       "path": "assets/art/games/fractionMatch.webp",
-      "sha256": "8f2aa521ed8ee60f23f6fd40884c2d31ed537de07d972462bcce5068e8ebc5bf",
+      "sha256": "15ddf51e00387f181f9fce3f2e62c18d52ddc7de4676c2e8138564b56c2f72bf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1444,7 +1444,7 @@
     {
       "id": "art.game.gearPuzzle",
       "path": "assets/art/games/gearPuzzle.webp",
-      "sha256": "348ed11fb6d404250fec216a1ad99fa54bbb74a222efd4d1e8834a1e00492a42",
+      "sha256": "d2276df213bfd5d3bf665b284dff23a73afbce9780a56a291f281239042d725e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1457,7 +1457,7 @@
     {
       "id": "art.game.grammarFix",
       "path": "assets/art/games/grammarFix.webp",
-      "sha256": "35d9f89930dfa5a79d0f6b2bc2532b6d9417fc96db776951c8a3da0e55b57d3e",
+      "sha256": "458652aa83bb188c04096175dd60ed771137382594f0007a368bd8566c10ac55",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1470,7 +1470,7 @@
     {
       "id": "art.game.gridTransformation",
       "path": "assets/art/games/gridTransformation.webp",
-      "sha256": "ab78f904d79565ffd4f1225c1650bf0f0b78fd9e848f93ad3f82574a0bff2ec4",
+      "sha256": "cb2ff0fad4ae23517bcf13a9d2f125276798d062d2ae28eb4505a1762c51fce7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1483,7 +1483,7 @@
     {
       "id": "art.game.hanoi",
       "path": "assets/art/games/hanoi.webp",
-      "sha256": "513f557ab760689d97dfb7ec5417ddd33a7f703c03bbeed95669db608c6cb0c6",
+      "sha256": "6d2bdc6c4dad47bcde08d3547fbba0f39b216457b38d1301b93833071bd790b7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1496,7 +1496,7 @@
     {
       "id": "art.game.hiddenObjects",
       "path": "assets/art/games/hiddenObjects.webp",
-      "sha256": "8f180830fff3d9db07ca338225b15e8f9b43002d777c1e7a52c02739d6498e6e",
+      "sha256": "e796373e11248c2966670ba581ac75e09debef720c02d27efbd0f5807ba16ac6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1509,7 +1509,7 @@
     {
       "id": "art.game.hiddenRule",
       "path": "assets/art/games/hiddenRule.webp",
-      "sha256": "a09863264282505c32ba6da3728c54cbf6372aa8874a4db3db6bf5879b8eb3b0",
+      "sha256": "0a1e0f8b5360200343a89c43b29eba418a539227e42e0915c20cf42e4af2ad25",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1522,7 +1522,7 @@
     {
       "id": "art.game.ignoreNoise",
       "path": "assets/art/games/ignoreNoise.webp",
-      "sha256": "00503cb8c0899342fcc74481fa59dfdc9f99ba0c756409178964759efb022259",
+      "sha256": "2398832370c3e4f97b45a2db4e990a5794ef0d69f98910548610e4558f211d37",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1574,7 +1574,7 @@
     {
       "id": "art.game.knightsTour",
       "path": "assets/art/games/knightsTour.webp",
-      "sha256": "5ae08337a1d270317833294bb573dba74d737e8f871847b30185ea0fe9f81ea1",
+      "sha256": "f4dde99a306cf08ff39a8e7bd6ec69e021ee55cc0b5d21be4948a5293c86cea4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1587,7 +1587,7 @@
     {
       "id": "art.game.letterHive",
       "path": "assets/art/games/letterHive.webp",
-      "sha256": "8eb8b5b0ec78e2c5f8cf334390602055be35379a4ee9d4b2a21a38b6a0f89119",
+      "sha256": "577ba52aea078547eeefbde6d7f3d8c6a78b26e656723c98248c1a424663400b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1600,7 +1600,7 @@
     {
       "id": "art.game.lightsOut",
       "path": "assets/art/games/lightsOut.webp",
-      "sha256": "a55f6e372ee4409a11e1d6a2aee6e3d486906a1057dd0f33745476c5aa879d16",
+      "sha256": "e30ade314e92dfb3e48f9f3c9886ee0d77794518f7a8cf146f18df25d5fa3233",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1613,7 +1613,7 @@
     {
       "id": "art.game.limitedMoves",
       "path": "assets/art/games/limitedMoves.webp",
-      "sha256": "4945be9207881fea7de028941a813227c077133f984cfd6790c6135ca51da79e",
+      "sha256": "ed473a65a8e3286b1d0dba808e16e16ef12416c3c5dafe570c6bdb6616de8f11",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1626,7 +1626,7 @@
     {
       "id": "art.game.locationRecall",
       "path": "assets/art/games/locationRecall.webp",
-      "sha256": "f40f60bc324c364034f540f8e07966a72a935962c278f031bbb052c23f4b95e7",
+      "sha256": "ba892998ecf3e871544b99db157a73780ce0469a0c606b200bfe6082b146157c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1652,7 +1652,7 @@
     {
       "id": "art.game.logicGates",
       "path": "assets/art/games/logicGates.webp",
-      "sha256": "f8969de506d782e1c887693c0e40914398b84eae5ba48d236f8d38b9a04e5205",
+      "sha256": "a44e7a74f3f78f13d5694849fb26438304f6a5629b67e9b495d2748c15487a18",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1678,7 +1678,7 @@
     {
       "id": "art.game.makeTarget",
       "path": "assets/art/games/makeTarget.webp",
-      "sha256": "32613787d3a170e9d9b109a26c5315a30d2e32fd92b4f1d47491bc2b5b6ccf75",
+      "sha256": "d436c901b035afe4aa228ef118e7280e0878451e0c6ceb22632b4f80cd42ffc1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1704,7 +1704,7 @@
     {
       "id": "art.game.mathMatrix",
       "path": "assets/art/games/mathMatrix.webp",
-      "sha256": "c3d30f7c526bb5cbf2acf17acff86c883c0163d2f3182951042c097ff54a7c11",
+      "sha256": "124c519cbd981d4372b22d3e2016370509a454c48f0756b9a9d9de58bfa50eab",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1717,7 +1717,7 @@
     {
       "id": "art.game.mathSprint",
       "path": "assets/art/games/mathSprint.webp",
-      "sha256": "9bfcfc00e20aae8a03972a1aeeee566c6cb2033a5ff2ea8b102aef338712c673",
+      "sha256": "6d3f80531607c76ee4b9a52cee6735049458c0eb7c20c7976681379a94c103d1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1756,7 +1756,7 @@
     {
       "id": "art.game.memory",
       "path": "assets/art/games/memory.webp",
-      "sha256": "d544dc5d57ffa193c6a52e3b7cc7158ae48b6021c24ceed909d2f4e6952bf2ca",
+      "sha256": "81891c8c48057e6d828c0bb60d7c8713bd2a4c1bf0d5df4bf9997f9447e60309",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1795,7 +1795,7 @@
     {
       "id": "art.game.memoryReaction",
       "path": "assets/art/games/memoryReaction.webp",
-      "sha256": "687656b34a5c04bf05bfc8c9c96eda7ef0211d9ee53b1684956d5b36f3198220",
+      "sha256": "9cfc76f038025b693bf52667f0b56ab0a956a62a444a3dff82ed1d27e06fd3d4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1808,7 +1808,7 @@
     {
       "id": "art.game.mentalArithmetic",
       "path": "assets/art/games/mentalArithmetic.webp",
-      "sha256": "5c4f19be5f841f33ce044bfda56ecd3c17f49accbac414380919ecacc5e6c8de",
+      "sha256": "683264184cec582e1e4542a6c40d7a636c148900830dbdd4252d4680f8574e6b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1821,7 +1821,7 @@
     {
       "id": "art.game.miniCrossword",
       "path": "assets/art/games/miniCrossword.webp",
-      "sha256": "10429c0867d5561528d06721b82ce94e032d99b5f1897ee824db736fbc58bb74",
+      "sha256": "5e0d08ebf19a2096c18eba82438a970670879289c7c9216c8eb82214b0af2aae",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1834,7 +1834,7 @@
     {
       "id": "art.game.mirrorImage",
       "path": "assets/art/games/mirrorImage.webp",
-      "sha256": "53f1d09b3b229653413da5c5dadb4c01b458051bb52bf53d477c612758ce48ca",
+      "sha256": "57e46ac280dc24710717194f2080d8c1b0f32bbd0cce45c1d5b58031ebbc9d6f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1847,7 +1847,7 @@
     {
       "id": "art.game.missingNumber",
       "path": "assets/art/games/missingNumber.webp",
-      "sha256": "a3b70fb27bf8caa52cf8c2dc65c1c520b9cc9719be0eb84cbe19e45fb26bc62c",
+      "sha256": "d6b5965abbd6ca7eecf6e6a6f1bf42ba35d97c85c0c03e1d833b43b886b6d64d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1860,7 +1860,7 @@
     {
       "id": "art.game.missingWord",
       "path": "assets/art/games/missingWord.webp",
-      "sha256": "62d7ef77ca743c626330b31b0033c5c4b78a29251379297a858ba83bc7826fa5",
+      "sha256": "d4b5f0d89c263730760ec8d9e446874f290bea341e04522015fa683a88cb8c40",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1873,7 +1873,7 @@
     {
       "id": "art.game.moreOrLess",
       "path": "assets/art/games/moreOrLess.webp",
-      "sha256": "9f2cbca9ba1271f63ff81408b0f27ca4edee4f8300a00f89c429a274dfeec6d9",
+      "sha256": "9e56a90e7dc8710c1d45831b61149628426bbf8807d0868bfce32b636e47c5e2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1886,7 +1886,7 @@
     {
       "id": "art.game.mosaicMatch",
       "path": "assets/art/games/mosaicMatch.webp",
-      "sha256": "4727401eceda200c19c186faad1033472cf67b18b3f60c5fd59d8f4963ae93c9",
+      "sha256": "222e76399bd772625595f8f14360dd63db9fbdafb8eecade3a33e1d9701aa7c3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1925,7 +1925,7 @@
     {
       "id": "art.game.multiplication",
       "path": "assets/art/games/multiplication.webp",
-      "sha256": "3cd7a6e7086193a55bb72c102cb8c90401a67b1224a604916222a8274a859ce9",
+      "sha256": "53dadd2d9a8323d0ebcc7567bc6b425542dbd88e8d2f5d77899c85052aa559e2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1938,7 +1938,7 @@
     {
       "id": "art.game.nBack",
       "path": "assets/art/games/nBack.webp",
-      "sha256": "a516c531f230e1e46e904b44af9577463328e28e5d25a29ac5f77aa6876f12e7",
+      "sha256": "f654e5aaa1ecc39ede140842274626fdad102fca1d79e9f38046f1cc6e1ab9b4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1964,7 +1964,7 @@
     {
       "id": "art.game.noRepeat",
       "path": "assets/art/games/noRepeat.webp",
-      "sha256": "a1d78c34e1c14dfcc5202e0d851f2887e440947b9b030dc7103d2be2ab1a0869",
+      "sha256": "3e6747e636e37b8b8c8a84f415b5f5d1e1883bda5229d1f05f1964a855850a6d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1977,7 +1977,7 @@
     {
       "id": "art.game.numberBalance",
       "path": "assets/art/games/numberBalance.webp",
-      "sha256": "d4ac6632933cf5cfb4e58a048647ba9215e9a69a47ae09f413b8f8ffb7b2a318",
+      "sha256": "225c869ccf7a02d4a36e08ebe9742e310c19da9990450b8fe57f7d880be5074d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2003,7 +2003,7 @@
     {
       "id": "art.game.numberRecall",
       "path": "assets/art/games/numberRecall.webp",
-      "sha256": "994427c2bf5c854be6fddac69f7a85e19d791e64e3de8a4519c10dbf09c12704",
+      "sha256": "8da4cbc7124cb086b7309515b4479922b9558606cc3013c9ff2aac39bbbb5c3e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2016,7 +2016,7 @@
     {
       "id": "art.game.numberRush",
       "path": "assets/art/games/numberRush.webp",
-      "sha256": "57d764bf5ff4491be01c4722db4987977f0f8964217eb4510ec1faaab10ae7e8",
+      "sha256": "19b07ee8dae94808828e79805e8ae07651c7a2a523cab7ff9e6c8b28ce8663e3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2029,7 +2029,7 @@
     {
       "id": "art.game.numberSequence",
       "path": "assets/art/games/numberSequence.webp",
-      "sha256": "4f356e01d74ae78ccad7869a3e40153e8a99ec805e891f7329c4be72debfecc1",
+      "sha256": "d0a2bdab7fbc45b4492b01408456d780bdee6515e17879a64337471440c89425",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2042,7 +2042,7 @@
     {
       "id": "art.game.numberSorting",
       "path": "assets/art/games/numberSorting.webp",
-      "sha256": "451f702ea470cd2c3e84949b4ff4c6a9d533b37f9f323bf00aa0a077a762e1f3",
+      "sha256": "400e04d85c64b0abd29e192fd54c747fd011fd31d79c95fced6b5ad1171c70f3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2055,7 +2055,7 @@
     {
       "id": "art.game.numberTower",
       "path": "assets/art/games/numberTower.webp",
-      "sha256": "9c63c823c993d0abcf6fbeaed8b169de1ccbb651a625fed26d85a05132e60549",
+      "sha256": "3e0fb781d611b37153972b021aed144a3c29cc6ba4de2ecbf75d16ed1e32a76c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2068,7 +2068,7 @@
     {
       "id": "art.game.objectOrientation",
       "path": "assets/art/games/objectOrientation.webp",
-      "sha256": "6f18b7dbc76252f262a73fd8525cb983df7d0a44c9ac936585b4bb1ffecb7664",
+      "sha256": "08e47d9596dd43b55b908e9b976d25503601e9eb3e3bf42168e4d182bcfeb897",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2081,7 +2081,7 @@
     {
       "id": "art.game.objectRecall",
       "path": "assets/art/games/objectRecall.webp",
-      "sha256": "49d03c04cedbb0a2d267656667f2d166b52f99bedc7135ee6e6e49c3ffb16320",
+      "sha256": "e101a417f28d7b1fb8d6b75fd61a0fd7ed10072e1f31bec040fa905df8f6aae7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2120,7 +2120,7 @@
     {
       "id": "art.game.paperFolding",
       "path": "assets/art/games/paperFolding.webp",
-      "sha256": "72ca4fcf55c595fe27b32c78295b6a553393064ba76d1eb8837ffb9d4fd96c31",
+      "sha256": "47fcba456139458cbcddad752b0f0ea5939202c924fe2fb5956ecd5ba36f7bbd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2133,7 +2133,7 @@
     {
       "id": "art.game.patternCompletion",
       "path": "assets/art/games/patternCompletion.webp",
-      "sha256": "0bb32c4ade4dac2735ecaff83e955314d439e89a08e8ae34a761566adb62b1d6",
+      "sha256": "9606ac257bc62c6ecd249ae055c1a9c971dc4dc3f6a1ae25a5ae9197632f80a6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2159,7 +2159,7 @@
     {
       "id": "art.game.percentageChallenge",
       "path": "assets/art/games/percentageChallenge.webp",
-      "sha256": "3e51697089c490ae6180e4b4ed7a3e1641fd5de728be0efe0f65076b2e3e4f9f",
+      "sha256": "46f8c6b2674271325b28ffc38f136e9ce130afcb9da62890d75626419ff1184c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2172,7 +2172,7 @@
     {
       "id": "art.game.peripheralFocus",
       "path": "assets/art/games/peripheralFocus.webp",
-      "sha256": "b0faf36b5bbbf808dc32ca9c1c65ec19f837d7b15e7f509985e0fa85c693422f",
+      "sha256": "da21f1f5d820ccc6af014da6bbaa3ae2446bf58357f6923f45fc317b21c6af4c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2185,7 +2185,7 @@
     {
       "id": "art.game.perspectiveMatch",
       "path": "assets/art/games/perspectiveMatch.webp",
-      "sha256": "27a6bf81e814a77ed97e99979355b84c1e834230fe680dfb7c38113c19aea703",
+      "sha256": "b85b70977542ea1d4a4ddd7ff3ee76a05e72693e90ff3eb3b5b271dbe753b59b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2211,7 +2211,7 @@
     {
       "id": "art.game.pipeConnect",
       "path": "assets/art/games/pipeConnect.webp",
-      "sha256": "00693a4936a7624d0cee5a3dc4ddacc80d9f852498f4e97ec5c013b21cd8b207",
+      "sha256": "1a01858d916007500f177d0fe5d59f375ba16116c59e521ac01ca6925d9c4937",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2237,7 +2237,7 @@
     {
       "id": "art.game.quickMatch",
       "path": "assets/art/games/quickMatch.webp",
-      "sha256": "95e0272d4703d6753ca2d6b8fe40903b9b46a024f6f057c60936d10a4ac5c066",
+      "sha256": "166edb75adeaef17c33476a9ae66dfbcba139a32342d05ac69f78f226279199c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2250,7 +2250,7 @@
     {
       "id": "art.game.rapidSorting",
       "path": "assets/art/games/rapidSorting.webp",
-      "sha256": "b19289a71bbb82fb2943d7cbd510e2244af5ca6c2f194daa94c3b5328ba0526b",
+      "sha256": "99ad29e34467be79e243999b710fb2b2fd3eb14b0b7b7512f5dec3efa1a83c0e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2263,7 +2263,7 @@
     {
       "id": "art.game.ratioPuzzle",
       "path": "assets/art/games/ratioPuzzle.webp",
-      "sha256": "90ad2adae73440fda89f133c99afed7a139838231a708a3dd8b3c50075a0bcc0",
+      "sha256": "bf60635511a5bc92fe04fca9730f20f0eff457579177b473b8abd573a47c98a4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2276,7 +2276,7 @@
     {
       "id": "art.game.reaction",
       "path": "assets/art/games/reaction.webp",
-      "sha256": "2882d17f73448c09bfeaf13b1e18508ffbca13bda41c2297b817db8a6d42e5cf",
+      "sha256": "db68e4a37c4035049048e7149765feb8dfcbd9fba696e7975301c54116a9daae",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2315,7 +2315,7 @@
     {
       "id": "art.game.reflexSwitch",
       "path": "assets/art/games/reflexSwitch.webp",
-      "sha256": "a690294f39d4dfa2dc5308c35a019bea5bfb3f10d56545a3850404c20f368851",
+      "sha256": "ea97925a4dc05330768450f9d7d49ca5ff5d780bd39d57bf12bcab8a8ea13592",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2354,7 +2354,7 @@
     {
       "id": "art.game.rhythmPattern",
       "path": "assets/art/games/rhythmPattern.webp",
-      "sha256": "a06ff364d4e6641799706676523bb0cf549596d579ee20809b3aa0e7e03b524f",
+      "sha256": "9fdbc4ddfebc0a7e345c041848bf86f07caa3662c5b5417fcecf49dfb27c0abe",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2393,7 +2393,7 @@
     {
       "id": "art.game.rotation",
       "path": "assets/art/games/rotation.webp",
-      "sha256": "8a40caab2912d71f3efd06b41cd066f63d7cc8d5e881a57bd4d57ce0ee5b92fa",
+      "sha256": "92bcd6b9b952b08fb2c903926d3b13b39755c31939ba55ca4a929e0aedd5b6da",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2419,7 +2419,7 @@
     {
       "id": "art.game.ruleDiscovery",
       "path": "assets/art/games/ruleDiscovery.webp",
-      "sha256": "cf4121a9131c04e2059a3f4b2762b3ae25f5c0f7ad99cbcc3c07daa03056b3b4",
+      "sha256": "4c5bc895f8bd07c94eea31bf1dfc18c4ba0c459fd31c2487b81d76ba96691b57",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2432,7 +2432,7 @@
     {
       "id": "art.game.selectiveAttention",
       "path": "assets/art/games/selectiveAttention.webp",
-      "sha256": "a18574eb6c08b38c4d5ef7f91c20fd3d1ffe4c97d27ae7d54718f4ecba68ba66",
+      "sha256": "e3f1668b1cad996e7f5c9e8630259385d473ae00de0dced79bd2cca7d9c26a84",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2445,7 +2445,7 @@
     {
       "id": "art.game.sentenceOrder",
       "path": "assets/art/games/sentenceOrder.webp",
-      "sha256": "4335443b3dd2f2e24531fe355612e1ef32c1fea42b38f2e5f3391d0c25614ee1",
+      "sha256": "af91dbeaa11d3f074bd3f37c9760e3575d00ea057c3b2dfe784250a4ad2f2e89",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2458,7 +2458,7 @@
     {
       "id": "art.game.sequence",
       "path": "assets/art/games/sequence.webp",
-      "sha256": "dd914a6ac033d16861271bc5b0ed456339c8d013f967866c02248c4b8c2b24cc",
+      "sha256": "8dd0c668e88fd7dfe100b58f6872002ac61081038df1e43057698ca5785a46f6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2471,7 +2471,7 @@
     {
       "id": "art.game.sequenceEvolution",
       "path": "assets/art/games/sequenceEvolution.webp",
-      "sha256": "ac2de3e23cd02d595c7a3a0427c48fb9c61e572a67edbe4b696689611d9e0857",
+      "sha256": "f824b0eb72ffc09c645423b60a238aa5c4705a21efeb7e8b0d09add814ccfd14",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2484,7 +2484,7 @@
     {
       "id": "art.game.setTheory",
       "path": "assets/art/games/setTheory.webp",
-      "sha256": "e6061f46ebc792e1f207898d1d4dc773ac02866d3502a794d423a9112a145e07",
+      "sha256": "9029b3b556c8838e9bb1908e334a00d089c403118ef4c3d4e1703df80a94837f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2497,7 +2497,7 @@
     {
       "id": "art.game.shadowMatch",
       "path": "assets/art/games/shadowMatch.webp",
-      "sha256": "72a8295a33004b62914bb8906a8fcd3d3202ffddb47a05227f00141221562469",
+      "sha256": "faafe61ea4b75075000ef44338dbcec90ad90e16764a2668e4c6ac44d89c685b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2510,7 +2510,7 @@
     {
       "id": "art.game.shapeAssembly",
       "path": "assets/art/games/shapeAssembly.webp",
-      "sha256": "7cdf810bb058e936e3e8e43f62275a82da3219c1dc50ef69162245d2f47ea53f",
+      "sha256": "003419e18c262d8f509cf426021f1f5303a6d845e6261615c4fceced12debfe9",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2523,7 +2523,7 @@
     {
       "id": "art.game.shapeDeduction",
       "path": "assets/art/games/shapeDeduction.webp",
-      "sha256": "e8bb08b63927148e550e9cf1525a909bf534d3163fb097d8ec04ac16579d1286",
+      "sha256": "aa38879d913a3e7fdf1ee985c48bc7eceff0df703cb393496b4e945996a985c1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2536,7 +2536,7 @@
     {
       "id": "art.game.shapeSequence",
       "path": "assets/art/games/shapeSequence.webp",
-      "sha256": "f66a6e8d116ba9da07ce6473cba28cbc015b2184a51a7f90472b3e3806f47a58",
+      "sha256": "2f08ad35dc839bdd96f66911ab846d0d209b3e4ed0981927e818f2d4b4c28188",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2549,7 +2549,7 @@
     {
       "id": "art.game.shapeTransformation",
       "path": "assets/art/games/shapeTransformation.webp",
-      "sha256": "e09a518bc9072ae85af39c4add31c4ef492aacfa0bdec146dac5911056532e55",
+      "sha256": "37ab1c05d159a33baba7ccc3d7a4d8b9a39c678e83eecd87e8dba16598aceb4b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2601,7 +2601,7 @@
     {
       "id": "art.game.slidingPuzzle",
       "path": "assets/art/games/slidingPuzzle.webp",
-      "sha256": "40ded9aad7ce4228ea052287a8b62493a5edbe365b80d411b834a26935d541d2",
+      "sha256": "2213a5e97e7d886a4864bb8cc30d0774a65c7c52723c666cd3c7a2deb156c7d4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2614,7 +2614,7 @@
     {
       "id": "art.game.sokoban",
       "path": "assets/art/games/sokoban.webp",
-      "sha256": "6aabd3176b18993da510f6d447e47462b37cdeed93008fc54527d0b26218f801",
+      "sha256": "d4ca55d1302db4716b0581d41b4e2d70d10ff6bf11c0056b00860757424cc24c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2627,7 +2627,7 @@
     {
       "id": "art.game.soundMemory",
       "path": "assets/art/games/soundMemory.webp",
-      "sha256": "b3f5aa532bd33f54be8c4a2e148b7948566dba48b88da91ef1048c2bee8aac3e",
+      "sha256": "8d09531fe6f7ec2525cecbd0a1140de8630d0534e4228382c98124110c0c88bf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2640,7 +2640,7 @@
     {
       "id": "art.game.spatialGrid",
       "path": "assets/art/games/spatialGrid.webp",
-      "sha256": "685d27c13fc29672013ca07fd4eab4b397e5a1f1d1fc61320df177fb30ce97e7",
+      "sha256": "80c944e0acff33965314ed0ad9f4dabb766bbd0dcc5a30c8188bc8b2c2757dbc",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2653,7 +2653,7 @@
     {
       "id": "art.game.spatialMatch",
       "path": "assets/art/games/spatialMatch.webp",
-      "sha256": "6034fed0e175a0220b6f020043d88dd26fdd6a7d6d7ecf5966e5ed7fbb8cbe0b",
+      "sha256": "75a2e109feecb010bd4af497716148b8d2f20647a77125367f7e2cdec2c26ea6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2666,7 +2666,7 @@
     {
       "id": "art.game.speedDecision",
       "path": "assets/art/games/speedDecision.webp",
-      "sha256": "66160cfbdb33a72aa5e2512165a00c56a28b1e5b2acfb3705e2aa17942932be2",
+      "sha256": "015a9e5a98a7f35f951b32091d93f91c837128e84216010ed5ddf61b5b720e8e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2679,7 +2679,7 @@
     {
       "id": "art.game.spellingChallenge",
       "path": "assets/art/games/spellingChallenge.webp",
-      "sha256": "57a4065a72d6225eeca3f35dd8a679f12975a512cf898363b3f2fa3acc35af8d",
+      "sha256": "ca1bf8e6b5b3aa5ec86045a16c34358fc25ce8cf01810cc767be6215547b3c5c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2718,7 +2718,7 @@
     {
       "id": "art.game.storyRecall",
       "path": "assets/art/games/storyRecall.webp",
-      "sha256": "67b408dd6e85de606ea29605538e7eba2014ebe6f02ba0a0ce5fc90a15830560",
+      "sha256": "7ca8ae4984a91f9808126c139e7a9a3e7aba2cc848e9c4039a004ccd46740995",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2757,7 +2757,7 @@
     {
       "id": "art.game.symbolRecall",
       "path": "assets/art/games/symbolRecall.webp",
-      "sha256": "94b5c25091002495e745162fb060ebab0da5390938c11c5710a62180e0696f57",
+      "sha256": "64e0d37e7f593a760985802e02aa01f8adbf5bc573c82a47f3a99063b826bc7a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2770,7 +2770,7 @@
     {
       "id": "art.game.symbolScanner",
       "path": "assets/art/games/symbolScanner.webp",
-      "sha256": "e83cb6ba3f31695119788834ae075ef88bc4654474e5dfb7b7a3be9294b06659",
+      "sha256": "ebf038ba0234f67d5892162bcaa0c33e0abb1974627e6ec67289b739e2a46103",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2783,7 +2783,7 @@
     {
       "id": "art.game.symbolSequence",
       "path": "assets/art/games/symbolSequence.webp",
-      "sha256": "ed3e6236d3c5f092e410c4ee9c410d09fb88a47f5007eb883d9c4b89120ac02c",
+      "sha256": "cf59360402a128b79b26811df9779fe242dda5756b8f1e02437db5b221bbe0eb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2796,7 +2796,7 @@
     {
       "id": "art.game.symbolSprint",
       "path": "assets/art/games/symbolSprint.webp",
-      "sha256": "368205a475c7a6695ed9e2b3c77efbc9d896de1b3c6081ea365216bf769a8394",
+      "sha256": "869867a71a4e49fa15d803b458596e0fae602e6057300a8bdbcb6e87a316af80",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2809,7 +2809,7 @@
     {
       "id": "art.game.symmetry",
       "path": "assets/art/games/symmetry.webp",
-      "sha256": "3abcb5a17b0fb79d53e662460752d225c6649b1f76cf38a65efc06dfebe23044",
+      "sha256": "202c5784d090c3e813e0c36d26430ff21529d78dbc4b487bd03084b84ae09bff",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2822,7 +2822,7 @@
     {
       "id": "art.game.synonymMatch",
       "path": "assets/art/games/synonymMatch.webp",
-      "sha256": "b40459500009382e0c8012565e9285a8edaf6ae630810f9575e3e2517c6d6f77",
+      "sha256": "70cdd0a0a14d480fb122d8791dd9a67fc31323982905fa28af82af46dabafda4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2848,7 +2848,7 @@
     {
       "id": "art.game.tangram",
       "path": "assets/art/games/tangram.webp",
-      "sha256": "3503e1f52f298a34db984f041039deca8eda1379467aedac8a8ed5e5c7309602",
+      "sha256": "b2cfd20ddee3844613f190536902ba455d59474834b774825fb0a09e7949c0b1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2861,7 +2861,7 @@
     {
       "id": "art.game.targetCounting",
       "path": "assets/art/games/targetCounting.webp",
-      "sha256": "8d69b8285a66b2be3c71a1107de4f595b308447d2c48ba4011ed664164842b21",
+      "sha256": "72256802a245c00c3e05b3b59084f36748b2c6edfa094b35a957dd3c75842ec4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2887,7 +2887,7 @@
     {
       "id": "art.game.taskSwitching",
       "path": "assets/art/games/taskSwitching.webp",
-      "sha256": "53a8f9a80d639e85167b0d7dc1dd9effd196760cd874c96e9bde0833d9b201e8",
+      "sha256": "af106f10c90c766c3bb9eb5a347327e4d7a8cbb34cc39aaab848dfd16f2d069a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2913,7 +2913,7 @@
     {
       "id": "art.game.threeDRotation",
       "path": "assets/art/games/threeDRotation.webp",
-      "sha256": "2ce871185158d677ca503b1b100f00f6d944a7428d5988215efe0485a01ece29",
+      "sha256": "1b2eceba9ecdf14a2902a00ecafe0a61e069eed72e0d7408a57d68698e5182b5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2926,7 +2926,7 @@
     {
       "id": "art.game.tileMerge",
       "path": "assets/art/games/tileMerge.webp",
-      "sha256": "7602e635e292cd75f0dfc831fa7b576cf4ac9ab03fb757d0757283ed0fe961f3",
+      "sha256": "f42d40e17c5a10a8c15ec4ae4c986aecbae38e0a0d37f1bd52a1564991284715",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2952,7 +2952,7 @@
     {
       "id": "art.game.towerStack",
       "path": "assets/art/games/towerStack.webp",
-      "sha256": "d54f11fc83325af0dff6756e1125b77266eab23668d63dc14f15804ea460b3ff",
+      "sha256": "cf3161b43a4df1613da5624269a5ed2b43a240499f5e952877e60c43bb813a65",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2965,7 +2965,7 @@
     {
       "id": "art.game.trafficControl",
       "path": "assets/art/games/trafficControl.webp",
-      "sha256": "ff697b3222858ad18050b63aeb76d44935ac2012da8b67b7d3aa0484b28c181e",
+      "sha256": "77cdee1a483e020b95943533f1599e055c20535c02ffb85095c4dcb00e19f4e6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2978,7 +2978,7 @@
     {
       "id": "art.game.trailConnect",
       "path": "assets/art/games/trailConnect.webp",
-      "sha256": "05e5d7388734f109297705bf86e43843bc26ccefc649f46c21d5be2465798ae8",
+      "sha256": "906851c2a7c4304512059543986ba9cd7e9f320f59482c3a626d711f5dc487f3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3004,7 +3004,7 @@
     {
       "id": "art.game.truthLies",
       "path": "assets/art/games/truthLies.webp",
-      "sha256": "10a1fec3bad94e1b12352526befb87bb88d6b2a907df5e56f091cacb59e61393",
+      "sha256": "011ad5b87ec5003e848d78b5b21784f0adeafacf779c4237352c7cea6cd45422",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3017,7 +3017,7 @@
     {
       "id": "art.game.unblock",
       "path": "assets/art/games/unblock.webp",
-      "sha256": "01de59e27cbdc25a4662e145805b553ccc49f43045db3e8676c5bd20d9ae58dc",
+      "sha256": "c7f0cfaaa53823e25529b5c0149ae52eaa1c3d3c8b85acc4190519f31c974948",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3030,7 +3030,7 @@
     {
       "id": "art.game.verbalAnalogy",
       "path": "assets/art/games/verbalAnalogy.webp",
-      "sha256": "7eca53a84f6b0ea5ed825bd80efcddafe765cf2125004b7895b85204d6022752",
+      "sha256": "dc83052f021b57bcf36254a05cf7e70a5f917335b9c7045a9244c88103498067",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3043,7 +3043,7 @@
     {
       "id": "art.game.visualAnalogy",
       "path": "assets/art/games/visualAnalogy.webp",
-      "sha256": "fb00a9ea9065200b542bd0d53360db6dafd656375189fc4534c31d0bf482fa4f",
+      "sha256": "b8ea10b2f0edff16ee17d97c82f432eabebec8a93a23b63361345c99455e356b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3056,7 +3056,7 @@
     {
       "id": "art.game.visualFilter",
       "path": "assets/art/games/visualFilter.webp",
-      "sha256": "016b92711be0e0a6e48199ececfe70aa3868e71765fa756a1b55f17137c63a51",
+      "sha256": "69d31f06be0b3c6a9635965ad58605e5aeb4aa407a6e959459ff886eab40a909",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3069,7 +3069,7 @@
     {
       "id": "art.game.visualSearch",
       "path": "assets/art/games/visualSearch.webp",
-      "sha256": "c8b4b66a37469bcdc9ecf8a2f4b64028d92b17b3d412b858b947ad51670f7707",
+      "sha256": "f278efd9d2de50601f0e1d642774b4e068fa74127dd721645841344e721bdbf1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3082,7 +3082,7 @@
     {
       "id": "art.game.visualSnapshot",
       "path": "assets/art/games/visualSnapshot.webp",
-      "sha256": "7f2884c9ea9238e954d83cc514fa2e069fbd7194a39858e1f2495a2e73b22cfa",
+      "sha256": "fde28a3f94c4f1493a6420f344ba855e765ec258427959c87bbcecf85ba1aecb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3095,7 +3095,7 @@
     {
       "id": "art.game.vocabularyRecall",
       "path": "assets/art/games/vocabularyRecall.webp",
-      "sha256": "c696924232478e09ce46cf78b619efe562e13d199c4393e1f57967e0e4793393",
+      "sha256": "e4a429ef09d91c3213a16474e90c1c5a62d07efc2812e91dfa908a575fe921be",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3134,7 +3134,7 @@
     {
       "id": "art.game.wordCategories",
       "path": "assets/art/games/wordCategories.webp",
-      "sha256": "97bc291ce79a653226436ee7a5ff0a40707c6a5f45ba378b290de188bf3969e7",
+      "sha256": "6265bad61e44356917426c6c8023c852e68f5646ec8e6388f8b6f862e14d7626",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3186,7 +3186,7 @@
     {
       "id": "art.game.wordRecall",
       "path": "assets/art/games/wordRecall.webp",
-      "sha256": "48ea72c03f4d91359d3a6f792fa0d9d8526007f988cf935c890d7f23fe3d9098",
+      "sha256": "8e7696260e546408121e2cf5feb02f881600d874afef4f7dda0379534ba7fb5a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3199,7 +3199,7 @@
     {
       "id": "art.game.words",
       "path": "assets/art/games/words.webp",
-      "sha256": "352124b4487cdeb2e4cf2cb068c776a3b1a5ac583fcd605e62225da9c80ec62b",
+      "sha256": "8709496a5a662c4952e41562d47a0f2b0bfe0fd788091d236acae3f7e3979aad",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3212,7 +3212,7 @@
     {
       "id": "art.subject.addition",
       "path": "assets/art/subjects/addition.webp",
-      "sha256": "89eab6cdfc7fcd40341aeec534939e9460e2aab4a7a107f24c896e8051a2a882",
+      "sha256": "2b1e57db8e77d5fb826829006af4cd9fe574f58762ac7aa5f98c995df387f2fa",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.addition by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3225,7 +3225,7 @@
     {
       "id": "art.subject.airTraffic",
       "path": "assets/art/subjects/airTraffic.webp",
-      "sha256": "157f21f60a31c5b9faab3ff54207818040479c185a0cba6125d65e6ca0a5d811",
+      "sha256": "73371976c30c999ac818eb92916f49ab8c631707e446afe5d4b421ccb16b5dfb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.airTraffic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3251,7 +3251,7 @@
     {
       "id": "art.subject.anagram",
       "path": "assets/art/subjects/anagram.webp",
-      "sha256": "75f2597dc820ee89a1e394731ef9728e5803c30a0cf15a0932653ab63b34acc2",
+      "sha256": "a9100681a6866a7d4f812d75ea6419f751319ff52ce03fba0ac89f0150131d7a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.anagram by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3264,7 +3264,7 @@
     {
       "id": "art.subject.antonymMatch",
       "path": "assets/art/subjects/antonymMatch.webp",
-      "sha256": "694d5658a5fe9428a61ac3dd9e80d1247182ba335b990e763ffe713802c3390b",
+      "sha256": "a5ea4405c4682bb91210bb1744edc370720d50da2ec833bf08987115cddc2e94",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.antonymMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3277,7 +3277,7 @@
     {
       "id": "art.subject.arithmeticPath",
       "path": "assets/art/subjects/arithmeticPath.webp",
-      "sha256": "3f6274b5793211d44ef388908a34972e615c020423e962021f52728e47061883",
+      "sha256": "da680143c5c1845c90d14159352702e02b5b348e222bd8fd53d421c90d8780a2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.arithmeticPath by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3290,7 +3290,7 @@
     {
       "id": "art.subject.attentionSwitch",
       "path": "assets/art/subjects/attentionSwitch.webp",
-      "sha256": "d9f0c558abd32cd533114cb48358e84a6ef8dea4b2700ae6e981bc8ba7d2deda",
+      "sha256": "635faceeefc55fd5c040f4a36f4d688b2a7e8260acc8aeb114f9c38428b436a5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.attentionSwitch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3303,7 +3303,7 @@
     {
       "id": "art.subject.balanceLogic",
       "path": "assets/art/subjects/balanceLogic.webp",
-      "sha256": "2a375fc072ae8cc19d77d52abfca82a3b59ca9e53a22f65630b15a5dbf582ce8",
+      "sha256": "51bf18fc9a29834da7f682e82f9fd957f16f48bc28170b2154fdf132ca3d9006",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.balanceLogic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3329,7 +3329,7 @@
     {
       "id": "art.subject.booleanChallenge",
       "path": "assets/art/subjects/booleanChallenge.webp",
-      "sha256": "789debc4cb8c032fd38cffe0b7c83f52ba340378b86f875b8b8b5b9ebadfdb10",
+      "sha256": "57d02ebc337d8e61e061a69da271bac0d3f430d2508914fe83d6f5562f8d3c13",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.booleanChallenge by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3342,7 +3342,7 @@
     {
       "id": "art.subject.brevity",
       "path": "assets/art/subjects/brevity.webp",
-      "sha256": "725a1c7550dcec64205cb916ac0abd1f85fcbc5a95397e39fea0d385965d5747",
+      "sha256": "db11485e608ce86d311cd3ec6ae78b65b6aa064266b4e1d26173f73f6200e93d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.brevity by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3355,7 +3355,7 @@
     {
       "id": "art.subject.bridgeBuilder",
       "path": "assets/art/subjects/bridgeBuilder.webp",
-      "sha256": "77f18f6ecd44d596f4d29af8a1a6ce09a114279f0dd493e330e8c154829df49a",
+      "sha256": "cb755361eabc5e75f15d9a00e1ed5254efd4912cd368cfc57124646fc503217c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.bridgeBuilder by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3368,7 +3368,7 @@
     {
       "id": "art.subject.cardMatch",
       "path": "assets/art/subjects/cardMatch.webp",
-      "sha256": "03f5c24e04a8f72be878f153b806ed4d7af9ffdee1da90c1649b7518f5b895f0",
+      "sha256": "84ac18a2b875469fbcea426f7e788d84020b974050fdeef6d421ada7c9862421",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.cardMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3381,7 +3381,7 @@
     {
       "id": "art.subject.chainReaction",
       "path": "assets/art/subjects/chainReaction.webp",
-      "sha256": "1865910ef1e81cb0bdd25a4c3c73ddefa0ff611eae3972ccaf7f08b8daa03b51",
+      "sha256": "b2ca74cb4a5d1de50bd6eb8801e0607c98274da2d4eeb2f06991178078609056",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.chainReaction by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3407,7 +3407,7 @@
     {
       "id": "art.subject.codeBreaker",
       "path": "assets/art/subjects/codeBreaker.webp",
-      "sha256": "523e896e30e69a839c90f4843c7f2d178fc8ce5989f11d7f008b8a27d54cc063",
+      "sha256": "59682d9abd83b198d8921e5cd6a3eb500b9b3d94c6bb142776e8516dd5b501b3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.codeBreaker by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3420,7 +3420,7 @@
     {
       "id": "art.subject.color",
       "path": "assets/art/subjects/color.webp",
-      "sha256": "bd617049c7d7b2308626c999e06459f9e6d40aa22888577094036f0370e2d4ad",
+      "sha256": "97d90722e5a953100a61adcf2ec1cefb126fed5e7f8ab2ab482590363d207624",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.color by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3433,7 +3433,7 @@
     {
       "id": "art.subject.colorPattern",
       "path": "assets/art/subjects/colorPattern.webp",
-      "sha256": "88bef5c297fc1cb872e029318fc381c571ae94accb897938661d73ef4019abac",
+      "sha256": "7015e168e51d1aa5ed991a5249bc939bcd6bfa401681270cd8239dd837dd8a82",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.colorPattern by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3446,7 +3446,7 @@
     {
       "id": "art.subject.colorRecall",
       "path": "assets/art/subjects/colorRecall.webp",
-      "sha256": "f2f570ff14fa64245492d2c735e5de818b24822571dd7ce50411ed59ab26c267",
+      "sha256": "f17d34fab6cab11a23402dcb27ad6c05151a79f5ec3c3b2c68f915edd0359dbf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.colorRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3459,7 +3459,7 @@
     {
       "id": "art.subject.colorRush",
       "path": "assets/art/subjects/colorRush.webp",
-      "sha256": "db61e020101cb1bb31bf3a61142fc708eab299629c942f37b4a55aec39adb6a2",
+      "sha256": "fa4cc4bd74feb1460b47c6bf3333b5505a0baf5133b23d10797fb2eed16116e8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.colorRush by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3472,7 +3472,7 @@
     {
       "id": "art.subject.constraintPuzzle",
       "path": "assets/art/subjects/constraintPuzzle.webp",
-      "sha256": "3b9a2831d7600524d5e9b971418b354ecdbec99342f721111e54a99fdd9fc187",
+      "sha256": "58da917287de5ed066c8eb59b4e91a4c47d68420f3cf16ac3d4478c2e46d8d60",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.constraintPuzzle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3485,7 +3485,7 @@
     {
       "id": "art.subject.contextClues",
       "path": "assets/art/subjects/contextClues.webp",
-      "sha256": "4b6f45bdb139c4644e434d5d1cb2d2b1cdae043e26ac6d77b6ad66d2bb0dda01",
+      "sha256": "8988294940d77595c2b0ccb1ba336f3287698bd75d212dde9e0add63daa4bf42",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.contextClues by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3498,7 +3498,7 @@
     {
       "id": "art.subject.controlCenter",
       "path": "assets/art/subjects/controlCenter.webp",
-      "sha256": "89a55c48d739f26f2d338016056e1ff13ebc17aad8c8d7d5a2d423b602d95c6f",
+      "sha256": "8d1993704dc30b745a6228af6f9c8fdd9629c9c032547f0381c8fbfcf6f7d64e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.controlCenter by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3511,7 +3511,7 @@
     {
       "id": "art.subject.cubeCounting",
       "path": "assets/art/subjects/cubeCounting.webp",
-      "sha256": "a6fce9eaaf4a8411266025c283ce28b050534088f2163a48d6cbb573a122d35f",
+      "sha256": "a82231ad6cca2e1379badbc2ebe636c9a776738b4d5a528c1a0e39d767493f6d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.cubeCounting by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3524,7 +3524,7 @@
     {
       "id": "art.subject.deductionCards",
       "path": "assets/art/subjects/deductionCards.webp",
-      "sha256": "89a913925e586a610022204d002d582bd738e21e4a3cf68fe924380b2c060361",
+      "sha256": "98fbfe9864ed9dba4088082eb7dedb2ec006c3624f981454a824f80bde6c1501",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.deductionCards by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3537,7 +3537,7 @@
     {
       "id": "art.subject.detectiveLogic",
       "path": "assets/art/subjects/detectiveLogic.webp",
-      "sha256": "2ed85aba9eaa2bd68daffd76ef2d12780eb0350adf9b13e4d6b5284873fb5654",
+      "sha256": "2dd0da21614ad18f2048331bf154eed5506cea582b3946f6a03f95ae8f299c53",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.detectiveLogic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3550,7 +3550,7 @@
     {
       "id": "art.subject.differenceHunt",
       "path": "assets/art/subjects/differenceHunt.webp",
-      "sha256": "97b2838764be764ff94b7622dfc10eaaf16ab2f4cb65675972492ce23fae8e76",
+      "sha256": "137e5166cc2728b4bd32931c28b7daaee5a226d49d8a0f8aa42cef93b48cb916",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.differenceHunt by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3563,7 +3563,7 @@
     {
       "id": "art.subject.directionRush",
       "path": "assets/art/subjects/directionRush.webp",
-      "sha256": "b9ff94358fd0d657e58569760785dcde9f94213d17aeaf350bb0ad81e612fd09",
+      "sha256": "68bac9567656db090995452bc324c9ab2df05ab0b43c1e9a5e6eff4d8fa99f1c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.directionRush by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3576,7 +3576,7 @@
     {
       "id": "art.subject.divisionMaster",
       "path": "assets/art/subjects/divisionMaster.webp",
-      "sha256": "d53586f97ffdc4cba7f17cc4d1d8d33f6ace1ae4182c0d148f6fea93fbf1800c",
+      "sha256": "240c623a3f4670328171d8192bcee2da45b1f4d52a2ace8eb5229b00f35a3764",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.divisionMaster by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3589,7 +3589,7 @@
     {
       "id": "art.subject.dominoLogic",
       "path": "assets/art/subjects/dominoLogic.webp",
-      "sha256": "d6fc8fe23b1033be7c7d7b5e582ce27e41ae1cd25f38f0cb8d05e03b10eff019",
+      "sha256": "cc14433fe30f011aa1183edb9042fffbb3af2acaee051c314e6ff7c41fc5d26c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.dominoLogic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3602,7 +3602,7 @@
     {
       "id": "art.subject.dotEstimate",
       "path": "assets/art/subjects/dotEstimate.webp",
-      "sha256": "38c1bbc25398ed2f97329988c7cfaec21cc425b2ee73cb0203814378f73cad4f",
+      "sha256": "2f9f13e1cc05955c4787a363148f8421d0eb6ce22be5c330c4f230c080ba4285",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.dotEstimate by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3615,7 +3615,7 @@
     {
       "id": "art.subject.drumBeat",
       "path": "assets/art/subjects/drumBeat.webp",
-      "sha256": "76d3e24ef6a81e8cac7ff7de6b3146e67a8b600b5490eeb0f986c35c549f93c4",
+      "sha256": "2a99b58354ee73d50ba5356400463137d693a518c897a764ee2aa55dcd083c1d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.drumBeat by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3628,7 +3628,7 @@
     {
       "id": "art.subject.dual",
       "path": "assets/art/subjects/dual.webp",
-      "sha256": "afba8b1e6a8d17c4c7cd816cf29abf7b1b26ad85e053192d7419917dedad1018",
+      "sha256": "ae1ac168235477baa61aa78e673caa641d7088ac5c48d16763d3a11ec0446005",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.dual by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3641,7 +3641,7 @@
     {
       "id": "art.subject.dualArithmetic",
       "path": "assets/art/subjects/dualArithmetic.webp",
-      "sha256": "45c63e71aadbf8b23d821e74342574d9a26660e1cdd9635f0c1990c8c82506eb",
+      "sha256": "b3d1eeaabf7b784f44b991412409a8653e0008fcaa092f5867d3f9853a48c4c8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.dualArithmetic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3654,7 +3654,7 @@
     {
       "id": "art.subject.dualMemory",
       "path": "assets/art/subjects/dualMemory.webp",
-      "sha256": "fee2c8e02f74da2d421e4e2c90d1d575363c312f31c5cf60c634d3520eec91ce",
+      "sha256": "99a778704d12b0857806076aa4a48291be3b130cabbffb3cf64d6a76d1adb74b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.dualMemory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3667,7 +3667,7 @@
     {
       "id": "art.subject.equationBuilder",
       "path": "assets/art/subjects/equationBuilder.webp",
-      "sha256": "9d57bbc2a984129b33d3d7e3e1242361f6ecf45c8a17bfdf2ec6bc9fa4fc5959",
+      "sha256": "3d013cd59ca327ad13a9d176e67dc59787a0c374974c94ec68d95f748d039044",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.equationBuilder by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3680,7 +3680,7 @@
     {
       "id": "art.subject.estimation",
       "path": "assets/art/subjects/estimation.webp",
-      "sha256": "64638b204c7d0c27a095956843cb56d0fe4630206dd9299ad83cb4395bd77b60",
+      "sha256": "40fb134a8d274c45b24fe5c05a0ccc32acdc74be442df170817563c4e0667244",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.estimation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3693,7 +3693,7 @@
     {
       "id": "art.subject.faceName",
       "path": "assets/art/subjects/faceName.webp",
-      "sha256": "b19d65cab24dbe557080a07eccf827ef0d2cb5d57c1646fdb1850c2a56aa1508",
+      "sha256": "f2a6f11cca9071cde31c9c384d740aef32f7feb95c6ae403aa00653c01d263e7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.faceName by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3706,7 +3706,7 @@
     {
       "id": "art.subject.financialMath",
       "path": "assets/art/subjects/financialMath.webp",
-      "sha256": "0fdf1ce98a7d63e05a2c70f3d228fc2a5eaa513fbc4b3901568687ad537c300c",
+      "sha256": "06df65ec9ad779c95721595c0273a7f9c412c6c219bb11abcb434f03962fd1db",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.financialMath by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3719,7 +3719,7 @@
     {
       "id": "art.subject.flashCompare",
       "path": "assets/art/subjects/flashCompare.webp",
-      "sha256": "51eb6624586a46d891838b973c717f05c569cb405ebe66ab05c0142c98192922",
+      "sha256": "7dae4b9dae4e98ced40c5d41ad9c3d49af95a44b661e6eb71141c994fa477b33",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.flashCompare by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3732,7 +3732,7 @@
     {
       "id": "art.subject.flashMemory",
       "path": "assets/art/subjects/flashMemory.webp",
-      "sha256": "a463d7156c22e819239793016f435512027b5f05b41aba686eba1fcf943d3e0b",
+      "sha256": "3b152e6c214a68c1914120fc60ac97d64a9f85bd50bf9b041dea6a00a20e6ef2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.flashMemory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3745,7 +3745,7 @@
     {
       "id": "art.subject.flightPath",
       "path": "assets/art/subjects/flightPath.webp",
-      "sha256": "35a24e9118a088cca9e40dfb02a1bdb9241f1ee010f8a40373294d5da6265a24",
+      "sha256": "3ad46988e9b0a87ace8de637c59371db40b3e670f855dacd5a4520051cdace64",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.flightPath by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3758,7 +3758,7 @@
     {
       "id": "art.subject.flowNetwork",
       "path": "assets/art/subjects/flowNetwork.webp",
-      "sha256": "4e97017c26c65c29992214f80d4e977d3e7711b28bdaf7f65c812685fe242905",
+      "sha256": "b6c153445c0106e3a71e236bcf7fb1248025098af7c06c5d8926dbc7414cc4c0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.flowNetwork by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3771,7 +3771,7 @@
     {
       "id": "art.subject.focusShift",
       "path": "assets/art/subjects/focusShift.webp",
-      "sha256": "fdb3202f42b2e2cdf5fd76071845e223a6da4d843f02887c2031b07bd9c79afb",
+      "sha256": "ebbe42e0c903c377d81c619b28a4c666c979e9b876f15ee90a71cb63d7d6781a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.focusShift by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3784,7 +3784,7 @@
     {
       "id": "art.subject.focusTarget",
       "path": "assets/art/subjects/focusTarget.webp",
-      "sha256": "9152c26150078d72d3225b09208d5ac0687a1330ebb1b393fc18b9f61d29b004",
+      "sha256": "2cacc27e02f3eeff4db5701359bc181ec08e9d2590d3b5a6242e230220b55661",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.focusTarget by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3810,7 +3810,7 @@
     {
       "id": "art.subject.fractalPattern",
       "path": "assets/art/subjects/fractalPattern.webp",
-      "sha256": "ee737e5219e4e091ccd8393bd503ce662d24d963314471bdab0700b730c7deca",
+      "sha256": "4490fe35e0563d64f71b146775dab6bfec80c57e002298e88a66007877157b5f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.fractalPattern by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3823,7 +3823,7 @@
     {
       "id": "art.subject.fractionMatch",
       "path": "assets/art/subjects/fractionMatch.webp",
-      "sha256": "a87d911d1c7ffd3ef16a1cedf54260001ddedc26bac0ae11ffcaa34081ee3714",
+      "sha256": "8591cc2db4f585faa20f5108b4eacf479afb3e0197acb197a15fb1cc1fc21a65",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.fractionMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3836,7 +3836,7 @@
     {
       "id": "art.subject.futoshiki",
       "path": "assets/art/subjects/futoshiki.webp",
-      "sha256": "a10f946438677a5f5d0d76054c3f555279d448e8b62468160e89d89948c29104",
+      "sha256": "3ec2ab17cfd0e3588a8865c4adc83a6e5950e345ac76cf4f94355f3071633c99",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.futoshiki by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3849,7 +3849,7 @@
     {
       "id": "art.subject.gearPuzzle",
       "path": "assets/art/subjects/gearPuzzle.webp",
-      "sha256": "ce42581c362449c10db4df91e94b5791c7e8d3b545b15e645353499fbc83f6db",
+      "sha256": "88992c76ffe0da1acdc376e05f7682da19c5a723beb3d0de1f0afe26dc8ee82f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.gearPuzzle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3862,7 +3862,7 @@
     {
       "id": "art.subject.grammarFix",
       "path": "assets/art/subjects/grammarFix.webp",
-      "sha256": "0732cdb900d558d329480484cb861bfb2f9b1859ee8a8cc055a7e7bd1e3b5e4b",
+      "sha256": "803b081b1f3b4ff709d1b4e9b2c871f869c73f76348db40f8be276ad38130872",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.grammarFix by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3875,7 +3875,7 @@
     {
       "id": "art.subject.gridTransformation",
       "path": "assets/art/subjects/gridTransformation.webp",
-      "sha256": "804d74a53f2a0df57cfe7a39ed0dfddef2b2e29cc1278b89b4491a052fa2bdb5",
+      "sha256": "887c7c5959fb8e13b41e129b49cf16b2931854f5eeac7f54eedf98c5e9fe86b8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.gridTransformation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3888,7 +3888,7 @@
     {
       "id": "art.subject.hanoi",
       "path": "assets/art/subjects/hanoi.webp",
-      "sha256": "cbad6fff00f73af93977837c687c4dcaf8a2ddeb7c7d4b36f850b2117c41c88c",
+      "sha256": "d457152a59982816e18ef6752e51fad9d35927a3ed69051737a7b3b21a15604a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.hanoi by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3901,7 +3901,7 @@
     {
       "id": "art.subject.hiddenObjects",
       "path": "assets/art/subjects/hiddenObjects.webp",
-      "sha256": "55ec96ebaa3c9cdc0640a26743a723f023788d48dfd58b8b56c81a1675ddaf31",
+      "sha256": "c5f6f8e306e34ef4eaca7efe65e0df79f13c12c9e845b28c541c1c4240dc5dcd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.hiddenObjects by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3914,7 +3914,7 @@
     {
       "id": "art.subject.hiddenRule",
       "path": "assets/art/subjects/hiddenRule.webp",
-      "sha256": "f1f1e83867dbd2ec48f64730826dbae7db7f7f7be6c9096f9312056934725dd2",
+      "sha256": "1f5f3c68eba81b8b715d7fa27d3a88115eceb25786c0dbaa5dd592945413004a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.hiddenRule by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3927,7 +3927,7 @@
     {
       "id": "art.subject.ignoreNoise",
       "path": "assets/art/subjects/ignoreNoise.webp",
-      "sha256": "6f64386badf33811fbce48027dbbe6b4de5a3fbaf9ec0b8283979a9b86e695c4",
+      "sha256": "9c80f164bcc95d68e1ec0a3e65fe1439e142e0862eff1bf73ee45e63dfb26d09",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.ignoreNoise by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3940,7 +3940,7 @@
     {
       "id": "art.subject.isometricBuilder",
       "path": "assets/art/subjects/isometricBuilder.webp",
-      "sha256": "b6d47d40d71897da13edc7173f45fed62de8a84da07d8ba7a3e26a7f1d4354b8",
+      "sha256": "ddd4164585c4b28742ab7f3b362bea2d8b7cde595a1ba82bb785808cfe841a7b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.isometricBuilder by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3979,7 +3979,7 @@
     {
       "id": "art.subject.knightsTour",
       "path": "assets/art/subjects/knightsTour.webp",
-      "sha256": "624ccebb516e3d70d1444957d773e4e05656e04da1dc90b203c5e91f09b38cb4",
+      "sha256": "005cb44e8c72ebb3d360f5ce08183deb56a77735e3fd8d2e00a4891ee6745e68",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.knightsTour by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -3992,7 +3992,7 @@
     {
       "id": "art.subject.letterHive",
       "path": "assets/art/subjects/letterHive.webp",
-      "sha256": "af0feadf3ae9c6d4507ba7c1329e98f306402f84cdc71e897c80af43c2e49fa4",
+      "sha256": "b996d55fba18d94fdf9fddb89273a48534cd810b8b6b4857bb89fc2d9c092dc7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.letterHive by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4005,7 +4005,7 @@
     {
       "id": "art.subject.lightsOut",
       "path": "assets/art/subjects/lightsOut.webp",
-      "sha256": "13e692268eaf82690207449c3d1b68feb6b356fd4572371f7eba94f397aaeeed",
+      "sha256": "5fb22fc0b0a0d879085c08cd920992d7bee91a40cf182311403aaeeeeca3f493",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.lightsOut by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4018,7 +4018,7 @@
     {
       "id": "art.subject.limitedMoves",
       "path": "assets/art/subjects/limitedMoves.webp",
-      "sha256": "59480d635e66c071a5cefa54cfb8648c18d76ea115bd8b47bf613348fe878bd9",
+      "sha256": "f9f5f206823b2694a1ad5c79f9ade1d41ffa0b555deac1611d1b1c2008a8fbcd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.limitedMoves by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4057,7 +4057,7 @@
     {
       "id": "art.subject.logicGates",
       "path": "assets/art/subjects/logicGates.webp",
-      "sha256": "38e9b28acdc4ddaa93ccedc213933e82d540fe92ac77125bd8d4e730cab8033e",
+      "sha256": "acb94b51790fe8e2cb97ccef9e2668e99f6a579db22509e6f8063fddbc19a831",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.logicGates by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4070,7 +4070,7 @@
     {
       "id": "art.subject.logicMines",
       "path": "assets/art/subjects/logicMines.webp",
-      "sha256": "b8c647175d9c0f71476ffc2a0195e850cdfb4619d5be7b62cea3d35c9418510a",
+      "sha256": "5c0c6ad7adc54e03db19a2b98d7122bd1dc22604c5baf85c3567d5071c90863a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.logicMines by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4083,7 +4083,7 @@
     {
       "id": "art.subject.makeTarget",
       "path": "assets/art/subjects/makeTarget.webp",
-      "sha256": "eda413addadeb8ebd76a6c4e65e44b1e52c7502db03fe30053da7e8a81975189",
+      "sha256": "ebff73a4da5198bdaec496697fae8cf215a9a6c45ac0d8f2d5b28e7ff69136bb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.makeTarget by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4096,7 +4096,7 @@
     {
       "id": "art.subject.mateInOne",
       "path": "assets/art/subjects/mateInOne.webp",
-      "sha256": "f16a804d7132dde8455bbaad2d093c36d5bd2f0c5084d3429a5f4180ad6edd15",
+      "sha256": "2c7d6fbb688a67a5acff2dc7f5e97052eb582ea2aecc699b0bf01085ad9528bb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mateInOne by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4109,7 +4109,7 @@
     {
       "id": "art.subject.mathMatrix",
       "path": "assets/art/subjects/mathMatrix.webp",
-      "sha256": "fb7f243130348168205b3090c512c3f0319b05da81c5aa25e13fade5ba2226fe",
+      "sha256": "483244c9d9650ca026c2afd6c77a0852058713ec733409e6fdbb492ab1801f29",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mathMatrix by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4122,7 +4122,7 @@
     {
       "id": "art.subject.mathSprint",
       "path": "assets/art/subjects/mathSprint.webp",
-      "sha256": "f2c03663319119d41b8d0cd7b729b5c9cefa236d650ad091d6faa80178b19a2d",
+      "sha256": "face50b4e9b50207e4cedc75358308a8cc5cc79c4f7ea11302cc3659c7264cde",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mathSprint by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4135,7 +4135,7 @@
     {
       "id": "art.subject.matrix",
       "path": "assets/art/subjects/matrix.webp",
-      "sha256": "744749e567a11a3605af9ecb8eae2b81cbb0607bfdab4c1b5328eed9f9a58f02",
+      "sha256": "f615b192bfd67205786f18ab9670ab409bcdfbbd26ac9b63dfedcc0e92a93c5d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.matrix by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4148,7 +4148,7 @@
     {
       "id": "art.subject.mazeNavigation",
       "path": "assets/art/subjects/mazeNavigation.webp",
-      "sha256": "8dd2ca57257cf81396af3a72f1e2dd8801f8a40832d27d4577f48fe4186c088d",
+      "sha256": "bd8bb89d1c2a37ca8e75f1d26b4f7dcb2f0929cb9f11a9d3641cf46321171ae1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mazeNavigation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4161,7 +4161,7 @@
     {
       "id": "art.subject.memory",
       "path": "assets/art/subjects/memory.webp",
-      "sha256": "127b7c32b3029b4a54aa2e854cdff1a17537f0adf074c85f9db2234e8b0e53c1",
+      "sha256": "45fb5ef4e5f9cf742cb0ab65c458a464b26d28e0dd4ae74535b80829ea18a1c6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.memory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4174,7 +4174,7 @@
     {
       "id": "art.subject.memoryMatrix",
       "path": "assets/art/subjects/memoryMatrix.webp",
-      "sha256": "336630e75a4f47275baf3beacd16c12bc744849f9d345a99ba836314295465fb",
+      "sha256": "54bec78a7196da0d3bb52c0719332658a40a4e652ddae657404414d0944dead0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.memoryMatrix by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4187,7 +4187,7 @@
     {
       "id": "art.subject.memoryPath",
       "path": "assets/art/subjects/memoryPath.webp",
-      "sha256": "d881abcac6ad49538d34c59856ae41c43f285bd8ad5d9fb6ecaf15e85c9e7001",
+      "sha256": "57ad4e4d111870d52b15ea6f4524bd29c605ac49bcc45aed396ddbfec26b91e6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.memoryPath by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4200,7 +4200,7 @@
     {
       "id": "art.subject.memoryReaction",
       "path": "assets/art/subjects/memoryReaction.webp",
-      "sha256": "7e557de139e67a307925e1b29635da5758cd16658c3af25997f2994d4b5026fe",
+      "sha256": "db9eaf4e25e78c8025f8f7abeee57387c2fe49e5ce5993f09c77a3bae51dae10",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.memoryReaction by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4213,7 +4213,7 @@
     {
       "id": "art.subject.mentalArithmetic",
       "path": "assets/art/subjects/mentalArithmetic.webp",
-      "sha256": "fc7956f920967f40e7a3414b17b3b69c2671e74be0c260d22130fd716ce6d14b",
+      "sha256": "1322d501a261e15031593b3f85a64c618e7d9eab8e68642a7f17d1d8e6b424a0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mentalArithmetic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4226,7 +4226,7 @@
     {
       "id": "art.subject.miniCrossword",
       "path": "assets/art/subjects/miniCrossword.webp",
-      "sha256": "9681d64f68a8aa5a3d99b3da5cc4863c29c36e2e26efc5e1d5b35e0bd555db0c",
+      "sha256": "0f2b5e3f350dc5cb96070d586fa6ef6ded4c2119fb48ef92f74eeb1f037cc478",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.miniCrossword by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4239,7 +4239,7 @@
     {
       "id": "art.subject.mirrorImage",
       "path": "assets/art/subjects/mirrorImage.webp",
-      "sha256": "f8fb04990683b353c7cb8ee6726ac61e1e23e23cbb825a3e9b966903b1fc103a",
+      "sha256": "c944612ab90e247373fdddc33622452f9b8dc7f8f2292cb73bd42b97ae194a3d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mirrorImage by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4252,7 +4252,7 @@
     {
       "id": "art.subject.missingNumber",
       "path": "assets/art/subjects/missingNumber.webp",
-      "sha256": "6c926bbd7ebac597253ae26bf89732e5b9bae89609ccff94d7deeba1ad860ef4",
+      "sha256": "3442d8d220991ff8da934b1e6484ec89c83ec376c6d0604316b5ea45a9330996",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.missingNumber by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4265,7 +4265,7 @@
     {
       "id": "art.subject.missingWord",
       "path": "assets/art/subjects/missingWord.webp",
-      "sha256": "76679578e50eed7c9443ec11a4060f73f2d06033d761aaac8683f9471cdf711b",
+      "sha256": "a449cd1d261a88c31cc60f9e7d48ced43ba87e4bd5ffa4b4bd127545c0f563ab",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.missingWord by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4278,7 +4278,7 @@
     {
       "id": "art.subject.moreOrLess",
       "path": "assets/art/subjects/moreOrLess.webp",
-      "sha256": "9f525aeb1b95f11d76c13628fac52023613668468598afc5723d8fb6a8b58718",
+      "sha256": "f72b5eedfd96e7c0dc1193412415255db6594b517a4e25da44efca1971566c60",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.moreOrLess by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4291,7 +4291,7 @@
     {
       "id": "art.subject.mosaicMatch",
       "path": "assets/art/subjects/mosaicMatch.webp",
-      "sha256": "5ad5d713d9cb13a714894661fc74538ba1aeb876d7cc0d99e18c340d0953ee34",
+      "sha256": "30a77840b5dbcba8370803ad7694c16ca0eed7de849ce7a56c1ec116ec399f0f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.mosaicMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4304,7 +4304,7 @@
     {
       "id": "art.subject.movingTarget",
       "path": "assets/art/subjects/movingTarget.webp",
-      "sha256": "9837f40d8d10768bd44b925db3ba7724f10291c296141ba778e704528582ebe9",
+      "sha256": "d6f1c7dd95e4cdbdd4bab458c4742668941cc309930f0947d9f34b2f85d570fe",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.movingTarget by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4317,7 +4317,7 @@
     {
       "id": "art.subject.multiAttribute",
       "path": "assets/art/subjects/multiAttribute.webp",
-      "sha256": "f4faa3d07b239dbe2e0ab842589ed1a4c5d4a9a6fcb4aa76c7664cdb09546f55",
+      "sha256": "2ac2bd0c1e00569d9d961f674588fe3e7b43a54c928d7ba2c58201c66f1d8a48",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.multiAttribute by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4330,7 +4330,7 @@
     {
       "id": "art.subject.multiplication",
       "path": "assets/art/subjects/multiplication.webp",
-      "sha256": "2b79617a0ca008ca13e16fa633512a547422c1784d920378a620e86e6da2cf8d",
+      "sha256": "65fa78e6a968aa0500fdf53fa57913ca1ddb7d6bb292229f3e0af0d829f53b48",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.multiplication by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4343,7 +4343,7 @@
     {
       "id": "art.subject.nBack",
       "path": "assets/art/subjects/nBack.webp",
-      "sha256": "aac0279d40d16807adece888517a8e47f2c8d566ed3a318677190a491b28742a",
+      "sha256": "1f70a63b8bb823dc0afb23e908e12bf94364ed765916fee9d6d67c363daac99c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.nBack by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4356,7 +4356,7 @@
     {
       "id": "art.subject.nonogram",
       "path": "assets/art/subjects/nonogram.webp",
-      "sha256": "342c94b367406621eec5adc7e2774c846254e09219c915cb6bc2a81a57b0e407",
+      "sha256": "ea7ef375120591901ac7781e884ffbb033e7afa6df2176d9ca2006488f9d84b8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.nonogram by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4369,7 +4369,7 @@
     {
       "id": "art.subject.noRepeat",
       "path": "assets/art/subjects/noRepeat.webp",
-      "sha256": "21b0b022f3dbe101df6608091e53de3f21c25d87e2f8373ee7999605435be976",
+      "sha256": "9f9259324c030e31c3ea255be147b9a6d8ec016c62710da81fc44dff93f03d8a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.noRepeat by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4382,7 +4382,7 @@
     {
       "id": "art.subject.numberBalance",
       "path": "assets/art/subjects/numberBalance.webp",
-      "sha256": "e27789283f03af95fc1efb122f1b46fa800db33d390d57b3299bdacc788dfadd",
+      "sha256": "42d5acdb0c0578dc9300923245382e3071b0599dc506f77dd38dbde7f6614b57",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberBalance by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4395,7 +4395,7 @@
     {
       "id": "art.subject.numberLink",
       "path": "assets/art/subjects/numberLink.webp",
-      "sha256": "996aca45036006e404beb60415e8d8f893d8bd5a1039ef3223624d3a969e9ef7",
+      "sha256": "d89f9997c84bf8e0687da5729f074bcaffa029aaf322b7cecd64ac60c9f7b0d4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberLink by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4408,7 +4408,7 @@
     {
       "id": "art.subject.numberRecall",
       "path": "assets/art/subjects/numberRecall.webp",
-      "sha256": "9dedda9e4dc71570813f30e1bc82a4be511afaefe3c736963cb8ea523370eed8",
+      "sha256": "fb52e1452cc05ccc7526de1a204134d96ba5905adb463c9269c6149d37939c93",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4421,7 +4421,7 @@
     {
       "id": "art.subject.numberRush",
       "path": "assets/art/subjects/numberRush.webp",
-      "sha256": "28c7901482eae42e24db7f6a61d86df64482974ff73205ccba4b0dcc254cb314",
+      "sha256": "822364db1d5a059bd78867ec71850fbdc1b31bc0dc2dc68e5422bdfd00c590ae",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberRush by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4434,7 +4434,7 @@
     {
       "id": "art.subject.numberSequence",
       "path": "assets/art/subjects/numberSequence.webp",
-      "sha256": "aebf87cad934b67ff12e82cf93fbd4a2e78a24229ce741854e32c78db06a0d0a",
+      "sha256": "33e469ecb785887d19ab0b9a3a6924e893c29f819c8043c1bb1b8d17b1b06680",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberSequence by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4447,7 +4447,7 @@
     {
       "id": "art.subject.numberSorting",
       "path": "assets/art/subjects/numberSorting.webp",
-      "sha256": "a034d60411ed03ad68b73a58b05f06793e4164edd10cbe7b524cef430c93a82d",
+      "sha256": "53fb99f873e6484928ef3f90b721bb2dbbd9a72420ca12e53ccdd133977ebf41",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberSorting by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4460,7 +4460,7 @@
     {
       "id": "art.subject.numberTower",
       "path": "assets/art/subjects/numberTower.webp",
-      "sha256": "fcc9e6170bcdef32d4e7c27f1f5acfcc464489a4c566676f0689d275c5d44e48",
+      "sha256": "efae1441c5963a21f233ad7e80917ef70a56a199b62e8e954c6b7d295da318bc",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberTower by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4473,7 +4473,7 @@
     {
       "id": "art.subject.objectOrientation",
       "path": "assets/art/subjects/objectOrientation.webp",
-      "sha256": "8022c2041345aada7530c36de6a13a37d13857e744d1b55a1dd265610b0e163f",
+      "sha256": "8c6602af69ba49808334dba42b83b0e8053d2f4750b300ee312b625e1fb38464",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.objectOrientation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4486,7 +4486,7 @@
     {
       "id": "art.subject.objectRecall",
       "path": "assets/art/subjects/objectRecall.webp",
-      "sha256": "e6eecbc5434f7d02cbbf4e0e9970588071a50c9a1049e0f42fecbd312df82ac5",
+      "sha256": "e01d937128f4a8b06f95200a310eb1673104cab06623987f99e97fed5ae50f1a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.objectRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4499,7 +4499,7 @@
     {
       "id": "art.subject.oddOneOut",
       "path": "assets/art/subjects/oddOneOut.webp",
-      "sha256": "d1ab1a29fe0954681091369d174115de79d6a3e4dc066c670522711dfd590d65",
+      "sha256": "88fd0fc5c5609d3eec1da0ecee4fcfa858aa6b4a305bfac78d69d6af70d3cb82",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.oddOneOut by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4512,7 +4512,7 @@
     {
       "id": "art.subject.orderPuzzle",
       "path": "assets/art/subjects/orderPuzzle.webp",
-      "sha256": "c848805252ac6d669d2ca3a15a788598d97135863dfcf1385880b70863be0863",
+      "sha256": "92afc2f81747c6848b9424792fbaf359c0c5c054b277dbc9c15db9e3683abf5e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.orderPuzzle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4525,7 +4525,7 @@
     {
       "id": "art.subject.paperFolding",
       "path": "assets/art/subjects/paperFolding.webp",
-      "sha256": "74dd0ca920bb770c6cba66292e10aef07c2242fab3706201f12eae5338388db4",
+      "sha256": "253a0a8cd14245542317ab6479db51f223f8a4c1862921939b346750d40d1873",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.paperFolding by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4538,7 +4538,7 @@
     {
       "id": "art.subject.patternCompletion",
       "path": "assets/art/subjects/patternCompletion.webp",
-      "sha256": "7ad53d3d10769a9150f116cb594313739e90cebc04fe5bdb0316a485dcde5366",
+      "sha256": "b3dea28a2140910bdd0e459493b025f8982001ce9276d38c250c9a11f8607970",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.patternCompletion by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4551,7 +4551,7 @@
     {
       "id": "art.subject.patternSorting",
       "path": "assets/art/subjects/patternSorting.webp",
-      "sha256": "79c1439057e95c738bbc39a36c3d0b89ba758cbaae058e4606215daca97629e5",
+      "sha256": "29a5db91e23b47252685566347c05847cd1bf855bab07f886c469440b89d32d4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.patternSorting by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4577,7 +4577,7 @@
     {
       "id": "art.subject.peripheralFocus",
       "path": "assets/art/subjects/peripheralFocus.webp",
-      "sha256": "0b829d4e4afeb662771c84dfebddc430a0c7d315a4614b7ca767328155907ae6",
+      "sha256": "ae23633a20c4d477082c2530b21d95f92de36ffe067be3a4cdfccff29b42eaf0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.peripheralFocus by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4590,7 +4590,7 @@
     {
       "id": "art.subject.perspectiveMatch",
       "path": "assets/art/subjects/perspectiveMatch.webp",
-      "sha256": "dd71fe662291bda5c87f2fc78b4e13b21c64d77019f34c58d4f19db9d6d708f9",
+      "sha256": "46aba5af61585a369ec97ff84da46329e45e0a3290326202555d457a6e03abe6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.perspectiveMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4616,7 +4616,7 @@
     {
       "id": "art.subject.pipeConnect",
       "path": "assets/art/subjects/pipeConnect.webp",
-      "sha256": "2cb7780af8c667c6650362d1a39e5d7fd6af085aaae8a280df9ba6b0bcf0336b",
+      "sha256": "0698986c970782d6c3362f2d4c221dbccb1d206cba2f0c1ac32cd391071877c5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.pipeConnect by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4642,7 +4642,7 @@
     {
       "id": "art.subject.quickMatch",
       "path": "assets/art/subjects/quickMatch.webp",
-      "sha256": "86ed6b7a6c0f4343c2e3b0bc65fabff2da5f75033f37686026e2f2a8c0c41f91",
+      "sha256": "d0b086d67daa988327213f051dad3bdcfb87ec3b654b57d624a66094f34950da",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.quickMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4655,7 +4655,7 @@
     {
       "id": "art.subject.rapidSorting",
       "path": "assets/art/subjects/rapidSorting.webp",
-      "sha256": "3dd50bebb9db97f12f64b7a2cc28f8783dcd3359427be44b596d70bbce6ca704",
+      "sha256": "06efc9dfdf01f3d29f0d62b5428b1bb2974759d08c746d0d1d7e4d2868810684",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.rapidSorting by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4668,7 +4668,7 @@
     {
       "id": "art.subject.ratioPuzzle",
       "path": "assets/art/subjects/ratioPuzzle.webp",
-      "sha256": "a378dda2ca4d7a7a57b5a379dc4ded0ac33e7465089160eddbc5dcfd0e394bfb",
+      "sha256": "dbd690863930c719d5a828fa123ec1f27a4c143000eb2611bf614997afab56be",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.ratioPuzzle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4681,7 +4681,7 @@
     {
       "id": "art.subject.reaction",
       "path": "assets/art/subjects/reaction.webp",
-      "sha256": "4c35f146b79786443a3c5efd3fdc518174ad7943c1c2c809206e800ac7a38e81",
+      "sha256": "68bffd60bde8d1620bd3d3aad41f55f45945aca11b1c2b1e98a6a77c39bd6672",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.reaction by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4694,7 +4694,7 @@
     {
       "id": "art.subject.readingComprehension",
       "path": "assets/art/subjects/readingComprehension.webp",
-      "sha256": "edc217a2bfb2a904ee3a3577bdc1d451c85abfae89a282d4e234cc9daee6a510",
+      "sha256": "fce7c846874b69729129256ac6dca0b4f54fe17cd45b5e3d51c6a5afcb44e3cf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.readingComprehension by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4707,7 +4707,7 @@
     {
       "id": "art.subject.readingSprint",
       "path": "assets/art/subjects/readingSprint.webp",
-      "sha256": "1d4398d852c4550251038c079a8e13a497beebc58331f51c4e033b9717dac85f",
+      "sha256": "a740d38220d60afd40c0af1a89d9b0bff2d08a3c6ea636b31a3565e169bc77f8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.readingSprint by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4720,7 +4720,7 @@
     {
       "id": "art.subject.reflexSwitch",
       "path": "assets/art/subjects/reflexSwitch.webp",
-      "sha256": "f9306d714fff1496724cd46f711dcce19027c3b9ed357d8bdf903af7e6c38d37",
+      "sha256": "88798f00c2cc92ea0afb194ceab27faa58e1f507b02647eb059f1aa840918347",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.reflexSwitch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4733,7 +4733,7 @@
     {
       "id": "art.subject.resourcePlanner",
       "path": "assets/art/subjects/resourcePlanner.webp",
-      "sha256": "0f49e1867c0d94497a611b4ecb2e77a283c698b167f3c7942fe415186cc3cf30",
+      "sha256": "dbf9d258a3f06e0bd395929338ef52d32eed96028ac54a8bf35967118ae3a8cb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.resourcePlanner by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4746,7 +4746,7 @@
     {
       "id": "art.subject.reverseSequence",
       "path": "assets/art/subjects/reverseSequence.webp",
-      "sha256": "e899b1d65c18fed1d8fc68d56dee09cbe467c442688b63e3473ecd096e477443",
+      "sha256": "4a8bc982429db4702898d647b48c4b325f8651be5e2a21655337ac0161fa4d9c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.reverseSequence by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4759,7 +4759,7 @@
     {
       "id": "art.subject.rhythmPattern",
       "path": "assets/art/subjects/rhythmPattern.webp",
-      "sha256": "00507c09ac01b16efb08fc5406f373a81b3a4a2afad3a95b926cb69019a0f02b",
+      "sha256": "b30d0c058f22658eaafaa1e0ee97978d144541b260fdf461030f1eb082ef222a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.rhythmPattern by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4772,7 +4772,7 @@
     {
       "id": "art.subject.riverCrossing",
       "path": "assets/art/subjects/riverCrossing.webp",
-      "sha256": "8f9b74cbf864b650f80223305855e8ff3b574af18ae34c2d7f5ff9aed9836d2c",
+      "sha256": "c91fe624413ad39e4780b750a9bac74a807579ec9c2cbd34d4e072852a29b658",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.riverCrossing by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4785,7 +4785,7 @@
     {
       "id": "art.subject.riverWatch",
       "path": "assets/art/subjects/riverWatch.webp",
-      "sha256": "af53fb4086ad0c067534846e55005bdf5316c171867c24f9b490d6e09f63a661",
+      "sha256": "134200f8f85685a60c10e4215fdddc2fe4188cd45ebaf64fc3329e82ef4a56ea",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.riverWatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4798,7 +4798,7 @@
     {
       "id": "art.subject.rotation",
       "path": "assets/art/subjects/rotation.webp",
-      "sha256": "777a7143c94db3c8965f7d2c65e65b711c6f15455df62d1330bc2a7d42c5c2af",
+      "sha256": "2c70b8de1c39aeea388b563172590d712eec82b3c8e92e80d286f8d1d0d82df0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.rotation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4811,7 +4811,7 @@
     {
       "id": "art.subject.routeOptimizer",
       "path": "assets/art/subjects/routeOptimizer.webp",
-      "sha256": "58d2eb67395131d82d1dce4c71d000783ce5f7c844f911dae2404ddd5229d887",
+      "sha256": "d15424d12f3b263c4177ab8a13669afc33339c6698230800103e384f04e67069",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.routeOptimizer by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4824,7 +4824,7 @@
     {
       "id": "art.subject.ruleDiscovery",
       "path": "assets/art/subjects/ruleDiscovery.webp",
-      "sha256": "50d024c670b6c87c12cee88fb64aa32421773928e09d30b34d9af7a369e60f4b",
+      "sha256": "05fc048b16d40c2dcf95263e3f9735ef9114058e137edca29f2577deac4dab65",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.ruleDiscovery by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4837,7 +4837,7 @@
     {
       "id": "art.subject.selectiveAttention",
       "path": "assets/art/subjects/selectiveAttention.webp",
-      "sha256": "a186ba5548cb42560af5b6ec92a54949dff809e757dec30bf00b702e9c9d9c11",
+      "sha256": "57527efe6eba3d4d27715ed5d53563222560840e7cc997e7bf5bae920e4eccd3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.selectiveAttention by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4850,7 +4850,7 @@
     {
       "id": "art.subject.sentenceOrder",
       "path": "assets/art/subjects/sentenceOrder.webp",
-      "sha256": "1b7f586c02319c88acc1b9d35d98242fe2ecd8dad48d4ff84382288fcace8ff2",
+      "sha256": "498a195c5ebaf814b8a379ac383030495dc9376b33df2089107c452584ecfc22",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.sentenceOrder by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4863,7 +4863,7 @@
     {
       "id": "art.subject.sequence",
       "path": "assets/art/subjects/sequence.webp",
-      "sha256": "afce59fe370395211e746ccc2a65af89179c38583d442855f51e76f95764c41f",
+      "sha256": "c655e793d84896f8911694227488a426f5038d34543db107ad083ee4fe31a9f7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.sequence by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4876,7 +4876,7 @@
     {
       "id": "art.subject.sequenceEvolution",
       "path": "assets/art/subjects/sequenceEvolution.webp",
-      "sha256": "37ca74055cde3f5c34f3159a40daed8e45eef4ffb198e079958cc184c913f73e",
+      "sha256": "1d14a1147e3ad4b93b75c19aeb7c342395131c02ab6683a3578778903aca4a5b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.sequenceEvolution by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4889,7 +4889,7 @@
     {
       "id": "art.subject.setTheory",
       "path": "assets/art/subjects/setTheory.webp",
-      "sha256": "521493b6b7c37ec623900c527f7bb78dd58afcbe743df0da2eeb595e0029a1b2",
+      "sha256": "c05f2557d01a6b5cd3edb89b35cfb41a6800c1a784c022f8bfb79cc24964a8b0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.setTheory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4902,7 +4902,7 @@
     {
       "id": "art.subject.shadowMatch",
       "path": "assets/art/subjects/shadowMatch.webp",
-      "sha256": "f74fcdb717a8feb5f820409f42a8ee62d300787e3f2621d3fef70bf64c658fc9",
+      "sha256": "9cd77601398db8d887ce5166f7e5d7c608fbae44c435e432f0d7f35f3ca2f8ba",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.shadowMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4915,7 +4915,7 @@
     {
       "id": "art.subject.shapeAssembly",
       "path": "assets/art/subjects/shapeAssembly.webp",
-      "sha256": "5f9cc5b640703d903690d3f930b780d9e840b668bd1e552408fccce4b8abe346",
+      "sha256": "fa5ee06823586525302499e05da50273893c16cb88f91f50459f1e9acce8533d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.shapeAssembly by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4928,7 +4928,7 @@
     {
       "id": "art.subject.shapeDeduction",
       "path": "assets/art/subjects/shapeDeduction.webp",
-      "sha256": "3692291c03d48392653324e1ee025eedbb1cf6ab82f9bf2b5f1a1f088629c57a",
+      "sha256": "ab50ee05d9e7dc87cd81756cfc3327997bcef30ecb7d965bfda4f04a98375ec2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.shapeDeduction by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4941,7 +4941,7 @@
     {
       "id": "art.subject.shapeSequence",
       "path": "assets/art/subjects/shapeSequence.webp",
-      "sha256": "c2a590de3d4650e503c4e1f9a052baf66d4661f9a337bc536243dd99d6268d44",
+      "sha256": "7aa2a286bc96346439a1fb956cf68c156d5c2998ae1f9a41fd56c665506bf20f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.shapeSequence by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4954,7 +4954,7 @@
     {
       "id": "art.subject.shapeTransformation",
       "path": "assets/art/subjects/shapeTransformation.webp",
-      "sha256": "93cdcb6970308fa5b88f95e362398f1ac2e650f35587d9f7c863cb61dd6ca583",
+      "sha256": "aab3396e8899d0d5bf9879e89e0313a7fd68a85325bdb89dfb0b6f8fcb0f4292",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.shapeTransformation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4967,7 +4967,7 @@
     {
       "id": "art.subject.signalManager",
       "path": "assets/art/subjects/signalManager.webp",
-      "sha256": "b71403f3c4e668d75121dd7549651ad8b6bbe0c48192f1929d1de9153b94e250",
+      "sha256": "98ddff44657f886dffb457facc14b83f9c74c2bc6fffead2ff7f7314a7e9736c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.signalManager by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4980,7 +4980,7 @@
     {
       "id": "art.subject.signalWatch",
       "path": "assets/art/subjects/signalWatch.webp",
-      "sha256": "80f8f60dbe24393dbbb625b98c8e39b77064b96c0f522a4dec05df10e18d0f40",
+      "sha256": "2b6820c0bf053f45d1ed489c1de7338a7cfbb27ca196cc5a4f5f6282044dbcda",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.signalWatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -4993,7 +4993,7 @@
     {
       "id": "art.subject.skill_attention",
       "path": "assets/art/subjects/skill_attention.webp",
-      "sha256": "76015c45d90dac4d30241ea175c885eea3b514138c4ea66693aa3cc5b1846220",
+      "sha256": "43f69fbd1da37c9d4774f779cfa989b005640d005b363f31b012e5bb4f669876",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.attention by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5006,7 +5006,7 @@
     {
       "id": "art.subject.skill_language",
       "path": "assets/art/subjects/skill_language.webp",
-      "sha256": "8272bedcc99aa0166dfb51527fbf25e5cbd2c68c99ba23c9c5a2b0d5ce19ca4c",
+      "sha256": "1fb25dba03d9f4031afd02334be2ef311799e0e4ab3986ee8d5ad2c7ccce766a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.language by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5019,7 +5019,7 @@
     {
       "id": "art.subject.skill_logic",
       "path": "assets/art/subjects/skill_logic.webp",
-      "sha256": "86800ea702759f4629c378c2dfc97c5669df216e2be6df614c6f46bd6cfbd89a",
+      "sha256": "faa6d71d705842ea85475051378566920959bf1f7ec202916329aab26ac40f89",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.logic by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5032,7 +5032,7 @@
     {
       "id": "art.subject.skill_math",
       "path": "assets/art/subjects/skill_math.webp",
-      "sha256": "bd01b51496fbe27a868603dbaeb8cbce6449865687ef86d1e0d0ea7615c65559",
+      "sha256": "690b8128f4a54f8a78b1f62326de5a8a7f52b6580fbe8733decefb9b1000ffd5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.math by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5045,7 +5045,7 @@
     {
       "id": "art.subject.skill_memory",
       "path": "assets/art/subjects/skill_memory.webp",
-      "sha256": "9b0d683721b431bdbaf4823333a25d98b7a023b04ffac198d15d3f364efe0679",
+      "sha256": "874346f4c821a5c5151e292a609cac5caac2e99fd47a7d12644948f25847f554",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.memory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5058,7 +5058,7 @@
     {
       "id": "art.subject.skill_multitasking",
       "path": "assets/art/subjects/skill_multitasking.webp",
-      "sha256": "87f71b835e00e6cd328d4adbcf4c7de62e10ee5c5c39226ce9bacbeff20769ea",
+      "sha256": "dbb85c6eea9d69397d46ea2f966531155b943f3a69824920500ff8d42c5313fa",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.multitasking by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5071,7 +5071,7 @@
     {
       "id": "art.subject.skill_patterns",
       "path": "assets/art/subjects/skill_patterns.webp",
-      "sha256": "78ce33df0b033e19001628d12f99dd9208d2776c1a164e16c43aa31aa4c319dc",
+      "sha256": "6f800bfbf8b4033e40a8c4559ce83ec8ab0f93a5086d776c9e42cfc80df3040b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.patterns by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5084,7 +5084,7 @@
     {
       "id": "art.subject.skill_problem_solving",
       "path": "assets/art/subjects/skill_problem_solving.webp",
-      "sha256": "b3b5c2d5a49803576f626e155bd199a023bc8ed44f756dacd67924ae3057fce0",
+      "sha256": "7d613a9d28de7779862c1c4c49300cc349e796fbcde17cc466d13c3fc3208e09",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.problem_solving by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5097,7 +5097,7 @@
     {
       "id": "art.subject.skill_spatial",
       "path": "assets/art/subjects/skill_spatial.webp",
-      "sha256": "8609422a3d2691f3c7c56ebe6e295844a3be3a7fee06012b53971ce3e15c55cf",
+      "sha256": "8ce77a2ff55b7d57d425b28819b5b345a74d8592d7033a77288527b343600e60",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.spatial by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5110,7 +5110,7 @@
     {
       "id": "art.subject.skill_speed",
       "path": "assets/art/subjects/skill_speed.webp",
-      "sha256": "e1fb3300456ea8fd8dd15c7406bfd00d4a2eb23c51d1df0e4d970a180d53e36d",
+      "sha256": "2e9b65e374ef8b0cf6d905a857ce29e5db487b989936931d05f6c8bc68f75e01",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.skill.speed by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5123,7 +5123,7 @@
     {
       "id": "art.subject.skyscrapers",
       "path": "assets/art/subjects/skyscrapers.webp",
-      "sha256": "5286b332b96e1acb48ac17b079bf73641507f245675dfccb67a3504c101ef090",
+      "sha256": "4e951bbeb71a3b8bd08f9598852522760e08ac51cff464120b137663212a1f08",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.skyscrapers by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5136,7 +5136,7 @@
     {
       "id": "art.subject.slidingPuzzle",
       "path": "assets/art/subjects/slidingPuzzle.webp",
-      "sha256": "bb27c9f5886b3d205683471f179827ede248fbdb3184962d9ec867c0342aafc1",
+      "sha256": "1afb44080e709ef081e68fe63c5dd16758f4e12978866e908730d2d2ee2104c0",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.slidingPuzzle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5149,7 +5149,7 @@
     {
       "id": "art.subject.sokoban",
       "path": "assets/art/subjects/sokoban.webp",
-      "sha256": "be232cb9887dd521e79d92fec3c3e12cc1fa5e66f8af9bf5f25d8a3079e1dc5f",
+      "sha256": "c47bad84c9491d89932ed9fbc59a2a2ecc60a3126122d35c39c5367f36358b47",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.sokoban by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5162,7 +5162,7 @@
     {
       "id": "art.subject.soundMemory",
       "path": "assets/art/subjects/soundMemory.webp",
-      "sha256": "a5641efe91ccbc8a00a2e6014131b91b1699c7f60cc6cf9111bb1103c00e24f2",
+      "sha256": "ba1b616ef56026f0c1dff607f84c9223f87751a2f0ac70e5cf6c96cff1cf4fda",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.soundMemory by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5175,7 +5175,7 @@
     {
       "id": "art.subject.spatialGrid",
       "path": "assets/art/subjects/spatialGrid.webp",
-      "sha256": "40c59f3172bf6dd8a11f6a16849894962576d290def6646055f9a4b8f948645c",
+      "sha256": "1b053743e83179a6141c268303d6bd252ba205e4eae3cd4a4a8a3d2ae4d85b6e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.spatialGrid by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5188,7 +5188,7 @@
     {
       "id": "art.subject.spatialMatch",
       "path": "assets/art/subjects/spatialMatch.webp",
-      "sha256": "c541655789625b9bbfdca6c3b663fe983aa6f3a7c573d6efe921f0984f99568a",
+      "sha256": "11db9f1c756c0d6556844ee464d4390323a15361878e65fb9e21051116a61c3b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.spatialMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5201,7 +5201,7 @@
     {
       "id": "art.subject.speedDecision",
       "path": "assets/art/subjects/speedDecision.webp",
-      "sha256": "a089455c2729330eb54d798016ee039bbdc349c7ec15b0a7abd30352e6e08e8d",
+      "sha256": "7d2110a1506f0f70144ce7126585c4798281ad2cc1ebee89d5597898f345950b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.speedDecision by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5214,7 +5214,7 @@
     {
       "id": "art.subject.spellingChallenge",
       "path": "assets/art/subjects/spellingChallenge.webp",
-      "sha256": "80fcf78cbe6d054b8ab823d45cc307775815393ce42b0b3accd92be4a06451ec",
+      "sha256": "784ef8a32ac9c47a3e789fe1cc29755b50f68d1b6a13b23a1abf148dfa07c37d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.spellingChallenge by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5227,7 +5227,7 @@
     {
       "id": "art.subject.splitAttention",
       "path": "assets/art/subjects/splitAttention.webp",
-      "sha256": "9a2e2c8a5031cf9cf79c81fa970d3692b469a451a97264dd047eed1d5938dd4a",
+      "sha256": "e1df38ce0543d6cdf5e728f36a55d3acc0f2f39c83b86b83850221bccf8e29d1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.splitAttention by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5240,7 +5240,7 @@
     {
       "id": "art.subject.starBattle",
       "path": "assets/art/subjects/starBattle.webp",
-      "sha256": "49e85474a9ab125b2271c49afd1aede96c053d5b05b9a96dc2229388ada6ec25",
+      "sha256": "740062aa7496818afe5703a44087751bc5967516efca58fe1291fd49d2dbf681",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.starBattle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5253,7 +5253,7 @@
     {
       "id": "art.subject.storyRecall",
       "path": "assets/art/subjects/storyRecall.webp",
-      "sha256": "7b738e4837624c8bea27a6dac27308a1b789baf99f213be8c07fe76fb683796b",
+      "sha256": "b996e7fd162c2579acdbd2ff3348a8d42f24ce68345bbbbc277eaf1178791d18",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.storyRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5266,7 +5266,7 @@
     {
       "id": "art.subject.subtraction",
       "path": "assets/art/subjects/subtraction.webp",
-      "sha256": "295a6d7e61ee338edb15c32be201b7e654a2da561b96990672694f20a46e00ea",
+      "sha256": "7fdaf9d2dd08df6f73d320b2affb91fe3bb406b2b22bf955ea347fb71ef712fd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.subtraction by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5292,7 +5292,7 @@
     {
       "id": "art.subject.symbolRecall",
       "path": "assets/art/subjects/symbolRecall.webp",
-      "sha256": "3979ec82549b539208cffc1b56f7edc4f6aba37016466310244d3c4972e88e33",
+      "sha256": "42a1d727e2ab5cb750ad7daddebf3d8bceeef45e7cf7083baefcc94ac2adcf20",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.symbolRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5305,7 +5305,7 @@
     {
       "id": "art.subject.symbolScanner",
       "path": "assets/art/subjects/symbolScanner.webp",
-      "sha256": "c929404f4987ab321413e20f0febe9bfd95ca2f9f5ce1666a084f56c162e89a6",
+      "sha256": "a64d6c437300f2ecae929be5b6e6c80098c2a3921df1837ada73c5f2f5d8d89b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.symbolScanner by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5318,7 +5318,7 @@
     {
       "id": "art.subject.symbolSequence",
       "path": "assets/art/subjects/symbolSequence.webp",
-      "sha256": "93a64ad9fabf1d2ff7c1b2d57fb20a8186a026f8faaa23c751b36bce80ea3056",
+      "sha256": "504a6c199d30e15b378a6642f3f3e74e046bd9a7aff0a14f4f92b79fcdc853cd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.symbolSequence by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5331,7 +5331,7 @@
     {
       "id": "art.subject.symbolSprint",
       "path": "assets/art/subjects/symbolSprint.webp",
-      "sha256": "700d8e22df52931a448109fe82ad2e4d4d63d6eed229404a664f86dcdae8ccbc",
+      "sha256": "4a3686433573fc63ff34e624c52d52e64b2af12289ef46ba0ae5c9b40ab422c6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.symbolSprint by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5344,7 +5344,7 @@
     {
       "id": "art.subject.symmetry",
       "path": "assets/art/subjects/symmetry.webp",
-      "sha256": "e27393aeaaa919d4fe1d50bd113af7bbad1835333ca9d4fb9416cced55ffbbcc",
+      "sha256": "a956042005b81c8c231cd563c330f402d219e79b71cae861e037f8df67d180cf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.symmetry by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5357,7 +5357,7 @@
     {
       "id": "art.subject.synonymMatch",
       "path": "assets/art/subjects/synonymMatch.webp",
-      "sha256": "fc271d54617ad3c56db46b23dbba13faaf97617e50a7fbb9583aeafa481cc677",
+      "sha256": "f17209eac3e4ab7d8a5f42a4000dcc39383f8bfd6058d28fd6e306694ec1245c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.synonymMatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5383,7 +5383,7 @@
     {
       "id": "art.subject.tangram",
       "path": "assets/art/subjects/tangram.webp",
-      "sha256": "2a57cfbc17152cbd5928c4df464ec269a1307d75a3493566b3e191411de9b953",
+      "sha256": "ce711c41ab5022cfa5e62b67848ef57e3a73ae652dff07a66b821eea4e2922a8",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.tangram by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5396,7 +5396,7 @@
     {
       "id": "art.subject.targetCounting",
       "path": "assets/art/subjects/targetCounting.webp",
-      "sha256": "081b3eaaa01184aacf254beea099b1292b53853a356ea7a82f98e7fd2d866a57",
+      "sha256": "0418d630116d0fca1a2759a327030d48499af03868c6f3fa7f01a7b62b76b9af",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.targetCounting by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5409,7 +5409,7 @@
     {
       "id": "art.subject.targetNumber",
       "path": "assets/art/subjects/targetNumber.webp",
-      "sha256": "df7c4a41eaa4be85810fc9e75f5ecb2b72df67ad09d6fcdd1698bd491548a4ce",
+      "sha256": "54631fbeb4e9caa2e81ac91da03559d1abb3bfb34cae24cc7b76c1589312162f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.targetNumber by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5422,7 +5422,7 @@
     {
       "id": "art.subject.taskSwitching",
       "path": "assets/art/subjects/taskSwitching.webp",
-      "sha256": "800f058eb66b6388e51c7b12a53f4069b9b143fe1357cbdf6f5bc05c928aafe4",
+      "sha256": "5f7f2203d02ea2ba08c4d60da87d7afcd93ade22cd7ea037dc95d582f2c0e913",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.taskSwitching by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5448,7 +5448,7 @@
     {
       "id": "art.subject.threeDRotation",
       "path": "assets/art/subjects/threeDRotation.webp",
-      "sha256": "62d474fcbdc00f935fa471f45ff9d8732aed3350dee91f68ff3f169ad8c68edc",
+      "sha256": "f74029bd468152aeb8b8e85bda38a2141c1f24d4c698b7091a039eba8977198b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.threeDRotation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5461,7 +5461,7 @@
     {
       "id": "art.subject.tileMerge",
       "path": "assets/art/subjects/tileMerge.webp",
-      "sha256": "745ee926614139d9eb01e7e5763d97a45cdbc4000f09e8d4d163ef60d4acfba1",
+      "sha256": "c528f7db3afeb3e912fd4ce19be3286bd5a2fe8601b67cb288a9c52a08b3e09f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.tileMerge by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5474,7 +5474,7 @@
     {
       "id": "art.subject.tilePattern",
       "path": "assets/art/subjects/tilePattern.webp",
-      "sha256": "5adddf4a973d3d958e96f9a791bc15b754b8a6330d4f9a176b69c9b6b4b70b45",
+      "sha256": "6fe1fc213464b4ce73cca33411aa8e37d92f540dc5313ec329f288a69693c5f6",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.tilePattern by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5487,7 +5487,7 @@
     {
       "id": "art.subject.towerStack",
       "path": "assets/art/subjects/towerStack.webp",
-      "sha256": "236161d71a95d398c5ec7b6c46d642f178a87b3829fe6968020490fdd849d206",
+      "sha256": "f154dea2bd172a9209e9a82f523a7d4f94ea0ac7a59544889fed992f6e54d870",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.towerStack by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5500,7 +5500,7 @@
     {
       "id": "art.subject.trafficControl",
       "path": "assets/art/subjects/trafficControl.webp",
-      "sha256": "d8ee424783e8395ac02513ffba8de8a6dc6907b8caf9fe9a4997f089f72353b5",
+      "sha256": "6b17ff9d6316891e493e5d7cef5041895286395d405392ccbd3547cf1e8c93be",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.trafficControl by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5513,7 +5513,7 @@
     {
       "id": "art.subject.trailConnect",
       "path": "assets/art/subjects/trailConnect.webp",
-      "sha256": "1b495c1858ea9ab32925ceccbbed201103e31ca05d3607eacfaf97bd4c013ba4",
+      "sha256": "4e1f29280c494a36321145ae9e4ec7ca9dab11f9c1b524a5d2f43e7ec514fe2a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.trailConnect by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5526,7 +5526,7 @@
     {
       "id": "art.subject.trainDispatcher",
       "path": "assets/art/subjects/trainDispatcher.webp",
-      "sha256": "4f030dc187aa815a33c262d6f34ad59eb714806f80f53bcbe40016863a90b02a",
+      "sha256": "246beea9a54a9c7c3178f85136ebfe3ab9f99302432ce643b577a5010a994624",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.trainDispatcher by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5539,7 +5539,7 @@
     {
       "id": "art.subject.truthLies",
       "path": "assets/art/subjects/truthLies.webp",
-      "sha256": "f7621243090cfe3300aada1e9375d87eb83b412d982c4f5023ba67dfb4e1f348",
+      "sha256": "95a36e869e9ac2af3f217b632c7040c663a5345b03474c4229bf51229009bde3",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.truthLies by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5552,7 +5552,7 @@
     {
       "id": "art.subject.unblock",
       "path": "assets/art/subjects/unblock.webp",
-      "sha256": "f0a6e7cad0bfd714e63f80d4af912b9448ef9b2e3ce230c8a8009d2b360ce774",
+      "sha256": "5410d1a606b56daaa540cc6f161dd18ac78134a174fc3dfaddd662a22220cda7",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.unblock by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5565,7 +5565,7 @@
     {
       "id": "art.subject.verbalAnalogy",
       "path": "assets/art/subjects/verbalAnalogy.webp",
-      "sha256": "45e59b5761653c8a727d71310306ad3feeaa060d7237b30b209b4a2fc00a2a8f",
+      "sha256": "5f5862c3975efbae37287fd5f584d9332ddba6e5225b33479ad2f3d0bf7e0dab",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.verbalAnalogy by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5578,7 +5578,7 @@
     {
       "id": "art.subject.visualAnalogy",
       "path": "assets/art/subjects/visualAnalogy.webp",
-      "sha256": "9c8a0fc8170fb53f1db0bf4c3dfdf2943e9c32d3950a51f92b0538c48e3d3d2d",
+      "sha256": "9d21eb889e77bed91b3aae94a9b0a0df80728107bde9cbc8d8b8545271d4c7df",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.visualAnalogy by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5591,7 +5591,7 @@
     {
       "id": "art.subject.visualFilter",
       "path": "assets/art/subjects/visualFilter.webp",
-      "sha256": "e6c943a05a1d14afe0c21b3b38f6009499e1775abadff1ac5a4812d13ef33173",
+      "sha256": "04c0196e12d489f6b99f404ae8175ec7fa309daff3ed4b877bdec3f80fc60b46",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.visualFilter by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5604,7 +5604,7 @@
     {
       "id": "art.subject.visualSearch",
       "path": "assets/art/subjects/visualSearch.webp",
-      "sha256": "333dc2981a6e831d6b40dd27132ef57a274e5665d8a598a1567b78dfc1bb7f56",
+      "sha256": "d27ef663b2d59e4ff0720af49690dea73607162843c78beeac39e69bdbcb6f87",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.visualSearch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5617,7 +5617,7 @@
     {
       "id": "art.subject.visualSnapshot",
       "path": "assets/art/subjects/visualSnapshot.webp",
-      "sha256": "208791f2a1bc78f6591f0af65c92ecec41f495dbeee0eaad3f84748f77bfa955",
+      "sha256": "561402d6fe10eba05de400630a41a983377390da0bcae2355f704b3d2448384d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.visualSnapshot by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5630,7 +5630,7 @@
     {
       "id": "art.subject.vocabularyRecall",
       "path": "assets/art/subjects/vocabularyRecall.webp",
-      "sha256": "035705a14b3ad0063afdd37846510aa8b10e573c4f71e836c2985550f630856e",
+      "sha256": "6b780b1e835150b5becec067f2c8e6fcf8e2daf495668e8f258bdf584dad73a5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.vocabularyRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5643,7 +5643,7 @@
     {
       "id": "art.subject.water",
       "path": "assets/art/subjects/water.webp",
-      "sha256": "5c5456f0d54bd94f803df4b8b2d2a0468ad531a8e2ab82440ad721e84db242b7",
+      "sha256": "c1ce2a278e8d94779666e60cacfff12e83fab360ac999ace4536ec35c1892e2d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.water by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5656,7 +5656,7 @@
     {
       "id": "art.subject.wordAssociation",
       "path": "assets/art/subjects/wordAssociation.webp",
-      "sha256": "fe5907b22141cdad8d77b4f5f878a71bd8855e122d52c8b2a6a2a3c53dd70c52",
+      "sha256": "741cf52a2ae32bb00bc060e0d68a88f920b7f4200bb215aee6e40b932bed5702",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.wordAssociation by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5669,7 +5669,7 @@
     {
       "id": "art.subject.wordCategories",
       "path": "assets/art/subjects/wordCategories.webp",
-      "sha256": "7c226ded7cc063a206513e51bcd23741b7327d70be8869f72bd689066ceb96f6",
+      "sha256": "34467993f8e6a5a60643cf2649560ef3d97f31b46d8ce8f7eee71c921984cfb1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.wordCategories by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5695,7 +5695,7 @@
     {
       "id": "art.subject.wordGuess",
       "path": "assets/art/subjects/wordGuess.webp",
-      "sha256": "de92ba32ffa5b83d6bca019610e5e3144a4b3a70dab6bff60caf7f2c418a4e33",
+      "sha256": "33799c2cae56270e385fa0c437b7c9a177081bc41caa6c0b6d8c4cf5bf47f659",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.wordGuess by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5708,7 +5708,7 @@
     {
       "id": "art.subject.wordLadder",
       "path": "assets/art/subjects/wordLadder.webp",
-      "sha256": "135b75ffb455c42713bc75eea59e9617e156e2ded38b64d603d7c67133fdb95f",
+      "sha256": "c22a1a9268797ab7ab7a0e237fbb37c128b1de6b6762f6e7ea897faf3cc27de2",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.wordLadder by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5721,7 +5721,7 @@
     {
       "id": "art.subject.wordRecall",
       "path": "assets/art/subjects/wordRecall.webp",
-      "sha256": "26a2817877b78edb4750831f99cf3776723d202eae9c1dea34c9ff97038020cb",
+      "sha256": "8e68ec518dd8d302b7539ad883270ab0ebf188aef6ee89633b2f21c5b9156903",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.wordRecall by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5734,7 +5734,7 @@
     {
       "id": "art.subject.words",
       "path": "assets/art/subjects/words.webp",
-      "sha256": "cc3694ea5e8aca1458241add8f796b34c9b52652ad0d29c7efed88d028fa992c",
+      "sha256": "9e0f20a2a0552739bf42a92ea7e4aee7581f5caf82c5807bcdd2732480bd6940",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.words by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -5908,7 +5908,7 @@
     {
       "id": "art.garden.fern",
       "path": "assets/art/garden/fern.webp",
-      "sha256": "c18ebdd22b503ef1254eccc481a42583b74742d9725a56f10a6ecad918844198",
+      "sha256": "640530c246d8767f036e0d76621675b30273b16042aa6ec5b5ffa57d7bb456af",
       "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
       "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
       "license": "Project-owned generated output",
@@ -5921,7 +5921,7 @@
     {
       "id": "art.garden.flowers",
       "path": "assets/art/garden/flowers.webp",
-      "sha256": "844dd521f5ad5cb23e7b4cf9ab52332cadb7624192cbb11737d426791afa1a2d",
+      "sha256": "55babe90aa40655997e1b27d3b0b076201998b59b1fd22d71e7bad2f4020f896",
       "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
       "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
       "license": "Project-owned generated output",
@@ -5934,7 +5934,7 @@
     {
       "id": "art.garden.pond_tall",
       "path": "assets/art/garden/pond_tall.webp",
-      "sha256": "543229f46c14e6e95a4238f419430dff168cba2a74faa37b9eb9758291b89881",
+      "sha256": "9894d839e386f52fd09e5f159606d5b16d0a74c565811cab38fce56b451abd5f",
       "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
       "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
       "license": "Project-owned generated output",
@@ -5947,7 +5947,7 @@
     {
       "id": "art.garden.pond_wide",
       "path": "assets/art/garden/pond_wide.webp",
-      "sha256": "6276f0f38e3117313b65c3aeebfee7197d72b2690e7103dd6a4d594a8d04abfa",
+      "sha256": "39f3644f2ab85def42d1d762e3c276f517ca0b4c8b7bfefb8fc3eacd6234348f",
       "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
       "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
       "license": "Project-owned generated output",
@@ -5960,7 +5960,7 @@
     {
       "id": "art.garden.stone",
       "path": "assets/art/garden/stone.webp",
-      "sha256": "41f2404c571cab238f69a29b68e741d95715d4aec146466767f87a2c896dec34",
+      "sha256": "ec943d71b9b144f1d2191121e1db01e1f91a5bb20eb1c8e9043d3cb8e3c921d2",
       "author": "Generated for Brainvolve with Z-Image-Turbo on the owner's computer",
       "source": "Local Z-Image-Turbo image generation (model licence Apache 2.0), 2026-12-29; background removed and scaled to WebP",
       "license": "Project-owned generated output",
