@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../../core/design/game_icons.dart';
@@ -15,11 +14,6 @@ import '../purchases/premium_access.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
 import '../../app/primary_navigation.dart';
-
-bool get _showsMobilePremium =>
-    !kIsWeb &&
-    (defaultTargetPlatform == TargetPlatform.android ||
-        defaultTargetPlatform == TargetPlatform.iOS);
 
 class GameLibraryScreen extends StatefulWidget {
   const GameLibraryScreen({
@@ -201,7 +195,7 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     final search = _fold(_query.text.trim());
     final matching = GameDefinition.values.where(
       (game) =>
-          (game.access == GameAccess.free || _showsMobilePremium) &&
+          (game.access == GameAccess.free || premiumIsSold) &&
           _matches(game, copy, search),
     );
     final recentOrder = {for (final (i, g) in _recent.indexed) g: i};
@@ -226,12 +220,12 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     final favourites = [
       for (final g in GameDefinition.values)
         if (_favourites.contains(g.id) &&
-            (g.access == GameAccess.free || _showsMobilePremium))
+            (g.access == GameAccess.free || premiumIsSold))
           g,
     ];
     final recentRow = [
       for (final g in _recent.take(8))
-        if (g.access == GameAccess.free || _showsMobilePremium) g,
+        if (g.access == GameAccess.free || premiumIsSold) g,
     ];
     final tint = _skill?.colors(Theme.of(context).brightness).tint;
     final filterKey = '$_skill|$_practice|$_untimed|$_sort|$search';

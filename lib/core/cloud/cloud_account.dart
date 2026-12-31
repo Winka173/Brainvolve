@@ -316,8 +316,9 @@ class CloudAccount extends ChangeNotifier {
     }
   }
 
-  /// The page the browser returns to. Registered in AndroidManifest.xml and
-  /// Info.plist, and the only redirect the server allows.
+  /// The page the browser returns to. Registered in AndroidManifest.xml,
+  /// Info.plist and the Windows package (msix_config in pubspec.yaml), and the
+  /// only redirect the server allows.
   static const redirect = 'brainvolve://auth/callback';
 
   /// Whether [uri] is the answer of a sign-in this app started: one code, or
@@ -340,7 +341,8 @@ class CloudAccount extends ChangeNotifier {
       switch (defaultTargetPlatform) {
         _ when kIsWeb => const [],
         TargetPlatform.iOS => const [OAuthProvider.apple, OAuthProvider.google],
-        TargetPlatform.android => const [OAuthProvider.google],
+        TargetPlatform.android ||
+        TargetPlatform.windows => const [OAuthProvider.google],
         _ => const [],
       };
 

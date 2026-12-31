@@ -48,6 +48,12 @@ abstract final class Haptics {
     tap(3, 0);
   }
 
+  /// Only phones and tablets vibrate; elsewhere the setting is left out.
+  static bool get available =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
   /// Android uses the system's CONFIRM/REJECT feedback when available.
   static void success() => _action('confirm', HapticFeedback.lightImpact);
 

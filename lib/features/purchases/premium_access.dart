@@ -83,6 +83,13 @@ abstract interface class EntitlementCache {
 
 enum PremiumFlow { idle, loading, pending, failed }
 
+/// Premium is sold in the phones' stores only. Everywhere else its games are
+/// not listed at all: nobody there could open them.
+bool get premiumIsSold =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
+
 /// Whether premium games are open, for game lists that have no access to
 /// the controller. Shared seeded modes (challenges, training plans,
 /// Campaign) stay on the free games so every player gets the same puzzles.

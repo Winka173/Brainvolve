@@ -231,26 +231,27 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Card(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        child: ValueListenableBuilder(
-                          valueListenable: hapticsEnabled,
-                          builder: (context, on, _) => SwitchListTile(
-                            secondary: SwitchIcon(
-                              on: on,
-                              onIcon: Icons.vibration_rounded,
-                              offIcon: Icons.smartphone_outlined,
+                      if (Haptics.available)
+                        Card(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: ValueListenableBuilder(
+                            valueListenable: hapticsEnabled,
+                            builder: (context, on, _) => SwitchListTile(
+                              secondary: SwitchIcon(
+                                on: on,
+                                onIcon: Icons.vibration_rounded,
+                                offIcon: Icons.smartphone_outlined,
+                              ),
+                              title: Text(copy.settingsHaptics),
+                              subtitle: Text(copy.settingsHapticsHelp),
+                              value: on,
+                              onChanged: (value) {
+                                hapticsEnabled.value = value;
+                                if (value) Haptics.selection();
+                              },
                             ),
-                            title: Text(copy.settingsHaptics),
-                            subtitle: Text(copy.settingsHapticsHelp),
-                            value: on,
-                            onChanged: (value) {
-                              hapticsEnabled.value = value;
-                              if (value) Haptics.selection();
-                            },
                           ),
                         ),
-                      ),
                       Card(
                         margin: const EdgeInsets.only(bottom: 10),
                         child: Column(

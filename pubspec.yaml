@@ -35,6 +35,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  msix: ^3.18.0
   integration_test:
     sdk: flutter
   flutter_driver:
@@ -111,3 +112,16 @@ flutter:
     - family: Brainvolve Math Symbols
       fonts:
         - asset: assets/fonts/BrainvolveMathSymbols-Regular.ttf
+
+# Microsoft Store package: dart run msix:create --build-windows false
+msix_config:
+  display_name: Brainvolve
+  publisher_display_name: Winka Studio
+  identity_name: WinkaStudio.Brainvolve
+  publisher: CN=3724097E-8CC0-4570-9FAD-49C603AB8F98
+  msix_version: 1.0.5.0
+  logo_path: assets/art/brand/store-icon-512.png
+  capabilities: internetClient
+  protocol_activation: brainvolve
+  languages: en-us, vi-vn
+  store: true

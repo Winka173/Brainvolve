@@ -7,6 +7,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../insights/achievements.dart';
+import '../purchases/premium_access.dart';
 
 /// One skill: its illustration, the player's own recent level and every
 /// game that trains it.
@@ -51,7 +52,9 @@ class _SkillScreenState extends State<SkillScreen> {
     final colors = widget.skill.colors(theme.brightness);
     final games = [
       for (final game in GameDefinition.values)
-        if (game.primary == widget.skill) game,
+        if (game.primary == widget.skill &&
+            (game.access == GameAccess.free || premiumIsSold))
+          game,
     ];
     return Scaffold(
       appBar: AppBar(

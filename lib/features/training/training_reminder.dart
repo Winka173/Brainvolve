@@ -23,15 +23,18 @@ final class PlatformTrainingReminders implements TrainingReminders {
 
   static const _channel = MethodChannel('cognivia/training-reminder');
 
+  /// Only the phones' systems wake the app for a reminder; elsewhere the
+  /// settings do not offer one.
+  static bool get supported =>
+      !kIsWeb &&
+      const {
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+      }.contains(defaultTargetPlatform);
+
   @override
   Future<TrainingReminderState?> read() async {
-    if (kIsWeb ||
-        !const {
-          TargetPlatform.android,
-          TargetPlatform.iOS,
-        }.contains(defaultTargetPlatform)) {
-      return null;
-    }
+    if (!supported) return null;
     try {
       return await _state('read');
     } on MissingPluginException {

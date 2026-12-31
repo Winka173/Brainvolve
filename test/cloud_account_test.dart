@@ -226,7 +226,8 @@ void main() {
 
     expect(on(TargetPlatform.android), ['google']);
     expect(on(TargetPlatform.iOS), ['apple', 'google']);
-    expect(on(TargetPlatform.windows), isEmpty);
+    expect(on(TargetPlatform.windows), ['google']);
+    expect(on(TargetPlatform.linux), isEmpty);
   });
 
   test(

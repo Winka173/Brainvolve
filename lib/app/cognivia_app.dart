@@ -480,7 +480,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
         controller: _settings,
         openGame: _screenForGame,
         openAssessment: _openAssessment,
-        openTrainingReminder: _openTrainingReminder,
+        openTrainingReminder: PlatformTrainingReminders.supported
+            ? _openTrainingReminder
+            : null,
       ),
     ),
   );
@@ -665,7 +667,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
                     controller: _settings,
                     openBackup: _openBackup,
                     openTrainingSetup: _openTrainingSetup,
-                    openTrainingReminder: _openTrainingReminder,
+                    openTrainingReminder: PlatformTrainingReminders.supported
+                        ? _openTrainingReminder
+                        : null,
                     openPremium: switch (widget.premium) {
                       final access?
                           when access.storeAvailable || access.entitled =>
