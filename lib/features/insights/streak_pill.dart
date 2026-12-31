@@ -123,7 +123,7 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
         _played = played;
         _streak = streak;
       });
-      if (streak.doneToday && streak.days == 7) {
+      if (streak.doneToday && const [3, 7, 14, 30].contains(streak.days)) {
         ReviewPrompt.happyMoment(finishedSessions: played.length);
       }
       _syncWidget();

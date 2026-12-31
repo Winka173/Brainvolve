@@ -4,6 +4,7 @@
 
 #include "backup_file_dialog.h"
 #include "feedback_sounds.h"
+#include "store_review.h"
 #include "flutter/generated_plugin_registrant.h"
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
@@ -29,6 +30,7 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   RegisterBackupFileDialog(flutter_controller_->engine()->messenger(), GetHandle());
   RegisterFeedbackSounds(flutter_controller_->engine()->messenger());
+  RegisterStoreReview(flutter_controller_->engine()->messenger(), GetHandle());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {

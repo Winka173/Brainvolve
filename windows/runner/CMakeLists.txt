@@ -11,6 +11,7 @@ add_executable(${BINARY_NAME} WIN32
   "feedback_sounds.cpp"
   "flutter_window.cpp"
   "main.cpp"
+  "store_review.cpp"
   "utils.cpp"
   "win32_window.cpp"
   "${FLUTTER_MANAGED_DIR}/generated_plugin_registrant.cc"
@@ -36,7 +37,9 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")
 # dependencies here.
 target_link_libraries(${BINARY_NAME} PRIVATE flutter flutter_wrapper_app)
 target_link_libraries(${BINARY_NAME} PRIVATE "dwmapi.lib")
-target_link_libraries(${BINARY_NAME} PRIVATE "ole32.lib" "uuid.lib" "winmm.lib")
+target_link_libraries(${BINARY_NAME} PRIVATE "ole32.lib" "uuid.lib" "winmm.lib" "windowsapp.lib")
+# C++/WinRT coroutines (store_review.cpp).
+target_compile_features(${BINARY_NAME} PRIVATE cxx_std_20)
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 
 # Run the Flutter tool portions of the build. This must not be removed.
