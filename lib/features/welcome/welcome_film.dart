@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -206,6 +207,9 @@ class _LensRing extends CustomPainter {
   @override
   bool shouldRepaint(_LensRing old) => old.from != from;
 }
+
+/// Whether the film is watched at a PC, where the window may be very large.
+bool get _pc => defaultTargetPlatform == TargetPlatform.windows;
 
 /// The film itself. The player only watches: it plays through, can be
 /// paused, moved on or skipped, and its last button ends it.
@@ -461,6 +465,11 @@ class WelcomeFilmState extends State<WelcomeFilm>
                 const SingleActivator(LogicalKeyboardKey.escape): _end,
                 // Reaches here only when no button has the focus.
                 const SingleActivator(LogicalKeyboardKey.enter): _forward,
+                if (_pc) ...{
+                  const SingleActivator(LogicalKeyboardKey.space): _forward,
+                  const SingleActivator(LogicalKeyboardKey.pageDown): _forward,
+                  const SingleActivator(LogicalKeyboardKey.pageUp): _back,
+                },
               },
               child: Focus(
                 autofocus: true,
@@ -515,7 +524,12 @@ class WelcomeFilmState extends State<WelcomeFilm>
       images: _images,
       tones: tones,
     );
-    final button = _button(context, chapter, tones[chapter]);
+    // At a PC the words and the button grow with the window, as the picture
+    // does.
+    final grow = _pc
+        ? math.min(size.width / 1280, size.height / 660).clamp(1.0, 1.6)
+        : 1.0;
+    final button = _button(context, chapter, tones[chapter], grow);
     if (beside) {
       return Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(24, 60, 32, 20),
@@ -528,7 +542,7 @@ class WelcomeFilmState extends State<WelcomeFilm>
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 440),
+                  constraints: BoxConstraints(maxWidth: 440 * grow),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -541,14 +555,14 @@ class WelcomeFilmState extends State<WelcomeFilm>
                             ink: ink,
                             start: true,
                             sizes: size.width >= 1000
-                                ? (46, 21)
+                                ? (46 * grow, 21 * grow)
                                 : size.height < 480
                                 ? (27, 16)
                                 : (36, 19),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20 * grow),
                       button,
                     ],
                   ),
@@ -593,7 +607,12 @@ class WelcomeFilmState extends State<WelcomeFilm>
     );
   }
 
-  Widget _button(BuildContext context, int chapter, PlayTone tone) {
+  Widget _button(
+    BuildContext context,
+    int chapter,
+    PlayTone tone,
+    double grow,
+  ) {
     final copy = AppLocalizations.of(context);
     final last = chapter == FilmTimes.chapters - 1;
     final brand = last || chapter == 0;
@@ -606,7 +625,7 @@ class WelcomeFilmState extends State<WelcomeFilm>
           ).copyWith(
             // Face and label change together, or one hides the other.
             animationDuration: Duration.zero,
-            minimumSize: const WidgetStatePropertyAll(Size(64, 56)),
+            minimumSize: WidgetStatePropertyAll(Size(64, 56 * grow)),
             backgroundColor: WidgetStatePropertyAll(
               brand ? Colors.white : tone.action,
             ),
@@ -624,7 +643,14 @@ class WelcomeFilmState extends State<WelcomeFilm>
             ),
           ),
       onPressed: _forward,
-      child: Text(last ? copy.welcomeStart : copy.welcomeNext),
+      child: Text(
+        last ? copy.welcomeStart : copy.welcomeNext,
+        textScaler: grow == 1
+            ? null
+            : TextScaler.linear(
+                MediaQuery.textScalerOf(context).scale(16) / 16 * grow,
+              ),
+      ),
     );
   }
 
@@ -1023,12 +1049,40 @@ class _WholeWords extends StatelessWidget {
             ..layout();
           widest = math.max(widest, painter.width + 1);
         }
-        painter.dispose();
         final fit = math.min(1.0, box.maxWidth / widest);
-        return Text(
-          text,
-          textAlign: align,
-          style: style.copyWith(fontSize: style.fontSize! * fit),
+        final fitted = style.copyWith(fontSize: style.fontSize! * fit);
+        final headline = Text(text, textAlign: align, style: fitted);
+        if (!_pc) {
+          painter.dispose();
+          return headline;
+        }
+        // At a PC the lines of a headline are about as long as each other:
+        // no last word is left alone.
+        painter.text = TextSpan(
+          text: text,
+          style: DefaultTextStyle.of(context).style.merge(fitted),
+        );
+        int lines(double width) {
+          painter.layout(maxWidth: width);
+          return painter.computeLineMetrics().length;
+        }
+
+        final most = lines(box.maxWidth);
+        var narrow = box.maxWidth / 2, wide = box.maxWidth;
+        while (most > 1 && wide - narrow > 4) {
+          final middle = (narrow + wide) / 2;
+          lines(middle) > most ? narrow = middle : wide = middle;
+        }
+        painter.dispose();
+        return Align(
+          alignment: align == TextAlign.start
+              ? AlignmentDirectional.centerStart
+              : Alignment.center,
+          heightFactor: 1,
+          child: SizedBox(
+            width: math.min(wide + 1, box.maxWidth),
+            child: headline,
+          ),
         );
       },
     ),
