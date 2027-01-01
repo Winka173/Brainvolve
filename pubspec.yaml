@@ -1,7 +1,7 @@
 name: cognivia
 description: "An offline-first brain training game."
 publish_to: 'none'
-version: 0.1.0+7
+version: 0.1.0+8
 
 environment:
   sdk: ^3.12.2
@@ -119,7 +119,7 @@ msix_config:
   publisher_display_name: Winka Studio
   identity_name: WinkaStudio.Brainvolve
   publisher: CN=3724097E-8CC0-4570-9FAD-49C603AB8F98
-  msix_version: 1.0.7.0
+  msix_version: 1.0.8.0
   output_name: brainvolve
   logo_path: assets/art/brand/store-icon-512.png
   capabilities: internetClient
