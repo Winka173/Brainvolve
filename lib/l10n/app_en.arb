@@ -14652,6 +14652,32 @@
   "premiumNoProducts": "Plans are not available from the store right now.",
   "premiumChoose": "Choose a plan",
   "premiumTerms": "Subscriptions renew automatically through your store account until you cancel them in its subscription settings. Prices are shown by the store in your currency.",
+  "premiumPlanMonthly": "Monthly",
+  "premiumPlanYearly": "Yearly",
+  "premiumPerMonth": "{price} per month",
+  "@premiumPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumPerYear": "{price} per year",
+  "@premiumPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumCancelAnytime": "Cancel any time in {store}.",
+  "@premiumCancelAnytime": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
   "premiumSee": "See Premium",
   "homeGreetingMorning": "Good morning",
   "homeGreetingAfternoon": "Good afternoon",

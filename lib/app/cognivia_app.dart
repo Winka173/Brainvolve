@@ -195,14 +195,15 @@ class CogniviaApp extends StatefulWidget {
 
 class _CogniviaAppState extends State<CogniviaApp> {
   late SettingsController _settings;
-  late final AppLifecycleListener _audioLifecycle;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _audioLifecycle = AppLifecycleListener(
+    _lifecycle = AppLifecycleListener(
       onInactive: FeedbackAudio.stop,
       onHide: FeedbackAudio.stop,
+      onResume: () => unawaited(widget.premium?.refresh()),
     );
     _openSettingsStore();
     _setUpQuickActions();
@@ -269,7 +270,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
   @override
   void dispose() {
     _settings.dispose();
-    _audioLifecycle.dispose();
+    _lifecycle.dispose();
     unawaited(FeedbackAudio.stop());
     super.dispose();
   }

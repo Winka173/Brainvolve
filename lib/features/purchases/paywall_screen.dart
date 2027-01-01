@@ -133,10 +133,7 @@ class PaywallScreen extends StatelessWidget {
                           child: FilledButton(
                             onPressed: busy ? null : () => access.buy(product),
                             child: Text(
-                              copy.premiumSubscribe(
-                                product.title,
-                                product.price,
-                              ),
+                              _planLabel(copy, product),
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -161,6 +158,11 @@ class PaywallScreen extends StatelessWidget {
                     ],
                     const SizedBox(height: 16),
                     Text(copy.premiumTerms, style: theme.textTheme.bodySmall),
+                    if (_storeName case final store?)
+                      Text(
+                        copy.premiumCancelAnytime(store),
+                        style: theme.textTheme.bodySmall,
+                      ),
                   ],
                 ),
               ),
@@ -170,6 +172,21 @@ class PaywallScreen extends StatelessWidget {
       ),
     );
   }
+
+  /// The app's own plan name with the store's price and how often it is paid.
+  /// Google Play's product title carries the app's name, so it is not shown.
+  static String _planLabel(AppLocalizations copy, StoreProduct product) =>
+      switch (product.id) {
+        PremiumAccess.monthlyId => copy.premiumSubscribe(
+          copy.premiumPlanMonthly,
+          copy.premiumPerMonth(product.price),
+        ),
+        PremiumAccess.yearlyId => copy.premiumSubscribe(
+          copy.premiumPlanYearly,
+          copy.premiumPerYear(product.price),
+        ),
+        _ => copy.premiumSubscribe(product.title, product.price),
+      };
 
   String _status(AppLocalizations copy) {
     if (access.entitled) return copy.premiumActive;
@@ -357,5 +374,14 @@ Uri? get _manageUrl => kIsWeb
         TargetPlatform.iOS => Uri.parse(
           'https://apps.apple.com/account/subscriptions',
         ),
+        _ => null,
+      };
+
+/// The store a subscription is cancelled in; a brand name, never translated.
+String? get _storeName => kIsWeb
+    ? null
+    : switch (defaultTargetPlatform) {
+        TargetPlatform.android => 'Google Play',
+        TargetPlatform.iOS => 'App Store',
         _ => null,
       };

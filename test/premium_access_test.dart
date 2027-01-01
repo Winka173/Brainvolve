@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/features/challenge/daily_challenge.dart';
 import 'package:cognivia/features/library/game_library_screen.dart';
@@ -17,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const monthly = StoreProduct(
     id: 'brainvolve_premium_monthly',
-    title: 'Monthly',
+    title: 'Brainvolve Premium (monthly) (Brainvolve: Brain Games)',
     description: 'All games',
     price: '49.000 ₫',
   );
@@ -171,6 +173,74 @@ void main() {
     expect((offline.entitled, cache.value?.verifiedMs), (true, 20));
   });
 
+  group('a subscription that ends while the app runs', () {
+    const active = PurchaseUpdate(
+      productId: 'brainvolve_premium_monthly',
+      state: PurchaseState.purchased,
+    );
+    late _FakeGateway gateway;
+    late _MemoryCache cache;
+    late PremiumAccess access;
+
+    setUp(() async {
+      gateway = _FakeGateway(products: [monthly], owned: const [active]);
+      cache = _MemoryCache();
+      access = PremiumAccess(gateway: gateway, cache: cache);
+      await access.start();
+      expect(access.entitled, isTrue);
+    });
+    tearDown(() {
+      access.dispose();
+      premiumUnlocked.value = false;
+    });
+
+    test('is locked by the next check', () async {
+      gateway.owned = const [];
+      await access.refresh();
+      expect(
+        (access.entitled, premiumUnlocked.value, cache.value),
+        (false, false, null),
+      );
+    });
+
+    test('is locked by Restore', () async {
+      gateway.owned = const [];
+      await access.restore();
+      expect((access.entitled, access.flow), (false, PremiumFlow.idle));
+    });
+
+    test('a store that fails or cannot tell keeps access', () async {
+      gateway.owned = null;
+      await access.refresh();
+      await access.restore();
+      expect((access.entitled, access.flow), (true, PremiumFlow.idle));
+      gateway.answer = () => throw StateError('offline');
+      await access.refresh();
+      await access.restore();
+      expect(access.entitled, isTrue);
+      gateway
+        ..answer = null
+        ..owned = const []
+        ..restoreFails = true;
+      await access.restore();
+      expect((access.entitled, access.flow), (true, PremiumFlow.failed));
+      expect(cache.value, isNotNull);
+    });
+
+    test('a purchase made during a check wins over its old answer', () async {
+      gateway.owned = const [];
+      await access.refresh();
+      final slow = Completer<List<PurchaseUpdate>?>();
+      gateway.answer = () => slow.future;
+      final check = access.refresh();
+      gateway.emit(active);
+      await pumpEventQueue();
+      slow.complete(const []);
+      await check;
+      expect(access.entitled, isTrue);
+    });
+  });
+
   test(
     'without a store premium stays off and the cache is untouched',
     () async {
@@ -243,6 +313,64 @@ void main() {
     expect(DailyChallenge.pool.length, daily);
   });
 
+  testWidgets('coming back to the app asks the store again', (tester) async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    final gateway = _FakeGateway(
+      products: [monthly],
+      owned: const [
+        PurchaseUpdate(
+          productId: 'brainvolve_premium_monthly',
+          state: PurchaseState.purchased,
+        ),
+      ],
+    );
+    final access = PremiumAccess(gateway: gateway, cache: _MemoryCache());
+    addTearDown(() => premiumUnlocked.value = false);
+    await tester.runAsync(access.start);
+    await tester.pumpWidget(
+      CogniviaApp(
+        sessionStore: store,
+        logicStore: store,
+        colorStore: store,
+        additionStore: store,
+        additionAssessmentStore: store.additionAssessment,
+        rotationStore: store,
+        reactionStore: store,
+        wordStore: store,
+        waterStore: store,
+        patternStore: store,
+        expansionStore: store,
+        dualStore: store,
+        settingsStore: store,
+        historyStore: store,
+        gardenStore: store,
+        trainingProgressStore: store,
+        dailyTrainingStore: store,
+        backupStore: store,
+        backupFiles: platformBackupFiles(),
+        premium: access,
+      ),
+    );
+    expect(access.entitled, isTrue);
+    gateway.owned = const [];
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.runAsync(pumpEventQueue);
+    expect(access.entitled, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(store.close);
+    await tester.pump(const Duration(minutes: 1));
+    access.dispose();
+  });
+
   testWidgets('a locked game offers the paywall with store prices', (
     tester,
   ) async {
@@ -265,11 +393,12 @@ void main() {
     );
     await tester.tap(find.text(copy.premiumSee));
     await tester.pumpAndSettle();
-    expect(
-      find.text(copy.premiumSubscribe('Monthly', '49.000 ₫')),
-      findsOneWidget,
-    );
-    await tester.tap(find.text(copy.premiumSubscribe('Monthly', '49.000 ₫')));
+    // The app's own plan name and the billing period, never the store title.
+    expect(find.textContaining('Brainvolve: Brain Games'), findsNothing);
+    expect(find.text(copy.premiumCancelAnytime('Google Play')), findsOneWidget);
+    final plan = find.text('Gói tháng · 49.000 ₫ mỗi tháng');
+    expect(plan, findsOneWidget);
+    await tester.tap(plan);
     await tester.pump();
     expect(gateway.bought, ['brainvolve_premium_monthly']);
     gateway.emit(
@@ -301,7 +430,11 @@ final class _FakeGateway implements PurchaseGateway {
   _FakeGateway({required this.products, this.owned});
 
   final List<StoreProduct> products;
-  final List<PurchaseUpdate>? owned;
+  List<PurchaseUpdate>? owned;
+
+  /// Overrides [owned], for a store that is slow or fails.
+  Future<List<PurchaseUpdate>?> Function()? answer;
+  var restoreFails = false;
   final _controller = StreamController<List<PurchaseUpdate>>.broadcast();
   final bought = <String>[];
   var completed = 0;
@@ -324,10 +457,13 @@ final class _FakeGateway implements PurchaseGateway {
   Future<void> buy(StoreProduct product) async => bought.add(product.id);
 
   @override
-  Future<void> restore() async {}
+  Future<void> restore() async {
+    if (restoreFails) throw StateError('store');
+  }
 
   @override
-  Future<List<PurchaseUpdate>?> ownedPurchases() async => owned;
+  Future<List<PurchaseUpdate>?> ownedPurchases() async =>
+      answer == null ? owned : await answer!();
 
   @override
   Future<void> complete(PurchaseUpdate update) async => completed++;

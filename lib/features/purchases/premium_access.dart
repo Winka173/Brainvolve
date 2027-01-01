@@ -126,10 +126,9 @@ class PremiumAccess extends ChangeNotifier {
 
   /// Subscription IDs to create in Google Play Console and App Store
   /// Connect before release.
-  static const productIds = {
-    'brainvolve_premium_monthly',
-    'brainvolve_premium_yearly',
-  };
+  static const monthlyId = 'brainvolve_premium_monthly';
+  static const yearlyId = 'brainvolve_premium_yearly';
+  static const productIds = {monthlyId, yearlyId};
   static const offlineGrace = Duration(days: 7);
 
   final PurchaseGateway gateway;
@@ -141,6 +140,7 @@ class PremiumAccess extends ChangeNotifier {
   var _storeAvailable = false;
   var _products = const <StoreProduct>[];
   var _flow = PremiumFlow.idle;
+  var _grants = 0;
 
   bool get storeAvailable => _storeAvailable;
   List<StoreProduct> get products => _products;
@@ -164,16 +164,7 @@ class PremiumAccess extends ChangeNotifier {
       _subscription ??= gateway.updates.listen(_onUpdates);
       _products = await gateway.queryProducts(productIds)
         ..sort((a, b) => a.id.compareTo(b.id));
-      final owned = await gateway.ownedPurchases();
-      if (owned != null) {
-        final active = owned.where(
-          (p) =>
-              productIds.contains(p.productId) &&
-              (p.state == PurchaseState.purchased ||
-                  p.state == PurchaseState.restored),
-        );
-        await _grant(active.isEmpty ? null : active.first.productId);
-      }
+      await _checkOwned();
       _set(PremiumFlow.idle);
     } on Object {
       _set(PremiumFlow.failed);
@@ -189,10 +180,37 @@ class PremiumAccess extends ChangeNotifier {
     }
   }
 
+  /// Asks the store again, for when the app comes back to the front: a
+  /// subscription can end, or start, while the app is open. Nothing changes
+  /// when the store cannot answer, so a paying player keeps access offline.
+  Future<void> refresh() async {
+    try {
+      await _checkOwned();
+    } on Object {
+      // The last verified access still counts.
+    }
+  }
+
+  Future<void> _checkOwned() async {
+    final before = _grants;
+    final owned = await gateway.ownedPurchases();
+    // No answer, or a purchase came in meanwhile and this answer is older.
+    if (owned == null || before != _grants) return;
+    final active = owned.where(
+      (p) =>
+          productIds.contains(p.productId) &&
+          (p.state == PurchaseState.purchased ||
+              p.state == PurchaseState.restored),
+    );
+    await _grant(active.isEmpty ? null : active.first.productId);
+  }
+
   Future<void> restore() async {
     _set(PremiumFlow.loading);
     try {
       await gateway.restore();
+      // Restore only reports what is owned; what has ended is found here.
+      await _checkOwned();
       _set(PremiumFlow.idle);
     } on Object {
       _set(PremiumFlow.failed);
@@ -219,6 +237,7 @@ class PremiumAccess extends ChangeNotifier {
   }
 
   Future<void> _grant(String? productId) async {
+    _grants++;
     _entitlement = productId == null
         ? null
         : PremiumEntitlement(productId: productId, verifiedMs: _clock());
