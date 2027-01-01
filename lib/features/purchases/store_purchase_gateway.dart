@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import 'premium_access.dart';
@@ -68,7 +69,13 @@ final class StorePurchaseGateway implements PurchaseGateway {
 
   static PurchaseUpdate _map(PurchaseDetails p) => PurchaseUpdate(
     productId: p.productID,
-    state: switch (p.status) {
+    // The Android plugin marks everything it restores as restored, a payment
+    // that is still pending included.
+    state: switch (p is GooglePlayPurchaseDetails &&
+            p.billingClientPurchase.purchaseState ==
+                PurchaseStateWrapper.pending
+        ? PurchaseStatus.pending
+        : p.status) {
       PurchaseStatus.pending => PurchaseState.pending,
       PurchaseStatus.purchased => PurchaseState.purchased,
       PurchaseStatus.restored => PurchaseState.restored,

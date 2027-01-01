@@ -194,15 +194,36 @@ class PremiumAccess extends ChangeNotifier {
   Future<void> _checkOwned() async {
     final before = _grants;
     final owned = await gateway.ownedPurchases();
-    // No answer, or a purchase came in meanwhile and this answer is older.
-    if (owned == null || before != _grants) return;
-    final active = owned.where(
-      (p) =>
-          productIds.contains(p.productId) &&
-          (p.state == PurchaseState.purchased ||
-              p.state == PurchaseState.restored),
-    );
-    await _grant(active.isEmpty ? null : active.first.productId);
+    // No answer changes nothing. Neither does one older than a purchase that
+    // came in meanwhile, but what it lists may still need completing.
+    if (owned == null) return;
+    if (before == _grants) {
+      final active = owned.where(
+        (p) =>
+            productIds.contains(p.productId) &&
+            (p.state == PurchaseState.purchased ||
+                p.state == PurchaseState.restored),
+      );
+      await _grant(active.isEmpty ? null : active.first.productId);
+    }
+    for (final purchase in owned) {
+      await _complete(purchase);
+    }
+  }
+
+  /// Tells the store that a purchase was delivered; Google Play refunds one
+  /// left unacknowledged for three days. A pending payment is not a purchase
+  /// yet. A failure takes nothing away: the store keeps reporting the
+  /// purchase as incomplete, so the next check tries again.
+  Future<void> _complete(PurchaseUpdate purchase) async {
+    if (!purchase.needsCompletion || purchase.state == PurchaseState.pending) {
+      return;
+    }
+    try {
+      await gateway.complete(purchase);
+    } on Object {
+      // Tried again at the next check.
+    }
   }
 
   Future<void> restore() async {
@@ -232,7 +253,7 @@ class PremiumAccess extends ChangeNotifier {
         case PurchaseState.error:
           _set(PremiumFlow.failed);
       }
-      if (update.needsCompletion) await gateway.complete(update);
+      await _complete(update);
     }
   }
 

@@ -10,11 +10,15 @@ import 'package:cognivia/features/modes/endless_screen.dart';
 import 'package:cognivia/features/modes/local_duel_screen.dart';
 import 'package:cognivia/features/purchases/paywall_screen.dart';
 import 'package:cognivia/features/purchases/premium_access.dart';
+import 'package:cognivia/features/purchases/store_purchase_gateway.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' as iap;
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 void main() {
   const monthly = StoreProduct(
@@ -241,6 +245,134 @@ void main() {
     });
   });
 
+  group('acknowledging', () {
+    const unacknowledged = PurchaseUpdate(
+      productId: 'brainvolve_premium_monthly',
+      state: PurchaseState.purchased,
+      needsCompletion: true,
+    );
+    const pending = PurchaseUpdate(
+      productId: 'brainvolve_premium_monthly',
+      state: PurchaseState.pending,
+      needsCompletion: true,
+    );
+    late _FakeGateway gateway;
+    late PremiumAccess access;
+
+    setUp(() {
+      gateway = _FakeGateway(products: [monthly], owned: const []);
+      access = PremiumAccess(gateway: gateway, cache: _MemoryCache());
+    });
+    tearDown(() {
+      access.dispose();
+      premiumUnlocked.value = false;
+    });
+
+    test('a purchase first found at startup is completed', () async {
+      gateway.owned = const [unacknowledged];
+      await access.start();
+      expect((access.entitled, gateway.completed), (true, 1));
+    });
+
+    test('a purchase first found on resume or Restore is completed', () async {
+      await access.start();
+      gateway.owned = const [unacknowledged];
+      await access.refresh();
+      expect((access.entitled, gateway.completed), (true, 1));
+      await access.restore();
+      expect(gateway.completed, 2);
+    });
+
+    test('a completed purchase is not completed again', () async {
+      gateway.owned = const [
+        PurchaseUpdate(
+          productId: 'brainvolve_premium_monthly',
+          state: PurchaseState.purchased,
+        ),
+      ];
+      await access.start();
+      expect((access.entitled, gateway.completed), (true, 0));
+    });
+
+    test('a failed completion keeps access and is tried again', () async {
+      gateway
+        ..owned = const [unacknowledged]
+        ..completeFails = true;
+      await access.start();
+      expect((access.entitled, access.flow), (true, PremiumFlow.idle));
+      gateway.emit(unacknowledged);
+      await pumpEventQueue();
+      expect((access.entitled, gateway.completed), (true, 0));
+      gateway.completeFails = false;
+      await access.refresh();
+      expect((access.entitled, gateway.completed), (true, 1));
+    });
+
+    test('an answer older than a new purchase still completes', () async {
+      await access.start();
+      final slow = Completer<List<PurchaseUpdate>?>();
+      gateway.answer = () => slow.future;
+      final check = access.refresh();
+      gateway.emit(
+        const PurchaseUpdate(
+          productId: 'brainvolve_premium_monthly',
+          state: PurchaseState.purchased,
+        ),
+      );
+      await pumpEventQueue();
+      slow.complete(const [unacknowledged]);
+      await check;
+      expect((access.entitled, gateway.completed), (true, 1));
+    });
+
+    test('a pending purchase is never completed or unlocked', () async {
+      gateway.owned = const [pending];
+      await access.start();
+      await access.refresh();
+      await access.restore();
+      gateway.emit(pending);
+      await pumpEventQueue();
+      expect((access.entitled, gateway.completed), (false, 0));
+      // The payment went through later.
+      gateway.owned = const [unacknowledged];
+      await access.refresh();
+      expect((access.entitled, gateway.completed), (true, 1));
+    });
+
+    test(
+      'Google Play restoring a pending purchase reports it pending',
+      () async {
+        // The plugin marks everything it restores as restored.
+        GooglePlayPurchaseDetails restored(PurchaseStateWrapper state) =>
+            GooglePlayPurchaseDetails.fromPurchase(
+              PurchaseWrapper(
+                orderId: 'order',
+                packageName: 'app',
+                purchaseTime: 0,
+                purchaseToken: 'token',
+                signature: '',
+                products: const ['brainvolve_premium_monthly'],
+                isAutoRenewing: true,
+                originalJson: '{}',
+                isAcknowledged: false,
+                purchaseState: state,
+              ),
+            ).single..status = iap.PurchaseStatus.restored;
+        final store = StorePurchaseGateway(
+          _FakePlugin([
+            restored(PurchaseStateWrapper.pending),
+            restored(PurchaseStateWrapper.purchased),
+          ]),
+        );
+        final updates = await store.updates.first;
+        expect(
+          [for (final u in updates) u.state],
+          [PurchaseState.pending, PurchaseState.restored],
+        );
+      },
+    );
+  });
+
   test(
     'without a store premium stays off and the cache is untouched',
     () async {
@@ -435,6 +567,7 @@ final class _FakeGateway implements PurchaseGateway {
   /// Overrides [owned], for a store that is slow or fails.
   Future<List<PurchaseUpdate>?> Function()? answer;
   var restoreFails = false;
+  var completeFails = false;
   final _controller = StreamController<List<PurchaseUpdate>>.broadcast();
   final bought = <String>[];
   var completed = 0;
@@ -466,5 +599,18 @@ final class _FakeGateway implements PurchaseGateway {
       answer == null ? owned : await answer!();
 
   @override
-  Future<void> complete(PurchaseUpdate update) async => completed++;
+  Future<void> complete(PurchaseUpdate update) async {
+    if (completeFails) throw StateError('store');
+    completed++;
+  }
+}
+
+final class _FakePlugin extends Fake implements iap.InAppPurchase {
+  _FakePlugin(this.purchases);
+
+  final List<iap.PurchaseDetails> purchases;
+
+  @override
+  Stream<List<iap.PurchaseDetails>> get purchaseStream =>
+      Stream.value(purchases);
 }
