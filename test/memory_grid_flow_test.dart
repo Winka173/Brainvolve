@@ -9,7 +9,6 @@ import 'package:cognivia/games/memory/memory_grid_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
-import 'package:cognivia/core/design/bv_kit.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -613,16 +612,15 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Menu'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.descendant(
-          of: find.byType(BvSheetOption),
-          matching: find.text('Language'),
-        ),
-      );
+      await tester.scrollUntilVisible(find.text('Language'), 150);
+      await press(tester, 'Language');
+      await tester.enterText(find.byType(TextField), 'viet');
       await tester.pumpAndSettle();
       await press(tester, 'Tiếng Việt');
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
       await press(tester, 'Chơi Ô nhớ vị trí');
       await press(tester, 'Thử một lượt tập');
       expect(find.text('Ghi nhớ các ô này'), findsOneWidget);

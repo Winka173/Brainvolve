@@ -2031,7 +2031,6 @@
     }
   },
   "brand": "Brainvolve",
-  "menuTitle": "Menu",
   "language": "Language",
   "english": "English",
   "vietnamese": "Tiếng Việt",
@@ -2925,8 +2924,7 @@
       }
     }
   },
-  "backupPrivacy": "Backup files contain your unencrypted play history and saved rounds. Keep them somewhere private.",
-  "backupPrepare": "Prepare backup file",
+  "backupPrivacy": "Keep your progress in a file or move it to another device. The file is not encrypted, so store it somewhere private.",
   "backupSave": "Save backup file",
   "backupOpen": "Open backup file",
   "backupWorking": "Working with your backup",
@@ -3231,8 +3229,8 @@
   "gameSearchClear": "Clear search",
   "gameSkillFilter": "Skill",
   "gameAllSkills": "All skills",
-  "gameUntimedFilter": "Untimed scoring",
-  "gamePracticeFilter": "Practice available",
+  "gameUntimedFilter": "No timer",
+  "gamePracticeFilter": "Practice round",
   "gameSearchEmpty": "No games match these filters.",
   "gameClearFilters": "Clear filters",
   "skillMemory": "Memory",
@@ -3253,9 +3251,8 @@
   "settingsTextSize": "Text size",
   "settingsComfortable": "Comfortable",
   "settingsLarge": "Large",
-  "settingsTextHelp": "Larger text applies throughout the app and respects larger device settings.",
   "settingsMotion": "Reduce motion",
-  "settingsMotionHelp": "Limit nonessential animation. Device motion preferences always apply.",
+  "settingsMotionHelp": "Fewer animations in the whole app",
   "settingsUnavailable": "Changes apply for now. Saved settings are unavailable.",
   "settingsSaving": "Saving settings",
   "settingsRetry": "Retry settings storage",
@@ -3277,7 +3274,7 @@
     }
   },
   "feedbackSound": "Game sounds",
-  "feedbackSoundHelp": "Play short sounds for answers and results.",
+  "feedbackSoundHelp": "Short sounds for answers and results",
   "feedbackSoundPreview": "Preview sound",
   "feedbackSoundUnavailable": "Sound could not play on this device.",
   "setupTitle": "Training setup",
@@ -3498,7 +3495,7 @@
   "journeyEarned": "Earned",
   "journeyKeepPlaying": "In progress",
   "journeyToday": "{points} of {limit} XP earned today",
-  "journeyDayHelp": "Earn 10 XP per completed session, up to 50 XP per UTC day.",
+  "journeyDayHelp": "Each finished game gives 10 XP, up to {limit} XP a day. The count starts again at {time}.",
   "journeyEmpty": "Finish a scored session to earn experience.",
   "@journeyLevel": {
     "placeholders": {
@@ -3645,7 +3642,7 @@
   },
   "backupProgressionMerge": "Merge keeps edited local plans and adds eligible Journey records within the daily XP limit.",
   "backupProgressionReplace": "The file’s Daily Training plans will replace your local plans. Journey XP already earned on this device is kept.",
-  "backupResetTitle": "Reset local progress",
+  "backupResetTitle": "Delete progress on this device",
   "backupResetBody": "This removes completed and unfinished games, assessment attempts, Daily Training, Journey XP and Mind Garden from this device. Your app preferences and files you already saved stay available.",
   "backupDeleteProgress": "Delete progress",
   "backupResetComplete": "Local progress was deleted.",
@@ -6629,7 +6626,7 @@
   "navTrain": "Train",
   "navInsights": "Insights",
   "settingsContrast": "High contrast",
-  "settingsContrastHelp": "Strengthen text and borders. The device’s high-contrast setting also applies.",
+  "settingsContrastHelp": "Stronger text and borders",
   "reminderTitle": "Training reminders",
   "reminderLoading": "Reading reminder settings",
   "reminderOff": "Reminders are off.",
@@ -14290,7 +14287,7 @@
   "challengeRetry": "Try again",
   "challengePlay": "Play today's challenge",
   "challengeReplay": "Play again",
-  "challengeRules": "Challenges follow your device's local date; weeks start on Monday and gives no extra rewards; each session earns its usual rewards once. If you have an unfinished session of this game with another puzzle, you can discard it or resume it first.",
+  "challengeRules": "New puzzles arrive at midnight on your device’s clock, and every Monday for the week. If you left the same game unfinished with another puzzle, finish or discard it first.",
   "challengeWeek": "Week of {start} to {end}",
   "@challengeWeek": {
     "placeholders": {
@@ -14789,7 +14786,7 @@
     }
   },
   "settingsHaptics": "Vibration",
-  "settingsHapticsHelp": "A light tap for right answers and a firmer one for misses. Your device's own vibration setting still applies.",
+  "settingsHapticsHelp": "A light tap for a right answer, a firmer one for a miss",
   "gameRules": "How to play",
   "gameRulesKeys": "Keyboard: number keys choose an answer where shown, Enter continues, P or Esc pauses.",
   "achievementsTitle": "Achievements",
@@ -14920,7 +14917,7 @@
     }
   },
   "settingsReadableFont": "Easier-reading font",
-  "settingsReadableFontHelp": "Uses Lexend, designed to reduce visual crowding, for all text.",
+  "settingsReadableFontHelp": "Clearer letters with more space between them",
   "skillGames": "{count, plural, =1{1 game} other{{count} games}}",
   "@skillGames": {
     "placeholders": {
@@ -14951,12 +14948,12 @@
     }
   },
   "homeTryFirst": "New here? Try a 1-minute game",
-  "homeTryFirstHelp": "No questions first. Quick Addition, starting with a practice round.",
+  "homeTryFirstHelp": "Quick Addition starts with a practice round.",
   "zenMusic": "Ambient music",
   "zenMusicHelp": "A quiet loop while you browse Zen games. Stops when you leave.",
   "historyTimedExtended": "Timed ×1.5",
-  "settingsEffects": "Effects",
-  "settingsEffectsHelp": "Celebrations and decorative motion. Game timing never changes.",
+  "settingsEffects": "Celebrations",
+  "settingsEffectsHelp": "Confetti and other decoration. Game timing never changes.",
   "settingsEffectsFull": "Full",
   "settingsEffectsLight": "Light",
   "settingsEffectsOff": "Off",
@@ -14976,7 +14973,7 @@
   "choiceMarkRight": "Right answer",
   "choiceMarkYours": "Your answer",
   "settingsGameMusic": "Music while playing",
-  "settingsGameMusicHelp": "A quiet loop for each group of skills. Off by default.",
+  "settingsGameMusicHelp": "A quiet loop while you play",
   "mascotLabel": "Dot, the Brainvolve mascot",
   "mascotSay1": "Hi! Ready for a quick game?",
   "mascotSay2": "Three games a day is plenty.",
@@ -16655,9 +16652,9 @@
       }
     }
   },
-  "cloudTitle": "Cloud account",
+  "cloudTitle": "Account",
   "cloudSignInTitle": "Back up your progress",
-  "cloudSignInBody": "Sign in to back up your progress, restore it on another device and compare your scores with other players. Optional: everything works offline without an account.",
+  "cloudSignInBody": "Signing in is optional. You can play without an account, even offline.",
   "cloudContinueGoogle": "Continue with Google",
   "cloudContinueApple": "Continue with Apple",
   "cloudSignInFailed": "Sign-in did not finish. Try again.",
@@ -16674,7 +16671,7 @@
   "cloudDeletedAppleLeft": "Account deleted. One step is left at Apple: on your iPhone or iPad open Settings, tap your name, then Sign in with Apple, and delete Brainvolve there.",
   "cloudBackupNow": "Back up now",
   "cloudSyncDone": "Backup uploaded.",
-  "cloudSyncConflict": "The cloud copy is newer or from another device. Restore it first if you want to continue there.",
+  "cloudSyncConflict": "Restore it to add it to this device. Nothing here is deleted.",
   "cloudRestoreTitle": "Restore from cloud",
   "cloudRestoreConfirm": "Merge the cloud backup into this device? Your local sessions are kept.",
   "cloudRestoreDone": "Restored {count} entries.",
@@ -16735,7 +16732,7 @@
   "miss2": "Not quite. You'll get the next one!",
   "timeUp": "Time's up!",
   "settingsKidsMode": "Kids mode",
-  "settingsKidsModeHelp": "One more try before the answer shows, no answer timer and larger text. Kids-mode scores stay out of personal bests and the brain score.",
+  "settingsKidsModeHelp": "One extra try, no timer and larger text. These scores don’t count toward your personal bests or Brain Score.",
   "kidsTryAgain": "Try again! You have one more go.",
   "kidsModeResult": "Kids mode",
   "welcomeMeetTitle": "Meet Brainvolve",
@@ -16754,5 +16751,41 @@
   "welcomeGrowText": "Go up levels and collect badges as you play, even offline.",
   "welcomeNext": "Next",
   "welcomeStart": "Let's play",
-  "settingsWelcome": "Watch the intro"
+  "settingsWelcome": "Watch the intro",
+  "accountSignIn": "Sign in",
+  "accountSignInHelp": "Back up your progress and continue on another device",
+  "accountBenefitBackup": "Your progress is backed up when you leave the app.",
+  "accountBenefitDevice": "Continue on another device with the same progress.",
+  "accountBenefitCompare": "See how your scores compare with other players.",
+  "accountLastBackup": "Last backup: {time}",
+  "@accountLastBackup": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accountWaiting": "Progress from another device is waiting",
+  "homeRestoreAccount": "Played before? Sign in",
+  "settingsSectionTraining": "Training",
+  "settingsSectionDisplay": "Display",
+  "settingsSectionSound": "Sound",
+  "settingsSectionSoundHaptics": "Sound and vibration",
+  "settingsSectionAbout": "About",
+  "settingsSetupHelp": "Choose a goal and a session length",
+  "settingsPremiumHelp": "See plans or restore a purchase",
+  "settingsBackupHelp": "Save it to a file, open a file or delete your progress",
+  "settingsLanguageSearch": "Search languages",
+  "settingsLanguageEmpty": "No language with that name",
+  "libraryFavouriteHint": "Hold a game to add it to your favourites.",
+  "@journeyDayHelp": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -10,6 +10,8 @@ import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:quick_actions/quick_actions.dart';
 
 import '../core/audio/feedback_audio.dart';
+import '../core/cloud/cloud_account.dart';
+import '../core/cloud/cloud_config.dart';
 import '../core/design/cognivia_theme.dart';
 import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
@@ -20,6 +22,8 @@ import '../core/audio/haptics.dart';
 import '../core/design/game_thumbnail.dart';
 import '../core/design/skill_palette.dart';
 import '../features/backup/progress_backup_screen.dart';
+import '../features/cloud/account_row.dart';
+import '../features/cloud/cloud_screen.dart';
 import '../features/library/game_library_screen.dart';
 import '../features/library/skill_screen.dart';
 import '../features/insights/history_screen.dart';
@@ -301,27 +305,6 @@ class _CogniviaAppState extends State<CogniviaApp> {
       ModesScreen(
         entries: (copy) => [
           (
-            title: copy.yearRecapTitle(DateTime.now().year),
-            subtitle: copy.yearRecapSummary,
-            icon: Icons.auto_awesome_rounded,
-            open: (context) => _push(
-              context,
-              YearRecapScreen(
-                history: () async {
-                  try {
-                    return await widget.historyStore.historyForExport();
-                  } on HistoryExportTooLarge {
-                    return (await widget.historyStore.completedHistory(
-                      limit: 500,
-                    )).entries;
-                  }
-                },
-                gameTitle: (copy, game) => game.title(copy),
-                skillName: (copy, skill) => skill.label(copy),
-              ),
-            ),
-          ),
-          (
             title: copy.dailyPuzzlesTitle,
             subtitle: copy.dailyPuzzlesSummary,
             icon: Icons.today_rounded,
@@ -506,6 +489,62 @@ class _CogniviaAppState extends State<CogniviaApp> {
     store: widget.historyStore,
     files: widget.backupFiles,
     insights: insights,
+    openRecap: _openRecap,
+  );
+
+  void _openRecap(BuildContext context) => _push(
+    context,
+    YearRecapScreen(
+      history: () async {
+        try {
+          return await widget.historyStore.historyForExport();
+        } on HistoryExportTooLarge {
+          return (await widget.historyStore.completedHistory(
+            limit: 500,
+          )).entries;
+        }
+      },
+      gameTitle: (copy, game) => game.title(copy),
+      skillName: (copy, skill) => skill.label(copy),
+    ),
+  );
+
+  /// Null in a build without accounts. The plain constant lets the compiler
+  /// drop the account page from such a build.
+  ValueChanged<BuildContext>? get _openAccount {
+    if (!brainvolveCloudConfigured || CloudAccount.offeredProviders.isEmpty) {
+      return null;
+    }
+    return (context) {
+      final account = CloudAccount.instance;
+      if (account != null) _push(context, CloudScreen(account: account));
+    };
+  }
+
+  Widget _settingsPage() => SettingsScreen(
+    controller: _settings,
+    openBackup: _openBackup,
+    deviceLanguage: AppLanguage.fromLocale(
+      resolveAppLocale(
+        WidgetsBinding.instance.platformDispatcher.locales,
+        AppLocalizations.supportedLocales,
+      ),
+    ),
+    openAccount: _openAccount,
+    openTrainingSetup: _openTrainingSetup,
+    openTrainingReminder: PlatformTrainingReminders.supported
+        ? _openTrainingReminder
+        : null,
+    premium: widget.premium,
+    // Also while the store is out of reach: the page says so, and a purchase
+    // must always be findable.
+    openPremium: switch (widget.premium) {
+      final access? when premiumIsSold || access.entitled => (context) => _push(
+        context,
+        PaywallScreen(access: access),
+      ),
+      _ => null,
+    },
   );
 
   @override
@@ -640,7 +679,6 @@ class _CogniviaAppState extends State<CogniviaApp> {
                 null => null,
               },
               openGame: _screenForGame,
-              openBackup: _openBackup,
               openGarden: _openGarden,
               openJourney: (context) => Navigator.of(
                 context,
@@ -662,37 +700,13 @@ class _CogniviaAppState extends State<CogniviaApp> {
               openHistory: (context) => Navigator.of(
                 context,
               ).push(MaterialPageRoute<void>(builder: (_) => _historyPage())),
-              openSettings: (context) => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => SettingsScreen(
-                    controller: _settings,
-                    openBackup: _openBackup,
-                    openTrainingSetup: _openTrainingSetup,
-                    openTrainingReminder: PlatformTrainingReminders.supported
-                        ? _openTrainingReminder
-                        : null,
-                    openPremium: switch (widget.premium) {
-                      final access?
-                          when access.storeAvailable || access.entitled =>
-                        (context) => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => PaywallScreen(access: access),
-                          ),
-                        ),
-                      _ => null,
-                    },
-                  ),
-                ),
-              ),
+              openSettings: (context) => _push(context, _settingsPage()),
+              openAccount: _openAccount,
               openTrainingSetup: _openTrainingSetup,
               showTrainingSetup:
                   !_settings.busy &&
                   _settings.available &&
                   !settings.trainingSetupSeen,
-              settingsBusy: _settings.busy,
-              onLocaleChanged: (locale) => _settings.change(
-                SettingsChange(language: AppLanguage.fromLocale(locale)),
-              ),
             ),
           ),
         ),
@@ -1027,9 +1041,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
 class _Home extends StatelessWidget {
   const _Home({
-    required this.onLocaleChanged,
     required this.openGame,
-    required this.openBackup,
     required this.openHistory,
     required this.openGarden,
     required this.openJourney,
@@ -1039,19 +1051,17 @@ class _Home extends StatelessWidget {
     required this.openSettings,
     required this.openTrainingSetup,
     required this.showTrainingSetup,
-    required this.settingsBusy,
     required this.loadToday,
     required this.recent,
     required this.recentGames,
     required this.allHistory,
     required this.activity,
+    this.openAccount,
     this.openQuick,
     this.premiumUnlocked = false,
   });
 
-  final ValueChanged<Locale> onLocaleChanged;
   final Widget Function(GameDefinition) openGame;
-  final ValueChanged<BuildContext> openBackup;
   final ValueChanged<BuildContext> openHistory;
   final ValueChanged<BuildContext> openGarden;
   final ValueChanged<BuildContext> openJourney;
@@ -1059,9 +1069,9 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext>? openChallenge;
   final ValueChanged<BuildContext> openModes;
   final ValueChanged<BuildContext> openSettings;
+  final ValueChanged<BuildContext>? openAccount;
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
-  final bool settingsBusy;
   final bool premiumUnlocked;
   final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
   final Future<List<HistoryEntry>> Function() recent;
@@ -1069,77 +1079,6 @@ class _Home extends StatelessWidget {
   final Future<List<HistoryEntry>> Function() allHistory;
   final ValueChanged<BuildContext>? openQuick;
   final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
-
-  void _openMenu(BuildContext context, AppLocalizations copy) {
-    showBvSheet<void>(
-      context,
-      title: copy.menuTitle,
-      builder: (sheet) => Column(
-        children: [
-          BvSheetOption(
-            icon: Icons.grid_view_rounded,
-            label: copy.gameLibrary,
-            onTap: () {
-              Navigator.of(sheet).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => GameLibraryScreen(
-                    openGame: openGame,
-                    premiumUnlocked: premiumUnlocked,
-                    recent: recentGames,
-                  ),
-                ),
-              );
-            },
-          ),
-          BvSheetOption(
-            icon: Icons.settings_rounded,
-            label: copy.settingsTitle,
-            color: Theme.of(context).colorScheme.tertiary,
-            onTap: () {
-              Navigator.of(sheet).pop();
-              openSettings(context);
-            },
-          ),
-          BvSheetOption(
-            icon: Icons.language_rounded,
-            label: copy.language,
-            subtitle: AppLanguage.fromLocale(
-              Localizations.localeOf(context),
-            ).nativeName,
-            color: Theme.of(context).colorScheme.secondary,
-            onTap: () {
-              Navigator.of(sheet).pop();
-              _chooseLanguage(context, copy);
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _chooseLanguage(BuildContext context, AppLocalizations copy) {
-    final current = AppLanguage.fromLocale(Localizations.localeOf(context));
-    showBvSheet<void>(
-      context,
-      title: copy.language,
-      builder: (sheet) => Column(
-        children: [
-          for (final language in AppLanguage.values)
-            if (language.locale != null)
-              BvSheetOption(
-                icon: Icons.translate_rounded,
-                label: language.nativeName!,
-                selected: current == language,
-                onTap: () {
-                  Navigator.of(sheet).pop();
-                  if (!settingsBusy) onLocaleChanged(language.locale!);
-                },
-              ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -1195,25 +1134,51 @@ class _Home extends StatelessWidget {
                                 ),
                               ),
                               StreakPill(activity: activity),
-                              IconButton.filledTonal(
-                                tooltip: copy.menuTitle,
+                              if (openAccount case final open?)
+                                AccountBuilder(
+                                  builder: (context, account) => account == null
+                                      ? const SizedBox.shrink()
+                                      : IconButton(
+                                          tooltip: account.signedIn
+                                              ? copy.cloudTitle
+                                              : copy.accountSignIn,
+                                          padding: const EdgeInsets.all(4),
+                                          icon: AccountAvatar(
+                                            account: account,
+                                            size: 36,
+                                          ),
+                                          onPressed: () => open(context),
+                                        ),
+                                ),
+                              IconButton(
+                                tooltip: copy.settingsTitle,
                                 icon: const SpinOnTap(
                                   turns: .25,
-                                  child: Icon(Icons.apps_rounded),
+                                  child: Icon(Icons.settings_outlined),
                                 ),
-                                onPressed: () => _openMenu(context, copy),
+                                onPressed: () => openSettings(context),
                               ),
                             ],
                           ),
                           const SizedBox(height: 14),
-                          if (showTrainingSetup) ...[
-                            // First run: play before any questions.
-                            TryFirstCard(
-                              activity: activity,
-                              play: () => launch(GameDefinition.addition),
-                            ),
-                          ],
                           TodayCard(
+                            newcomer: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                // First run: play before any questions.
+                                if (showTrainingSetup)
+                                  TryFirstCard(
+                                    activity: activity,
+                                    play: () => launch(GameDefinition.addition),
+                                  ),
+                                if (openAccount case final open?)
+                                  AccountOffer(
+                                    firstRun: true,
+                                    recent: recent,
+                                    open: () => open(context),
+                                  ),
+                              ],
+                            ),
                             loadToday: loadToday,
                             recent: recent,
                             openDaily: () => openDaily(context),
@@ -1236,6 +1201,11 @@ class _Home extends StatelessWidget {
                               ),
                             ),
                           ),
+                          if (openAccount case final open?)
+                            AccountOffer(
+                              recent: recent,
+                              open: () => open(context),
+                            ),
                           const SizedBox(height: 18),
                           SkillCarousel(
                             openSkill: (skill) => Navigator.of(context).push(
@@ -1273,7 +1243,50 @@ class _Home extends StatelessWidget {
                                 ),
                             ],
                           ),
-                          section(copy.homeSection),
+                          // Before the long grid of games, not under it.
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 640),
+                              child: BvGroup(
+                                title: copy.homeProgress,
+                                children: [
+                                  AchievementsButton(history: allHistory),
+                                  BvRow(
+                                    icon: Icons.history_rounded,
+                                    label: copy.historyTitle,
+                                    onTap: () => openHistory(context),
+                                  ),
+                                  BvRow(
+                                    key: gardenButtonKey,
+                                    icon: Icons.yard_outlined,
+                                    label: copy.gardenTitle,
+                                    onTap: () => openGarden(context),
+                                  ),
+                                  BvRow(
+                                    icon: Icons.route_outlined,
+                                    label: copy.journeyTitle,
+                                    onTap: () => openJourney(context),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          // The button goes under the heading when the text is large.
+                          Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.end,
+                            children: [
+                              section(copy.homeSection),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 4),
+                                child: TextButton(
+                                  onPressed: () => gamesTabTick.value++,
+                                  child: Text(copy.historyAllGames),
+                                ),
+                              ),
+                            ],
+                          ),
                           LayoutBuilder(
                             builder: (context, constraints) {
                               final columns = max(
@@ -1299,35 +1312,6 @@ class _Home extends StatelessWidget {
                                 ],
                               );
                             },
-                          ),
-                          section(copy.homeProgress),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              AchievementsButton(history: allHistory),
-                              FilledButton.tonalIcon(
-                                onPressed: () => openHistory(context),
-                                icon: const Icon(Icons.history_rounded),
-                                label: Text(copy.historyTitle),
-                              ),
-                              FilledButton.tonalIcon(
-                                key: gardenButtonKey,
-                                onPressed: () => openGarden(context),
-                                icon: const Icon(Icons.yard_outlined),
-                                label: Text(copy.gardenTitle),
-                              ),
-                              FilledButton.tonalIcon(
-                                onPressed: () => openJourney(context),
-                                icon: const Icon(Icons.route_outlined),
-                                label: Text(copy.journeyTitle),
-                              ),
-                              TextButton.icon(
-                                onPressed: () => openBackup(context),
-                                icon: const Icon(Icons.inventory_2_outlined),
-                                label: Text(copy.backupTitle),
-                              ),
-                            ],
                           ),
                         ],
                       ),

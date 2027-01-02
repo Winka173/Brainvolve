@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../app/primary_navigation.dart';
 import '../../core/design/skill_palette.dart';
 import '../../core/design/bv_kit.dart';
 import '../../core/design/finite_motion.dart';
@@ -22,11 +23,15 @@ class HistoryScreen extends StatefulWidget {
     required this.store,
     required this.files,
     this.insights = false,
+    this.openRecap,
   });
 
   final GameHistoryStore store;
   final BackupFiles files;
   final bool insights;
+
+  /// The year at a glance, offered on Insights.
+  final ValueChanged<BuildContext>? openRecap;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -76,6 +81,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
     }
   }
 
+  void _open(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  void _export() => _open(
+    HistoryExportScreen(
+      store: widget.store,
+      files: widget.files,
+      game: _filter,
+    ),
+  );
+
   Future<void> _pickGame(AppLocalizations copy) async {
     final brightness = Theme.of(context).brightness;
     final choice = await showBvSheet<(GameDefinition?,)>(
@@ -124,91 +140,95 @@ class _HistoryScreenState extends State<HistoryScreen> {
               itemCount: _entries.length + 2,
               itemBuilder: (context, index) {
                 if (index == 0) {
-                  final tools = Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (widget.insights)
-                            FilledButton.tonalIcon(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => TrainingActivityScreen(
-                                    store: widget.store,
-                                  ),
-                                ),
-                              ),
-                              icon: const Icon(Icons.calendar_today_outlined),
-                              label: Text(copy.activityTitle),
-                            ),
-                          ActionChip(
-                            avatar: const Icon(Icons.filter_list_rounded),
-                            label: Text(
-                              _filter?.title(copy) ?? copy.historyAllGames,
-                            ),
-                            onPressed: () => _pickGame(copy),
+                  final game = _filter;
+                  final chips = Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        ActionChip(
+                          avatar: const Icon(Icons.filter_list_rounded),
+                          label: Text(
+                            game?.title(copy) ?? copy.historyAllGames,
                           ),
-                          if (_filter case final game?)
-                            FilledButton.tonalIcon(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => PersonalRecordsScreen(
-                                    store: widget.store,
-                                    game: game,
-                                  ),
-                                ),
+                          onPressed: () => _pickGame(copy),
+                        ),
+                        if (game != null) ...[
+                          ActionChip(
+                            avatar: const Icon(Icons.star_outline_rounded),
+                            label: Text(copy.historyPersonalBests),
+                            onPressed: () => _open(
+                              PersonalRecordsScreen(
+                                store: widget.store,
+                                game: game,
                               ),
-                              icon: const Icon(Icons.star_outline_rounded),
-                              label: Text(copy.historyPersonalBests),
                             ),
-                          if (_filter case final game?)
-                            FilledButton.tonalIcon(
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => PersonalScoreTrendsScreen(
-                                    store: widget.store,
-                                    game: game,
-                                  ),
-                                ),
+                          ),
+                          ActionChip(
+                            avatar: const Icon(Icons.bar_chart_rounded),
+                            label: Text(copy.historyScoreTrends),
+                            onPressed: () => _open(
+                              PersonalScoreTrendsScreen(
+                                store: widget.store,
+                                game: game,
                               ),
-                              icon: const Icon(Icons.bar_chart_rounded),
-                              label: Text(copy.historyScoreTrends),
                             ),
-                          FilledButton.tonalIcon(
-                            onPressed: () {
-                              final game = _filter;
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => HistoryExportScreen(
-                                    store: widget.store,
-                                    files: widget.files,
-                                    game: game,
-                                  ),
-                                ),
-                              );
-                            },
-                            icon: const Icon(Icons.download_outlined),
+                          ),
+                        ],
+                        if (!widget.insights)
+                          ActionChip(
+                            avatar: const Icon(Icons.download_outlined),
                             label: Text(copy.historyExport),
+                            onPressed: _export,
+                          ),
+                      ],
+                    ),
+                  );
+                  if (!widget.insights) return chips;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      BvPageHeader(title: copy.navInsights),
+                      const SizedBox(height: 4),
+                      BrainScoreCard(store: widget.store),
+                      BvGroup(
+                        children: [
+                          BvRow(
+                            icon: Icons.calendar_today_outlined,
+                            label: copy.activityTitle,
+                            onTap: () => _open(
+                              TrainingActivityScreen(store: widget.store),
+                            ),
+                          ),
+                          if (widget.openRecap case final open?)
+                            BvRow(
+                              icon: Icons.auto_awesome_rounded,
+                              label: copy.yearRecapTitle(DateTime.now().year),
+                              subtitle: copy.yearRecapSummary,
+                              onTap: () => open(context),
+                            ),
+                          BvRow(
+                            icon: Icons.download_outlined,
+                            label: copy.historyExport,
+                            onTap: _export,
                           ),
                         ],
                       ),
-                    ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            copy.historyTitle,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                      ),
+                      chips,
+                    ],
                   );
-                  return widget.insights
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            BvPageHeader(title: copy.navInsights),
-                            const SizedBox(height: 4),
-                            BrainScoreCard(store: widget.store),
-                            tools,
-                          ],
-                        )
-                      : tools;
                 }
                 if (index <= _entries.length) {
                   return BvReveal(
@@ -261,6 +281,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           copy.historyEmpty,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
+                        if (_filter == null) ...[
+                          const SizedBox(height: 14),
+                          // The way out of an empty page is the first game.
+                          FilledButton.icon(
+                            onPressed: () {
+                              Navigator.of(
+                                context,
+                              ).popUntil((route) => route.isFirst);
+                              trainTabTick.value++;
+                            },
+                            icon: const Icon(Icons.play_arrow_rounded),
+                            label: Text(copy.dailyTitle),
+                          ),
+                        ],
                       ],
                     ),
                   );

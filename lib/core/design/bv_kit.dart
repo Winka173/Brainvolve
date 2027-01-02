@@ -396,7 +396,7 @@ class BvPageHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final pushed = ModalRoute.of(context)?.canPop ?? false;
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(pushed ? 0 : 20, 16, 12, 8),
+      padding: EdgeInsetsDirectional.fromSTEB(pushed ? 0 : 4, 16, 4, 8),
       child: Row(
         crossAxisAlignment: pushed
             ? CrossAxisAlignment.start
@@ -435,6 +435,101 @@ class BvPageHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Related rows on one card under one heading: the way settings and short
+/// lists of places look everywhere in the app. The rows are [ListTile]s or
+/// [SwitchListTile]s with a plain icon in front.
+class BvGroup extends StatelessWidget {
+  const BvGroup({super.key, this.title, required this.children});
+
+  final String? title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title case final title?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+            child: Semantics(
+              header: true,
+              child: Text(title, style: theme.textTheme.titleLarge),
+            ),
+          ),
+        Card(
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          child: ListTileTheme.merge(
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 4, 12, 4),
+            shape: const RoundedRectangleBorder(),
+            minTileHeight: 60,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, row) in children.indexed) ...[
+                  if (i > 0)
+                    Divider(
+                      height: 1,
+                      indent: 56,
+                      color: theme.colorScheme.outlineVariant.withValues(
+                        alpha: .5,
+                      ),
+                    ),
+                  row,
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A row of a [BvGroup] that opens something. [subtitle] says what is set now,
+/// or what is behind the row.
+class BvRow extends StatelessWidget {
+  const BvRow({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.subtitle,
+    this.trailing,
+    this.leading,
+  });
+
+  final IconData icon;
+  final String label;
+  final String? subtitle;
+  final Widget? leading;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: ListTile(
+      enabled: onTap != null,
+      leading: leading ?? Icon(icon),
+      title: Text(label),
+      subtitle: switch (subtitle) {
+        final text? => Text(text),
+        null => null,
+      },
+      trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
+      onTap: onTap == null
+          ? null
+          : () {
+              HapticFeedback.selectionClick();
+              onTap!();
+            },
+    ),
+  );
 }
 
 /// A picture from `assets/art/brand/`. [grey] shows it as locked.

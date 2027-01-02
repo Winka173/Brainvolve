@@ -64,17 +64,6 @@ class TrainingSetupScreen extends StatelessWidget {
                   ],
                   _options(
                     context,
-                    copy.language,
-                    AppLanguage.values,
-                    values.language,
-                    (option) => switch (option) {
-                      AppLanguage.system => copy.settingsSystem,
-                      _ => option.nativeName!,
-                    },
-                    (option) => SettingsChange(language: option),
-                  ),
-                  _options(
-                    context,
                     copy.setupGoal,
                     TrainingGoal.values,
                     values.trainingGoal,
@@ -91,7 +80,9 @@ class TrainingSetupScreen extends StatelessWidget {
                   ),
                   Card(
                     margin: const EdgeInsets.only(bottom: 12),
+                    clipBehavior: Clip.antiAlias,
                     child: ExpansionTile(
+                      shape: const Border(),
                       leading: const Icon(Icons.accessibility_new_rounded),
                       title: Text(copy.setupAccessibility),
                       childrenPadding: const EdgeInsets.only(bottom: 8),
@@ -160,39 +151,41 @@ class TrainingSetupScreen extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: Material(
-          elevation: 2,
-          child: SafeArea(
-            top: false,
-            child: Center(
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        FilledButton(
-                          onPressed: finish,
-                          child: Text(copy.setupDone),
-                        ),
-                        if (!values.trainingSetupSeen)
-                          TextButton(
-                            onPressed: finish,
-                            child: Text(copy.setupSkip),
+        // Every choice is saved at once; later visits just go back.
+        bottomNavigationBar: values.trainingSetupSeen
+            ? null
+            : Material(
+                elevation: 2,
+                child: SafeArea(
+                  top: false,
+                  child: Center(
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 640),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            children: [
+                              FilledButton(
+                                onPressed: finish,
+                                child: Text(copy.setupDone),
+                              ),
+                              TextButton(
+                                onPressed: finish,
+                                child: Text(copy.setupSkip),
+                              ),
+                            ],
                           ),
-                      ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
       );
     },
   );

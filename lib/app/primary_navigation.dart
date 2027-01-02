@@ -51,16 +51,24 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
   void initState() {
     super.initState();
     homeTabTick.addListener(_openHome);
+    gamesTabTick.addListener(_openGames);
+    trainTabTick.addListener(_openTrain);
   }
 
   @override
   void dispose() {
     homeTabTick.removeListener(_openHome);
+    gamesTabTick.removeListener(_openGames);
+    trainTabTick.removeListener(_openTrain);
     super.dispose();
   }
 
-  void _openHome() => setState(() {
-    _selected = _Destination.home;
+  void _openHome() => _open(_Destination.home);
+  void _openGames() => _open(_Destination.games);
+  void _openTrain() => _open(_Destination.train);
+
+  void _open(_Destination destination) => setState(() {
+    _selected = destination;
     _compact = false;
   });
 
@@ -239,6 +247,11 @@ final scrollToTopTick = ValueNotifier<int>(0);
 
 /// Opens the Home tab, for "Back to home" on a pushed screen.
 final homeTabTick = ValueNotifier<int>(0);
+
+/// Open the Games and the Train tab, for "All games" on Home and for pages
+/// that have nothing to show before the first game.
+final gamesTabTick = ValueNotifier<int>(0);
+final trainTabTick = ValueNotifier<int>(0);
 
 /// Gives a scroll view a controller that returns to the top on
 /// [scrollToTopTick].

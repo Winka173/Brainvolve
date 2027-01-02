@@ -42,6 +42,7 @@ class TodayCard extends StatefulWidget {
     required this.openChallenge,
     required this.openQuick,
     required this.openSkill,
+    this.newcomer,
     this.now,
   });
 
@@ -51,6 +52,9 @@ class TodayCard extends StatefulWidget {
   final VoidCallback? openChallenge;
   final VoidCallback? openQuick;
   final ValueChanged<SkillAxis> openSkill;
+
+  /// Shown between the greeting and the card until something was played.
+  final Widget? newcomer;
   final DateTime Function()? now;
 
   @override
@@ -276,6 +280,10 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
             fontWeight: FontWeight.w800,
           ),
         ),
+        if (widget.newcomer case final newcomer?) ...[
+          const SizedBox(height: 10),
+          newcomer,
+        ],
         const SizedBox(height: 18),
         Stack(
           clipBehavior: Clip.none,

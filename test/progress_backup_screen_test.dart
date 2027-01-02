@@ -66,6 +66,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Progress backup'), 200);
       await tap('Progress backup');
       await tap('Open backup file');
       expect(
@@ -85,7 +88,6 @@ void main() {
       await tap('Replace progress');
       expect(find.text('Imported 1 · Updated 0'), findsOneWidget);
 
-      await tap('Prepare backup file');
       await tap('Save backup file');
       final exported = ProgressBackup.decode(files.output!);
       expect(exported.version, ProgressBackup.latestVersion);
@@ -164,6 +166,9 @@ void _setTest() => testWidgets(
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Progress backup'), 200);
     await tap('Progress backup');
     files.input = parts.last;
     await tap('Open backup file');
@@ -184,7 +189,7 @@ void _setTest() => testWidgets(
     await tester.pumpAndSettle();
     expect(find.text('Imported $total · Updated 0'), findsOneWidget);
 
-    await tap('Prepare backup file');
+    await tap('Save backup file');
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(seconds: 2)),
     );

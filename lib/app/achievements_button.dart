@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/design/bv_kit.dart';
 import '../core/design/finite_motion.dart';
 import '../core/storage/game_history.dart';
 import '../features/insights/achievements.dart';
@@ -7,7 +8,7 @@ import '../features/insights/achievements_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'today_card.dart';
 
-/// The home Achievements button. When a new achievement is earned, a trophy
+/// The home Achievements row. When a new achievement is earned, a trophy
 /// flies into it and a dot marks it until the player opens the screen.
 class AchievementsButton extends StatefulWidget {
   const AchievementsButton({super.key, required this.history});
@@ -89,9 +90,12 @@ class _AchievementsButtonState extends State<AchievementsButton>
       child: Badge(
         isLabelVisible: _fresh,
         smallSize: 10,
-        child: FilledButton.tonalIcon(
+        offset: const Offset(-10, 10),
+        child: BvRow(
           key: _key,
-          onPressed: () {
+          icon: Icons.emoji_events_outlined,
+          label: copy.achievementsTitle,
+          onTap: () {
             setState(() => _fresh = false);
             Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -99,8 +103,6 @@ class _AchievementsButtonState extends State<AchievementsButton>
               ),
             );
           },
-          icon: const Icon(Icons.emoji_events_outlined),
-          label: Text(copy.achievementsTitle),
         ),
       ),
     );

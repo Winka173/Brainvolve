@@ -16,10 +16,10 @@ class SettingsController extends ChangeNotifier {
   bool get busy => _busy;
   bool get available => _available;
 
-  Future<void> load() => _perform(store.readSettings);
+  Future<void> load() => _run();
 
   Future<void> change(SettingsChange next) async {
-    if (_busy || _disposed) return;
+    if (_disposed) return;
     final pending = _pending;
     _pending = SettingsChange(
       language: next.language ?? pending?.language,
@@ -33,23 +33,34 @@ class SettingsController extends ChangeNotifier {
       trainingDuration: next.trainingDuration ?? pending?.trainingDuration,
     );
     _values = _values.apply(next);
+    notifyListeners();
     await retry();
   }
 
-  Future<void> retry() {
-    final pending = _pending;
-    return pending == null
-        ? load()
-        : _perform(() => store.updateSettings(pending));
-  }
+  Future<void> retry() => _run();
 
-  Future<void> _perform(Future<AppSettings> Function() action) async {
-    if (_busy || _disposed) return;
+  Future<void>? _running;
+
+  /// Saves what is pending, or reads the store when nothing is. A change made
+  /// during a save is saved right after it.
+  Future<void> _run() => _running ??= _perform().whenComplete(() {
+    _running = null;
+  });
+
+  Future<void> _perform() async {
+    if (_disposed) return;
     _busy = true;
     notifyListeners();
     try {
-      _values = await action();
-      _pending = null;
+      do {
+        final sent = _pending;
+        final stored = sent == null
+            ? await store.readSettings()
+            : await store.updateSettings(sent);
+        if (identical(_pending, sent)) _pending = null;
+        final later = _pending;
+        _values = later == null ? stored : stored.apply(later);
+      } while (_pending != null && !_disposed);
       _available = true;
     } on Object {
       _available = false;

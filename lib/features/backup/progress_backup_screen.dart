@@ -132,11 +132,22 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
         _prepared = files;
         _saved = 0;
       });
+      // One file goes straight on; a set first says how many there are.
+      if (files.length == 1) {
+        try {
+          await _write();
+        } finally {
+          // A save that was called off starts again with the newest progress.
+          if (mounted) setState(() => _prepared = null);
+        }
+      }
     }
   });
 
   /// Saves the next file; a set of several parts takes one save per part.
-  Future<void> _save() => _perform(() async {
+  Future<void> _save() => _perform(_write);
+
+  Future<void> _write() async {
     final files = _prepared!;
     final single = files.length == 1;
     if (await widget.files.save(
@@ -150,7 +161,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
         _show(_Message.exported);
       }
     }
-  });
+  }
 
   /// Opens one backup file, or adds one part of a set until it is complete.
   Future<void> _pick() => _perform(() async {
@@ -268,25 +279,19 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                 children: [
                   Text(copy.backupPrivacy, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 20),
-                  if (_prepared == null)
-                    OutlinedButton.icon(
-                      onPressed: _busy ? null : _prepare,
-                      icon: const Icon(Icons.download_rounded),
-                      label: Text(copy.backupPrepare),
-                    )
-                  else
-                    FilledButton.icon(
-                      onPressed: _busy ? null : _save,
-                      icon: const Icon(Icons.save_alt_rounded),
-                      label: Text(
-                        _prepared!.length == 1
-                            ? copy.backupSave
-                            : copy.backupSavePart(
-                                _saved + 1,
-                                _prepared!.length,
-                              ),
-                      ),
+                  FilledButton.icon(
+                    onPressed: _busy
+                        ? null
+                        : _prepared == null
+                        ? _prepare
+                        : _save,
+                    icon: const Icon(Icons.save_alt_rounded),
+                    label: Text(
+                      _prepared == null || _prepared!.length == 1
+                          ? copy.backupSave
+                          : copy.backupSavePart(_saved + 1, _prepared!.length),
                     ),
+                  ),
                   if (_prepared case final files? when files.length > 1) ...[
                     const SizedBox(height: 8),
                     Text(copy.backupSetHelp(files.length)),

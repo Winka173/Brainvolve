@@ -283,8 +283,17 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // The page's name stands over its search field.
+                  if (!(ModalRoute.of(context)?.canPop ?? false) && !compact)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: KeyedSubtree(
+                        key: _shelfKey,
+                        child: BvPageHeader(title: copy.gameLibrary),
+                      ),
+                    ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    padding: EdgeInsets.fromLTRB(16, compact ? 12 : 4, 16, 0),
                     child: compact
                         ? Row(
                             spacing: 12,
@@ -345,12 +354,6 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               ScrollViewKeyboardDismissBehavior.onDrag,
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                           children: [
-                            if (!(ModalRoute.of(context)?.canPop ?? false) &&
-                                MediaQuery.sizeOf(context).height >= 500)
-                              KeyedSubtree(
-                                key: _shelfKey,
-                                child: BvPageHeader(title: copy.gameLibrary),
-                              ),
                             if (!compact) chipsRow,
                             if (!compact) const SizedBox(height: 12),
                             if (browsing && favourites.isNotEmpty)
@@ -415,6 +418,20 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                 ),
                               ],
                             ),
+                            // Holding a card is the only way in; say so until
+                            // the first favourite is there.
+                            if (browsing &&
+                                favourites.isEmpty &&
+                                widget.saveFavourites != null)
+                              Text(
+                                copy.libraryFavouriteHint,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
                             const SizedBox(height: 8),
                             if (games.isEmpty) ...[
                               Padding(
@@ -485,6 +502,10 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                                             ),
                                                         isNew:
                                                             _historyLoaded &&
+                                                            // Before the first
+                                                            // game all are new.
+                                                            _recent
+                                                                .isNotEmpty &&
                                                             !recentOrder
                                                                 .containsKey(
                                                                   games[i],

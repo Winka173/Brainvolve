@@ -120,11 +120,11 @@ void main() {
     (tester) async {
       await _open(tester, const Locale('en'));
       expect(find.text('Reaction Tap'), findsOneWidget);
-      await tester.tap(find.text('Untimed scoring'));
+      await tester.tap(find.text('No timer'));
       await tester.pumpAndSettle();
       expect(find.text('Reaction Tap'), findsNothing);
       expect(find.text('Dual Task'), findsOneWidget);
-      await tester.tap(find.text('Practice available'));
+      await tester.tap(find.text('Practice round'));
       await tester.pumpAndSettle();
       expect(find.text('Logic Grid'), findsOneWidget);
       expect(find.text('Memory Grid'), findsOneWidget);

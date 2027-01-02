@@ -7,7 +7,11 @@ import 'package:url_launcher/url_launcher.dart' as launcher;
 import '../../core/cloud/cloud_account.dart';
 import '../../core/cloud/cloud_sync.dart';
 import '../../core/storage/progress_backup.dart';
+import '../../core/design/busy_over.dart';
+import '../../core/design/bv_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../settings/settings_screen.dart' show brainvolvePrivacyPolicy;
+import 'account_row.dart';
 
 /// Optional cloud account: sign in with Google (or Apple on Apple devices),
 /// back up progress, restore on another device, delete the account. Everything
@@ -22,10 +26,6 @@ class CloudScreen extends StatefulWidget {
 }
 
 class _CloudScreenState extends State<CloudScreen> {
-  static final _privacyPolicy = Uri.parse(
-    'https://winka.top/en/apps/brainvolve/privacy/',
-  );
-
   var _deleting = false;
   var _busy = false;
   String? _message;
@@ -99,7 +99,11 @@ class _CloudScreenState extends State<CloudScreen> {
             constraints: const BoxConstraints(maxWidth: 520),
             child: ListenableBuilder(
               listenable: account,
-              builder: (context, _) => _body(copy),
+              builder: (context, _) => BusyOver(
+                busy: _busy || account.backingUp,
+                label: copy.backupWorking,
+                child: _body(copy),
+              ),
             ),
           ),
         ),
@@ -135,10 +139,33 @@ class _CloudScreenState extends State<CloudScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         if (!account.signedIn) ...[
-          Text(copy.cloudSignInTitle, style: theme.textTheme.titleLarge),
+          Semantics(
+            header: true,
+            child: Text(
+              copy.cloudSignInTitle,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          for (final (icon, text) in [
+            (Icons.cloud_upload_outlined, copy.accountBenefitBackup),
+            (Icons.devices_rounded, copy.accountBenefitDevice),
+            (Icons.leaderboard_outlined, copy.accountBenefitCompare),
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icon, color: theme.colorScheme.primary),
+                  const SizedBox(width: 14),
+                  Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
+                ],
+              ),
+            ),
           const SizedBox(height: 8),
-          Text(copy.cloudSignInBody),
-          const SizedBox(height: 16),
           for (final provider in CloudAccount.offeredProviders) ...[
             _ProviderButton(
               provider: provider,
@@ -151,93 +178,90 @@ class _CloudScreenState extends State<CloudScreen> {
             ),
             const SizedBox(height: 12),
           ],
+          Text(
+            copy.cloudSignInBody,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
         ] else ...[
-          if (account.needsRestore)
-            Card(
-              color: theme.colorScheme.tertiaryContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(copy.cloudSyncConflict),
+          BvGroup(
+            children: [
+              ListTile(
+                leading: AccountAvatar(account: account),
+                title: Text(account.email ?? copy.cloudSignedInAs),
+                subtitle: account.needsRestore
+                    ? Text(copy.cloudSignedInAs)
+                    : Text(accountStatus(context, account)),
               ),
-            ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.cloud_done_outlined),
-              title: Text(copy.cloudSignedInAs),
-              subtitle: Text(account.email ?? ''),
-            ),
+            ],
           ),
           const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: _busy || account.sync == null
-                ? null
-                : () => _run(() async {
-                    final outcome = await account.sync!.push();
-                    if (outcome is CloudSyncPushed) {
-                      await account.sync!.submitRecentScores();
-                    }
-                    return switch (outcome) {
-                      CloudSyncPushed() => (copy.cloudSyncDone, false),
-                      // The card above says it.
-                      CloudSyncConflict() => (null, false),
-                      CloudSyncFailed(error: BackupTooLarge()) => (
-                        copy.backupTooLarge,
-                        true,
-                      ),
-                      _ => (copy.cloudSyncFailed, true),
-                    };
-                  }),
-            icon: const Icon(Icons.cloud_upload_outlined),
-            label: Text(copy.cloudBackupNow),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _busy || account.sync == null
-                ? null
-                : () async {
-                    final confirmed = await showDialog<bool>(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: Text(copy.cloudRestoreTitle),
-                        content: Text(copy.cloudRestoreConfirm),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context, false),
-                            child: Text(
-                              MaterialLocalizations.of(
-                                context,
-                              ).cancelButtonLabel,
-                            ),
-                          ),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(context, true),
-                            child: Text(copy.cloudRestoreTitle),
-                          ),
-                        ],
-                      ),
-                    );
-                    if (confirmed != true || !mounted) return;
-                    await _run(() async {
-                      final outcome = await account.sync!.restore();
-                      return switch (outcome) {
-                        CloudSyncRestored(:final report, :final unreadable) => (
-                          [
-                            copy.cloudRestoreDone(
-                              report.added + report.updated,
-                            ),
-                            if (unreadable > 0)
-                              copy.backupUnreadable(unreadable),
-                          ].join('\n'),
-                          false,
+          if (account.needsRestore)
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              color: theme.colorScheme.tertiaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        copy.accountWaiting,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: theme.colorScheme.onTertiaryContainer,
                         ),
-                        CloudSyncEmpty() => (copy.cloudRestoreEmpty, false),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      copy.cloudSyncConflict,
+                      style: TextStyle(
+                        color: theme.colorScheme.onTertiaryContainer,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else ...[
+            Text(copy.accountBenefitBackup),
+            const SizedBox(height: 12),
+          ],
+          // What to do next stands first: add the waiting progress, or back up.
+          if (account.needsRestore) ...[
+            _restoreButton(copy, first: true),
+            const SizedBox(height: 8),
+          ] else
+            FilledButton.icon(
+              onPressed: _busy || account.sync == null
+                  ? null
+                  : () => _run(() async {
+                      final outcome = await account.sync!.push();
+                      if (outcome is CloudSyncPushed) {
+                        await account.sync!.submitRecentScores();
+                      }
+                      return switch (outcome) {
+                        CloudSyncPushed() => (copy.cloudSyncDone, false),
+                        // The card above says it.
+                        CloudSyncConflict() => (null, false),
+                        CloudSyncFailed(error: BackupTooLarge()) => (
+                          copy.backupTooLarge,
+                          true,
+                        ),
                         _ => (copy.cloudSyncFailed, true),
                       };
-                    });
-                  },
-            icon: const Icon(Icons.cloud_download_outlined),
-            label: Text(copy.cloudRestoreTitle),
-          ),
+                    }),
+              icon: const Icon(Icons.cloud_upload_outlined),
+              label: Text(copy.cloudBackupNow),
+            ),
+          if (!account.needsRestore) ...[
+            const SizedBox(height: 8),
+            _restoreButton(copy, first: false),
+          ],
           if (nearButtons) ...said,
           const SizedBox(height: 8),
           OutlinedButton(
@@ -270,7 +294,7 @@ class _CloudScreenState extends State<CloudScreen> {
           child: TextButton(
             onPressed: () => launcher
                 .launchUrl(
-                  _privacyPolicy,
+                  brainvolvePrivacyPolicy,
                   mode: launcher.LaunchMode.externalApplication,
                 )
                 .ignore(),
@@ -279,6 +303,52 @@ class _CloudScreenState extends State<CloudScreen> {
         ),
       ],
     );
+  }
+
+  Widget _restoreButton(AppLocalizations copy, {required bool first}) {
+    final onPressed = _busy || account.sync == null
+        ? null
+        : () async {
+            final confirmed = await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text(copy.cloudRestoreTitle),
+                content: Text(copy.cloudRestoreConfirm),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(
+                      MaterialLocalizations.of(context).cancelButtonLabel,
+                    ),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: Text(copy.cloudRestoreTitle),
+                  ),
+                ],
+              ),
+            );
+            if (confirmed != true || !mounted) return;
+            await _run(() async {
+              final outcome = await account.sync!.restore();
+              return switch (outcome) {
+                CloudSyncRestored(:final report, :final unreadable) => (
+                  [
+                    copy.cloudRestoreDone(report.added + report.updated),
+                    if (unreadable > 0) copy.backupUnreadable(unreadable),
+                  ].join('\n'),
+                  false,
+                ),
+                CloudSyncEmpty() => (copy.cloudRestoreEmpty, false),
+                _ => (copy.cloudSyncFailed, true),
+              };
+            });
+          };
+    const icon = Icon(Icons.cloud_download_outlined);
+    final label = Text(copy.cloudRestoreTitle);
+    return first
+        ? FilledButton.icon(onPressed: onPressed, icon: icon, label: label)
+        : OutlinedButton.icon(onPressed: onPressed, icon: icon, label: label);
   }
 
   /// First the provider's sign-in again, then the final question.

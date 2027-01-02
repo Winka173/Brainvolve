@@ -65,6 +65,10 @@ class CloudAccount extends ChangeNotifier {
   /// The shared instance, or null when the cloud is not configured.
   static CloudAccount? get instance => _instance;
 
+  /// [instance] for widgets on the first screen, which is there before the
+  /// account has started.
+  static final current = ValueNotifier<CloudAccount?>(null);
+
   /// Boots Supabase once at startup when dart-defines are present. Safe to
   /// call in every case; a no-op without configuration.
   static Future<CloudAccount?> boot({
@@ -96,6 +100,7 @@ class CloudAccount extends ChangeNotifier {
       onHide: () => unawaited(account.autoBackup()),
     );
     account._refresh();
+    current.value = account;
     return account;
   }
 
@@ -216,6 +221,7 @@ class CloudAccount extends ChangeNotifier {
     }
     _autoRunning = true;
     _lastAutoBackup = at;
+    _changed();
     try {
       final outcome = await sync.push(skipUnchanged: true);
       if (outcome is CloudSyncPushed) {
@@ -223,11 +229,35 @@ class CloudAccount extends ChangeNotifier {
       }
     } finally {
       _autoRunning = false;
+      _changed();
     }
+  }
+
+  var _disposed = false;
+
+  void _changed() {
+    if (!_disposed) notifyListeners();
+  }
+
+  /// An automatic backup is on its way.
+  bool get backingUp => _autoRunning;
+
+  DateTime? _lastBackup;
+
+  /// When this device last sent its progress to the account.
+  DateTime? get lastBackup => _lastBackup;
+
+  Future<void> noteBackup(DateTime at) async {
+    final userId = _userId;
+    if (userId == null) return;
+    _lastBackup = at;
+    _changed();
+    await _marks?.save('cloud_backup_at.$userId', at.toUtc().toIso8601String());
   }
 
   @override
   void dispose() {
+    _disposed = true;
     _lifecycle?.dispose();
     super.dispose();
   }
@@ -286,6 +316,7 @@ class CloudAccount extends ChangeNotifier {
     _revision = 0;
     _needsRestore = false;
     _lastAutoBackup = null;
+    _lastBackup = null;
     lastPushedHash = null;
     _identityConfirmed = false;
     _appleCode = null;
@@ -302,6 +333,13 @@ class CloudAccount extends ChangeNotifier {
     if (stored != null && _userId == userId) {
       _revision = stored;
       notifyListeners();
+    }
+    final backedUp = DateTime.tryParse(
+      await _marks?.load('cloud_backup_at.$userId') ?? '',
+    );
+    if (backedUp != null && _userId == userId) {
+      _lastBackup ??= backedUp;
+      _changed();
     }
   }
 
@@ -414,6 +452,11 @@ class CloudAccount extends ChangeNotifier {
         return;
       }
       _refresh();
+      // A fresh sign-in backs up at once. If the account already holds progress
+      // of another device, that is found here and offered, not hours later.
+      if (state.event == AuthChangeEvent.signedIn && !_identityConfirmed) {
+        unawaited(autoBackup());
+      }
     },
     // The stream also reports failed token refreshes (offline); the session
     // itself stays, so there is nothing to do.

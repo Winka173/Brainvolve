@@ -136,6 +136,7 @@ class CloudSync {
             return CloudSyncConflict();
           }
           account.lastPushedHash = hash;
+          await account.noteBackup(DateTime.now());
           await account.saveUnconfirmedPushes(const {});
           return CloudSyncPushed(revision);
         } on Object catch (error) {

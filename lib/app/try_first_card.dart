@@ -60,8 +60,9 @@ class _TryFirstCardState extends State<TryFirstCard> with RouteAware {
     if (!_show) return const SizedBox.shrink();
     final copy = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 4),
       child: Card(
+        margin: EdgeInsets.zero,
         color: Theme.of(context).colorScheme.secondaryContainer,
         child: ListTile(
           contentPadding: const EdgeInsets.all(14),

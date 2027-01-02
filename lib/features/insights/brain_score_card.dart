@@ -19,19 +19,36 @@ class BrainScoreCard extends StatefulWidget {
 class _BrainScoreCardState extends State<BrainScoreCard> {
   int? _days = 7;
 
+  late final Future<List<HistoryEntry>> _history = _read();
+
+  Future<List<HistoryEntry>> _read() async {
+    try {
+      return await widget.store.historyForExport();
+    } on HistoryExportTooLarge {
+      // Very long histories: the latest sessions decide the score anyway.
+      return (await widget.store.completedHistory(limit: 500)).entries;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return FutureBuilder<List<HistoryEntry>>(
-      future: widget.store.historyForExport(),
-      builder: (context, snap) {
-        final history = snap.data ?? const <HistoryEntry>[];
-        return _body(copy, history);
-      },
+      future: _history,
+      builder: (context, snap) => _body(
+        copy,
+        snap.data ?? const <HistoryEntry>[],
+        // A score of 0 is a claim; until the games are read there is none.
+        known: snap.hasData,
+      ),
     );
   }
 
-  Widget _body(AppLocalizations copy, List<HistoryEntry> history) {
+  Widget _body(
+    AppLocalizations copy,
+    List<HistoryEntry> history, {
+    required bool known,
+  }) {
     final score = brainScore(history);
     final series = dailyScores(history, days: _days);
     final theme = Theme.of(context);
@@ -63,12 +80,11 @@ class _BrainScoreCardState extends State<BrainScoreCard> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${score.value}',
+                      known ? '${score.value}' : '–',
                       style: theme.textTheme.displaySmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.primary,
                       ),
-                      semanticsLabel: copy.brainScoreTitle,
                     ),
                     if (score.weeklyChange != 0)
                       Text(

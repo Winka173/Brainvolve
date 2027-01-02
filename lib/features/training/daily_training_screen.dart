@@ -129,7 +129,7 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                 final plan = snapshot.data;
                 if (plan == null) {
                   return ListView(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 26),
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 26),
                     children: [
                       BvPageHeader(title: copy.dailyTitle),
                       const SizedBox(height: 14),
@@ -157,7 +157,7 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                 final goal = widget.settings.trainingGoal;
                 final duration = widget.settings.trainingDuration;
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 26),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 26),
                   children: [
                     BvPageHeader(
                       title: copy.dailyTitle,
@@ -166,7 +166,7 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                       ).formatFullDate(plan.date),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: Text(
                         plan.closed ? copy.dailyClosed : copy.dailyIntro,
                       ),

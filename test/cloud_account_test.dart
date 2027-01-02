@@ -68,8 +68,10 @@ class _Auth {
         deletionBodies.add(jsonDecode(body));
         deletions++;
       } else if (path.startsWith('/rest/')) {
-        revisions.add((jsonDecode(body) as Map)['expected_revision']);
-        answer = 9;
+        if (jsonDecode(body) case {'expected_revision': final int revision}) {
+          revisions.add(revision);
+          answer = revision + 1;
+        }
       }
       request.response.write(jsonEncode(answer));
       await request.response.close();
@@ -162,7 +164,8 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 100));
     loaded.complete('8');
     expect(await push, isA<CloudSyncPushed>());
-    expect(auth.revisions, [8]);
+    // The backup of the fresh sign-in goes first, then the one asked for.
+    expect(auth.revisions, [8, 9]);
     await auth.server.close(force: true);
   });
 

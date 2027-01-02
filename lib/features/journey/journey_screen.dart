@@ -63,7 +63,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             child: FutureBuilder<TrainingProgress>(
               future: _progress,
               builder: (context, snapshot) => ListView(
-                padding: const EdgeInsets.fromLTRB(14, 0, 14, 30),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 30),
                 children: [
                   BvPageHeader(title: copy.journeyTitle),
                   if (snapshot.connectionState != ConnectionState.done)
@@ -89,6 +89,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   Widget _details(AppLocalizations copy, TrainingProgress progress) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final utc = DateTime.now().toUtc();
     final level = progress.level;
     final levelExperience = progress.levelExperience;
     final requirement = progress.levelRequirement;
@@ -217,7 +218,16 @@ class _JourneyScreenState extends State<JourneyScreen> {
             TrainingProgress.dailyLimit,
           ),
         ),
-        Text(copy.journeyDayHelp, style: theme.textTheme.bodySmall),
+        Text(
+          copy.journeyDayHelp(
+            TrainingProgress.dailyLimit,
+            // The count follows the UTC day; say when that is here.
+            TimeOfDay.fromDateTime(
+              DateTime.utc(utc.year, utc.month, utc.day + 1).toLocal(),
+            ).format(context),
+          ),
+          style: theme.textTheme.bodySmall,
+        ),
         if (progress.creditedSessions == 0)
           Padding(
             padding: const EdgeInsets.only(top: 10),

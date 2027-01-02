@@ -65,17 +65,20 @@ void main() {
     addTearDown(store.close);
     await _open(tester, store, settings: _SlowSettings(store));
     await _openSettings(tester);
-    await tester.scrollUntilVisible(find.text('Dark'), 150);
-    await tester.ensureVisible(find.text('Dark'));
+    await tester.scrollUntilVisible(find.text('Appearance'), 150);
+    await tester.ensureVisible(find.text('Appearance'));
     await tester.pump();
     await tester.drag(find.byType(ListView).last, const Offset(0, 90));
     await tester.pumpAndSettle();
-    final motion = find.text('Reduce motion');
-    final before = tester.getTopLeft(motion).dy;
+    await tester.tap(find.text('Appearance'));
+    await tester.pumpAndSettle();
+    // The sheet has the same title, so the row is the first one.
+    final row = find.text('Appearance').first;
+    final before = tester.getTopLeft(row).dy;
     await tester.tap(find.text('Dark'));
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 60));
-      expect(tester.getTopLeft(motion).dy, closeTo(before, 1));
+      expect(tester.getTopLeft(row).dy, closeTo(before, 1));
     }
     await tester.pumpAndSettle();
     expect((await store.readSettings()).appearance, AppAppearance.dark);
@@ -90,8 +93,14 @@ void main() {
     await _openSettings(tester);
     final en = lookupAppLocalizations(const Locale('en'));
     final vi = lookupAppLocalizations(const Locale('vi'));
+    await _press(tester, en.language);
+    await tester.enterText(find.byType(TextField), 'viet');
+    await tester.pumpAndSettle();
+    expect(find.text('Deutsch'), findsNothing);
     await _press(tester, en.vietnamese);
+    await _press(tester, vi.settingsAppearance);
     await _press(tester, vi.settingsDark);
+    await _press(tester, vi.settingsTextSize);
     await _press(tester, vi.settingsLarge);
     await _press(tester, vi.settingsMotion);
     final settings = await store.readSettings();
@@ -101,8 +110,8 @@ void main() {
     expect(settings.textSize, AppTextSize.large);
     await tester.pumpWidget(const SizedBox());
     await _open(tester, store);
-    expect(find.byTooltip('Menu'), findsOneWidget);
-    final context = tester.element(find.byTooltip('Menu'));
+    expect(find.byTooltip(vi.settingsTitle), findsOneWidget);
+    final context = tester.element(find.byTooltip(vi.settingsTitle));
     expect(Theme.of(context).brightness, Brightness.dark);
     expect(MediaQuery.textScalerOf(context).scale(20), 26);
     expect(MediaQuery.disableAnimationsOf(context), isTrue);
@@ -204,7 +213,6 @@ Future<void> _open(
   await tester.pumpAndSettle();
 }
 
-/// Settings now sit in the Home menu sheet.
 /// The app reads a real database; under a busy full suite the first read
 /// can land after pumpAndSettle, so wait (bounded) until [finder] appears.
 Future<void> _settle(WidgetTester tester, Finder finder) async {
@@ -217,10 +225,8 @@ Future<void> _settle(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _openSettings(WidgetTester tester) async {
-  await _settle(tester, find.byTooltip('Menu'));
-  await tester.tap(find.byTooltip('Menu'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Settings'));
+  await _settle(tester, find.byTooltip('Settings'));
+  await tester.tap(find.byTooltip('Settings'));
   await tester.pumpAndSettle();
   await _settle(tester, find.byType(Scaffold));
 }

@@ -51,7 +51,7 @@ YearRecap yearRecap(Iterable<HistoryEntry> history, int year) {
   );
 }
 
-class YearRecapScreen extends StatelessWidget {
+class YearRecapScreen extends StatefulWidget {
   const YearRecapScreen({
     super.key,
     required this.history,
@@ -66,15 +66,57 @@ class YearRecapScreen extends StatelessWidget {
   final DateTime Function()? now;
 
   @override
+  State<YearRecapScreen> createState() => _YearRecapScreenState();
+}
+
+class _YearRecapScreenState extends State<YearRecapScreen> {
+  late Future<Iterable<HistoryEntry>> _history = widget.history();
+  late final int _now = (widget.now ?? DateTime.now)().year;
+  int? _chosen;
+
+  @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final year = (now ?? DateTime.now)().year;
+    return FutureBuilder<Iterable<HistoryEntry>>(
+      future: _history,
+      builder: (context, snap) {
+        final history = snap.data ?? const <HistoryEntry>[];
+        final last = history.any((e) => e.completedAt.year == _now - 1);
+        final current = history.any((e) => e.completedAt.year == _now);
+        // In January the year worth looking at is the one that just ended.
+        final year = _chosen ?? (last && !current ? _now - 1 : _now);
+        return _page(context, copy, snap, year, years: last);
+      },
+    );
+  }
+
+  Widget _page(
+    BuildContext context,
+    AppLocalizations copy,
+    AsyncSnapshot<Iterable<HistoryEntry>> snap,
+    int year, {
+    required bool years,
+  }) {
     return Scaffold(
       appBar: AppBar(title: Text(copy.yearRecapTitle(year))),
       body: SafeArea(
-        child: FutureBuilder<Iterable<HistoryEntry>>(
-          future: history(),
-          builder: (context, snap) {
+        child: Builder(
+          builder: (context) {
+            if (snap.hasError) {
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(copy.historyLoadFailed),
+                    TextButton(
+                      onPressed: () =>
+                          setState(() => _history = widget.history()),
+                      child: Text(copy.reloadSession),
+                    ),
+                  ],
+                ),
+              );
+            }
             if (!snap.hasData) {
               return const Center(child: CircularProgressIndicator());
             }
@@ -89,6 +131,20 @@ class YearRecapScreen extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (years) ...[
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final y in [_now - 1, _now])
+                        ChoiceChip(
+                          label: Text('$y'),
+                          selected: y == year,
+                          onSelected: (_) => setState(() => _chosen = y),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Text(copy.yearRecapIntro),
                 const SizedBox(height: 12),
                 if (r.sessions == 0)
@@ -109,12 +165,12 @@ class YearRecapScreen extends StatelessWidget {
                   if (r.topSkill != null)
                     stat(
                       Icons.psychology_rounded,
-                      copy.yearRecapSkill(skillName(copy, r.topSkill!)),
+                      copy.yearRecapSkill(widget.skillName(copy, r.topSkill!)),
                     ),
                   if (r.favourite != null)
                     stat(
                       Icons.favorite_rounded,
-                      copy.yearRecapGame(gameTitle(copy, r.favourite!)),
+                      copy.yearRecapGame(widget.gameTitle(copy, r.favourite!)),
                     ),
                   stat(
                     Icons.workspace_premium_rounded,

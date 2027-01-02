@@ -218,10 +218,7 @@ void main() {
 
       // A page with a bar of its own, as the daily challenge and settings.
       final copy = AppLocalizations.of(tester.element(bar));
-      await tester.tap(find.byTooltip(copy.menuTitle));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text(copy.settingsTitle).last);
-      await tester.tap(find.text(copy.settingsTitle).last);
+      await tester.tap(find.byTooltip(copy.settingsTitle));
       await tester.pumpAndSettle();
       expect(find.byType(AppBar).hitTestable(), findsOneWidget);
       expect(SystemChrome.latestStyle?.statusBarIconBrightness, icons);
@@ -250,12 +247,12 @@ void main() {
     await tester.tap(find.text(copy.cloudRestoreTitle));
     await tester.pumpAndSettle();
     await tester.tap(find.text(copy.cloudRestoreTitle).last);
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pumpAndSettle();
-    final said = tester.getRect(find.text(copy.cloudRestoreEmpty));
+    final said = tester.getRect(find.text(copy.cloudRestoreEmpty).last);
     expect(
       said.top,
       lessThan(tester.getRect(find.text(copy.cloudSignOut)).top),
