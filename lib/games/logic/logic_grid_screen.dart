@@ -75,6 +75,11 @@ class _LogicGridScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null) _resume();
+  }
+
+  @override
   void dispose() {
     _trainingTime.stop();
     _lifecycle.dispose();

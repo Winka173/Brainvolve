@@ -1,4 +1,5 @@
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 
 enum AirTrafficTier {
@@ -125,7 +126,9 @@ final class Airspace {
 
 final class AirTrafficDeck {
   AirTrafficDeck({required int seed, required this.tier})
-    : spaces = _generate(seed, tier);
+    : spaces = _cache.get((seed, tier), () => _generate(seed, tier));
+
+  static final _cache = DeckCache<(int, AirTrafficTier), List<Airspace>>();
 
   AirTrafficDeck.practice()
     : tier = AirTrafficTier.starter,

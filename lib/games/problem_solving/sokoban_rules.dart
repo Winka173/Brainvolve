@@ -1,6 +1,7 @@
 import 'dart:collection';
 
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 
 enum SokobanTier {
@@ -81,34 +82,78 @@ final class SokobanLevel {
 
   /// Fewest pushes to put every box on a goal, by breadth-first search over
   /// box positions and the player's reachable region; null if impossible.
+  ///
+  /// The squares inside the outer wall, at most five by five, are the bits of
+  /// one number; a state is the boxes' bits and the player's first square.
   int? solvePushes({int limit = 200000}) {
-    // Boxes and the smallest square the player can reach, packed into an int.
-    int key(Set<int> boxes, int player) {
-      final region = _reach(boxes, player);
-      final anchor = region.reduce((a, b) => a < b ? a : b);
-      return (boxes.toList()..sort()).fold(0, (k, cell) => k * 64 + cell) * 64 +
-          anchor;
+    assert(size <= 7);
+    final side = size - 2;
+    int cellOf(int bit) => (bit ~/ side + 1) * size + bit % side + 1;
+    int bitOf(int cell) => 1 << (cell ~/ size - 1) * side + cell % size - 1;
+    int bitsOf(Set<int> cells) =>
+        cells.fold(0, (bits, cell) => bits | bitOf(cell));
+
+    var floor = 0, left = 0, right = 0;
+    for (var bit = 0; bit < side * side; bit++) {
+      if (!walls.contains(cellOf(bit))) floor |= 1 << bit;
+      if (bit % side == 0) left |= 1 << bit;
+      if (bit % side == side - 1) right |= 1 << bit;
+    }
+    final all = (1 << side * side) - 1;
+    final notLeft = all & ~left, notRight = all & ~right;
+    final goal = bitsOf(goals);
+    final open = bitsOf(
+      live.intersection({for (var b = 0; b < side * side; b++) cellOf(b)}),
+    );
+
+    int shift(int bits, Move move) => switch (move) {
+      Move.up => bits >> side,
+      Move.right => (bits & notRight) << 1,
+      Move.down => (bits << side) & all,
+      Move.left => (bits & notLeft) >> 1,
+    };
+
+    // Every square the player can walk to from [from].
+    int region(int boxes, int from) {
+      final free = floor & ~boxes;
+      var reached = from, before = 0;
+      while (reached != before) {
+        before = reached;
+        reached |=
+            free &
+            (reached >> side |
+                reached << side |
+                (reached & notRight) << 1 |
+                (reached & notLeft) >> 1);
+      }
+      return reached;
     }
 
-    final start = (boxes, player);
-    final seen = {key(boxes, player)};
+    // The lowest bit of the region stands for it, above the boxes' bits.
+    const places = 1 << 25;
+    int state(int boxes, int from) {
+      final reached = region(boxes, from);
+      return ((reached & -reached).bitLength - 1) * places + boxes;
+    }
+
+    final start = state(bitsOf(boxes), bitOf(player));
+    final seen = {start};
     var frontier = [start];
     for (var depth = 0; frontier.isNotEmpty; depth++) {
-      final next = <(Set<int>, int)>[];
-      for (final (bx, pl) in frontier) {
-        if (bx.every(goals.contains)) return depth;
-        final region = _reach(bx, pl);
-        for (final box in bx) {
-          for (final move in Move.values) {
-            final behind = step(box, Move.values[(move.index + 2) % 4]);
-            final target = step(box, move);
-            if (!region.contains(behind)) continue;
-            if (walls.contains(target) || bx.contains(target)) continue;
-            if (!live.contains(target)) continue;
-            final moved = {...bx}
-              ..remove(box)
-              ..add(target);
-            if (seen.add(key(moved, box))) next.add((moved, box));
+      final next = <int>[];
+      for (final at in frontier) {
+        final here = at % places;
+        if (here & ~goal == 0) return depth;
+        final reached = region(here, 1 << at ~/ places);
+        for (final move in Move.values) {
+          final back = Move.values[(move.index + 2) % 4];
+          // Boxes with the player behind them and a live free square ahead.
+          var pushed = here & shift(reached, move) & shift(open & ~here, back);
+          while (pushed != 0) {
+            final box = pushed & -pushed;
+            pushed &= ~box;
+            final moved = state(here & ~box | shift(box, move), box);
+            if (seen.add(moved)) next.add(moved);
           }
         }
         if (seen.length > limit) return null;
@@ -117,25 +162,13 @@ final class SokobanLevel {
     }
     return null;
   }
-
-  Set<int> _reach(Set<int> boxes, int player) {
-    final seen = {player};
-    final queue = Queue.of([player]);
-    while (queue.isNotEmpty) {
-      final cell = queue.removeFirst();
-      for (final move in Move.values) {
-        final next = step(cell, move);
-        if (walls.contains(next) || boxes.contains(next)) continue;
-        if (seen.add(next)) queue.add(next);
-      }
-    }
-    return seen;
-  }
 }
 
 final class SokobanDeck {
   SokobanDeck({required int seed, required this.tier})
-    : levels = _generate(seed, tier);
+    : levels = _cache.get((seed, tier), () => _generate(seed, tier));
+
+  static final _cache = DeckCache<(int, SokobanTier), List<SokobanLevel>>();
 
   SokobanDeck.practice()
     : tier = SokobanTier.starter,

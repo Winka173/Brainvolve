@@ -376,6 +376,9 @@ class _BvPressState extends State<BvPress> {
 
 /// A page heading used by the tab pages: a big title, an optional line below
 /// and room for actions on the right.
+///
+/// On a page that was pushed it starts with a back button; as a tab of the
+/// shell it has none.
 class BvPageHeader extends StatelessWidget {
   const BvPageHeader({
     super.key,
@@ -391,11 +394,15 @@ class BvPageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final pushed = ModalRoute.of(context)?.canPop ?? false;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
+      padding: EdgeInsetsDirectional.fromSTEB(pushed ? 0 : 20, 16, 12, 8),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: pushed
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.end,
         children: [
+          if (pushed) const BackButton(),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

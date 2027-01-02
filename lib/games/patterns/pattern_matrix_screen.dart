@@ -61,6 +61,11 @@ class _PatternMatrixScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_active != null) _resume();
+  }
+
+  @override
   void dispose() {
     _lifecycle.dispose();
     _trainingTime.stop();

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 
@@ -139,38 +141,178 @@ final class ChessPosition {
     return ChessPosition(next);
   }
 
-  bool inCheck(bool white) => attacked(king(white), byWhite: !white);
+  bool inCheck(bool white) => _Board(this).inCheck(white);
 
-  List<ChessMove> legalMoves(bool white) => [
-    for (final MapEntry(key: from, value: p) in pieces.entries)
-      if (p.white == white)
-        for (final to in reach(from))
-          if (pieces[to]?.kind != PieceKind.king &&
-              !play((from: from, to: to)).inCheck(white))
-            (from: from, to: to),
-  ];
+  List<ChessMove> legalMoves(bool white) {
+    final board = _Board(this);
+    return [
+      for (final MapEntry(key: from, value: p) in pieces.entries)
+        if (p.white == white)
+          for (final to in reach(from))
+            if (pieces[to]?.kind != PieceKind.king && board.safe(from, to))
+              (from: from, to: to),
+    ];
+  }
 
-  bool mated(bool white) => inCheck(white) && legalMoves(white).isEmpty;
+  bool mated(bool white) => _Board(this).mated(white);
 
   /// White first moves that force mate next move whatever black replies
-  /// (black must have a reply; immediate mates are excluded).
-  List<ChessMove> mateInTwoKeys() => [
-    for (final m in legalMoves(true))
-      if (() {
-        final after = play(m);
-        if (after.mated(false)) return false;
-        final replies = after.legalMoves(false);
-        if (replies.isEmpty) return false;
-        return replies.every((r) => after.play(r).matingMoves().isNotEmpty);
-      }())
-        m,
-  ];
+  /// (black must have a reply; immediate mates are excluded). Stops after
+  /// [limit] of them.
+  List<ChessMove> mateInTwoKeys({int? limit}) {
+    final board = _Board(this);
+    final keys = <ChessMove>[];
+    for (final m in legalMoves(true)) {
+      if (board.forcesMate(m.from, m.to)) keys.add(m);
+      if (keys.length == limit) break;
+    }
+    return keys;
+  }
 
   /// White moves that checkmate black.
-  List<ChessMove> matingMoves() => [
-    for (final m in legalMoves(true))
-      if (play(m).mated(false)) m,
+  List<ChessMove> matingMoves() {
+    final board = _Board(this);
+    return [
+      for (final m in legalMoves(true))
+        if (board.mates(m.from, m.to)) m,
+    ];
+  }
+}
+
+/// A position as plain squares, for searches that look at thousands of
+/// boards: moves are played on it and taken back. A piece is its kind plus
+/// one, negative for black; 0 is an empty square.
+final class _Board {
+  _Board(ChessPosition position) {
+    position.pieces.forEach((square, piece) {
+      _squares[square] = piece.white
+          ? piece.kind.index + 1
+          : -piece.kind.index - 1;
+    });
+  }
+
+  static const _king = 1, _queen = 2, _rook = 3, _bishop = 4, _knight = 5;
+  static const _rays = [
+    ...ChessPosition._rookDirs,
+    ...ChessPosition._bishopDirs,
   ];
+
+  /// Squares a king or a knight reaches from each square, and the squares of
+  /// each of the eight rays in order, rook directions first.
+  static final _kingFrom = _jumps(_rays);
+  static final _knightFrom = _jumps(ChessPosition._knight);
+  static final _raysFrom = [
+    for (var square = 0; square < 64; square++)
+      [
+        for (final (dr, df) in _rays)
+          [
+            for (
+              var r = square ~/ 8 + dr, f = square % 8 + df;
+              r >= 0 && r < 8 && f >= 0 && f < 8;
+              r += dr, f += df
+            )
+              r * 8 + f,
+          ],
+      ],
+  ];
+
+  static List<List<int>> _jumps(List<(int, int)> jumps) => [
+    for (var square = 0; square < 64; square++)
+      [
+        for (final (dr, df) in jumps)
+          if (square ~/ 8 + dr case final r when r >= 0 && r < 8)
+            if (square % 8 + df case final f when f >= 0 && f < 8) r * 8 + f,
+      ],
+  ];
+
+  final _squares = Int8List(64);
+
+  bool inCheck(bool white) {
+    final side = white ? 1 : -1;
+    final king = _squares.indexOf(side * _king);
+    for (final square in _kingFrom[king]) {
+      if (_squares[square] == -side * _king) return true;
+    }
+    for (final square in _knightFrom[king]) {
+      if (_squares[square] == -side * _knight) return true;
+    }
+    final rays = _raysFrom[king];
+    for (var d = 0; d < 8; d++) {
+      final slider = d < 4 ? _rook : _bishop;
+      for (final square in rays[d]) {
+        final piece = _squares[square] * -side;
+        if (piece == 0) continue;
+        if (piece == _queen || piece == slider) return true;
+        break;
+      }
+    }
+    return false;
+  }
+
+  /// What [test] says of the board after a move, which is then taken back.
+  bool _after(int from, int to, bool Function() test) {
+    final piece = _squares[from], taken = _squares[to];
+    _squares[to] = piece;
+    _squares[from] = 0;
+    final result = test();
+    _squares[from] = piece;
+    _squares[to] = taken;
+    return result;
+  }
+
+  /// Whether the move leaves the mover's own king out of check.
+  bool safe(int from, int to) {
+    final white = _squares[from] > 0;
+    return _after(from, to, () => !inCheck(white));
+  }
+
+  /// Whether some legal move of one side passes [test].
+  bool _anyMove(bool white, bool Function(int from, int to) test) {
+    final side = white ? 1 : -1;
+    bool open(int from, int to) =>
+        _squares[to] * side <= 0 &&
+        _squares[to] != -side * _king &&
+        safe(from, to) &&
+        test(from, to);
+    for (var from = 0; from < 64; from++) {
+      final kind = _squares[from] * side;
+      if (kind <= 0) continue;
+      if (kind == _king || kind == _knight) {
+        for (final to in (kind == _king ? _kingFrom : _knightFrom)[from]) {
+          if (open(from, to)) return true;
+        }
+        continue;
+      }
+      final last = kind == _rook ? 4 : 8;
+      for (var d = kind == _bishop ? 4 : 0; d < last; d++) {
+        for (final to in _raysFrom[from][d]) {
+          if (open(from, to)) return true;
+          if (_squares[to] != 0) break;
+        }
+      }
+    }
+    return false;
+  }
+
+  bool _canMove(bool white) => _anyMove(white, (_, _) => true);
+
+  bool mated(bool white) => inCheck(white) && !_canMove(white);
+
+  /// Whether this white move checkmates black.
+  bool mates(int from, int to) => _after(from, to, () => mated(false));
+
+  /// Whether white mates next move after this one, whatever black replies.
+  bool forcesMate(int from, int to) => _after(
+    from,
+    to,
+    () =>
+        _canMove(false) &&
+        !_anyMove(false, (from, to) => !_mateAfter(from, to)),
+  );
+
+  /// Whether white can mate at once after this black move.
+  bool _mateAfter(int from, int to) =>
+      _after(from, to, () => _anyMove(true, mates));
 }
 
 final class MateInOneDeck {
@@ -263,7 +405,7 @@ final class MateInOneDeck {
       }
       final mates = position.matingMoves();
       if (tier.twoMoves) {
-        if (mates.isEmpty && position.mateInTwoKeys().length == 1) {
+        if (mates.isEmpty && position.mateInTwoKeys(limit: 2).length == 1) {
           return position;
         }
       } else if (mates.length == 1) {

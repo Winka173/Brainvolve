@@ -73,6 +73,11 @@ class _DualTaskScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null && _foreground) _beginPair();
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
     _trainingTime.stop();

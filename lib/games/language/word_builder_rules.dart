@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:characters/characters.dart';
 
 import '../../content/content_index.dart';
@@ -86,16 +88,17 @@ final class WordBoard {
       return false;
     }
     if (words.isEmpty) return true;
-    final catalogue = _catalogues[language]!;
-    final available = _Catalogue._frequencies(_tiles(seed, tier, catalogue));
-    return words.every(
-      (word) => catalogue.accepts(word, tier.minimum(language), available),
+    final catalogue = _catalogue(language);
+    return catalogue.accepts(
+      words,
+      _tiles(seed, tier, catalogue),
+      tier.minimum(language),
     );
   }
 
   static List<String> _tiles(int seed, WordTier tier, _Catalogue catalogue) {
     final random = SeededRandom(seed);
-    final choices = catalogue.racksByTier[tier]!;
+    final choices = catalogue.racks(tier);
     final tiles = choices[random.next(choices.length)].toList();
     while (tiles.length < tier.tiles) {
       tiles.add(catalogue.alphabet[random.next(catalogue.alphabet.length)]);
@@ -130,25 +133,41 @@ final class WordBoard {
 
   static final _accepted = <WordLanguage, Set<String>>{};
 
-  /// Languages with an everyday word list for the word games.
-  static List<WordLanguage> get languages => [
-    for (final language in WordLanguage.values)
-      if (supports(language)) language,
+  /// Languages with an everyday word list for the word games: the ones that
+  /// [qualifies] holds for. Written down because working it out reads every
+  /// language's words, which held the screen for many seconds when a game
+  /// was opened; test/word_languages_test.dart checks the list.
+  static const languages = [
+    WordLanguage.english,
+    WordLanguage.vietnamese,
+    WordLanguage.spanish,
+    WordLanguage.portuguese,
+    WordLanguage.french,
+    WordLanguage.german,
+    WordLanguage.italian,
+    WordLanguage.dutch,
+    WordLanguage.russian,
+    WordLanguage.ukrainian,
+    WordLanguage.polish,
+    WordLanguage.turkish,
+    WordLanguage.indonesian,
+    WordLanguage.malay,
+    WordLanguage.filipino,
+    WordLanguage.thai,
+    WordLanguage.arabic,
+    WordLanguage.urdu,
+    WordLanguage.bengali,
   ];
 
   /// Whether [language] has an everyday word list for the word games.
-  static bool supports(WordLanguage language) => _supported[language] ??=
-      commonWords(language).length >= 200 &&
-      () {
-        try {
-          _catalogue(language);
-          return true;
-        } on StateError {
-          return false;
-        }
-      }();
+  static bool supports(WordLanguage language) => languages.contains(language);
 
-  static final _supported = <WordLanguage, bool>{};
+  /// Whether the content of [language] is enough for every tier.
+  static bool qualifies(WordLanguage language) {
+    if (commonWords(language).length < 200) return false;
+    final catalogue = _build(language);
+    return WordTier.values.every((tier) => catalogue.racks(tier).isNotEmpty);
+  }
 
   static Iterable<String> _split(String? text) =>
       (text ?? '').trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
@@ -178,21 +197,25 @@ final class WordBoard {
   /// use their everyday words: racks are words that fit a tier, and filler
   /// tiles are the twelve most frequent letters.
   static _Catalogue _catalogue(WordLanguage language) =>
-      _catalogues[language] ??= switch (language) {
-        WordLanguage.english => _Catalogue(
-          language,
-          englishWords,
-          englishRacks,
-          'etaoinshrdlu',
-        ),
-        WordLanguage.vietnamese => _Catalogue(
-          language,
-          vietnameseWords,
-          vietnameseRacks,
-          'aăâbchnmoteàáảạó',
-        ),
-        _ => _derived(language),
-      };
+      _catalogues[language] ??= supports(language)
+      ? _build(language)
+      : throw StateError('No solvable Word Builder racks.');
+
+  static _Catalogue _build(WordLanguage language) => switch (language) {
+    WordLanguage.english => _Catalogue(
+      language,
+      englishWords,
+      englishRacks,
+      'etaoinshrdlu',
+    ),
+    WordLanguage.vietnamese => _Catalogue(
+      language,
+      vietnameseWords,
+      vietnameseRacks,
+      'aăâbchnmoteàáảạó',
+    ),
+    _ => _derived(language),
+  };
 
   static _Catalogue _derived(WordLanguage language) {
     final words = commonWords(language).toList()..sort();
@@ -225,64 +248,100 @@ final class WordBoard {
 final class _Catalogue {
   _Catalogue(this.language, String content, List<String> racks, String letters)
     : words = Set.unmodifiable(content.trim().split(RegExp(r'\s+'))),
-      alphabet = letters.characters.toList() {
-    final candidates = racks.map((rack) => rack.characters.toList()).toList();
-    for (final tier in WordTier.values) {
-      final matchingRacks = candidates
-          .where(
-            (tiles) =>
-                tiles.length >= tier.minRack &&
-                tiles.length <= tier.tiles &&
-                matching(tiles, tier.minimum(language)).length >= tier.goal,
-          )
-          .toList();
-      if (matchingRacks.isEmpty) {
-        throw StateError('No solvable Word Builder racks.');
-      }
-      racksByTier[tier] = matchingRacks;
+      alphabet = letters.characters.toList(),
+      _candidates = [for (final rack in racks) rack.characters.toList()] {
+    for (final word in words) {
+      final spelled = Uint16List.fromList([
+        for (final letter in word.characters)
+          _ids.putIfAbsent(letter, () => _ids.length),
+      ]);
+      _places[word] = _spelled.length;
+      _spelled.add(spelled);
+      _masks.add(_maskOf(spelled));
     }
+    _free = Uint8List(_ids.length);
   }
 
   final WordLanguage language;
   final Set<String> words;
   final List<String> alphabet;
-  late final _wordCounts = {
-    for (final word in words)
-      word: (
-        size: word.characters.length,
-        counts: _frequencies(word.characters),
-      ),
-  };
-  final racksByTier = <WordTier, List<List<String>>>{};
+  final List<List<String>> _candidates;
+
+  /// Every word as letter numbers, in the order of [words], with a bit set of
+  /// its letters that turns most words away before they are counted.
+  final _ids = <String, int>{};
+  final _places = <String, int>{};
+  final _spelled = <Uint16List>[];
+  final _masks = <int>[];
+
+  /// How many tiles of each letter are free; all zero between searches.
+  late final Uint8List _free;
+
+  final _racks = <WordTier, List<List<String>>>{};
+
+  /// Racks that hold enough words for [tier], found on first use.
+  List<List<String>> racks(WordTier tier) => _racks[tier] ??= [
+    for (final tiles in _candidates)
+      if (tiles.length >= tier.minRack &&
+          tiles.length <= tier.tiles &&
+          _search(tiles, tier.minimum(language), limit: tier.goal).length >=
+              tier.goal)
+        tiles,
+  ];
 
   Set<String> matching(List<String> tiles, int minimum) {
-    final available = _frequencies(tiles);
+    final found = _search(tiles, minimum).toSet();
+    var place = 0;
     return {
-      for (final entry in _wordCounts.entries)
-        if (entry.value.size >= minimum &&
-            entry.value.size <= tiles.length &&
-            entry.value.counts.entries.every(
-              (letter) => (available[letter.key] ?? 0) >= letter.value,
-            ))
-          entry.key,
+      for (final word in words)
+        if (found.contains(place++)) word,
     };
   }
 
-  bool accepts(String word, int minimum, Map<String, int> available) {
-    final entry = _wordCounts[word];
-    return entry != null &&
-        entry.size >= minimum &&
-        entry.counts.entries.every(
-          (letter) => (available[letter.key] ?? 0) >= letter.value,
-        );
+  /// Whether every one of [chosen] is a word these tiles can spell.
+  bool accepts(List<String> chosen, List<String> tiles, int minimum) {
+    final found = _search(tiles, minimum).toSet();
+    return chosen.every((word) => found.contains(_places[word]));
   }
 
-  static Map<String, int> _frequencies(Iterable<String> letters) {
-    final counts = <String, int>{};
-    for (final letter in letters) {
-      counts.update(letter, (total) => total + 1, ifAbsent: () => 1);
+  static int _maskOf(Iterable<int> letters) =>
+      letters.fold(0, (mask, letter) => mask | 1 << letter % 31);
+
+  /// The places of the words that [tiles] can spell, at most [limit].
+  List<int> _search(List<String> tiles, int minimum, {int? limit}) {
+    final rack = [for (final tile in tiles) ?_ids[tile]];
+    final absent = ~_maskOf(rack);
+    for (final letter in rack) {
+      _free[letter]++;
     }
-    return counts;
+    final found = <int>[];
+    for (var place = 0; place < _spelled.length; place++) {
+      if (_masks[place] & absent != 0) continue;
+      final word = _spelled[place];
+      if (word.length < minimum || word.length > tiles.length) continue;
+      var used = 0;
+      var fits = true;
+      while (fits && used < word.length) {
+        final letter = word[used];
+        if (_free[letter] == 0) {
+          fits = false;
+        } else {
+          _free[letter]--;
+          used++;
+        }
+      }
+      while (used > 0) {
+        _free[word[--used]]++;
+      }
+      if (fits) {
+        found.add(place);
+        if (found.length == limit) break;
+      }
+    }
+    for (final letter in rack) {
+      _free[letter] = 0;
+    }
+    return found;
   }
 }
 

@@ -44,6 +44,38 @@ bool takuzuBroken(List<int> g, int n) {
   return false;
 }
 
+/// Whether setting cell [i] broke a grid that held every rule before: only
+/// its own row and column can have changed.
+bool _breaks(List<int> g, int n, int i) {
+  bool line(int start, int stride, int index, int lineStride) {
+    var ones = 0, zeros = 0, before = 0, last = 0;
+    for (var k = 0; k < n; k++) {
+      final v = g[start + k * stride];
+      if (v == 1) zeros++;
+      if (v == 2) ones++;
+      if (v != 0 && v == last && v == before) return true;
+      before = last;
+      last = v;
+    }
+    if (zeros > n ~/ 2 || ones > n ~/ 2) return true;
+    if (zeros + ones < n) return false;
+    // A full line must differ from the other full ones.
+    for (var other = 0; other < n; other++) {
+      if (other == index) continue;
+      final shift = (other - index) * lineStride;
+      var k = 0;
+      while (k < n && g[start + k * stride] == g[start + k * stride + shift]) {
+        k++;
+      }
+      if (k == n) return true;
+    }
+    return false;
+  }
+
+  final row = i ~/ n, column = i % n;
+  return line(row * n, 1, row, n) || line(column, n, column, 1);
+}
+
 /// Counts completions of [givens] (up to [limit]).
 int takuzuSolutions(List<int> givens, int n, {int limit = 2}) {
   final g = [...givens];
@@ -59,7 +91,7 @@ int takuzuSolutions(List<int> givens, int n, {int limit = 2}) {
     }
     for (final v in const [1, 2]) {
       g[i] = v;
-      if (!takuzuBroken(g, n)) go(i + 1);
+      if (!_breaks(g, n, i)) go(i + 1);
     }
     g[i] = 0;
   }
@@ -130,7 +162,7 @@ final class TakuzuDeck {
       final order = random.next(2) == 0 ? const [1, 2] : const [2, 1];
       for (final v in order) {
         g[i] = v;
-        if (!takuzuBroken(g, n) && fill(i + 1)) return true;
+        if (!_breaks(g, n, i) && fill(i + 1)) return true;
       }
       g[i] = 0;
       return false;

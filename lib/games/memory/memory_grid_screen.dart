@@ -84,6 +84,11 @@ class _MemoryGridScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null) _resume();
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
     _trainingTime.stop();

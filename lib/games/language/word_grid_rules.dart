@@ -1,6 +1,7 @@
 import 'package:characters/characters.dart';
 
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 import 'word_builder_rules.dart';
 
@@ -61,29 +62,54 @@ final class WordGridBoard {
 }
 
 final class WordGridDeck {
-  /// Languages whose word list builds a deck at every tier.
-  static List<WordLanguage> get languages => _languages ??= [
-    for (final language in WordBoard.languages)
-      if (() {
-        try {
-          for (final tier in WordGridTier.values) {
-            _generate(1, tier, language);
-          }
-          return true;
-        } on StateError {
-          return false;
-        }
-      }())
-        language,
+  /// Languages whose word list builds a deck at every tier: the ones that
+  /// [qualifies] holds for. Written down because working it out builds decks
+  /// in every language; test/word_languages_test.dart checks the list.
+  static const languages = [
+    WordLanguage.english,
+    WordLanguage.vietnamese,
+    WordLanguage.spanish,
+    WordLanguage.portuguese,
+    WordLanguage.french,
+    WordLanguage.german,
+    WordLanguage.italian,
+    WordLanguage.dutch,
+    WordLanguage.russian,
+    WordLanguage.ukrainian,
+    WordLanguage.polish,
+    WordLanguage.turkish,
+    WordLanguage.indonesian,
+    WordLanguage.malay,
+    WordLanguage.filipino,
+    WordLanguage.thai,
+    WordLanguage.arabic,
+    WordLanguage.urdu,
   ];
 
-  static List<WordLanguage>? _languages;
+  /// Whether the words of [language] build a deck at every tier.
+  static bool qualifies(WordLanguage language) {
+    try {
+      for (final tier in WordGridTier.values) {
+        _generate(1, tier, language);
+      }
+      return true;
+    } on StateError {
+      return false;
+    }
+  }
 
   WordGridDeck({
     required int seed,
     required WordGridTier tier,
     required this.language,
-  }) : boards = _generate(seed, tier, language);
+  }) : boards = _cache.get((
+         seed,
+         tier,
+         language,
+       ), () => _generate(seed, tier, language));
+
+  static final _cache =
+      DeckCache<(int, WordGridTier, WordLanguage), List<WordGridBoard>>();
 
   /// A fixed 3 x 3 board for the guided practice round.
   WordGridDeck.practice(this.language)

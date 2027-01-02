@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 
 enum UnblockTier {
@@ -71,52 +74,68 @@ bool freed(List<Block> blocks) =>
 /// Fewest single-square slides to free the target, by breadth-first search;
 /// null when impossible or larger than [limit] states.
 ///
-/// A state is each block's offset along its own axis; squares in use are a
-/// 36-bit mask, which stays exact on the web.
+/// A state is each block's offset along its own axis, packed into one number
+/// with as many values per block as it has places.
 int? shortestSteps(List<Block> start, {int limit = 60000}) {
   final count = start.length;
-  int bit(int cell) => 1 << cell;
-  int cellOf(int block, int offset, int i) {
-    final b = start[block];
-    return b.across
-        ? b.row * boardSize + offset + i
-        : (offset + i) * boardSize + b.column;
+  final places = [for (final b in start) boardSize - b.length + 1];
+  final weight = List.filled(count, 1);
+  var states = 1;
+  for (var k = 0; k < count; k++) {
+    weight[k] = states;
+    states *= places[k];
+  }
+  // The square at offset 0 and the distance between squares, per block.
+  final origin = [
+    for (final b in start) b.across ? b.row * boardSize : b.column,
+  ];
+  final stride = [for (final b in start) b.across ? 1 : boardSize];
+
+  var first = 0;
+  for (final (k, b) in start.indexed) {
+    first += (b.across ? b.column : b.row) * weight[k];
+  }
+  final seen = Uint32List(states ~/ 32 + 1); // One bit per state.
+  var seenCount = 0;
+  bool fresh(int state) {
+    final word = state >> 5, bit = 1 << (state & 31);
+    if (seen[word] & bit != 0) return false;
+    seen[word] |= bit;
+    seenCount++;
+    return true;
   }
 
-  int mask(List<int> offsets) {
-    var m = 0;
-    for (var k = 0; k < count; k++) {
-      for (var i = 0; i < start[k].length; i++) {
-        m |= bit(cellOf(k, offsets[k], i));
-      }
-    }
-    return m;
-  }
-
-  final first = [for (final b in start) b.across ? b.column : b.row];
-  final seen = {String.fromCharCodes(first)};
+  fresh(first);
+  final used = Uint8List(boardSize * boardSize);
   var frontier = [first];
   final goal = boardSize - start.first.length;
   for (var depth = 0; frontier.isNotEmpty; depth++) {
-    final next = <List<int>>[];
-    for (final offsets in frontier) {
-      if (offsets.first == goal) return depth;
-      final used = mask(offsets);
+    final next = <int>[];
+    for (final state in frontier) {
+      if (state % places[0] == goal) return depth;
+      used.fillRange(0, used.length, 0);
       for (var k = 0; k < count; k++) {
-        final length = start[k].length;
-        final at = offsets[k];
-        if (at > 0 && used & bit(cellOf(k, at - 1, 0)) == 0) {
-          final moved = [...offsets]..[k] = at - 1;
-          if (seen.add(String.fromCharCodes(moved))) next.add(moved);
+        var cell = origin[k] + state ~/ weight[k] % places[k] * stride[k];
+        for (var i = start[k].length; i > 0; i--) {
+          used[cell] = 1;
+          cell += stride[k];
         }
-        if (at + length < boardSize &&
-            used & bit(cellOf(k, at + length, 0)) == 0) {
-          final moved = [...offsets]..[k] = at + 1;
-          if (seen.add(String.fromCharCodes(moved))) next.add(moved);
+      }
+      for (var k = 0; k < count; k++) {
+        final at = state ~/ weight[k] % places[k];
+        final cell = origin[k] + at * stride[k];
+        if (at > 0 && used[cell - stride[k]] == 0) {
+          final moved = state - weight[k];
+          if (fresh(moved)) next.add(moved);
+        }
+        if (at + 1 < places[k] &&
+            used[cell + start[k].length * stride[k]] == 0) {
+          final moved = state + weight[k];
+          if (fresh(moved)) next.add(moved);
         }
       }
     }
-    if (seen.length > limit) return null;
+    if (seenCount > limit) return null;
     frontier = next;
   }
   return null;
@@ -131,7 +150,9 @@ final class UnblockPuzzle {
 
 final class UnblockDeck {
   UnblockDeck({required int seed, required this.tier})
-    : puzzles = _generate(seed, tier);
+    : puzzles = _cache.get((seed, tier), () => _generate(seed, tier));
+
+  static final _cache = DeckCache<(int, UnblockTier), List<UnblockPuzzle>>();
 
   UnblockDeck.practice()
     : tier = UnblockTier.starter,

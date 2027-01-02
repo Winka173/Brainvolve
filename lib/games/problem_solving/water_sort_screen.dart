@@ -86,6 +86,11 @@ class _WaterSortScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null) _resume();
+  }
+
+  @override
   void dispose() {
     _lifecycle.dispose();
     _trainingTime.stop();

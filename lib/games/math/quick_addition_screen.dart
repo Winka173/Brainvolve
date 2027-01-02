@@ -83,6 +83,11 @@ class _QuickAdditionScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null) _resume();
+  }
+
+  @override
   void dispose() {
     _inactiveTimer?.cancel();
     _trainingTime.stop();

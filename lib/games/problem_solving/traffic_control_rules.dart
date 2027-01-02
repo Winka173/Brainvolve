@@ -1,4 +1,5 @@
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 
 enum TrafficControlTier {
@@ -86,7 +87,10 @@ final class TrafficScenario {
 
 final class TrafficControlDeck {
   TrafficControlDeck({required int seed, required this.tier})
-    : scenarios = _generate(seed, tier);
+    : scenarios = _cache.get((seed, tier), () => _generate(seed, tier));
+
+  static final _cache =
+      DeckCache<(int, TrafficControlTier), List<TrafficScenario>>();
 
   TrafficControlDeck.practice()
     : tier = TrafficControlTier.starter,

@@ -2,6 +2,16 @@ import 'package:flutter/widgets.dart';
 
 enum SessionSaveStatus { unavailable, failed, changed }
 
+/// Put above a game whose session was made by the tap that opens it, as Daily
+/// Training does: the game begins at once instead of on the pause page that
+/// waits for a player who comes back.
+class StartAtOnce extends InheritedWidget {
+  const StartAtOnce({super.key, required super.child});
+
+  @override
+  bool updateShouldNotify(StartAtOnce oldWidget) => false;
+}
+
 /// Serializes checkpoint I/O and maps recoverable errors for a game screen.
 abstract class SessionStorageState<
   T extends StatefulWidget,
@@ -9,6 +19,7 @@ abstract class SessionStorageState<
 >
     extends State<T> {
   bool _storageBusy = false;
+  bool _opened = false;
   SessionSaveStatus? _saveStatus;
   ({Future<void> Function() action, bool opening})? _retry;
 
@@ -27,6 +38,10 @@ abstract class SessionStorageState<
   /// Called during a state change when opening the store failed.
   @protected
   void onStorageUnavailable() {}
+
+  /// Called once after the first successful opening under [StartAtOnce].
+  @protected
+  void startAtOnce() {}
 
   /// Clears the notice when the screen switches to temporary local play.
   @protected
@@ -75,6 +90,12 @@ abstract class SessionStorageState<
       });
     } finally {
       if (mounted) setState(() => _storageBusy = false);
+    }
+    if (opening && mounted && !_opened && _saveStatus == null) {
+      _opened = true;
+      if (context.getInheritedWidgetOfExactType<StartAtOnce>() != null) {
+        startAtOnce();
+      }
     }
   }
 }

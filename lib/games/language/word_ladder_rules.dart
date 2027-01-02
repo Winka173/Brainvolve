@@ -1,6 +1,7 @@
 import 'package:characters/characters.dart';
 
 import '../framework/choice_run.dart';
+import '../framework/deck_cache.dart';
 import '../framework/seeded_random.dart';
 import 'word_builder_rules.dart';
 
@@ -64,7 +65,14 @@ final class WordLadderDeck {
     required int seed,
     required WordLadderTier tier,
     required this.language,
-  }) : ladders = _generate(seed, tier, language);
+  }) : ladders = _cache.get((
+         seed,
+         tier,
+         language,
+       ), () => _generate(seed, tier, language));
+
+  static final _cache =
+      DeckCache<(int, WordLadderTier, WordLanguage), List<WordLadder>>();
 
   WordLadderDeck.practice(this.language)
     : ladders = List.unmodifiable([
@@ -98,7 +106,7 @@ final class WordLadderDeck {
     if (pairs.length < tier.rounds) {
       throw StateError('Too few ladders for $language $tier.');
     }
-    final order = [...pairs]..sort((a, b) => '$a'.compareTo('$b'));
+    final order = [...pairs];
     random.shuffle(order);
     final ladders = <WordLadder>[];
     final used = <String>{};
@@ -165,57 +173,98 @@ final class _Graph {
 
   final Set<String> words;
   final List<String> alphabet;
+  late final _sorted = words.toList()..sort();
+  late final _places = {for (final (i, w) in _sorted.indexed) w: i};
+
+  /// The words one letter away from each word, by place in [_sorted]: two
+  /// words are neighbours when they read the same with one letter covered.
   late final _adjacency = () {
-    final byLength = <int, List<List<String>>>{};
-    for (final w in words.toList()..sort()) {
-      (byLength[w.characters.length] ??= []).add(w.characters.toList());
-    }
-    final map = <String, List<String>>{};
-    for (final group in byLength.values) {
-      for (final a in group) {
-        map[a.join()] = [
-          for (final b in group)
-            if (oneLetterApart(a, b)) b.join(),
-        ];
+    final covered = <String, List<int>>{};
+    for (final (place, word) in _sorted.indexed) {
+      final letters = word.characters.toList();
+      for (var at = 0; at < letters.length; at++) {
+        final key = ([...letters]..[at] = '\u0000').join('\u0001');
+        (covered[key] ??= []).add(place);
       }
+    }
+    final map = [for (final _ in _sorted) <int>[]];
+    for (final group in covered.values) {
+      for (final a in group) {
+        for (final b in group) {
+          if (a != b) map[a].add(b);
+        }
+      }
+    }
+    for (final near in map) {
+      near.sort();
     }
     return map;
   }();
 
-  List<String> neighbours(String w) => _adjacency[w] ?? const [];
+  Iterable<String> neighbours(String w) =>
+      _adjacency[_places[w]!].map((place) => _sorted[place]);
 
-  Map<String, int> distances(String target) {
-    final distance = {target: 0};
-    final queue = [target];
+  /// Steps to the word at [from], nearest first, up to [limit] steps away.
+  Iterable<(int place, int steps)> _around(int from, {int? limit}) sync* {
+    final steps = {from: 0};
+    final queue = [from];
     for (var i = 0; i < queue.length; i++) {
-      for (final n in neighbours(queue[i])) {
-        if (!distance.containsKey(n)) {
-          distance[n] = distance[queue[i]]! + 1;
+      final here = steps[queue[i]]!;
+      yield (queue[i], here);
+      if (here == limit) continue;
+      for (final n in _adjacency[queue[i]]) {
+        if (!steps.containsKey(n)) {
+          steps[n] = here + 1;
           queue.add(n);
         }
       }
     }
-    return distance;
   }
 
-  late final _pairsByDistance = () {
-    final out = <int, List<(String, String)>>{};
-    for (final target in words.toList()..sort()) {
-      distances(target).forEach((start, d) {
-        if (d >= 2 && start.compareTo(target) < 0) {
-          (out[d] ??= []).add((start, target));
-        }
-      });
+  Map<String, int> distances(String target) => {
+    for (final (place, steps) in _around(_places[target]!))
+      _sorted[place]: steps,
+  };
+
+  final _pairs = <int, List<(String, String)>>{};
+
+  /// Places in the order of their words with [end] behind them.
+  List<int> _ranks(String end) {
+    final order = List.generate(_sorted.length, (i) => i)
+      ..sort((a, b) => '${_sorted[a]}$end'.compareTo('${_sorted[b]}$end'));
+    final ranks = List.filled(order.length, 0);
+    for (final (rank, place) in order.indexed) {
+      ranks[place] = rank;
     }
-    return out;
+    return ranks;
+  }
+
+  /// Every pair of words [steps] apart, in the order of their text
+  /// '(start, target)', which the shuffled decks rest on.
+  List<(String, String)> pairsAt(int steps) => _pairs[steps] ??= () {
+    final starts = _ranks(',');
+    final targets = _ranks(')');
+    final order = List.generate(_sorted.length, (i) => i)
+      ..sort((a, b) => starts[a] - starts[b]);
+    return [
+      for (final start in order)
+        for (final target in [
+          for (final (place, away) in _around(start, limit: steps))
+            if (away == steps && place > start) place,
+        ]..sort((a, b) => targets[a] - targets[b]))
+          (_sorted[start], _sorted[target]),
+    ];
   }();
 
-  List<(String, String)> pairsAt(int steps) =>
-      _pairsByDistance[steps] ?? const [];
-
   List<String> firstPath(int steps) {
-    final (start, target) = pairsAt(steps).first;
-    return path(start, target, SeededRandom(1));
+    for (final (place, target) in _sorted.indexed) {
+      for (final (start, away) in _around(place, limit: steps)) {
+        if (away == steps && start < place) {
+          return path(_sorted[start], target, SeededRandom(1));
+        }
+      }
+    }
+    throw StateError('No ladder of $steps steps.');
   }
 
   /// One shortest path, choosing among equal rungs with [random].

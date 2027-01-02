@@ -95,6 +95,11 @@ class _ColorConflictScreenState
   }
 
   @override
+  void startAtOnce() {
+    if (_session != null && _foreground) _beginPrompt();
+  }
+
+  @override
   void dispose() {
     _trainingTime.stop();
     _deadline?.cancel();

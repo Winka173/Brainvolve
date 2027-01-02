@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/storage/app_settings.dart';
 import '../../games/framework/game_definition.dart';
+import '../../games/framework/session_storage_state.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_training.dart';
@@ -37,6 +38,9 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
   late Future<DailyTrainingPlan> _plan = _load();
   late final DailyTrainingClock _clock;
   bool _working = false;
+
+  /// The place of the game being opened, whose button shows it.
+  int? _opening;
   String? _message;
 
   @override
@@ -64,22 +68,31 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
     final copy = AppLocalizations.of(context);
     setState(() {
       _working = true;
+      _opening = edit == null ? entry.position : null;
       _message = null;
     });
     String? message;
     try {
       if (edit == null) {
+        final language = languageForLocale(
+          Localizations.localeOf(context),
+          WordBoard.languages,
+        );
+        // The button answers the tap before any work begins.
+        await WidgetsBinding.instance.endOfFrame;
         await widget.store.startDailyActivity(
           entry,
           vietnameseWords: copy.localeName.startsWith('vi'),
-          wordLanguage: languageForLocale(
-            Localizations.localeOf(context),
-            WordBoard.languages,
-          ),
+          wordLanguage: language,
         );
         if (!mounted) return;
+        setState(() => _opening = null);
         await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => widget.openGame(entry.game)),
+          MaterialPageRoute<void>(
+            builder: (_) => entry.state == DailyActivityState.ready
+                ? StartAtOnce(child: widget.openGame(entry.game))
+                : widget.openGame(entry.game),
+          ),
         );
       } else {
         await widget.store.editDailyActivity(entry, edit);
@@ -96,6 +109,7 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
           _plan = _load();
           _message = message;
           _working = false;
+          _opening = null;
         });
       }
     }
@@ -114,23 +128,27 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
               builder: (context, snapshot) {
                 final plan = snapshot.data;
                 if (plan == null) {
-                  return Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: snapshot.hasError
-                        ? Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(copy.dailyLoadFailed),
-                              TextButton(
-                                onPressed: () =>
-                                    setState(() => _plan = _load()),
-                                child: Text(copy.reloadSession),
-                              ),
-                            ],
-                          )
-                        : LinearProgressIndicator(
-                            semanticsLabel: copy.dailyLoading,
-                          ),
+                  return ListView(
+                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 26),
+                    children: [
+                      BvPageHeader(title: copy.dailyTitle),
+                      const SizedBox(height: 14),
+                      snapshot.hasError
+                          ? Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(copy.dailyLoadFailed),
+                                TextButton(
+                                  onPressed: () =>
+                                      setState(() => _plan = _load()),
+                                  child: Text(copy.reloadSession),
+                                ),
+                              ],
+                            )
+                          : LinearProgressIndicator(
+                              semanticsLabel: copy.dailyLoading,
+                            ),
+                    ],
                   );
                 }
                 final enabled =
@@ -324,8 +342,21 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                                 horizontal: 18,
                               ),
                             ),
-                            onPressed: enabled ? () => _act(entry) : null,
-                            icon: const Icon(Icons.play_arrow_rounded),
+                            // Keeps its colour while it opens; _act takes
+                            // no second tap.
+                            onPressed: enabled || _opening == entry.position
+                                ? () => _act(entry)
+                                : null,
+                            icon: _opening == entry.position
+                                ? SizedBox.square(
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: Colors.white,
+                                      semanticsLabel: copy.dailyLoading,
+                                    ),
+                                  )
+                                : const Icon(Icons.play_arrow_rounded),
                             label: Semantics(
                               label: entry.state == DailyActivityState.started
                                   ? copy.dailyResumeGame(title)

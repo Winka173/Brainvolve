@@ -40,48 +40,110 @@ typedef SkylineClues = ({
   List<int> right,
 });
 
-bool _cluesHold(SkylineClues clues, int n, List<int> g, int cell) {
-  final r = cell ~/ n, c = cell % n;
-  // Checks one line read through index(k) for k in 0..n-1.
-  bool line(int Function(int k) at, int fromStart, int fromEnd) {
-    var tallest = 0, seen = 0, full = true;
-    for (var k = 0; k < n; k++) {
-      final v = at(k);
-      if (v == 0) {
-        full = false;
-        break;
+/// Every order of the heights 1..n with what is seen of it from both ends.
+final _lines = <int, List<({List<int> heights, int start, int end})>>{};
+
+List<({List<int> heights, int start, int end})> _linesOf(int n) =>
+    _lines[n] ??= () {
+      final out = <({List<int> heights, int start, int end})>[];
+      final line = <int>[];
+      void go() {
+        if (line.length == n) {
+          out.add((
+            heights: List.unmodifiable(line),
+            start: visibleCount(line),
+            end: visibleCount(line.reversed),
+          ));
+          return;
+        }
+        for (var h = 1; h <= n; h++) {
+          if (line.contains(h)) continue;
+          line.add(h);
+          go();
+          line.removeLast();
+        }
       }
-      if (v > tallest) {
-        tallest = v;
-        seen++;
-      }
-    }
-    if (fromStart != 0 && (full ? seen != fromStart : seen > fromStart)) {
-      return false;
-    }
-    tallest = 0;
-    seen = 0;
-    for (var k = n - 1; k >= 0; k--) {
-      final v = at(k);
-      if (v == 0) break;
-      if (v > tallest) {
-        tallest = v;
-        seen++;
-      }
-    }
-    if (fromEnd != 0 && (full ? seen != fromEnd : seen > fromEnd)) {
-      return false;
-    }
-    return true;
+
+      go();
+      return out;
+    }();
+
+/// Counts solutions (up to 2). Whole rows are placed from the top, each only
+/// where it fits its givens, its own clues and the columns above it.
+int skyscraperSolutions(int n, List<int> givens, SkylineClues clues) {
+  // For a column, whether [height] can stand in [row] under its clues: a low
+  // count from one end keeps tall buildings away from the other.
+  bool fits(int row, int column, int height) {
+    final given = givens[row * n + column];
+    if (given != 0 && given != height) return false;
+    final top = clues.top[column], bottom = clues.bottom[column];
+    return (top == 0 || height <= n - top + 1 + row) &&
+        (bottom == 0 || height <= n - bottom + n - row);
   }
 
-  return line((k) => g[r * n + k], clues.left[r], clues.right[r]) &&
-      line((k) => g[k * n + c], clues.top[c], clues.bottom[c]);
-}
+  final rows = [
+    for (var r = 0; r < n; r++)
+      [
+        for (final line in _linesOf(n))
+          if ((clues.left[r] == 0 || clues.left[r] == line.start) &&
+              (clues.right[r] == 0 || clues.right[r] == line.end) &&
+              Iterable<int>.generate(
+                n,
+              ).every((c) => fits(r, c, line.heights[c])))
+            line.heights,
+      ],
+  ];
+  if (rows.any((row) => row.isEmpty)) return 0;
 
-/// Counts solutions (up to 2).
-int skyscraperSolutions(int n, List<int> givens, SkylineClues clues) =>
-    latinSolutions(n, givens, (g, cell) => _cluesHold(clues, n, g, cell));
+  final used = List.filled(n, 0); // Heights in each column, as bits.
+  final placed = <List<int>>[];
+  // Columns read from the top as they grow, one entry per row.
+  final tallest = List.generate(n + 1, (_) => List.filled(n, 0));
+  final seen = List.generate(n + 1, (_) => List.filled(n, 0));
+  var count = 0;
+  void go(int r) {
+    if (r == n) {
+      for (var c = 0; c < n; c++) {
+        final clue = clues.bottom[c];
+        if (clue == 0) continue;
+        if (visibleCount([for (final row in placed.reversed) row[c]]) != clue) {
+          return;
+        }
+      }
+      count++;
+      return;
+    }
+    for (final heights in rows[r]) {
+      var ok = true;
+      for (var c = 0; ok && c < n; c++) {
+        final h = heights[c];
+        ok = used[c] & 1 << h == 0;
+        final higher = h > tallest[r][c];
+        final tall = tallest[r + 1][c] = higher ? h : tallest[r][c];
+        final visible = seen[r + 1][c] = seen[r][c] + (higher ? 1 : 0);
+        final clue = clues.top[c];
+        // At most one more is seen per height still to come above [tall].
+        if (clue != 0 && (visible > clue || visible + n - tall < clue)) {
+          ok = false;
+        }
+      }
+      if (!ok) continue;
+      for (var c = 0; c < n; c++) {
+        used[c] |= 1 << heights[c];
+      }
+      placed.add(heights);
+      go(r + 1);
+      placed.removeLast();
+      for (var c = 0; c < n; c++) {
+        used[c] &= ~(1 << heights[c]);
+      }
+      if (count >= 2) return;
+    }
+  }
+
+  go(0);
+  return count;
+}
 
 final class SkyscrapersPuzzle extends GridPuzzle {
   SkyscrapersPuzzle._(
